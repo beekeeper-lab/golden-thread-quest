@@ -1,0 +1,17 @@
+[Unit]
+Description=Golden Thread Quest: nightly full test run
+
+[Service]
+Type=oneshot
+# Runs tools/forge_ci.py from the installed copy. The script clones main fresh and never runs a
+# pull request.
+ExecStart=/usr/bin/python3 %h/.local/share/gtq-ci/forge_ci.py
+EnvironmentFile=-%h/.config/gtq-ci.env
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+NoNewPrivileges=true
+PrivateTmp=true
+TimeoutStartSec=21600
+Nice=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=gtq-ci
