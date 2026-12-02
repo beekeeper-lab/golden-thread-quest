@@ -3,6 +3,14 @@
 For the program owner. The full suite runs from timers on Forge instead of GitHub Actions
 (ADR-049). It clones `main` fresh each time and never runs a pull request.
 
+## Before you install
+
+The browser suite needs Playwright's system libraries on Forge. The first run failed with
+`libatomic.so.1: cannot open shared object file`. Install it once with
+`sudo dnf install -y libatomic`; if the browser step then names another missing library, install
+that the same way. Until then the nightly run reports the browser step as failed and everything
+else as normal.
+
 ## Install (once)
 
 Run these one at a time from a checkout of the repository on Forge.
