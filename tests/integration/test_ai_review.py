@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import subprocess
@@ -950,3 +951,35 @@ def test_the_not_shown_marker_cannot_be_quoted_as_evidence() -> None:
     assert not [
         f for f in ai.ungrounded(bundle, verdict_quoting("first part of the log")) if f[0] == cid
     ]
+
+
+def test_select_filters_the_ready_label_itself_not_through_search(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """GitHub search can miss a labelled pull request for hours (PR #26), so `select` must list
+    open pull requests and keep the ready-labelled pilot ones itself."""
+    seen: list[tuple[str, ...]] = []
+
+    def fake_gh(*args: str, **kw: Any) -> str:
+        seen.append(args)
+        return json.dumps(
+            [
+                {
+                    "number": 26,
+                    "headRefName": "pilot/beau",
+                    "labels": [{"name": "gtq:ready-for-review"}],
+                },
+                {"number": 27, "headRefName": "pilot/tom", "labels": [{"name": "gtq:reviewed"}]},
+                {
+                    "number": 50,
+                    "headRefName": "feature/x",
+                    "labels": [{"name": "gtq:ready-for-review"}],
+                },
+            ]
+        )
+
+    monkeypatch.setattr(ai, "_gh", fake_gh)
+    namespace = argparse.Namespace(repo="o/r")
+    assert ai.command_select(namespace) == 0
+    assert json.loads(capsys.readouterr().out) == [26]
+    assert "--label" not in seen[0]
