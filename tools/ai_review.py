@@ -983,6 +983,9 @@ def _gh(*args: str, token: str | None = None, check: bool = True) -> str:
     return result.stdout
 
 
+READY_LABEL = "gtq:ready-for-review"
+
+
 def eligible(prs: list[dict[str, Any]]) -> list[int]:
     """The pull requests the sweep should review: pilot branches the reviewer has not touched."""
     numbers = []
@@ -999,10 +1002,16 @@ def eligible(prs: list[dict[str, Any]]) -> list[int]:
 
 def command_select(args: argparse.Namespace) -> int:
     out = _gh(
-        "pr", "list", "--repo", args.repo, "--state", "open", "--label", "gtq:ready-for-review",
+        "pr", "list", "--repo", args.repo, "--state", "open",
         "--limit", "100", "--json", "number,headRefName,labels",
     )  # fmt: skip
-    print(json.dumps(eligible(json.loads(out))))
+    # Filter on the label here. `gh pr list --label` goes through GitHub search, whose index can
+    # lag by hours or miss a pull request that plainly carries the label (PR #26, 2026-12-02).
+    ready = [
+        pr for pr in json.loads(out)
+        if READY_LABEL in {label["name"] for label in pr["labels"]}
+    ]  # fmt: skip
+    print(json.dumps(eligible(ready)))
     return 0
 
 
