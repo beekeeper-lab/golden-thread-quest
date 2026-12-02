@@ -904,3 +904,28 @@ are reviewed by the agent too. `tools/pr_review.py` runs after the hand-in sweep
 timer, posts one GitHub review per head commit (APPROVE, or REQUEST_CHANGES with a plain-language summary
 and inline comments), and reviews again after each push. The installed runner on Forge defaulted the
 approval sample to one in five (`PILOT_AI_SAMPLE_EVERY`); it now defaults to off.
+
+## ADR-049 — The full test suite runs from a timer on the owner's server; pull requests run nothing on GitHub
+
+**Decided:** 2026-12-01, by the program owner. **Context:** GitHub billed about $170 for November. The
+nightly run of `ci.yml` was 30 jobs (three Python versions, eight shards each) at roughly 720 runner
+minutes a night, about 21,000 minutes a month, which at the Linux rate matches the bill.
+
+**Decision:** `tools/forge_ci.py` runs the checks `ci.yml` ran, from systemd user timers on Forge: nightly
+on Python 3.13 (static checks, eight shards side by side, the browser suite, clean export) and weekly on
+3.10, 3.12 and 3.13 for the tests. It clones `main` fresh, keeps a log per step under
+`~/.local/state/gtq-ci/`, and sends an ntfy message only on a failure. `ci.yml` is deleted.
+A pull request runs nothing on GitHub: no check is required on `main`, so before merging, the author
+runs `make check` locally, and the automatic reviewer reads the diff (ADR-048).
+
+**Why not a self-hosted runner:** the repository is public and takes pull requests from forks, so a
+runner on Forge would run an outsider's code on the owner's server. The timer runs only merged code.
+
+**What stays on GitHub Actions, and why:** `pilot-precheck.yml` (about a minute per push to a `pilot/`
+branch; free on a public repository; it posts as the `github-actions` bot, and the reviewer's idempotency
+checks look for that author, so moving it changes the pilot's live flow) and `pilot-ai-review.yml` (manual
+fallback; never runs unless dispatched). Both are listed in `docs/PARKING-LOT.md` for the next gate.
+
+**Consequence:** nothing now stops a pull request that breaks the suite from being merged except the
+author's local run; a break is found the next night, not on the pull request.
+

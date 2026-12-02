@@ -36,31 +36,28 @@ you can run yourself, so nothing it does is hidden.
 
 ## Commands
 
-Run `make` with no arguments to list them. `make check` is the static checks (CI's `check` job)
-plus every non-browser test (CI's `tests` job, which runs the same tests split into eight
-shards per Python version, because one job outgrew GitHub's six-hour limit once the
-curriculum reached 128 quests). A green `make check` locally means green `check` and `tests`
-jobs. CI also runs a `browser` job (`make test-ui`) and a `clean-export` job
-(`make verify-package`), which `make check` does not cover. The full suite takes about 90
+Run `make` with no arguments to list them. `make check` is the static checks plus every
+non-browser test, which the nightly run on Forge also runs, split into eight shards per Python
+version because the curriculum has 128 quests. The nightly run also runs the browser suite
+(`make test-ui`) and the clean-export check (`make verify-package`), which `make check` does not
+cover. The full suite takes about 90
 minutes in one process; `make test-shard SHARD_COUNT=8 SHARD_INDEX=3` runs one eighth of it, and
 `--shard-count` and `--shard-index` work on any `pytest` command.
 
-**What CI runs.** To keep GitHub Actions time down, a pull request runs only the static checks on
-Python 3.13, `make test-quick` (about a minute), the browser tests and the clean-export job. The
-full suite on every supported Python runs nightly, from the Actions tab (Run workflow), and on
-a pull request labelled `full-test`. Nothing runs on a push to `main`, and a change that touches
-only `docs/`, `participant/` or Markdown files runs nothing. So run the full suite locally
-(`make check`) before a change that touches code or quest content, and the quick set for
-anything smaller.
+**What CI runs.** Nothing on a pull request, and nothing on GitHub for the test suite (ADR-049).
+A timer on the owner's server runs the full suite on `main` nightly on Python 3.13, with the
+browser tests and the clean-export check, and weekly on 3.10 and 3.12. So run `make check`
+locally before you open a pull request that touches code or quest content, and
+`make test-quick` for anything smaller. A break that gets through is found the next night.
 
 | Command | What it does |
 |---|---|
-| `make check` | The static checks and every non-browser test (CI's `check` and `tests` jobs) |
+| `make check` | The static checks and every non-browser test |
 | `make format` | Rewrite code to the project style |
 | `make lint` | Static lint |
 | `make typecheck` | `mypy --strict` |
 | `make test` | Every test except the browser-driven ones |
-| `make test-quick` | About a minute of unit, contract, semantic and release-fact tests: what a pull request runs in CI |
+| `make test-quick` | About a minute of unit, contract, semantic and release-fact tests: the quick set to run before a small change |
 | `make test-ui` | Playwright flows |
 | `make validate-content` | Validate authored content and participant state without building |
 | `make build` | Generate the site into `generated/` |

@@ -138,8 +138,8 @@ model key), so a re-run picks the same ones and a participant cannot choose an i
 `approve` / `needs_changes` in live mode:
 
 1. Fetch the participant's `participant/` folder as data and delete links (as the pre-check does).
-2. Run `quest-app action record-review --quest Q --decision D --reviewer "Claude (automated
-   reviewer)" --statement S [--finding ...] --confirm` against that folder, with generated and
+2. Run `quest-app action record-review --quest Q --decision D --confirm --reviewer "Claude
+   (automated reviewer)" --statement S [--finding ...]` against that folder, with generated and
    local-data folders redirected to a temporary directory. The application's own guards
    (statement length, findings, changed-evidence, secret scan on approval) apply, and a refusal
    turns the plan into an escalation.

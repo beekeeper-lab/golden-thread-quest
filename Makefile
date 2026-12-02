@@ -1,6 +1,5 @@
-# Local commands. `make check` is exactly CI's `check` job, run target for target, so a green
-# `make check` means a green `check` job. CI also runs a `browser` job (`make test-ui`) and a
-# `clean-export` job (`make verify-package`), which `make check` does not cover.
+# Local commands. `make check` is what the nightly run on Forge runs first (tools/forge_ci.py,
+# ADR-049). That run also does `make test-ui` and `make verify-package`, which `make check` does not.
 .DEFAULT_GOAL := help
 VENV := .venv
 BIN := $(VENV)/bin
@@ -45,7 +44,7 @@ SHARD_INDEX ?= 0
 test-shard: ## Run one shard of the non-browser tests: make test-shard SHARD_COUNT=8 SHARD_INDEX=3
 	$(BIN)/pytest -m "not ui" --shard-count=$(SHARD_COUNT) --shard-index=$(SHARD_INDEX)
 
-test-quick: ## About a minute: the unit, contract, semantic and release-fact tests. What a pull request runs in CI
+test-quick: ## About a minute: the unit, contract, semantic and release-fact tests. The quick set to run before a small change
 	$(BIN)/pytest -m "not ui" tests/unit tests/contract tests/semantic tests/test_release_facts.py
 
 test-ui: ## Run the browser-driven tests (requires make setup-ui)
@@ -90,4 +89,4 @@ verify-package: package ## Prove the exported archive installs and builds on its
 clean: ## Remove generated output and caches (never participant files)
 	$(BIN)/python tools/clean.py --apply
 
-check: format-check lint typecheck yaml-safe secret-scan test ## The static checks and every non-browser test: CI's `check` and `tests` jobs (see `test-ui`, `verify-package` for the other two)
+check: format-check lint typecheck yaml-safe secret-scan test ## The static checks and every non-browser test (see `test-ui`, `verify-package` for the other two)
