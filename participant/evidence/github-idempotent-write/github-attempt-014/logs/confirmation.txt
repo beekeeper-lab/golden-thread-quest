@@ -1,0 +1,189 @@
+The two approved runs, and four refusals with nothing written
+github-idempotent-write, attempt github-attempt-014. Put together by scripts/assemble_records.py from the saved output of the real run against the sandbox repository.
+The repository's owner and the account are not in it: they were shown on screen to the person running it. The title, the text and the comment are the run's own fixed words.
+The four refusals were made against the first preview, with the command that can write, after its fingerprint was typed and before it was used.
+
+==============================================================================
+THE CONFIRMATION, as the run's own script recorded it. The fingerprint was typed at the terminal.
+The script then ran the four refusals and a second preview, and then the command below, with the fingerprint that was typed.
+==============================================================================
+The person at the terminal was shown the preview of step 4 and asked for its fingerprint. Typed, 35 seconds after it was shown: the fingerprint of that preview, 9acfbf89c74a
+
+Step 10. THE REAL WRITE, STOPPED ON PURPOSE AFTER THE ISSUE IS MADE. Expected: one issue, no labels, no comment
+  $ python3 skills/github-idempotent-write/write.py confirm --log evidence/github-idempotent-write/github-attempt-014/logs/live-10-interrupted.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint 9acfbf89c74a --confirmed-by "the participant" --stop-after issue
+  at 2026-12-01 16:34:06 UTC. Exit status: 4. Expected: 4, and a line beginning: STOPPED ON PURPOSE after step 1 of 3 (the issue), by --stop-after.
+  As expected: yes
+
+==============================================================================
+THE FIRST APPROVED RUN: tied to the preview's fingerprint. It makes the issue, and is stopped on purpose  (step 10 of the run: logs/live-10-interrupted.txt)
+==============================================================================
+CONFIRMATION for preview 9acfbf89c74a, given by: the participant (the name given with the confirmation).
+
+Repository:   [owner]/gtq-sandbox (its id at GitHub is shown on screen and not saved; private). On the sandbox allowlist: yes.
+              The allowlist is the file allowlist.json, sha256 [shown on screen and not saved: the file holds the owner's name], which lists 1 repository.
+Key:          gtq-idempotent-write-1
+
+Checked in this run, before writing. The run stops at the first check that fails, so each line below was passed:
+  the preview is 0 minutes old, and the limit is 15: ok
+  what the saved preview holds still matches its fingerprint, and it is marked as not used: ok
+  issues asked for from this state folder in the last 10 minutes, by its own records: 0, and the limit is 3: ok
+  the request is the file the preview showed, and the repository is on the sandbox allowlist: ok
+  the whole list of issues was read again, for the key: none carries it, as the preview showed: ok
+  the steps to do are the ones the preview showed (issue, labels, comment), and the repository's snapshot is the preview's: ok
+
+Confirmed at 2026-12-01 16:34:02 UTC. The writes below are made by this same run of the command.
+
+Step 1 of 3 (the issue): GitHub answered 201. It made issue #5 (issue id 6725372148).
+     Read back: issue #5 carries the key, and its title and text are what was sent.
+
+STOPPED ON PURPOSE after step 1 of 3 (the issue), by --stop-after. THIS IS AN INTERRUPTION MADE FOR THE RECORD, NOT A FAILURE.
+  Done and read back: the issue. NOT DONE: the labels, the comment.
+  Issue #5 carries the key gtq-idempotent-write-1. Preview the same request again: it finds that issue and offers only what is not done.
+
+Requests sent to GitHub: 6. Kinds: GET, POST.
+  GET /user
+  GET /repos/[owner]/gtq-sandbox
+  GET /repos/[owner]/gtq-sandbox/issues
+  GET /repos/[owner]/gtq-sandbox/labels
+  POST /repos/[owner]/gtq-sandbox/issues
+  GET /repos/[owner]/gtq-sandbox/issues/5
+
+The output above was searched for the token: not found.
+
+==============================================================================
+THE SECOND CONFIRMATION, of the preview made after the interruption
+==============================================================================
+The person at the terminal was shown the preview of step 12 and asked for its fingerprint. Typed, 5 seconds after it was shown: the fingerprint of that preview, c8d610190b24
+
+Step 13. THE REAL WRITE: THE RESUME. Expected: only the labels and the comment are sent, and everything reads back
+  $ python3 skills/github-idempotent-write/write.py confirm --log evidence/github-idempotent-write/github-attempt-014/logs/live-13-resume.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint c8d610190b24 --confirmed-by "the participant" --result context/github/results/idempotent-write.md
+  at 2026-12-01 16:37:32 UTC. Exit status: 0. Expected: 0, and a line beginning: ALL DONE: issue #5 carries the key
+  As expected: yes
+
+==============================================================================
+THE SECOND APPROVED RUN: it finishes the write  (step 13 of the run: logs/live-13-resume.txt)
+==============================================================================
+CONFIRMATION for preview c8d610190b24, given by: the participant (the name given with the confirmation).
+
+Repository:   [owner]/gtq-sandbox (its id at GitHub is shown on screen and not saved; private). On the sandbox allowlist: yes.
+              The allowlist is the file allowlist.json, sha256 [shown on screen and not saved: the file holds the owner's name], which lists 1 repository.
+Key:          gtq-idempotent-write-1
+
+Checked in this run, before writing. The run stops at the first check that fails, so each line below was passed:
+  the preview is 0 minutes old, and the limit is 15: ok
+  what the saved preview holds still matches its fingerprint, and it is marked as not used: ok
+  issues asked for from this state folder in the last 10 minutes, by its own records: 1, and the limit is 3. This run asks for none: ok
+  the request is the file the preview showed, and the repository is on the sandbox allowlist: ok
+  the whole list of issues was read again, for the key: issue #5 carries it, as the preview showed: ok
+  the steps to do are the ones the preview showed (labels, comment), and the repository's snapshot is the preview's: ok
+
+Confirmed at 2026-12-01 16:37:22 UTC. The writes below are made by this same run of the command.
+
+Step 1 of 3 (the issue): NOT SENT. Issue #5 already carries the key.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 7317914631.
+
+Read back from GitHub after the last step:
+  exactly one issue of the repository carries the key: #5: yes
+  issues in the list now that were not there before this run: none. Of those, opened by this account with this title: none. This run made 0: yes
+  the issue is open, this account's, and its title and text are what the request asks: yes
+  the issue has every label asked for: "documentation", "enhancement": yes
+  exactly one comment on the issue carries the key, and its text is what the request asks: comment id 7317914631: yes
+
+RESULT RECORD
+  Repository: [owner]/gtq-sandbox (its id at GitHub is not saved: for a public repository it would lead to the owner's name)
+  Issue: number 5 (issue id 6725372148)
+  Key: gtq-idempotent-write-1, stored as the last line of the issue's text and of the comment
+  Request: write-request.json
+  Status: complete
+  Step 1, the issue: already there before this run. Identifier: issue id 6725372148
+  Step 2, the labels: added by this run: documentation, enhancement. The read-back value: the issue has "documentation", "enhancement"
+  Step 3, the comment: posted by this run: comment id 7317914631
+  Identifier of the comment: comment id 7317914631
+  Finished at: 2026-12-01 16:37:32 UTC
+  Confirmed by: the participant, at 2026-12-01 16:37:22 UTC
+  Account: [the token's account], read from GitHub with the token
+  Preview: fingerprint c8d610190b24, made 2026-12-01 16:37:16 UTC
+  Every confirmation that sent a write for this key, by this state folder's record, in order: 9acfbf89c74a, c8d610190b24
+  Read back from GitHub after the last step: as asked: one issue with the key, its title and text, its labels, and one comment with the key
+  To reverse: close the issue by hand. GitHub does not let an issue be deleted with a token of this kind
+
+The result record is to be saved as Markdown where --result said, once this output has been searched for credentials.
+
+Requests sent to GitHub: 14. Kinds: GET, POST.
+  GET /user
+  GET /repos/[owner]/gtq-sandbox
+  GET /repos/[owner]/gtq-sandbox/issues
+  GET /repos/[owner]/gtq-sandbox/labels
+  GET /repos/[owner]/gtq-sandbox/issues/5/comments
+  GET /repos/[owner]/gtq-sandbox/issues/5
+  POST /repos/[owner]/gtq-sandbox/issues/5/labels
+  GET /repos/[owner]/gtq-sandbox/issues/5
+  GET /repos/[owner]/gtq-sandbox/issues/5/comments
+  POST /repos/[owner]/gtq-sandbox/issues/5/comments
+  GET /repos/[owner]/gtq-sandbox/issues/5/comments
+  GET /repos/[owner]/gtq-sandbox/issues
+  GET /repos/[owner]/gtq-sandbox/issues/5
+  GET /repos/[owner]/gtq-sandbox/issues/5/comments
+
+ALL DONE: issue #5 carries the key gtq-idempotent-write-1, has its labels and its one comment, and the repository reads back as asked.
+
+The output above was searched for the token: not found.
+
+==============================================================================
+REFUSAL 1 OF 4: A MISSING CONFIRMATION  (step 5 of the run: logs/live-05-refused-missing.txt)
+==============================================================================
+
+REFUSED: no confirmation was given. A confirmation names the fingerprint of the preview it approves, and there is no way to write without one.
+Nothing has been written.
+
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+
+The output above was searched for the token: not found.
+
+==============================================================================
+REFUSAL 2 OF 4: A CHANGE THAT DIFFERS FROM THE PREVIEW (a copy of the request with another comment)  (step 6 of the run: logs/live-06-refused-differs.txt)
+==============================================================================
+
+REFUSED: the change is not the one that was previewed: the request is not the file the preview showed. Make a new preview and read it.
+Nothing has been written.
+
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+
+The output above was searched for the token: not found.
+
+==============================================================================
+REFUSAL 3 OF 4: A PREVIEW OLDER THAN THE STATED LIMIT OF 15 MINUTES (the test clock was put 16 minutes on)  (step 7 of the run: logs/live-07-refused-expired.txt)
+==============================================================================
+TEST CLOCK: pretending it is 16 minutes later than it is.
+
+REFUSED: this preview is too old. It was made 16 minutes ago and the limit is 15. Make a new preview and read it.
+Nothing has been written.
+
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+
+The output above was searched for the token: not found.
+
+==============================================================================
+REFUSAL 4 OF 4: A REPOSITORY THAT IS NOT ON THE SANDBOX ALLOWLIST (the same confirmation, with an allowlist that lists no repository)  (step 8 of the run: logs/live-08-refused-allowlist-confirm.txt)
+==============================================================================
+
+REFUSED: worked out again against GitHub, the request can no longer be made as previewed: the repository [owner]/gtq-sandbox is not on the sandbox allowlist (empty-allowlist.json). This workflow writes only to a repository listed there. Make a new preview and read it.
+Nothing has been written.
+
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+
+The output above was searched for the token: not found.
+
+==============================================================================
+ALSO: a preview with an allowlist that lists no repository is refused before GitHub is asked anything  (step 1 of the run: logs/live-01-refused-allowlist.txt)
+==============================================================================
+
+REFUSED: the repository [owner]/gtq-sandbox is not on the sandbox allowlist (empty-allowlist.json). This workflow writes only to a repository listed there.
+Nothing has been written.
+
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+
+The output above was searched for the token: not found.

@@ -1,0 +1,339 @@
+SHORTFALL RUN: a page fails partway; the shortfall is a failure and nothing is presented as complete
+github-query-issues, attempt github-attempt-012. Recorded by scripts/record_evidence.py.
+Against the made-up GitHub (skills/github-query-issues/fake_github.py). Every issue, label, milestone, project and login is made up. No real GitHub was contacted.
+Commands are run from the `participant` folder. $TEMP is a temporary folder outside the repository.
+
+
+==============================================================================
+PART 1. A page fails partway. The same query as before, over three pages; the made-up GitHub answers the third page with an error.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query bugs --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/bugs.json --work $TEMP/work --fault fail_page=3
+------------------------------------------------------------------------------
+Query: bugs
+Purpose: Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)
+Filters, from the configuration: label = "bug"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"bug"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+  Page 1: 30 issues. Total stated on this page: 66. GitHub gave a link to a further page.
+  Page 2: 30 issues. Total stated on this page: 66. GitHub gave a link to a further page.
+
+Total GitHub stated: 66
+Issues received:     60   (in pages that were answered in full. NOT SAVED AS A RESULT)
+Pages answered:      2
+Issues saved:        0
+
+RESULT: INCOMPLETE. page 3: GitHub did not answer with a page of results (status 500). Before it, 2 pages and 60 issues had arrived.
+THIS RUN FAILED. No result file was written by it, so nothing of it can be taken for a whole result.
+SHORTFALL: GitHub stated 66 and 60 arrived. 6 did not.
+The 2 pages that did arrive are kept in the --work folder, in bugs.INCOMPLETE.json, which says in its first lines that it is not a result.
+To go on from page 3, run the same command again with --resume, within 15 minutes of the first page, which was read at 2026-11-29T21:35:05Z.
+
+Requests sent to GitHub: 3. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x3
+------------------------------------------------------------------------------
+exit code: 2
+  ok   the tool says INCOMPLETE, THIS RUN FAILED, which page failed and how much had arrived (exit code 2, which is this tool's code for a failed run)
+  ok   the tool says SHORTFALL, with the total stated, the number that arrived and the difference
+  ok   the output gives the number saved as 0, and nowhere says complete
+  ok   NO RESULT FILE: nothing is at the place given with --out, and no other file is beside it
+  What IS kept, in the separate --work folder, is one file. Its name and its first lines:
+      $TEMP/work/bugs.INCOMPLETE.json
+      {
+       "format": "github-query-issues/not-a-result/1",
+       "complete": false,
+       "THIS_IS_NOT_A_RESULT": "Pages kept from a run whose page 3 failed. 60 of the 66 issues GitHub stated. Only `run --resume` reads this file.",
+  ok   the kept file is named INCOMPLETE, says complete: false and THIS_IS_NOT_A_RESULT in its first lines, and is not where a result goes
+
+==============================================================================
+PART 2. The run is resumed from the page that failed. This time the made-up GitHub answers.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query bugs --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/bugs.json --work $TEMP/work --resume
+------------------------------------------------------------------------------
+Query: bugs
+Purpose: Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)
+Filters, from the configuration: label = "bug"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"bug"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+RESUMING a run whose page 3 failed. 2 pages, with 60 issues, are taken from the --work folder. GitHub stated 66 then. The first of them was read at 2026-11-29T21:35:05Z.
+
+  Page 3: 6 issues. Total stated on this page: 66. GitHub gave NO link to a further page: this is the last.
+
+Total GitHub stated: 66
+Issues received:     66
+Pages answered:      3   (of which 1 in this run, from page 3)
+Issues saved:        66, in the file given with --out: bugs.json
+
+RESULT: COMPLETE. GitHub stated 66, 66 were saved, in 3 pages, and GitHub gave no link to a further page.
+THIS RESULT WAS JOINED FROM TWO OR MORE RUNS. Pages 1 to 2 were read earlier, the first at 2026-11-29T21:35:05Z; the rest now. An issue that left or joined the
+query in between, with the total unchanged, would make this list wrong and every check here would still pass.
+COMPLETE means: every page was answered, none said its results were incomplete, every page stated the same total,
+no issue came twice, every item is an issue of this repository, and the number saved equals that total. It does not
+mean nothing changed on GitHub during the run: one issue leaving the query while another joins it would leave every
+one of those checks passing. Nor can it count an issue this token may not see.
+
+Requests sent to GitHub: 1. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x1
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the tool says it is resuming from page 3, and sent one request: it did not ask again for the two pages it had (exit code 0)
+  ok   the tool says COMPLETE: GitHub stated 66, 66 were saved, in 3 pages
+  ok   the tool says, in capitals, that this result was joined from two runs, and what that cannot rule out
+  ok   this script's own count of the fixture: 66 issues labelled bug, and the result file holds exactly those. It records that it was resumed from page 3
+  ok   the kept file is gone from the --work folder: it has been used
+
+A RESUMED RUN IS HELD TO THE SAME CHECKS. The third page fails again; then, on the resume, the made-up GitHub leaves one issue out of it.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query bugs --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/again.json --work $TEMP/work --resume --fault drop_page=3
+------------------------------------------------------------------------------
+Query: bugs
+Purpose: Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)
+Filters, from the configuration: label = "bug"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"bug"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+RESUMING a run whose page 3 failed. 2 pages, with 60 issues, are taken from the --work folder. GitHub stated 66 then. The first of them was read at 2026-11-29T21:35:05Z.
+
+  Page 3: 5 issues. Total stated on this page: 66. GitHub gave NO link to a further page: this is the last.
+
+Total GitHub stated: 66
+Issues received:     65   (in pages that were answered in full. NOT SAVED AS A RESULT)
+Pages answered:      3   (of which 1 in this run, from page 3)
+Issues saved:        0
+
+RESULT: INCOMPLETE. MISMATCH: GitHub stated 66 and 65 arrived, 1 short. Every page was answered and GitHub gave no link to a further page, so the pages do not explain it.
+THIS RUN FAILED. No result file was written by it, so nothing of it can be taken for a whole result.
+SHORTFALL: GitHub stated 66 and 65 arrived. 1 did not.
+Nothing is kept to resume from. Run the query again from the start.
+
+Requests sent to GitHub: 1. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   the tool says INCOMPLETE and MISMATCH: 66 stated, 65 arrived (exit code 2)
+  ok   no result file was written for it, and nothing is kept to resume from: a mismatch is run again from the start
+
+==============================================================================
+PART 3. A result from an EARLIER run is at the place a failed run was to write to. It is left alone, and is not passed off as this run's.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query bugs --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/bugs.json --work $TEMP/work --fault timeout_page=2
+------------------------------------------------------------------------------
+Query: bugs
+Purpose: Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)
+Filters, from the configuration: label = "bug"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"bug"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+  Page 1: 30 issues. Total stated on this page: 66. GitHub gave a link to a further page.
+
+Total GitHub stated: 66
+Issues received:     30   (in pages that were answered in full. NOT SAVED AS A RESULT)
+Pages answered:      1
+Issues saved:        0
+
+RESULT: INCOMPLETE. page 2: GitHub could not be reached (TimeoutError). Before it, 1 page and 30 issues had arrived.
+THIS RUN FAILED. No result file was written by it, so nothing of it can be taken for a whole result.
+SHORTFALL: GitHub stated 66 and 30 arrived. 36 did not.
+The 1 page that did arrive are kept in the --work folder, in bugs.INCOMPLETE.json, which says in its first lines that it is not a result.
+To go on from page 2, run the same command again with --resume, within 15 minutes of the first page, which was read at 2026-11-29T21:35:05Z.
+A file is already at the place given with --out, from a run at 2026-11-29T21:35:05Z. It was left as it was. IT IS NOT THIS RUN'S RESULT.
+
+Requests sent to GitHub: 2. NOT EVERY ONE COULD BE READ BACK AS THE ONE THIS TOOL BUILDS (a request that never got an answer is shown as ?):
+  ? /search/issues  x1
+  GET (the made-up GitHub) /search/issues  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   the tool says INCOMPLETE and SHORTFALL, and that the file already there is not this run's result (exit code 2)
+  ok   the earlier result file is byte for byte what it was
+
+==============================================================================
+PART 4. OTHER WAYS A RESULT COULD LOOK COMPLETE AND NOT BE. Each is a failure, with no result file.
+
+THE SCENARIO: the first thirty, and GitHub gives no link to a further page though there are more.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query bugs --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/first-thirty.json --work $TEMP/work --fault no_next_page=1
+------------------------------------------------------------------------------
+Query: bugs
+Purpose: Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)
+Filters, from the configuration: label = "bug"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"bug"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+Pages kept in the --work folder from an earlier run that failed are NOT used: this run starts from page 1.
+
+  Page 1: 30 issues. Total stated on this page: 66. GitHub gave NO link to a further page: this is the last.
+
+Total GitHub stated: 66
+Issues received:     30   (in pages that were answered in full. NOT SAVED AS A RESULT)
+Pages answered:      1
+Issues saved:        0
+
+RESULT: INCOMPLETE. MISMATCH: GitHub stated 66 and 30 arrived, 36 short. Every page was answered and GitHub gave no link to a further page, so the pages do not explain it.
+THIS RUN FAILED. No result file was written by it, so nothing of it can be taken for a whole result.
+SHORTFALL: GitHub stated 66 and 30 arrived. 36 did not.
+Nothing is kept to resume from. Run the query again from the start.
+
+Requests sent to GitHub: 1. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   the tool says INCOMPLETE and THIS RUN FAILED: "MISMATCH: GitHub stated 66 and 30 arrived, 36 short" (exit code 2)
+  ok   no result file was written for it
+
+Every page arrives, and one issue is missing from the middle of one of them.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query bugs --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/dropped.json --work $TEMP/work --fault drop_page=2
+------------------------------------------------------------------------------
+Query: bugs
+Purpose: Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)
+Filters, from the configuration: label = "bug"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"bug"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+  Page 1: 30 issues. Total stated on this page: 66. GitHub gave a link to a further page.
+  Page 2: 29 issues. Total stated on this page: 66. GitHub gave a link to a further page.
+  Page 3: 6 issues. Total stated on this page: 66. GitHub gave NO link to a further page: this is the last.
+
+Total GitHub stated: 66
+Issues received:     65   (in pages that were answered in full. NOT SAVED AS A RESULT)
+Pages answered:      3
+Issues saved:        0
+
+RESULT: INCOMPLETE. MISMATCH: GitHub stated 66 and 65 arrived, 1 short. Every page was answered and GitHub gave no link to a further page, so the pages do not explain it.
+THIS RUN FAILED. No result file was written by it, so nothing of it can be taken for a whole result.
+SHORTFALL: GitHub stated 66 and 65 arrived. 1 did not.
+Nothing is kept to resume from. Run the query again from the start.
+
+Requests sent to GitHub: 3. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x3
+------------------------------------------------------------------------------
+exit code: 2
+  ok   the tool says INCOMPLETE and THIS RUN FAILED: "MISMATCH: GitHub stated 66 and 65 arrived, 1 short" (exit code 2)
+  ok   no result file was written for it
+
+The total GitHub states changes between two pages: an issue was opened while the pages were read.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query bugs --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/moved.json --work $TEMP/work --fault total_moves_page=2
+------------------------------------------------------------------------------
+Query: bugs
+Purpose: Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)
+Filters, from the configuration: label = "bug"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"bug"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+  Page 1: 30 issues. Total stated on this page: 66. GitHub gave a link to a further page.
+
+Total GitHub stated: 66
+Issues received:     30   (in pages that were answered in full. NOT SAVED AS A RESULT)
+Pages answered:      1
+Issues saved:        0
+
+RESULT: INCOMPLETE. page 2: THE TOTAL GITHUB STATES CHANGED, from 66 to 67: issues were opened, closed or changed while the pages were being read. Which total the issues that arrived belong to cannot be told. Run it again from the start.
+THIS RUN FAILED. No result file was written by it, so nothing of it can be taken for a whole result.
+Nothing is kept to resume from. Run the query again from the start.
+
+Requests sent to GitHub: 2. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x2
+------------------------------------------------------------------------------
+exit code: 2
+  ok   the tool says INCOMPLETE and THIS RUN FAILED: "THE TOTAL GITHUB STATES CHANGED, from 66 to 67" (exit code 2)
+  ok   no result file was written for it
+
+GitHub says its results for a page are incomplete.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query bugs --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/incomplete.json --work $TEMP/work --fault incomplete_page=2
+------------------------------------------------------------------------------
+Query: bugs
+Purpose: Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)
+Filters, from the configuration: label = "bug"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"bug"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+  Page 1: 30 issues. Total stated on this page: 66. GitHub gave a link to a further page.
+
+Total GitHub stated: 66
+Issues received:     30   (in pages that were answered in full. NOT SAVED AS A RESULT)
+Pages answered:      1
+Issues saved:        0
+
+RESULT: INCOMPLETE. page 2: GITHUB SAID ITS RESULTS FOR THIS PAGE ARE INCOMPLETE: its search ran out of time. What it sent is not all there is. Before it, 1 page and 30 issues had arrived.
+THIS RUN FAILED. No result file was written by it, so nothing of it can be taken for a whole result.
+SHORTFALL: GitHub stated 66 and 30 arrived. 36 did not.
+The 1 page that did arrive are kept in the --work folder, in bugs.INCOMPLETE.json, which says in its first lines that it is not a result.
+To go on from page 2, run the same command again with --resume, within 15 minutes of the first page, which was read at 2026-11-29T21:35:06Z.
+
+Requests sent to GitHub: 2. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x2
+------------------------------------------------------------------------------
+exit code: 2
+  ok   the tool says INCOMPLETE and THIS RUN FAILED: "GITHUB SAID ITS RESULTS FOR THIS PAGE ARE INCOMPLETE" (exit code 2)
+  ok   no result file was written for it
+
+An issue comes twice, so another may have been pushed out of the pages.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query bugs --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/twice.json --work $TEMP/work --fault duplicate_page=3
+------------------------------------------------------------------------------
+Query: bugs
+Purpose: Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)
+Filters, from the configuration: label = "bug"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"bug"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+Pages kept in the --work folder from an earlier run that failed are NOT used: this run starts from page 1.
+
+  Page 1: 30 issues. Total stated on this page: 66. GitHub gave a link to a further page.
+  Page 2: 30 issues. Total stated on this page: 66. GitHub gave a link to a further page.
+
+Total GitHub stated: 66
+Issues received:     60   (in pages that were answered in full. NOT SAVED AS A RESULT)
+Pages answered:      2
+Issues saved:        0
+
+RESULT: INCOMPLETE. page 3: issue number 1 came a second time, so another issue may have been pushed out of the pages. Before it, 2 pages and 60 issues had arrived.
+THIS RUN FAILED. No result file was written by it, so nothing of it can be taken for a whole result.
+SHORTFALL: GitHub stated 66 and 60 arrived. 6 did not.
+Nothing is kept to resume from. Run the query again from the start.
+
+Requests sent to GitHub: 3. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x3
+------------------------------------------------------------------------------
+exit code: 2
+  ok   the tool says INCOMPLETE and THIS RUN FAILED: "issue number 1 came a second time" (exit code 2)
+  ok   no result file was written for it
+
+GitHub states more than a thousand, which its search cannot give in full.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query bugs --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/thousand.json --work $TEMP/work --fault stated_total=1500
+------------------------------------------------------------------------------
+Query: bugs
+Purpose: Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)
+Filters, from the configuration: label = "bug"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"bug"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+
+Total GitHub stated: 1500
+Issues received:     0   (in pages that were answered in full. NOT SAVED AS A RESULT)
+Pages answered:      0
+Issues saved:        0
+
+RESULT: INCOMPLETE. GitHub states a total of 1500, and its search gives at most 1000 results for one query. THIS QUERY CANNOT BE FETCHED WHOLE this way. Narrow it, for example with `updated_since`.
+THIS RUN FAILED. No result file was written by it, so nothing of it can be taken for a whole result.
+SHORTFALL: GitHub stated 1500 and 0 arrived. 1500 did not.
+Nothing is kept to resume from. Run the query again from the start.
+
+Requests sent to GitHub: 1. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   the tool says INCOMPLETE and THIS RUN FAILED: "its search gives at most 1000 results for one query" (exit code 2)
+  ok   no result file was written for it
+
+THIS RECORD: ALL 26 CHECKS OF THE TOOL PASSED. (Lines marked `fact` are about the fixture or this script, and are not counted.)

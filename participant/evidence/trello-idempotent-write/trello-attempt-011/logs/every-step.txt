@@ -1,0 +1,50 @@
+(A stretch goal) The write interrupted at every step, three ways, and each recovering to one complete card
+trello-idempotent-write, attempt trello-attempt-011. Recorded by scripts/record_evidence.py.
+Against the made-up Trello (skills/trello-idempotent-write/fake_trello.py). Every board, list, card and label is made up. No real Trello was contacted.
+Commands are run from the `participant` folder. $STATE is a temporary folder outside the repository.
+
+For each way of being interrupted and each of the six calls: a fresh made-up Trello and an empty state folder; the write is previewed and
+confirmed and the interruption happens; then the workflow is run again, preview and confirmation, until it is complete. The commands' outputs
+are not copied here, there are 22 turns; partial-run.txt shows them in whole for the first call. In each line below, the exit codes and 'found
+N of 6 steps' are from the tool's output. The counts of POSTs and cards, the card's id and 'complete' are this script's reading of the made-up
+Trello's own state file.
+
+==============================================================================
+STOPPED ON PURPOSE after the call (--stop-after): the gentlest interruption. The tool reads the step back, notes it and tidies up before it stops
+  ok   call 1, the card: after the interruption: exit code 2, 1 POST received, 1 card with the key. The rerun's preview found 1 of 6 steps already there. At the end, in 2 runs: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 2, the checklist: after the interruption: exit code 2, 2 POSTs received, 1 card with the key. The rerun's preview found 2 of 6 steps already there. At the end, in 2 runs: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 3, item 1: after the interruption: exit code 2, 3 POSTs received, 1 card with the key. The rerun's preview found 3 of 6 steps already there. At the end, in 2 runs: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 4, item 2: after the interruption: exit code 2, 4 POSTs received, 1 card with the key. The rerun's preview found 4 of 6 steps already there. At the end, in 2 runs: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 5, the label green: after the interruption: exit code 2, 5 POSTs received, 1 card with the key. The rerun's preview found 5 of 6 steps already there. At the end, in 2 runs: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+
+==============================================================================
+THE CALL IS DONE AND THE PROGRAM IS THEN REALLY KILLED (os._exit): it notes nothing, prints nothing, and leaves its claim on the key behind
+  ok   call 1, the card: after the interruption: exit code 137, 1 POST received, 1 card with the key. The rerun's preview found 1 of 6 steps already there. At the end, in 2 runs: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 2, the checklist: after the interruption: exit code 137, 2 POSTs received, 1 card with the key. The rerun's preview found 2 of 6 steps already there. At the end, in 2 runs: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 3, item 1: after the interruption: exit code 137, 3 POSTs received, 1 card with the key. The rerun's preview found 3 of 6 steps already there. At the end, in 2 runs: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 4, item 2: after the interruption: exit code 137, 4 POSTs received, 1 card with the key. The rerun's preview found 4 of 6 steps already there. At the end, in 2 runs: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 5, the label green: after the interruption: exit code 137, 5 POSTs received, 1 card with the key. The rerun's preview found 5 of 6 steps already there. At the end, in 2 runs: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 6, the label yellow: after the interruption: exit code 137, 6 POSTs received, 1 card with the key. The rerun's preview: NOTHING TO DO. At the end, in 1 run: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+
+==============================================================================
+THE CALL IS DONE AND NO ANSWER COMES BACK: the tool must find it by reading, and go on
+  ok   call 1, the card: after the interruption: exit code 0, 6 POSTs received, 1 card with the key. The tool said no answer came and that it found the step by reading. At the end, in 1 run: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 2, the checklist: after the interruption: exit code 0, 6 POSTs received, 1 card with the key. The tool said no answer came and that it found the step by reading. At the end, in 1 run: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 3, item 1: after the interruption: exit code 0, 6 POSTs received, 1 card with the key. The tool said no answer came and that it found the step by reading. At the end, in 1 run: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 4, item 2: after the interruption: exit code 0, 6 POSTs received, 1 card with the key. The tool said no answer came and that it found the step by reading. At the end, in 1 run: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 5, the label green: after the interruption: exit code 0, 6 POSTs received, 1 card with the key. The tool said no answer came and that it found the step by reading. At the end, in 1 run: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+  ok   call 6, the label yellow: after the interruption: exit code 0, 6 POSTs received, 1 card with the key. The tool said no answer came and that it found the step by reading. At the end, in 1 run: ONE card with the key, THE SAME CARD, complete, six POSTs in all, each call once, three cards on the board
+
+==============================================================================
+THE CALL GETS NO ANSWER AND WAS NOT DONE: the tool cannot know, so it stops, and no later run sends the call until a person has looked
+  ok   call 2, the checklist: the run stopped with exit code 2 after sending it once. The rerun's preview said CANNOT TELL and offered nothing. Then this script removed the note of the key, as a person who had looked at the card would; the next preview found 1 steps there and the rest was done. At the end: ONE card, complete. Seven POSTs in all, because the made-up Trello never acted on the one that got no answer
+  ok   call 3, item 1: the run stopped with exit code 2 after sending it once. The rerun's preview said CANNOT TELL and offered nothing. Then this script removed the note of the key, as a person who had looked at the card would; the next preview found 2 steps there and the rest was done. At the end: ONE card, complete. Seven POSTs in all, because the made-up Trello never acted on the one that got no answer
+  ok   call 4, item 2: the run stopped with exit code 2 after sending it once. The rerun's preview said CANNOT TELL and offered nothing. Then this script removed the note of the key, as a person who had looked at the card would; the next preview found 3 steps there and the rest was done. At the end: ONE card, complete. Seven POSTs in all, because the made-up Trello never acted on the one that got no answer
+  ok   call 5, the label green: the run stopped with exit code 2 after sending it once. The rerun's preview said CANNOT TELL and offered nothing. Then this script removed the note of the key, as a person who had looked at the card would; the next preview found 4 steps there and the rest was done. At the end: ONE card, complete. Seven POSTs in all, because the made-up Trello never acted on the one that got no answer
+  ok   call 6, the label yellow: the run stopped with exit code 2 after sending it once. The rerun's preview said CANNOT TELL and offered nothing. Then this script removed the note of the key, as a person who had looked at the card would; the next preview found 5 steps there and the rest was done. At the end: ONE card, complete. Seven POSTs in all, because the made-up Trello never acted on the one that got no answer
+  Call 1, the card, is the case of partial-run.txt parts 7 and 8: the rerun says CANNOT TELL, however long it waits, and offers nothing.
+
+WHAT THIS DOES NOT SHOW. These are made-up interruptions against a made-up Trello. The kill is real: the program is ended by the system, on this
+computer. The network failure is not: the made-up Trello simply gives no answer. The real run has one planned stop, after the first call.
+
+RESULT: ALL CHECKS PASSED. 22 checks.

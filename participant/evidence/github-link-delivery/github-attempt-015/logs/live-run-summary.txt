@@ -1,0 +1,105 @@
+The steps of the real run, in order
+github-link-delivery, attempt github-attempt-015. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+$CHAINS and $STATE are under local-data/github-link-delivery, and $ALLOWLISTS is local-data/github-add-comment: Git ignores both, and their files hold the repository's owner.
+$MADE is a temporary folder for chain files this script makes. No token is in a command: it comes from the environment.
+
+The tool that was run: skills/github-link-delivery/link.py, sha256 5f032a542769993d2e9beb0efcf1fd030b8a95a9109611af9fe70ea722383a88.
+Before anything else, Git was asked whether it ignores local-data/github-link-delivery: yes
+Before anything else, Git was asked whether it ignores local-data/github-add-comment/allowlist.json: yes
+
+Step 1. check the chain: issue 6, delivered by pull request 8. Expected: whole, five links resolve
+  $ python3 skills/github-link-delivery/link.py check --log evidence/github-link-delivery/attempt-001/logs/live-01-check-whole.txt --source live --state $STATE --chain $CHAINS/chain.json
+  at 2026-12-02 16:23:39 UTC. Exit status: 0. Expected: 0, and a line beginning: THE CHAIN IS WHOLE: 5 of 5 links resolve, and a line holding: #7: CLOSED WITHOUT MERGING. NOT DELIVERY
+  As expected: yes
+
+Step 2. check a chain that names a CI run that is not there (id 1). Expected: the broken link is reported, with what it points to
+  $ python3 skills/github-link-delivery/link.py check --log evidence/github-link-delivery/attempt-001/logs/live-02-check-broken-run.txt --source live --state $STATE --chain $MADE/a/chain.json
+  at 2026-12-02 16:23:44 UTC. Exit status: 5. Expected: 5, and a line beginning: CI RUN, which points to CI run 1, and a line holding: BROKEN LINK. GitHub answers 404: the repository has no CI run with that id
+  As expected: yes
+
+Step 3. check a chain that names an evidence file that is not there. Expected: the broken link is reported, with what it points to
+  $ python3 skills/github-link-delivery/link.py check --log evidence/github-link-delivery/attempt-001/logs/live-03-check-broken-evidence.txt --source live --state $STATE --chain $MADE/b/chain.json
+  at 2026-12-02 16:23:49 UTC. Exit status: 5. Expected: 5, and a line beginning: EVIDENCE FILE, which points to the file evidence/no-such-file.txt at commit, and a line holding: BROKEN LINK. GitHub answers 404: there is no file at that path at that commit
+  As expected: yes
+
+Step 4. check a chain that names pull request 7, which was closed without merging. Expected: reported as that, and as NOT DELIVERY
+  $ python3 skills/github-link-delivery/link.py check --log evidence/github-link-delivery/attempt-001/logs/live-04-check-closed-unmerged.txt --source live --state $STATE --chain $MADE/c/chain.json
+  at 2026-12-02 16:23:53 UTC. Exit status: 5. Expected: 5, and a line beginning: THE CHAIN IS NOT WHOLE: 0 of 5 links resolve. NOT DELIVERY, and a line holding: CLOSED WITHOUT MERGING at
+  As expected: yes
+
+Step 5. preview a chain that names pull request 7. Expected: refused: no delivery comment is offered for it
+  $ python3 skills/github-link-delivery/link.py preview --log evidence/github-link-delivery/attempt-001/logs/live-05-refused-closed-unmerged.txt --source live --state $STATE --chain $MADE/c/chain.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-02 16:23:57 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE CHAIN IS NOT WHOLE, SO NO DELIVERY COMMENT IS OFFERED, and a line holding: CLOSED WITHOUT MERGING
+  As expected: yes
+
+Step 6. preview with an allowlist that lists no repository. Expected: refused, before GitHub is asked anything
+  $ python3 skills/github-link-delivery/link.py preview --log evidence/github-link-delivery/attempt-001/logs/live-06-refused-allowlist.txt --source live --state $STATE --chain $CHAINS/chain.json --allowlist skills/github-link-delivery/fixtures/empty-allowlist.json
+  at 2026-12-02 16:23:57 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the repository, and a line holding: is not on the sandbox allowlist
+  As expected: yes
+
+Step 7. THE PREVIEW OF THE COMMENT. READ IT: the repository, the five links, and the comment's exact text
+  $ python3 skills/github-link-delivery/link.py preview --log evidence/github-link-delivery/attempt-001/logs/live-07-preview.txt --source live --state $STATE --chain $CHAINS/chain.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-02 16:24:11 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+  This preview offers one new comment, and found no comment carrying the chain's mark: yes
+
+The person at the terminal was shown the preview of step 7 and asked for its fingerprint. Typed, 4 seconds after it was shown: the fingerprint of that preview, a316da66ccef
+
+Step 8. confirm with no fingerprint. Expected: refused
+  $ python3 skills/github-link-delivery/link.py confirm --log evidence/github-link-delivery/attempt-001/logs/live-08-refused-missing.txt --source live --state $STATE --chain $CHAINS/chain.json --allowlist $ALLOWLISTS/allowlist.json --confirmed-by "the participant"
+  at 2026-12-02 16:24:15 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: no confirmation was given. A confirmation names the fingerprint of the preview it approves
+  As expected: yes
+
+Step 9. confirm a changed copy of the chain file, which names another evidence file. Expected: refused
+  $ python3 skills/github-link-delivery/link.py confirm --log evidence/github-link-delivery/attempt-001/logs/live-09-refused-differs.txt --source live --state $STATE --chain $MADE/chain.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint a316da66ccef --confirmed-by "the participant"
+  at 2026-12-02 16:24:15 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: the chain file is not the file the preview showed
+  As expected: yes
+
+Step 10. confirm with the test clock 16 minutes on. Expected: refused
+  $ python3 skills/github-link-delivery/link.py confirm --log evidence/github-link-delivery/attempt-001/logs/live-10-refused-expired.txt --source live --state $STATE --chain $CHAINS/chain.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint a316da66ccef --confirmed-by "the participant" --pretend-minutes-later 16
+  at 2026-12-02 16:24:16 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: this preview is too old
+  As expected: yes
+
+Step 11. confirm with an allowlist that lists no repository. Expected: refused
+  $ python3 skills/github-link-delivery/link.py confirm --log evidence/github-link-delivery/attempt-001/logs/live-11-refused-allowlist-confirm.txt --source live --state $STATE --chain $CHAINS/chain.json --allowlist skills/github-link-delivery/fixtures/empty-allowlist.json --fingerprint a316da66ccef --confirmed-by "the participant"
+  at 2026-12-02 16:24:16 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: worked out again against GitHub, the comment can no longer be offered as previewed: the repository, and a line holding: is not on the sandbox allowlist
+  As expected: yes
+
+Step 12. preview again, after the four refused confirmations. Expected: GitHub is as the first preview saw it
+  $ python3 skills/github-link-delivery/link.py preview --log evidence/github-link-delivery/attempt-001/logs/live-12-unchanged-preview.txt --source live --state $STATE --chain $CHAINS/chain.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-02 16:24:30 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+  The snapshot of the repository in this preview is 6cc4e5c979a28fa1. In the first preview it was 6cc4e5c979a28fa1. The same, and still no comment with the mark, so GitHub is as it was after the four refused confirmations: yes
+
+Step 13. THE REAL WRITE: the one comment is posted, and everything is read back
+  $ python3 skills/github-link-delivery/link.py confirm --log evidence/github-link-delivery/attempt-001/logs/live-13-confirm.txt --source live --state $STATE --chain $CHAINS/chain.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint a316da66ccef --confirmed-by "the participant" --result context/github/results/link-delivery.md
+  at 2026-12-02 16:24:42 UTC. Exit status: 0. Expected: 0, and a line beginning: ALL DONE: issue #6 carries one delivery comment
+  As expected: yes
+  The result record was saved by this step: yes. The comment's id, from GitHub's answer: 7351902905
+
+Step 14. confirm again with the same fingerprint. Expected: already written, and nothing is sent
+  $ python3 skills/github-link-delivery/link.py confirm --log evidence/github-link-delivery/attempt-001/logs/live-14-rerun-confirm.txt --source live --state $STATE --chain $CHAINS/chain.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint a316da66ccef --confirmed-by "the participant"
+  at 2026-12-02 16:24:43 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING WAS SENT: no duplicate, repeated or conflicting change was made. The delivery comment is still there, once., and a line holding: ALREADY WRITTEN. Nothing is sent by this run.
+  As expected: yes
+
+Step 15. preview the same chain again. Expected: nothing to do, and no fingerprint
+  $ python3 skills/github-link-delivery/link.py preview --log evidence/github-link-delivery/attempt-001/logs/live-15-rerun-preview.txt --source live --state $STATE --chain $CHAINS/chain.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-02 16:25:00 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING TO DO. Nothing has been written., and a line holding: THE DELIVERY COMMENT IS ALREADY THERE: comment id 7351902905 on issue #6
+  As expected: yes
+  This preview issued no fingerprint, so there is nothing that could be confirmed: yes
+
+Step 16. confirm the unused preview that was made BEFORE the write. Expected: refused
+  $ python3 skills/github-link-delivery/link.py confirm --log evidence/github-link-delivery/attempt-001/logs/live-16-rerun-unused-preview.txt --source live --state $STATE --chain $CHAINS/chain.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint ec76f0c6340b --confirmed-by "the participant"
+  at 2026-12-02 16:25:07 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: THE DELIVERY COMMENT IS NOT AS THE PREVIEW FOUND IT. OR REFUSED: the change is not the one that was previewed: THIS STATE FOLDER'S RECORD OF THE CHAIN HAS CHANGED SINCE THE PREVIEW OR REFUSED: worked out again against GitHub, the comment can no longer be offered as previewed: THIS STATE FOLDER REMEMBERS POSTING THIS CHAIN'S COMMENT
+  As expected: yes
+
+Step 17. check the chain again: THE ISSUE IS READ BACK. Expected: the comment is found, and all five cross-references in it resolve
+  $ python3 skills/github-link-delivery/link.py check --log evidence/github-link-delivery/attempt-001/logs/live-17-check-read-back.txt --source live --state $STATE --chain $CHAINS/chain.json
+  at 2026-12-02 16:25:15 UTC. Exit status: 0. Expected: 0, and a line beginning: READ BACK FROM THE ISSUE: all five cross-references are found in the comment, and each resolves to an artifact that exists., and a line holding: are not counted): yes
+  As expected: yes
+
+Requests that write (POST) listed in all the saved outputs of this run, counted by this script: 1. Expected: 1.
+
+The person at the terminal was asked how many delivery-chain comments issue 6 shows in a browser. Typed: 1
+
+FINISHED. Every step ended as expected. One write was sent, and the person saw one delivery-chain comment on the issue.

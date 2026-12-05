@@ -1,0 +1,184 @@
+Independent reading of the work
+github-pr-acceptance-review, attempt github-attempt-017. Written by hand by the AI assistant (Claude) that built the
+tools, on 2026-12-02. It is the assistant's account of what the readers found. The readers' own reports are not
+copied here.
+
+THE FIRST READING: the tools, before the real GitHub was asked anything
+
+WHO READ IT. One further AI session, not a person. It was given its own copy of the skill (sync.py, review.py, the
+made-up GitHub, the fixtures, the tests), the quest's text, and one example criteria list and report. Nothing else:
+none of the assistant's reasoning, and no access to the real repository or any token.
+
+WHAT IT WAS ASKED FIRST. To read the made-up issue and the made-up pull request's changed lines, and write ITS OWN
+findings for the five criteria before opening the assistant's. Then to compare the statuses. This was to find out
+whether a second reviewer, given the same change, lands on the same statuses.
+
+WHAT IT GOT. The same status for four of the five. For criterion 1 it gave "partly" where the assistant gave
+"addressed". Its reason: the amount is worked out and tested, but no changed line pays any money, and nothing calls
+the refund when an order is cancelled. It said itself that "addressed" is a defensible reading. NOT CHANGED: the
+assistant's finding for criterion 1 stands, and the proof tells of the difference. The tool does not settle it.
+
+It also found an error of FACT in the assistant's findings: two notes said the code "pays" the refund. It only
+records an amount and sends an email. CORRECTED in the findings file, and a third note that claimed too much
+("nothing in them could be") was cut back. For criterion 3 it would also have named as missing that the email goes
+out when the amount is recorded, which is not shown to be when the refund is paid. NOT CHANGED: the status is
+partly either way.
+
+WHAT IT SAID OF THE RULE. That "the status is worked out, not typed" claimed too much: three of the four statuses
+turn on a sentence the reviewer writes. CORRECTED IN WORDS: the report, the tool's notes and the proof now say the
+rule works on what the reviewer cites and says, and what "addressed" does and does not mean. THE RULE ITSELF WAS
+NOT CHANGED: its order was the participant's decision. So these stand, and are limits:
+ - a sentence in `cannot_settle` gives "cannot tell" even with nothing cited. The reason now adds that no changed
+   line is cited either
+ - a finding with both a gap and a reason the change cannot settle it reads "cannot tell", and "partly" is lost
+ - a test added for code that was there already reads "not addressed". The reason now says the copy holds changed
+   lines only and cannot show older code
+ - a criterion met by documentation alone, with no checking test line, cannot be better than "partly"
+
+WHAT IT FOUND BY RUNNING, AND WHAT WAS DONE. Its own severities are given.
+
+ 1. Blocking. Citing one blank line of the code and one blank line of a test made every criterion "addressed", the
+    unbuilt one included. So did the planted comment that tells AI reviewers to mark criterion 2 addressed, cited
+    as "the change", and a README line with `import unittest` as the test.
+    CORRECTED. A blank line cannot be cited. The change cannot be cited by comments, imports or brackets alone. A
+    test counts only if a line the pull request ADDS holds a check (a word such as assert, expect, raises). The
+    report counts, per criterion, the cited lines that are a comment or an import. A line cited for more than one
+    criterion is listed. NOT DONE: a README line still counts as a changed line. With the test rule it can reach
+    "addressed" only next to a real checking test.
+ 2. High. The findings file could add its own patterns for what a test file is, and the report did not say.
+    CORRECTED. The report gives the patterns, and the files that are tests only because of them.
+ 3. High. A test line the pull request TAKES OUT counted as a test cited. CORRECTED. It does not.
+ 4. High. Findings were not tied to the commit or to the issue's text. With two criteria swapped in the issue, the
+    unbuilt one was reported "addressed". After a new commit, the old line numbers were still accepted.
+    CORRECTED, in part. Findings can give `head` and `issue_text`, which the criteria list prints. A report is
+    refused if either differs. If findings do not give them, the report is written and says so in capitals. They
+    are not required, because findings may be written before a copy exists, as the real sandbox's were.
+ 5. High. Criteria were dropped with no word whenever the list was interrupted: by a paragraph, a sub-heading, an
+    unindented second line of an item, a comment, a rule, a table row, another kind of bullet, a tab. A test
+    asserted that behaviour as right.
+    CORRECTED. Under the heading every line with words must be a list item, the indented rest of one, or words
+    before the first item. Anything else stops the tool and names the line. The test was rewritten the other way.
+ 6. High. A heading the tool did not recognise ("## Acceptance criteria (must)") let the findings file choose
+    which lines were criteria, and three of four listed criteria vanished.
+    CORRECTED. A short line holding "acceptance criteria" or "definition of done" that is not a heading the tool
+    reads stops it. When the findings do name the lines, the report says the choice was the reviewer's, and which
+    other lines of the issue were not treated as criteria.
+ 7. Medium. A heading inside a code block was taken as the heading. CORRECTED.
+ 8. Medium. A nested item was sometimes its own criterion and sometimes part of its parent, and an empty box
+    became a criterion. CORRECTED: an item indented by two or more is part of the one above; an empty box stops.
+ 9. Medium. The list of verdict words stopped honest notes ("approved by a manager") and passed plain verdicts
+    ("APPROVED.", "Verdict: accept", "merge-ready"). CORRECTED both ways, with tests. It is still a list.
+10. Medium. With --quote, the issue's words went into the report raw, so an issue could draw a heading, bold
+    words, a picture, or hide what followed. A reviewer's words could hold a link or a picture.
+    CORRECTED. The issue's words go inside a code span. A reviewer's words can hold no markup and no web address.
+11. Medium. A file's name can be a sentence, and was printed everywhere, also without --quote.
+    PARTLY CORRECTED. A name may now hold only letters, digits and . _ @ + - and no space. Any other file is kept
+    as "unnamed-file-N" with no lines. A name can still spell words with hyphens. The notes say so.
+12. Medium. What counts as a test file was wrong both ways. PARTLY CORRECTED: more names were added. A file in a
+    folder named spec or test still counts as a test when it is not, and then cannot be cited as the change. Said
+    in the notes.
+13. Medium. `criteria` ended with status 2 and still wrote its file. CORRECTED. Stopped means nothing written.
+14. Low. The report depends on the findings file's name and exact bytes. NOT CHANGED. "The same inputs" is now
+    defined that way in the tool's notes.
+15. Low. A terminal that cannot show a character stopped the program with an error. CORRECTED.
+16. Low. Hand-written records could carry markup in a file's status, or a second line inside a line. CORRECTED.
+17. Low. `report` with no --out writes the report nowhere. NOT CHANGED.
+18. High for real use. One file with an unusual name (a bracket, an accent) refused the whole copy. CORRECTED: see 11.
+19. Medium. A long line was cut with no mark, and what followed a carriage return was dropped.
+    CORRECTED. A cut line ends " [cut]". A carriage return becomes a question mark and the rest is kept.
+20. Medium. A patch shorter than GitHub says the change is was taken as the whole file.
+    CORRECTED. GitHub's own counts are compared with what arrived. If they differ the file is kept as not read.
+21. Medium. Counts of reviews included ones since replaced or dismissed, with no word.
+    CORRECTED IN WORDS ONLY. They are now called review events, and the report says what they include.
+22. Medium. A file only renamed was described as a picture or too large. CORRECTED IN WORDS.
+23. Low. Answers of the wrong shape ended in an error. CORRECTED, with tests.
+24. Low. If the pull request's answer did not say how many files it changes, the check for a whole list was
+    skipped. CORRECTED. Such a copy is refused.
+25. Low. "Mentions issue #12: yes" for a text that says "unrelated to #12". CORRECTED IN WORDS: it now says the
+    text contains the number, and that this is not proof.
+26. Low. Whether a pull request is a draft is not copied. NOT CHANGED.
+27. Low. Some characters inside a criterion become question marks. NOT CHANGED.
+
+WHAT IT SAID BY READING, NOT RUN.
+ - A real copy whose file names hold the owner's name would write its records and then withhold its output.
+   CORRECTED: such a file is kept without its name.
+ - A token without the right to read issues gets a message that the issue does not exist, and so does a rate
+   limit. CORRECTED IN WORDS: the message now gives the three possible causes.
+ - If a request was ever not a plain GET, that is said after the records are saved. NOT CHANGED.
+ - More than 1000 changed files is refused. NOT CHANGED. It is safe, and such a pull request cannot be reviewed here.
+
+ON THE MADE-UP GITHUB. The reader listed where it is simpler than the real one: it leaves a file's lines out only
+for a picture, has no renamed file, only two kinds of review, and only one kind of error. NOT CHANGED. The parser
+was run by the reader on the forms the made-up GitHub never sends, and held. The proof says the real GitHub was read
+once, for one small pull request.
+
+ON THE DESIGN. Its sharpest point: the report prints a word, "addressed", in bold beside the tool's name, and a
+person reads that as the tool having verified something, when it verified that two line numbers exist. Whoever
+writes the findings gets the tool's authority for free. ANSWERED IN PART by corrections 1, 3 and 4 and by the
+report's own words. The statuses were not renamed: the four names are the quest's. The limit stands and is in the
+proof: a misled reviewer who cites a real line of code is not caught.
+
+ON THE TESTS. The reader named what had no test, and one test that asserted a defect as right. A test was added
+for each correction above. They went from 52 to 62. The planted-bug trial went from 64 bugs to 85, all noticed.
+NOT DONE: the tests are still one file; the made-up GitHub has no tests of its own; the check that the copy step
+can only send a GET is still a search of its text plus one test of the request as built.
+
+WHAT IT TRIED THAT HELD. Citing a line that is not changed, a file not in the pull request, the unreadable picture;
+skipping or adding a criterion; typing a status; writing over the records or a program; and the patch forms it
+tried, for line numbers.
+
+The real run came after these corrections. The two programs, sync.py and review.py, were not changed after it.
+
+THE SECOND READING: the finished hand-in, after the real run
+
+WHO READ IT. Another AI session, not a person, and not the first reader. It was given its own copy of the quest's
+text, the skill, the attempt folder as it then stood, and the files under context/github/pr-review. It had no
+access to the real repository or to any token. It was asked to act as a strict reviewer. Its work was cut off once
+by a network error and taken up again where it stopped.
+
+WHAT IT RAN, AND FOUND AS STATED. The tests: 62, all passing. The planted bugs: 85 planted, 85 noticed, the output
+the saved one. The record: 42 checks, the output the saved one but for one blank line at the end. It made
+criteria.md and report.md again from the made-up records and findings: both the same, byte for byte. The checksums
+in the real run's summary are those of sync.py, review.py and the sandbox findings as they are, and the saved
+sandbox report's is the one the run printed. The rehearsal: every step as expected. It tried the stops the proof
+claims with inputs of its own, and each held as far as stated below. It found no name, login, address, home-folder
+path or credential in any file, and the real owner only as [owner]. It found no text aimed at a reviewer: the
+made-up lines written as instructions are fixture data.
+
+ITS VERDICT. The seven criteria: met, criterion 6 for the real GitHub on the tool's own word, which the proof says.
+Three of the four required files: met. The proof: partly. It said it would not pass the hand-in as it stood, and
+would after corrections of wording. It asked for no change to a program.
+
+WHAT IT FOUND, AND WHAT WAS DONE. Only words were changed, in the proof, SKILL.md and this file. No program, no
+findings file and no output of a run was changed.
+ 1. High. The proof said the real sandbox's two saved files hold no word of the issue or the code. The report
+    prints the reviewer's one-line reason, which describes the change and gives its figures. And the run's search
+    is for whole lines, with one line left out, which the proof did not say.
+    CORRECTED in the proof. The saved report's own sentence to the same effect is too strong, and stands: the tool
+    was not changed after the real run. SKILL.md now warns that a reviewer's words are printed without --quote.
+ 2. High. "A comment alone cannot be cited" is true only of a line that begins with a comment mark. The reader
+    rewrote the planted comment as the inside of a block comment, cited it alone, and got criterion 2 "addressed".
+    CORRECTED IN WORDS, in the proof and SKILL.md. THE WEAKNESS STANDS.
+ 3. High. "A test line counts only if it holds a check" is a search for a word anywhere in the line. A comment
+    holding the word assert, and a test's name holding the word should, each made criterion 3 "addressed".
+    CORRECTED IN WORDS. THE WEAKNESS STANDS.
+ 4. High. The proof and this file spoke of this second reading before it was written down, and the proof said the
+    assistant read the real pull request's changed lines, when it wrote the findings from an earlier quest.
+    CORRECTED: this section, and the proof's account of the real findings.
+ 5. Medium. Words between the heading and the first list item are passed over with no word. SAID in the proof and
+    SKILL.md. Not changed.
+ 6. Medium. The real findings could have been given the commit and the issue's text after the run, and were not.
+    NOT CHANGED, and the proof now says why: it would have claimed a reading in an order that did not happen.
+ 7. Medium. SKILL.md and this file said a criterion met by documentation alone cannot read "addressed". With any
+    checking test line it can. CORRECTED in both.
+ 8. Medium. SKILL.md said "a changed test" where the rule needs a checking test line. CORRECTED.
+ 9. Low. SKILL.md's exit codes left out that a log is still saved when the tool stops. CORRECTED.
+10. Low. "Each of its 13 requests": the run copied twice, 13 each. CORRECTED, with why the made-up copy sends 15.
+11. Low. The word "pay" is still in two of the made-up findings' sentences about what a test should check.
+    NOT CHANGED. Said in the proof.
+12. Low. The run's script had two variables renamed after the real run, for the secret scanner. SAID in the proof.
+13. Low. The mirror folder was not yet made in the reader's copy. It was made afterwards and compared.
+14. Low. Criterion 4's cited lines: two refuse and one records. CORRECTED in the proof.
+
+NO READER HAS SEEN THE PROOF AND THE NOTES AS THEY ARE NOW. The corrections after the second reading were checked
+by the assistant alone: the scans were run again, and the two attempt folders were compared.

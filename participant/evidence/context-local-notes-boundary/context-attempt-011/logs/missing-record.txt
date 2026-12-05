@@ -1,0 +1,126 @@
+MISSING RECORD: a record that vanished from the source is flagged with its notes kept, and a note that contradicts an updated field is reported as a conflict
+
+Made by scripts/record_evidence.py. Every item, note and name in it is made up. Nothing was contacted.
+The sync ran on a copy in a temporary folder. "By hand" means worked out without the tool: the facts, not
+the tool's wording. The header of scripts/record_evidence.py says what each [label] means.
+A checksum (sha256) is a short fingerprint of a file's exact contents: one changed byte gives another.
+
+The tool: sync.py sha256 a2404a476e72ca136d4fe4353f15377d3803db3e75521a5ab7d851ff2950ead2
+The made-up source: example/source-1.json sha256 f2abeca3ee7f86047bd2fb74b107d0a34fe3435df28b761a4e33d50fc9fc70f7
+The made-up source: example/source-2.json sha256 095a7f23908e8a896c36930485368a2d6e6838c966b6a1b95f002c470524d0b9
+The made-up source: example/source-3.json sha256 c17fb61c157d42ba88c046d4daa23813c5f491b16b8d8f52967d05c7ccaa461e
+
+Before this log starts, the workspace has had two syncs (see logs/sync-run.txt): three items, three notes
+written by a person, then ITEM-103's status changed to "Done" and ITEM-104 was added.
+
+STEP 1. The third sync, of the export of 2026-11-16. In the source, ITEM-102 is no longer there, and
+ITEM-101's priority has gone from "High" to "Low". Everything the tool printed:
+    $ python3 -B sync.py sync --source example/source-3.json --workspace workspace
+    | Sync of the export of 2026-11-16 (the last one synced was 2026-11-09)
+    | 
+    | 1. Items
+    |   ITEM-101  Changed: priority `High` -> `Low`; items/ITEM-101.md replaced
+    |   ITEM-102  Missing from the source: nothing is deleted, the note is kept; items/ITEM-102.md replaced
+    |   ITEM-103  Unchanged
+    |   ITEM-104  Unchanged
+    | 
+    | 2. Conflicts between a note and the source
+    |   ITEM-103  status was `In review` until the export of 2026-11-09, and is now `Done` (reported before)
+    |       notes/ITEM-103.md line 3 still says it: `Still In review with the payments team. Chase them on Friday.`
+    |       The note was not changed. A person decides what it should say.
+    | 
+    | 3. Files the sync left alone
+    |   none
+    | 
+    | 4. What the sync wrote
+    |   items/ITEM-101.md  written
+    |   items/ITEM-102.md  written
+    |   .sync/state.json  written
+    | 
+    | 5. Every file in notes/: checksum before the sync wrote anything, and after it finished
+    |   notes/ITEM-101.md
+    |       before 451eac141f9a70c2649bbb8e76517f3922e5c824f9d8fd692b3a278fea1b041e
+    |       after  451eac141f9a70c2649bbb8e76517f3922e5c824f9d8fd692b3a278fea1b041e  same
+    |   notes/ITEM-102.md
+    |       before 3f495f1efccaae6b84caf297c33911efdcaad359ae8851b0c416b34d9bf70728
+    |       after  3f495f1efccaae6b84caf297c33911efdcaad359ae8851b0c416b34d9bf70728  same
+    |   notes/ITEM-103.md
+    |       before 2a7913b66cd523bae9d7818aab914ddfbbed32003e4fd0ac7eb1af5118a4dc21
+    |       after  2a7913b66cd523bae9d7818aab914ddfbbed32003e4fd0ac7eb1af5118a4dc21  same
+    |   notes/ITEM-104.md
+    |       before e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    |       after  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  same
+    | 
+    | Notes that were there before the sync: 4. Changed: 0.
+    exit code 0
+
+CHECKS: the record that vanished
+ 1. [by hand] what the tool says of each item is what was worked out without it: ok
+      ITEM-101  changed priority High Low
+      ITEM-102  missing
+      ITEM-103  unchanged
+      ITEM-104  unchanged
+ 2. [inputs file] ITEM-102 is in example/source-2.json and is not in example/source-3.json: ok
+ 3. [the folder] it is flagged, not deleted: items/ITEM-102.md is still there, says MISSING FROM THE SOURCE since the export of 2026-11-16, and keeps the last values seen: ok
+      items/ITEM-102.md, whole:
+    | # ITEM-102
+    | Written by the sync. Do not write here. Put your notes in `notes/ITEM-102.md`.
+    | 
+    | **MISSING FROM THE SOURCE since the export of 2026-11-16.** The values below are the last ones seen. This file and the note are kept.
+    | 
+    | - Title: `Tidy the audit log`
+    | - Status: `To do`
+    | - Priority: `Low`
+ 4. [the folder] its note is kept: notes/ITEM-102.md is there and is byte for byte what it was: ok
+ 5. [second sum] all four notes have the same checksum after the sync as before it, by shasum: ok
+      notes/ITEM-101.md  before 451eac141f9a70c2649bbb8e76517f3922e5c824f9d8fd692b3a278fea1b041e
+                         after  451eac141f9a70c2649bbb8e76517f3922e5c824f9d8fd692b3a278fea1b041e
+      notes/ITEM-102.md  before 3f495f1efccaae6b84caf297c33911efdcaad359ae8851b0c416b34d9bf70728
+                         after  3f495f1efccaae6b84caf297c33911efdcaad359ae8851b0c416b34d9bf70728
+      notes/ITEM-103.md  before 2a7913b66cd523bae9d7818aab914ddfbbed32003e4fd0ac7eb1af5118a4dc21
+                         after  2a7913b66cd523bae9d7818aab914ddfbbed32003e4fd0ac7eb1af5118a4dc21
+      notes/ITEM-104.md  before e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                         after  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+ 6. [tool's words] the before and after checksums the tool printed are the ones shasum gives: ok
+ 7. [the folder] no file was removed from the workspace and none was added: ok
+
+CHECKS: the conflict. A conflict is a note that quotes a source value that has since changed.
+ 8. [inputs file] ITEM-103's status is "In review" in the first snapshot and "Done" in the second and third: ok
+ 9. [inputs file] the person's note on ITEM-103 (example/person-notes) quotes the old value: its line 3 has the words "In review": ok
+      line 3: Still In review with the payments team. Chase them on Friday.
+10. [by hand] the third sync reports that conflict and no other: ITEM-103, status, old value "In review", line 3 of the note: ok
+11. [tool's words] the second sync (logs/sync-run.txt) reported it first, when the value changed; the third sync's report of it is the same but for the words "(reported before)": ok
+12. [tool's words + the folder] ITEM-101's priority changed too, and no conflict is reported for it: its note has neither "High" nor "Low" in it: ok
+13. [the folder] the conflict is not settled silently: the note still says "In review", byte for byte as the person wrote it, and items/ITEM-103.md lists the conflict as open: ok
+
+STEP 2. A person settles the conflict: this script rewrites notes/ITEM-103.md, as a person would, to say
+"Done on 9 November. Nothing left to chase." Then the same export is synced again. Sections 1 and 2:
+    $ python3 -B sync.py sync --source example/source-3.json --workspace workspace
+    | 1. Items
+    |   ITEM-101  Unchanged
+    |   ITEM-102  Still missing from the source, since the export of 2026-11-16
+    |   ITEM-103  Unchanged; Conflict closed: the note no longer says the status is `In review`; items/ITEM-103.md replaced
+    |   ITEM-104  Unchanged
+    | 
+    | 2. Conflicts between a note and the source
+    |   none
+14. [another run] once the note no longer has the words, the conflict is closed and said to be closed, and the note is what the person wrote: ok
+
+STEP 3. A person types a line into items/ITEM-101.md by mistake. The same export is synced again. Section 3:
+    $ python3 -B sync.py sync --source example/source-3.json --workspace workspace
+    | items/ITEM-101.md is not as the sync last wrote it (changed by hand, or left by a sync that was stopped).
+    | The sync did not write it, so it does not show the latest values, marks or conflicts.
+    | Move your text to notes/ITEM-101.md, delete items/ITEM-101.md, then sync again.
+15. [another run] the sync does not write over what the person typed: the file is left as it is, and the report says where to move the text: ok
+16. [this log] this log names no folder outside the copy (no home folder, no temporary folder): ok
+17. [kept files] the tool and the example files kept in the repository are as they were before this ran: ok
+
+17 checks. Failed: 0. Of the 17, 4 test the inputs or guard this script, not the tool.
+
+What this does not show:
+- That every stale note is found. Only a note with the old value in it, as whole words on one line, is
+  found. A note that says the same thing in other words is not, and nor is a note that was wrong before
+  the first sync.
+- That every reported conflict is a real one. A word that only happens to match is reported too.
+- Why ITEM-102 left the source. The sync cannot know: deleted, moved and filtered out look the same to it.
+- Anything about a real source. No system was contacted.

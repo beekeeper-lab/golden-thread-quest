@@ -1,0 +1,108 @@
+{
+ "format": "github-pr-review-findings/1",
+ "repository": "shop",
+ "issue": 12,
+ "pull": 14,
+ "head": "494a9c7068fbfc90151494c236eebacccfc6481b",
+ "issue_text": "ce880873071ae21e",
+ "reviewer": "the AI assistant, at the participant's direction",
+ "findings": [
+  {
+   "criterion": 1,
+   "changes": [
+    {
+     "path": "shop/refunds.py",
+     "lines": [
+      5,
+      6,
+      7,
+      15
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "tests/test_refunds.py",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ],
+   "missing": null,
+   "cannot_settle": null,
+   "note": "refund_amount adds the items' total and the shipping, refund records that amount for the order, and the test checks 120 plus 15 gives 135.",
+   "suggested_test": null
+  },
+  {
+   "criterion": 2,
+   "changes": [],
+   "tests": [],
+   "missing": null,
+   "cannot_settle": null,
+   "note": "No line of the change mentions a manager, a limit or the number 500. refund records any amount at once.",
+   "suggested_test": "A refund of 501 is not paid, and no email is sent, until a manager has said yes. A refund of 500 is paid at once."
+  },
+  {
+   "criterion": 3,
+   "changes": [
+    {
+     "path": "shop/refunds.py",
+     "lines": [
+      18
+     ]
+    },
+    {
+     "path": "shop/emails.py",
+     "lines": [
+      10
+     ]
+    }
+   ],
+   "tests": [],
+   "missing": null,
+   "cannot_settle": null,
+   "note": "refund calls emails.send with the new refund_paid template after it records the refund. No test checks the call: the one test that reaches it replaces emails with a mock and looks at nothing on it.",
+   "suggested_test": "After a refund, emails.send was called once, for that customer, with the template refund_paid and the amount."
+  },
+  {
+   "criterion": 4,
+   "changes": [
+    {
+     "path": "shop/refunds.py",
+     "lines": [
+      13,
+      14,
+      17
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "tests/test_refunds.py",
+     "lines": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+     ]
+    }
+   ],
+   "missing": "The record of what was refunded is a dictionary the caller hands in. Nothing in the change keeps it between two requests, so two requests at the same moment could both pay.",
+   "cannot_settle": null,
+   "note": "A second call with the same record is refused, and a test shows it. That is two calls one after the other in one process, which is less than the criterion's cannot.",
+   "suggested_test": "Two refunds of one order, each starting from the stored record and not from a dictionary shared in the test: the second is refused."
+  },
+  {
+   "criterion": 5,
+   "changes": [],
+   "tests": [],
+   "missing": null,
+   "cannot_settle": "The change records a refund at once and hands no date to anything. When the money reaches the customer is decided by the payment provider and by operations. Their payout schedule, or a measurement of real refunds, would settle it.",
+   "note": "Nothing in the changed lines is about time.",
+   "suggested_test": null
+  }
+ ]
+}

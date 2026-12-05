@@ -1,0 +1,383 @@
+QUERY RUN: every page of a saved query, the total GitHub stated against the number saved; a changed query; a query that matches nothing
+github-query-issues, attempt github-attempt-012. Recorded by scripts/record_evidence.py.
+Against the made-up GitHub (skills/github-query-issues/fake_github.py). Every issue, label, milestone, project and login is made up. No real GitHub was contacted.
+Commands are run from the `participant` folder. $TEMP is a temporary folder outside the repository.
+
+
+==============================================================================
+PART 1. The saved queries, as the tool reads them from the configuration file. Each has a name and a purpose.
+$ python3 -B skills/github-query-issues/query.py list --config context/github/queries.yaml
+------------------------------------------------------------------------------
+Saved queries in the configuration: 8. Page size: 30.
+
+  all-issues
+      purpose:    Every issue of the repository, open and closed, to check the count of the whole against what the Issues tab shows.
+      filters:    none: every issue of the repository
+
+  bugs
+      purpose:    Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)
+      filters:    label = "bug"
+
+  sprint-one
+      purpose:    Every issue in the milestone Sprint 1, to see what the sprint was made of. (A query by MILESTONE.)
+      filters:    milestone = "Sprint 1"
+
+  on-the-board
+      purpose:    Every issue on project number 1 of the repository's owner, to check the board against the tracker. (A query by PROJECT.)
+      filters:    project = "1"
+
+  mine-open
+      purpose:    The open issues assigned to the account whose token is used, for a start-of-day list. (A query by ASSIGNEE.)
+      filters:    assignee = "@me", state = "open"
+
+  bugs-updated-since
+      purpose:    Issues labelled bug that were updated on or after a date given at run time, for a catch-up after time away.
+      filters:    label = "bug", updated_since = "{since}"
+      parameters: since (a date)
+
+  changed-since
+      purpose:    Every issue, of any label, updated on or after a date given at run time, to see what moved since a meeting.
+      filters:    updated_since = "{since}"
+      parameters: since (a date)
+
+  label-nobody-uses
+      purpose:    A CHECK, not a working query: issues with a label nobody uses. It is here so that a run can show zero as an answer.
+      filters:    label = "gtq-no-such-label"
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the output lists a query for each of: label, milestone, project, assignee (exit code 0)
+  ok   the output shows a purpose for every query listed
+
+==============================================================================
+PART 2. A query that spans three pages: the issues labelled bug. Page size 30, from the configuration.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query bugs --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/bugs.json --work $TEMP/work
+------------------------------------------------------------------------------
+Query: bugs
+Purpose: Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)
+Filters, from the configuration: label = "bug"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"bug"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+  Page 1: 30 issues. Total stated on this page: 66. GitHub gave a link to a further page.
+  Page 2: 30 issues. Total stated on this page: 66. GitHub gave a link to a further page.
+  Page 3: 6 issues. Total stated on this page: 66. GitHub gave NO link to a further page: this is the last.
+
+Total GitHub stated: 66
+Issues received:     66
+Pages answered:      3
+Issues saved:        66, in the file given with --out: bugs.json
+
+RESULT: COMPLETE. GitHub stated 66, 66 were saved, in 3 pages, and GitHub gave no link to a further page.
+COMPLETE means: every page was answered, none said its results were incomplete, every page stated the same total,
+no issue came twice, every item is an issue of this repository, and the number saved equals that total. It does not
+mean nothing changed on GitHub during the run: one issue leaving the query while another joins it would leave every
+one of those checks passing. Nor can it count an issue this token may not see.
+
+Requests sent to GitHub: 3. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x3
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the tool says COMPLETE: GitHub stated 66, 66 were saved, in 3 pages (exit code 0)
+  ok   the output gives the page count, the total GitHub stated and the number saved, each on a line of its own, with exactly those numbers
+  ok   the result file: it says complete, 3 pages, total stated 66, saved 66, and it holds 66 issues
+  ok   this script's own count of the fixture, issues whose labels include bug: 66 issues, and the result file holds exactly those issues, by number, each in the state the fixture gives it
+  ok   the output shows three pages: two that came with a link to a further page, and a third of 6 issues that came with none
+  ok   the output says three requests were sent, each a search
+  fact this script's own count: the fixture holds 75 issues, of which 66 are labelled bug. So 66 is not simply everything
+
+==============================================================================
+PART 3. Each of the other kinds of query: by milestone, by project, by assignee. And every issue.
+By milestone:
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query sprint-one --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/sprint.json --work $TEMP/work
+------------------------------------------------------------------------------
+Query: sprint-one
+Purpose: Every issue in the milestone Sprint 1, to see what the sprint was made of. (A query by MILESTONE.)
+Filters, from the configuration: milestone = "Sprint 1"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue milestone:"Sprint 1"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+  Page 1: 12 issues. Total stated on this page: 12. GitHub gave NO link to a further page: this is the last.
+
+Total GitHub stated: 12
+Issues received:     12
+Pages answered:      1
+Issues saved:        12, in the file given with --out: sprint.json
+
+RESULT: COMPLETE. GitHub stated 12, 12 were saved, in 1 page, and GitHub gave no link to a further page.
+COMPLETE means: every page was answered, none said its results were incomplete, every page stated the same total,
+no issue came twice, every item is an issue of this repository, and the number saved equals that total. It does not
+mean nothing changed on GitHub during the run: one issue leaving the query while another joins it would leave every
+one of those checks passing. Nor can it count an issue this token may not see.
+
+Requests sent to GitHub: 1. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x1
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the tool says COMPLETE: GitHub stated 12, 12 were saved, in 1 page (exit code 0)
+  ok   the output gives the page count, the total GitHub stated and the number saved, each on a line of its own, with exactly those numbers
+  ok   the result file: it says complete, 1 page, total stated 12, saved 12, and it holds 12 issues
+  ok   this script's own count of the fixture, issues in the milestone Sprint 1: 12 issues, and the result file holds exactly those issues, by number, each in the state the fixture gives it
+
+By project:
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query on-the-board --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/board.json --work $TEMP/work
+------------------------------------------------------------------------------
+Query: on-the-board
+Purpose: Every issue on project number 1 of the repository's owner, to check the board against the tracker. (A query by PROJECT.)
+Filters, from the configuration: project = "1"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue project:[owner]/1
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+  Page 1: 9 issues. Total stated on this page: 9. GitHub gave NO link to a further page: this is the last.
+
+Total GitHub stated: 9
+Issues received:     9
+Pages answered:      1
+Issues saved:        9, in the file given with --out: board.json
+
+RESULT: COMPLETE. GitHub stated 9, 9 were saved, in 1 page, and GitHub gave no link to a further page.
+COMPLETE means: every page was answered, none said its results were incomplete, every page stated the same total,
+no issue came twice, every item is an issue of this repository, and the number saved equals that total. It does not
+mean nothing changed on GitHub during the run: one issue leaving the query while another joins it would leave every
+one of those checks passing. Nor can it count an issue this token may not see.
+
+Requests sent to GitHub: 1. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x1
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the tool says COMPLETE: GitHub stated 9, 9 were saved, in 1 page (exit code 0)
+  ok   the output gives the page count, the total GitHub stated and the number saved, each on a line of its own, with exactly those numbers
+  ok   the result file: it says complete, 1 page, total stated 9, saved 9, and it holds 9 issues
+  ok   this script's own count of the fixture, issues on project 1: 9 issues, and the result file holds exactly those issues, by number, each in the state the fixture gives it
+
+By assignee. @me is the account whose token is used; in the made-up GitHub that is maker-made-up. This query is also open issues only:
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query mine-open --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/mine.json --work $TEMP/work
+------------------------------------------------------------------------------
+Query: mine-open
+Purpose: The open issues assigned to the account whose token is used, for a start-of-day list. (A query by ASSIGNEE.)
+Filters, from the configuration: assignee = "@me", state = "open"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue assignee:@me state:open
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+  Page 1: 5 issues. Total stated on this page: 5. GitHub gave NO link to a further page: this is the last.
+
+Total GitHub stated: 5
+Issues received:     5
+Pages answered:      1
+Issues saved:        5, in the file given with --out: mine.json
+
+RESULT: COMPLETE. GitHub stated 5, 5 were saved, in 1 page, and GitHub gave no link to a further page.
+COMPLETE means: every page was answered, none said its results were incomplete, every page stated the same total,
+no issue came twice, every item is an issue of this repository, and the number saved equals that total. It does not
+mean nothing changed on GitHub during the run: one issue leaving the query while another joins it would leave every
+one of those checks passing. Nor can it count an issue this token may not see.
+
+Requests sent to GitHub: 1. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x1
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the tool says COMPLETE: GitHub stated 5, 5 were saved, in 1 page (exit code 0)
+  ok   the output gives the page count, the total GitHub stated and the number saved, each on a line of its own, with exactly those numbers
+  ok   the result file: it says complete, 1 page, total stated 5, saved 5, and it holds 5 issues
+  ok   this script's own count of the fixture, open issues assigned to maker-made-up: 5 issues, and the result file holds exactly those issues, by number, each in the state the fixture gives it
+
+Every issue of the repository. The fixture also holds three pull requests, which are not issues and are not asked for:
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query all-issues --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/all.json --work $TEMP/work
+------------------------------------------------------------------------------
+Query: all-issues
+Purpose: Every issue of the repository, open and closed, to check the count of the whole against what the Issues tab shows.
+Filters, from the configuration: none: every issue of the repository
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+  Page 1: 30 issues. Total stated on this page: 75. GitHub gave a link to a further page.
+  Page 2: 30 issues. Total stated on this page: 75. GitHub gave a link to a further page.
+  Page 3: 15 issues. Total stated on this page: 75. GitHub gave NO link to a further page: this is the last.
+
+Total GitHub stated: 75
+Issues received:     75
+Pages answered:      3
+Issues saved:        75, in the file given with --out: all.json
+
+RESULT: COMPLETE. GitHub stated 75, 75 were saved, in 3 pages, and GitHub gave no link to a further page.
+COMPLETE means: every page was answered, none said its results were incomplete, every page stated the same total,
+no issue came twice, every item is an issue of this repository, and the number saved equals that total. It does not
+mean nothing changed on GitHub during the run: one issue leaving the query while another joins it would leave every
+one of those checks passing. Nor can it count an issue this token may not see.
+
+Requests sent to GitHub: 3. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x3
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the tool says COMPLETE: GitHub stated 75, 75 were saved, in 3 pages (exit code 0)
+  ok   the output gives the page count, the total GitHub stated and the number saved, each on a line of its own, with exactly those numbers
+  ok   the result file: it says complete, 3 pages, total stated 75, saved 75, and it holds 75 issues
+  ok   this script's own count of the fixture, every issue that is not a pull request: 75 issues, and the result file holds exactly those issues, by number, each in the state the fixture gives it
+
+==============================================================================
+PART 4. A CHANGED QUERY, RUN WITH NO CODE CHANGE.
+A copy of the configuration is made at $TEMP/queries-changed.yaml and edited. Nothing else is touched. Every line that differs:
+------------------------------------------------------------------------------
+--- context/github/queries.yaml
++++ $TEMP/queries-changed.yaml
+@@ -34 +34 @@
+-page_size: 30
++page_size: 3
+@@ -41,2 +41,3 @@
+-    purpose: 'Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)'
+-    label: 'bug'
++    purpose: 'The OPEN issues waiting for triage, for the weekly triage meeting.'
++    label: 'needs triage'
++    state: open
+------------------------------------------------------------------------------
+  fact the copy has the query `bugs` with another purpose, another label and a state, and a page size of 3 in place of 30
+The tool's own file, skills/github-query-issues/query.py, sha256 477e4113892c01d3caa351a4bd124fa043d4d63a01685f5f25f05d09d7810895, is the file that ran in PART 2 and runs again here. This script changes
+no file of the tool. (That is a statement of what this script does, not a check that could fail.)
+$ python3 -B skills/github-query-issues/query.py run --config $TEMP/queries-changed.yaml --query bugs --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/changed.json --work $TEMP/work
+------------------------------------------------------------------------------
+Query: bugs
+Purpose: The OPEN issues waiting for triage, for the weekly triage meeting.
+Filters, from the configuration: label = "needs triage", state = "open"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"needs triage" state:open
+Order: oldest first, by the time each issue was created. Page size asked for: 3
+
+  Page 1: 3 issues. Total stated on this page: 8. GitHub gave a link to a further page.
+  Page 2: 3 issues. Total stated on this page: 8. GitHub gave a link to a further page.
+  Page 3: 2 issues. Total stated on this page: 8. GitHub gave NO link to a further page: this is the last.
+
+Total GitHub stated: 8
+Issues received:     8
+Pages answered:      3
+Issues saved:        8, in the file given with --out: changed.json
+
+RESULT: COMPLETE. GitHub stated 8, 8 were saved, in 3 pages, and GitHub gave no link to a further page.
+COMPLETE means: every page was answered, none said its results were incomplete, every page stated the same total,
+no issue came twice, every item is an issue of this repository, and the number saved equals that total. It does not
+mean nothing changed on GitHub during the run: one issue leaving the query while another joins it would leave every
+one of those checks passing. Nor can it count an issue this token may not see.
+
+Requests sent to GitHub: 3. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x3
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the tool says COMPLETE: GitHub stated 8, 8 were saved, in 3 pages (exit code 0)
+  ok   the output gives the page count, the total GitHub stated and the number saved, each on a line of its own, with exactly those numbers
+  ok   the result file: it says complete, 3 pages, total stated 8, saved 8, and it holds 8 issues
+  ok   this script's own count of the fixture, OPEN issues labelled needs triage: 8 issues, and the result file holds exactly those issues, by number, each in the state the fixture gives it
+  fact this script's own count: 10 issues are labelled needs triage, of which 8 are open. So `state: open` changes the answer, and so does the label
+  ok   the output shows the purpose, the search and the page size that the changed configuration asks for
+  ok   the result file: it records the changed filters and page size, and holds other issues than PART 2's
+
+The same without editing a file at all: a query whose date is given when it is run.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query bugs-updated-since --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/since.json --work $TEMP/work --set since=2026-10-01
+------------------------------------------------------------------------------
+Query: bugs-updated-since
+Purpose: Issues labelled bug that were updated on or after a date given at run time, for a catch-up after time away.
+Filters, from the configuration: label = "bug", updated_since = "{since}"
+Parameters given: since = 2026-10-01
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"bug" updated:>=2026-10-01
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+  Page 1: 30 issues. Total stated on this page: 31. GitHub gave a link to a further page.
+  Page 2: 1 issue. Total stated on this page: 31. GitHub gave NO link to a further page: this is the last.
+
+Total GitHub stated: 31
+Issues received:     31
+Pages answered:      2
+Issues saved:        31, in the file given with --out: since.json
+
+RESULT: COMPLETE. GitHub stated 31, 31 were saved, in 2 pages, and GitHub gave no link to a further page.
+COMPLETE means: every page was answered, none said its results were incomplete, every page stated the same total,
+no issue came twice, every item is an issue of this repository, and the number saved equals that total. It does not
+mean nothing changed on GitHub during the run: one issue leaving the query while another joins it would leave every
+one of those checks passing. Nor can it count an issue this token may not see.
+
+Requests sent to GitHub: 2. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x2
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the tool says COMPLETE: GitHub stated 31, 31 were saved, in 2 pages (exit code 0)
+  ok   the output gives the page count, the total GitHub stated and the number saved, each on a line of its own, with exactly those numbers
+  ok   the result file: it says complete, 2 pages, total stated 31, saved 31, and it holds 31 issues
+  ok   this script's own count of the fixture, issues labelled bug and updated on or after 1 October 2026: 31 issues, and the result file holds exactly those issues, by number, each in the state the fixture gives it
+  ok   the result file: it records the date given, and every issue in it was updated on or after that date
+
+==============================================================================
+PART 5. A QUERY THAT MATCHES NOTHING REPORTS ZERO, NOT AN ERROR.
+$ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --query label-nobody-uses --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/zero.json --work $TEMP/work
+------------------------------------------------------------------------------
+Query: label-nobody-uses
+Purpose: A CHECK, not a working query: issues with a label nobody uses. It is here so that a run can show zero as an answer.
+Filters, from the configuration: label = "gtq-no-such-label"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue label:"gtq-no-such-label"
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+  Page 1: 0 issues. Total stated on this page: 0. GitHub gave NO link to a further page: this is the last.
+
+Total GitHub stated: 0
+Issues received:     0
+Pages answered:      1
+Issues saved:        0, in the file given with --out: zero.json
+
+RESULT: COMPLETE. The query matches nothing: GitHub stated 0 and 0 issues were saved. That is an answer, not an error.
+COMPLETE means: every page was answered, none said its results were incomplete, every page stated the same total,
+no issue came twice, every item is an issue of this repository, and the number saved equals that total. It does not
+mean nothing changed on GitHub during the run: one issue leaving the query while another joins it would leave every
+one of those checks passing. Nor can it count an issue this token may not see.
+
+Requests sent to GitHub: 1. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x1
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the tool says COMPLETE, that GitHub stated 0 and 0 were saved, and that this is an answer (exit code 0)
+  ok   the output gives the total stated as 0 and the number saved as 0, and nowhere says incomplete or refused
+  ok   the result file: it says complete, total stated 0, and holds no issues
+  fact this script's own count of the fixture: no issue has that label
+
+ZERO IS NOT WHAT A FAILED SEARCH LOOKS LIKE. In a copy of the configuration the assignee query asks for a login that does not exist. The
+made-up GitHub refuses that search with status 422. (From memory, the real GitHub does the same for a login it does not know. For a PROJECT
+number it does not know, what the real GitHub answers is not known here: see PROOF.md.) The tool does not call a refused search zero:
+  fact the copy differs from the configuration in that one value
+$ python3 -B skills/github-query-issues/query.py run --config $TEMP/queries-wrong.yaml --query mine-open --repository-file skills/github-query-issues/fixtures/repository.json --source fake --fixture skills/github-query-issues/fixtures/issues.json --out $TEMP/wrong.json --work $TEMP/work
+------------------------------------------------------------------------------
+Query: mine-open
+Purpose: The open issues assigned to the account whose token is used, for a start-of-day list. (A query by ASSIGNEE.)
+Filters, from the configuration: assignee = "nobody-made-up", state = "open"
+Asked of: the made-up GitHub. No real GitHub was contacted
+Repository: [owner]/sandbox
+The search as sent: repo:[owner]/sandbox is:issue assignee:nobody-made-up state:open
+Order: oldest first, by the time each issue was created. Page size asked for: 30
+
+
+Total GitHub stated: not stated
+Issues received:     0   (in pages that were answered in full. NOT SAVED AS A RESULT)
+Pages answered:      0
+Issues saved:        0
+
+RESULT: INCOMPLETE. page 1: GitHub could not run the search (status 422). Either the REPOSITORY does not exist or this token may not see it (check the repository file, and that the token was given this repository); or a filter names something GitHub does not know or may not show, such as a login or a project; or the page asked for is past the first 1000 results. Before it, 0 pages and 0 issues had arrived.
+THIS RUN FAILED. No result file was written by it, so nothing of it can be taken for a whole result.
+Nothing is kept to resume from. Run the query again from the start.
+
+Requests sent to GitHub: 1. Each was the one request this tool can build, a search, which changes nothing:
+  GET (the made-up GitHub) /search/issues  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   the tool says INCOMPLETE, THIS RUN FAILED, that GitHub could not run the search, and that no total was stated (exit code 2)
+  ok   no result file was written for it
+
+THIS RECORD: ALL 40 CHECKS OF THE TOOL PASSED. (Lines marked `fact` are about the fixture or this script, and are not counted.)

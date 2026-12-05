@@ -1,0 +1,13 @@
+The steps of the real run, in order
+trello-verify-connection, attempt trello-attempt-017. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+No key or token is in a command: they come from the environment. Every step only reads.
+
+The tool that was run: skills/trello-verify-connection/verify.py, sha256 5233739b572c65f815c480c901b5e853250cf88236de63f839b3a35046129533.
+The boards the connection is meant to reach: context/trello/new-card/sandbox-allowlist.json, which lists 2.
+
+Step 1. check the connection: the member, the token's scope and expiry, the boards, one safe read. Expected: usable, with or without warnings
+  $ python3 skills/trello-verify-connection/verify.py check --source live --log evidence/trello-verify-connection/trello-attempt-017/logs/live-01-check.txt --expected context/trello/new-card/sandbox-allowlist.json --purpose read
+  at 2026-12-01 00:58:42 UTC. Exit status: 1. Expected: 0 or 3 or 4, and a line beginning: RESULT: USABLE
+  As expected: NO
+
+STOPPED at step 1. Every step only reads, so nothing in Trello was changed.

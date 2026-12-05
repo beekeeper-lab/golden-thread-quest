@@ -1,0 +1,167 @@
+Record of the planning run: a capacity-aware plan for one day
+Every commitment and work item read here is made up. Nothing was contacted, no calendar was read or changed, and
+nothing here needed redacting: the inputs hold no real name, identifier or address. This record holds no time of
+day, so making it again gives the same file.
+
+plan.py                 sha256 05befff380577c8648efed86e100da1b679de670a028f2c43104544487d40160
+inputs.md               sha256 bf93315779de62a74f0e16a0ebd13ab27e1648bb09c40e862c9e73482912b0d4
+inputs-less-capacity.md sha256 7b376cc18cafe8acd813bc1aacc32e5f88cbc1f8e1baa999158307948ebb7f86
+
+A. THE RUN, on a read-only copy of inputs.md in a temporary folder
+
+  $ plan.py plan --inputs inputs.md --out daily-plan.md
+  | PLANNED 2026-12-10: 8 items given.
+  | Scheduled: 4. Left out: 3. Needing an estimate: 1. Sum: 8.
+  | Scheduled 215 of 216 plannable minutes. 215 is not more than 216.
+  | Written: daily-plan.md and daily-plan.plan.json. Nothing was booked.
+  exit code 0
+
+  The schedule the tool wrote (work only; the plan also shows commitments, unused time and time held back):
+    | Time | Minutes | Item |
+    | 09:00 to 09:27 | 27 | W-04 |
+    | 10:00 to 11:00 | 60 | W-01 |
+    | 11:00 to 11:20 | 20 | W-07 |
+    | 13:00 to 13:30 | 30 | W-03 |
+    | 13:30 to 14:48 | 78 | W-04 |
+
+B. THE TOTAL NEVER EXCEEDS THE CAPACITY, AND COMMITMENTS COME OFF FIRST (criteria 1 and 2)
+
+    | Gap from | to | Length | Held back (10%, rounded up) | Plannable |
+    | 09:00 | 09:30 | 30 | 3 | 27 |
+    | 10:00 | 11:30 | 90 | 9 | 81 |
+    | 13:00 | 15:00 | 120 | 12 | 108 |
+    This is the second sum: this script's own working of inputs.md, minute by minute.
+
+   1. [by hand] the second sum gives the three gaps worked out by hand (plannable 27, 81 and 108: 216 in all): yes
+   2. [second sum] the plan's capacity table shows the same gaps, lengths, time held back and plannable time as the second sum: yes
+   3. [second sum] every minute of scheduled work is a free minute outside every commitment and outside the time held back, and no minute is used twice: yes
+   4. [second sum] the scheduled minutes, added up from the schedule's rows, are 215, and 215 is not more than the 216 plannable of the second sum: yes
+   5. [second sum] in each gap on its own, the work rows that lie in it add up to no more than its plannable minutes (27, 80, 108 of 27, 81, 108): yes
+   6. [plan file] the plan's capacity table gives the same scheduled and unused minutes for each gap: yes
+   7. [tool's words] the tool printed the same two numbers: "Scheduled 215 of 216 plannable minutes": yes
+      What this does not show: that an estimate is right. A plan can keep inside the capacity and still overrun
+      if the work takes longer than its estimate.
+
+C. THE RANKING, WHAT WAS LEFT OUT AND WHY, AND THE ITEM WITH NO ESTIMATE (criteria 3, 4 and 5)
+
+  The items as given, in rank order, and what became of each:
+    | Rank | Item | Estimate | Can split | Due | In the plan |
+    | 1 | W-01 | 60 |  |  | scheduled |
+    | 2 | W-02 | 120 |  | 2026-12-11 | left out |
+    | 3 | W-03 | 30 |  |  | scheduled |
+    | 4 | W-04 | 135 | yes |  | scheduled |
+    | 5 | W-05 | none |  |  | needs an estimate |
+    | 6 | W-06 | 25 |  |  | left out |
+    | 7 | W-07 | 20 |  |  | scheduled |
+    | 8 | W-08 | 15 |  |  | left out |
+
+   8. [by hand] the schedule is the one worked out by hand, row for row, with the same times: yes
+   9. [plan file] every item given is in exactly one list: 4 scheduled + 3 left out + 1 needing an estimate = 8 given: yes
+  10. [by hand] the items left out are the three worked out by hand: W-02, W-06, W-08: yes
+  11. [by hand] each one's reason says how short it was, and the number is the one worked out by hand (W-02 by 12, W-06 by 4, W-08 by 14): yes
+  12. [second sum] when planning ended, no left-out item would fit whole in the unused minutes of any gap (the most unused is 1): yes
+  13. [inputs file] the items with an estimate that rank above a scheduled item and are not scheduled are W-02, W-06. Each is in the left-out list with a reason: yes
+  14. [inputs file] the item with no estimate in the inputs is W-05, as typed in by hand: yes
+  15. [plan file] it is not in the schedule, it is listed as needing an estimate, and the plan says no estimate was made up for it: yes
+  16. [plan file] every scheduled item that cannot be split is there once, for exactly its estimate: yes
+  17. [by hand] the one item split is W-04: 27 + 78 minutes today and 30 carried, which add up to its estimate of 135; the 30 is only reported: yes
+
+D. THE ITEMS THAT NEARLY FIT
+
+  W-02: Needs 120 minutes in one piece. The most left in one gap is 108 minutes: short by 12 minutes. It would fit in the time held back: before the buffer, one gap has 120 minutes left. See "Needs a decision".
+  W-06: Needs 25 minutes in one piece. The most left in one gap is 21 minutes: short by 4 minutes. It would fit in the time held back: before the buffer, one gap has 30 minutes left.
+
+  18. [plan file] W-06 (25 minutes, 21 left) is left out, not squeezed in, and its reason says the buffer is what keeps it out: yes
+  19. [plan file] W-02 has a due date and was left out, so it is under "Needs a decision": yes
+  20. [by hand, afterwards] it names one commitment whose move would get it in, Lunch, and says that plan would then leave out W-03: both as worked out by hand: yes
+  21. [plan file] all three commitments are still in the schedule: nothing was moved: yes
+
+  Is that true? The day is planned three more times, each time with one commitment taken out of a copy of the inputs:
+
+    | Without | W-02 scheduled | That plan schedules | It leaves out, of today's four |
+    | Stand-up | no | W-01, W-03, W-04, W-08 | W-07 |
+    | Planning meeting | no | W-04, W-01, W-03, W-06, W-07 | nothing |
+    | Lunch | yes | W-04, W-01, W-07, W-02, W-08 | W-03 |
+
+  22. [another run] W-02 is scheduled in exactly the runs the plan said it would be, and W-03 is what the Lunch run leaves out: yes
+
+E. LESS CAPACITY: FEWER ITEMS SCHEDULED, NEVER MORE (criterion 6)
+
+  The same day and the same work, with one more commitment: a customer call from 10:00 to 11:00.
+
+  $ plan.py replan --inputs inputs-less-capacity.md --previous daily-plan.plan.json --out daily-plan-less-capacity.md
+  | CUT DOWN an earlier plan for 2026-12-10: 8 items given.
+  | Scheduled: 3. Left out: 4. Needing an estimate: 1. Sum: 8.
+  | Scheduled 144 of 162 plannable minutes. 144 is not more than 162.
+  | The earlier plan scheduled 4 items. This one schedules 3. 3 is not more than 4.
+  | Written: daily-plan-less-capacity.md and daily-plan-less-capacity.plan.json. Nothing was booked.
+  exit code 0
+
+    | Day | Plannable minutes | Items scheduled |  | Minutes scheduled | Items left out |  |
+    | before | 216 | 4 | W-04, W-01, W-07, W-03 | 215 | 3 | W-02, W-06, W-08 |
+    | with the call | 162 | 3 | W-04, W-01, W-03 | 144 | 4 | W-02, W-06, W-07, W-08 |
+
+  23. [inputs file] the two inputs files differ in one thing only: one commitment more. The work is the same, item for item: yes
+  24. [by hand] the second sum gives the gaps worked out by hand for the shorter day, and the capacity is less: 162 plannable minutes, down from 216: yes
+  25. [plan file] fewer items are scheduled: 3, down from 4. No item is scheduled that the first plan had not scheduled: yes
+  26. [plan file] the left-out list grew: 4, up from 3, and every item left out before is still listed: yes
+  27. [by hand] the schedule and the left-out list are the ones worked out by hand, and W-04 now carries 81 minutes: yes
+  28. [second sum] on the shorter day too, all work is on usable minutes, and 144 scheduled is not more than 162 plannable: yes
+  29. [plan file] the item dropped (W-07) is marked as having been in the earlier plan, with how short it now is: yes
+  30. [plan file] W-08 would now fit in the unused time. The plan says so, and does NOT schedule it: yes
+  31. [plan record] the two records agree with the two plans on what was scheduled and what was left out: yes
+
+  The same day made shorter and shorter. Each row is cut down from the row above it. The inputs for these rows are
+  made by this script from inputs.md by changing only the time the working day ends.
+
+    | Day ends | Plannable minutes | Items scheduled | Items left out | Needing an estimate |
+    | 15:00 | 216 | 4 | 3 | 1 |
+    | 14:00 | 162 | 4 | 3 | 1 |
+    | 13:00 | 108 | 3 | 4 | 1 |
+    | 11:00 | 81 | 1 | 6 | 1 |
+    | 09:40 | 27 | 1 | 6 | 1 |
+    | 09:20 | 18 | 0 | 7 | 1 |
+
+  32. [second sum] down the rows the capacity of the second sum only falls, and the number of items scheduled never rises: 4, 4, 3, 1, 1, 0: yes
+  33. [plan file] it ends at 0 items scheduled, with every item still listed, and the left-out list never shrinks: 3, 3, 4, 6, 6, 7: yes
+  34. [second sum] in every row all work is on usable minutes and the scheduled minutes are not more than the plannable minutes: yes
+  35. [plan file] in every row, scheduled + left out + needing an estimate = 8, the items given: yes
+  36. [another run] `plan` run from nothing on the day with the call schedules 4 items (W-01, W-03, W-04, W-08), and the cut-down plan says exactly that: yes
+      What this does not show: that less capacity always means fewer items. The tool keeps to "never more
+      items" by scheduling only what the earlier plan had. Run from nothing, the day with the call holds as
+      many items as the longer day did. PROOF.md explains why the two were not made the same.
+
+F. A PERSON CAN SEE HOW THE CAPACITY WAS SPENT (criterion 7)
+
+  Free time accounted for: 215 scheduled + 1 unused + 24 held back = 240.
+
+  37. [second sum] the plan's line adds up, and its total is the 240 free minutes of the second sum: nothing is unaccounted for: yes
+  38. [plan file] the schedule's rows run from 09:00 to 15:00 with no hole and no overlap, and their minutes add up to the 360 of the working day: yes
+
+G. THE TOOL READS AND ADVISES: IT BOOKS NOTHING
+
+  39. [the folder] both inputs copies have the same sha256 after the runs as before, and are still read-only: yes
+  40. [the folder] the only files the tool added are each plan and the record beside it: yes
+  41. [the folder] the two plans and two records made now are the ones kept in context/plan, byte for byte: yes
+  42. [plan file] each plan says it is advice, that nothing was booked and that no calendar was read or changed: yes
+  Asked to write its plan over the inputs:
+
+  $ plan.py plan --inputs inputs.md --out inputs.md
+  | REFUSED: --out names, or its record would be, a file this run reads. The inputs and an earlier plan's record are never written over.
+  | Nothing was written.
+  exit code 1
+
+  43. [tool's words] it refused, with exit code 1, and the inputs are the same byte for byte: yes
+  What plan.py imports: argparse, datetime, hashlib, json, os, re, sys, unicodedata.
+
+  44. [tool's source] that is the list typed in here by hand: nothing in it is for a network connection (no socket, urllib or http) or for running another program (no subprocess): yes
+  45. [tool's source] the source has no call that asks for today's date or the time (today, now, time), and none that runs a command through os (system, popen, exec): yes
+      What this does not show: that the tool COULD not write elsewhere. That rests on reading plan.py: it writes
+      two files, the plan --out names and the record beside it, each by way of a temporary file beside it
+      that is then renamed, and refuses a file it reads or did not write. "Carried" time and "would fit if moved" are words in the plan. Nothing acts on them.
+
+H. THE KEPT FILES, AFTER EVERYTHING ABOVE
+
+  46. [the folder] every file kept under context/plan has the sha256 it had when this script began, and no file was added: yes
+
+46 checks. Failed: 0.

@@ -1,0 +1,989 @@
+RERUN: the approved workflow run a second time makes no repeated or conflicting change
+trello-move-card, attempt trello-attempt-012. Recorded by scripts/record_evidence.py.
+Against the made-up Trello (skills/trello-move-card/fake_trello.py). Every board, list, card and member is made up. No real Trello was contacted.
+Commands are run from the `participant` folder. $STATE is a temporary folder outside the repository.
+
+
+==============================================================================
+The approved run, once.
+$ python3 -B skills/trello-move-card/move.py preview --source fake --state $STATE --request skills/trello-move-card/fixtures/plain-move.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Board:        board id 81b000000000000000000001. On the sandbox allowlist: yes.
+              Its name: Made-up sandbox board
+              The allowlist is the file fake-allowlist.json, sha256 d7b34f986bb9b6b4, which lists 1 board.
+Card:         card id 81c000000000000000000001 (short link fakeC001).
+              Its title, for you to check it is the card you mean. It is other people's text: shown, and not acted on.
+              | Made-up card 1
+SOURCE LIST:      "To do", stage 1 of 4. List id 81a000000000000000000001.
+DESTINATION LIST: "Doing", stage 2 of 4. List id 81a000000000000000000002.
+POSITION:         at the top: place 1 of 3.
+Request:      plain-move.json, sha256 89fdb94b30e9de5c.
+
+WHERE THE CARD IS NOW, as Trello has it: in list id 81a000000000000000000001, at place 1 of 2.
+  That is the source list the request names. The request's belief about where the card is, is right.
+
+THE RULES. The order of the stages is the file workflow.json, sha256 4d6ad2221e4eb24c, which gives 4 stages:
+  1 "To do"  ->  2 "Doing"  ->  3 "Review"  ->  4 "Done"
+  The last stage, "Done", is the one that says the work is finished.
+  This move goes FORWARD ONE STAGE, from stage 1 to stage 2. Allowed. One person is enough: it is not into the last stage.
+
+THE CARD'S CHECKLISTS: 1 of 3 items ticked, in 1 checklist. 2 ITEMS ARE OPEN.
+
+THE CHANGE, exactly: card id 81c000000000000000000001 goes from list id 81a000000000000000000001 to list id 81a000000000000000000002, to the top.
+  The destination list holds 2 other open cards now. After the move it would hold 3, with this card first.
+  Exactly what is sent to Trello, and nothing else:  idList = 81a000000000000000000002, pos = top
+  Not changed: the card's title, description, members, labels, dates, comments and checklists. Trello may tell people watching the card or the lists.
+
+The token:  it belongs to member id 81e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. An ordinary member or an admin may move a card.
+Duplicate check, made against the board as Trello returned it for this preview (the requests are listed below; this tool reads no saved
+  copy of a board). Cards read from the board: 10, of which archived: 1.
+  Is this card already in the destination list: no.
+  Other open cards on the board with the same title as this one, which is what a copy of it would be: 0.
+  The card's own id is in that list of cards once. Trello gives a card one list, so that can only be otherwise if its answers disagree.
+  The card's history of moves between lists, as Trello gives it: 0 moves read.
+Where Trello cannot check: its request to move a card has no 'only if it is still there' condition. The confirmation reads the card and the
+  destination list again just before the write and stops if either is not what this preview saw. After the write it reads the board back.
+
+Snapshot of the board, as Trello returned it, before the preview: 2b6447896461b4ca
+Snapshot of the board, as Trello returned it, after the preview:  2b6447896461b4ca
+The two are the same: a preview whose two reads differ is refused, and not shown. Both reads are this preview's own, made before and after
+  everything else it read. A snapshot is of every list of the board (its id, name, archived or not) and every card (its id, its list,
+  its position, archived or not). It is not of titles, descriptions, labels, members, comments or what a checklist says.
+Requests sent to Trello: 18. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000001/actions
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000001/actions
+
+Fingerprint of this preview: bc0e3116f495
+Made:    2026-11-29 20:20:16 UTC
+Expires: 2026-11-29 20:35:16 UTC (15 minutes after it was made)
+
+Nothing has been written. To move this card, a person who has read this preview confirms it by its fingerprint.
+The fingerprint is a checksum, not a secret: that a person read this is a rule for whoever runs the tool, and is not checked by it.
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-move-card/move.py confirm --source fake --state $STATE --request skills/trello-move-card/fixtures/plain-move.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json --fingerprint bc0e3116f495 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview bc0e3116f495, given by: the participant (the name given with the confirmation).
+
+Board:        board id 81b000000000000000000001. On the sandbox allowlist: yes.
+              The allowlist is the file fake-allowlist.json, sha256 d7b34f986bb9b6b4, which lists 1 board.
+Card:         card id 81c000000000000000000001 (short link fakeC001).
+SOURCE LIST:      "To do", stage 1 of 4. List id 81a000000000000000000001.
+DESTINATION LIST: "Doing", stage 2 of 4. List id 81a000000000000000000002.
+POSITION:         at the top: place 1 of 3.
+
+Checked in this run, before writing. The run stops at the first check that fails, so each line below was passed:
+  the preview is 0 minutes old, and the limit is 15: ok
+  what the saved preview holds still matches its fingerprint, and it is marked as not used: ok
+  writes sent from this state folder in the last 10 minutes, by its own records: 0, and the limit is 3: ok
+  the request, worked out again against Trello, is exactly what the preview showed: ok
+  the card's board is on the sandbox allowlist, and the workflow file is the one the preview used: ok
+  the rules allow the move: forward one stage: ok
+  worked out again, the card is in the source list and the destination list holds the same 2 other cards in the same order: ok
+  the token may write to this board, and its member may move a card: ok
+  read once more, just before the write: the card is still in the source list and not archived, the board's lists are as previewed (none
+    renamed or archived), the destination list holds the same cards in the same order, and the card's checklists are as previewed: ok
+
+Confirmed at 2026-11-29 20:20:17 UTC. The write below is made by this same run of the command.
+
+Trello answered 200.
+WRITTEN to Trello: card id 81c000000000000000000001 is in list id 81a000000000000000000002.
+  Trello's own record of the move: action id 819000000000000000000901, by the token's member, from list id 81a000000000000000000001 to list id 81a000000000000000000002.
+
+Read back from Trello after the write, from the card and from the board's list of all its cards:
+  the card is in the destination list, list id 81a000000000000000000002: yes
+  it is at the top: place 1 of 3, and place 1 was wanted: yes
+  the card id is found once among all the board's cards, archived ones included: found 1, in 1 list: yes
+  the source list, list id 81a000000000000000000001, no longer holds it, and its other cards are as they were: yes
+  the other cards of the destination list are the ones the preview saw, in the same order: yes
+  the card is not archived, and is on the same board: yes
+  the card's checklists are as the preview saw them: 1 of 3 ticked: yes
+  the board's lists are as the preview saw them: the destination is still open and still has its name: yes
+  the card's history since the preview has no move by anyone else, and none to another list: new moves 1, of which this run's 1: yes
+
+RESULT RECORD
+  Board id: 81b000000000000000000001, on the sandbox allowlist
+  Card id: 81c000000000000000000001 (short link fakeC001)
+  Source list id: 81a000000000000000000001 ("To do", stage 1 of 4)
+  Destination list id: 81a000000000000000000002 ("Doing", stage 2 of 4)
+  Position asked: top. Kind of move: forward one stage
+  Request: plain-move.json (file sha256 89fdb94b30e9de5cb18c2e9d7764665528294fa67b0100d13496627de316ea07)
+  Identifier of what was changed: Trello action id 819000000000000000000901, the move in the card's own history. Status: written
+  The card's checklists at the move: 1 of 3 items ticked
+  Written at: 2026-11-29 20:20:17 UTC
+  Confirmed by: the participant, at 2026-11-29 20:20:17 UTC
+  Approved by, as the request says: nobody. The rules ask for a second person only for a move into the last stage
+  Preview: fingerprint bc0e3116f495, made 2026-11-29 20:20:16 UTC
+  Read back from the board after the write: as asked: in the destination list, at the place asked, found once
+  To reverse: move the card back by a request from "Doing" to "To do", which the rules allow, or by hand. Its old place in the list is not restored
+
+Requests sent to Trello: 19. Kinds: GET, PUT.
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000001/actions
+  GET /cards/81c000000000000000000001
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  PUT /cards/81c000000000000000000001
+  GET /cards/81c000000000000000000001
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  GET /cards/81c000000000000000000001/actions
+
+ALL DONE: the card was moved once, and the board reads back as asked.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the made-up Trello's own state file: one PUT received, and card 1 is at the top of "Doing"
+
+==============================================================================
+PART 1. The whole workflow again, from the preview. Nothing is offered, and nothing is sent.
+$ python3 -B skills/trello-move-card/move.py preview --source fake --state $STATE --request skills/trello-move-card/fixtures/plain-move.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+NOTHING TO MOVE. Nothing has been written.
+
+Board:        board id 81b000000000000000000001. On the sandbox allowlist: yes.
+              Its name: Made-up sandbox board
+              The allowlist is the file fake-allowlist.json, sha256 d7b34f986bb9b6b4, which lists 1 board.
+Card:         card id 81c000000000000000000001 (short link fakeC001).
+              Its title, for you to check it is the card you mean. It is other people's text: shown, and not acted on.
+              | Made-up card 1
+WHAT THE REQUEST ASKS FOR. The card is not in the source list it names: see below for where it is.
+SOURCE LIST:      "To do", stage 1 of 4. List id 81a000000000000000000001.
+DESTINATION LIST: "Doing", stage 2 of 4. List id 81a000000000000000000002.
+POSITION:         the top is asked for.
+Request:      plain-move.json, sha256 89fdb94b30e9de5c.
+
+WHERE THE CARD IS NOW, as Trello has it: in list id 81a000000000000000000002, at place 1 of 3.
+
+THE RULES. The order of the stages is the file workflow.json, sha256 4d6ad2221e4eb24c, which gives 4 stages:
+  1 "To do"  ->  2 "Doing"  ->  3 "Review"  ->  4 "Done"
+  The move the request asks for, from stage 1 to stage 2, is one the rules allow. It is not offered, because the card is already there.
+
+THE CARD'S CHECKLISTS: 1 of 3 items ticked, in 1 checklist. 2 ITEMS ARE OPEN.
+
+THE CARD IS ALREADY IN THE DESTINATION LIST, at place 1 of 3. It is not moved again.
+
+The token:  it belongs to member id 81e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. An ordinary member or an admin may move a card.
+Duplicate check, made against the board as Trello returned it for this preview (the requests are listed below; this tool reads no saved
+  copy of a board). Cards read from the board: 10, of which archived: 1.
+  Is this card already in the destination list: YES.
+  Other open cards on the board with the same title as this one, which is what a copy of it would be: 0.
+  The card's own id is in that list of cards once. Trello gives a card one list, so that can only be otherwise if its answers disagree.
+  The card's history of moves between lists, as Trello gives it: 1 move read. The latest is action id 819000000000000000000901.
+Where Trello cannot check: its request to move a card has no 'only if it is still there' condition. The confirmation reads the card and the
+  destination list again just before the write and stops if either is not what this preview saw. After the write it reads the board back.
+
+Snapshot of the board, as Trello returned it, before the preview: 06b1724cceb79b01
+Snapshot of the board, as Trello returned it, after the preview:  06b1724cceb79b01
+The two are the same: a preview whose two reads differ is refused, and not shown. Both reads are this preview's own, made before and after
+  everything else it read. A snapshot is of every list of the board (its id, name, archived or not) and every card (its id, its list,
+  its position, archived or not). It is not of titles, descriptions, labels, members, comments or what a checklist says.
+Requests sent to Trello: 18. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000001/actions
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000001/actions
+
+No fingerprint is issued, because there is nothing to confirm, and nothing was sent.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the output begins NOTHING TO MOVE. Nothing has been written. (exit code 0)
+  ok   the tool says the card is already there, and at which place
+  ok   no fingerprint is issued, so there is nothing a confirmation could name
+  The made-up Trello's own state file (without its list of requests received), sha256 before dd67739ba6021c88, after dd67739ba6021c88. PUTs it has received: 1.
+  ok   NOTHING WRITTEN: after the second run, the made-up Trello's own state file holds exactly what it held, and it received no PUT
+
+==============================================================================
+PART 2. The first run's confirmation, given again.
+
+
+$ python3 -B skills/trello-move-card/move.py confirm --source fake --state $STATE --request skills/trello-move-card/fixtures/plain-move.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json --fingerprint bc0e3116f495 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+
+REFUSED: the preview bc0e3116f495 has been used (recorded as 'written'). A fingerprint is used once. Preview again: a card that is in the destination list will be found, and not moved again.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   the tool says it is refused, with the reason: "has been used (recorded as 'written')" (exit code 1)
+  ok   no fingerprint was issued, and the state folder holds no new saved preview
+  The made-up Trello's own state file (without its list of requests received), sha256 before dd67739ba6021c88, after dd67739ba6021c88. PUTs it has received: 1.
+  ok   NOTHING WRITTEN: after this refusal, the made-up Trello's own state file holds exactly what it held, and it received no PUT
+  ok   the made-up Trello's own state file: still one PUT received in all
+
+==============================================================================
+PART 3. THE STATED LIMIT, and how a person would notice it.
+Trello's request to move a card has no 'only if it is still there' condition, and a card's place in a list is not kept: anyone can put
+another card above it. Here someone else puts a card at the top of "Doing" after the approved run.
+$ python3 -B skills/trello-move-card/fake_trello.py edit --state $STATE add-card Doing
+------------------------------------------------------------------------------
+Someone else, the admin, changed the made-up board: add-card "Doing".
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the made-up Trello's own state file: card 1 is now second of four in "Doing"
+
+The workflow run again does NOT move the card back to the top. A second move would be a conflicting change: it would undo the other person's.
+$ python3 -B skills/trello-move-card/move.py preview --source fake --state $STATE --request skills/trello-move-card/fixtures/plain-move.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+NOTHING TO MOVE. Nothing has been written.
+
+Board:        board id 81b000000000000000000001. On the sandbox allowlist: yes.
+              Its name: Made-up sandbox board
+              The allowlist is the file fake-allowlist.json, sha256 d7b34f986bb9b6b4, which lists 1 board.
+Card:         card id 81c000000000000000000001 (short link fakeC001).
+              Its title, for you to check it is the card you mean. It is other people's text: shown, and not acted on.
+              | Made-up card 1
+WHAT THE REQUEST ASKS FOR. The card is not in the source list it names: see below for where it is.
+SOURCE LIST:      "To do", stage 1 of 4. List id 81a000000000000000000001.
+DESTINATION LIST: "Doing", stage 2 of 4. List id 81a000000000000000000002.
+POSITION:         the top is asked for.
+Request:      plain-move.json, sha256 89fdb94b30e9de5c.
+
+WHERE THE CARD IS NOW, as Trello has it: in list id 81a000000000000000000002, at place 2 of 4.
+
+THE RULES. The order of the stages is the file workflow.json, sha256 4d6ad2221e4eb24c, which gives 4 stages:
+  1 "To do"  ->  2 "Doing"  ->  3 "Review"  ->  4 "Done"
+  The move the request asks for, from stage 1 to stage 2, is one the rules allow. It is not offered, because the card is already there.
+
+THE CARD'S CHECKLISTS: 1 of 3 items ticked, in 1 checklist. 2 ITEMS ARE OPEN.
+
+THE CARD IS ALREADY IN THE DESTINATION LIST, at place 2 of 4. It is not moved again.
+  IT IS NOT AT THE TOP, which the request asks for. Other cards have been put there, or it was moved by hand. To put it there, make a request
+  from this list to this list: that is a reorder, and is previewed as one.
+
+The token:  it belongs to member id 81e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. An ordinary member or an admin may move a card.
+Duplicate check, made against the board as Trello returned it for this preview (the requests are listed below; this tool reads no saved
+  copy of a board). Cards read from the board: 11, of which archived: 1.
+  Is this card already in the destination list: YES.
+  Other open cards on the board with the same title as this one, which is what a copy of it would be: 0.
+  The card's own id is in that list of cards once. Trello gives a card one list, so that can only be otherwise if its answers disagree.
+  The card's history of moves between lists, as Trello gives it: 1 move read. The latest is action id 819000000000000000000901.
+Where Trello cannot check: its request to move a card has no 'only if it is still there' condition. The confirmation reads the card and the
+  destination list again just before the write and stops if either is not what this preview saw. After the write it reads the board back.
+
+Snapshot of the board, as Trello returned it, before the preview: 8508852272433e63
+Snapshot of the board, as Trello returned it, after the preview:  8508852272433e63
+The two are the same: a preview whose two reads differ is refused, and not shown. Both reads are this preview's own, made before and after
+  everything else it read. A snapshot is of every list of the board (its id, name, archived or not) and every card (its id, its list,
+  its position, archived or not). It is not of titles, descriptions, labels, members, comments or what a checklist says.
+Requests sent to Trello: 18. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000001/actions
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000001/actions
+
+No fingerprint is issued, because there is nothing to confirm, and nothing was sent.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the tool says NOTHING TO MOVE, that the card is at place 2 of 4, and IN CAPITALS that it is not at the top (exit code 0)
+  The made-up Trello's own state file (without its list of requests received), sha256 before 209068abf92d9acd, after 209068abf92d9acd. PUTs it has received: 1.
+  ok   NOTHING WRITTEN: after that run, the made-up Trello's own state file holds exactly what it held, and it received no PUT
+
+How a person would notice: the check command, run for the approved move, ends with exit code 1 and says which line no longer holds.
+$ python3 -B skills/trello-move-card/move.py check --source fake --state $STATE --fingerprint bc0e3116f495
+------------------------------------------------------------------------------
+MOVE CHECK for the write of preview bc0e3116f495. Nothing is written by this command.
+
+Card:         card id 81c000000000000000000001 (short link fakeC001), on board id 81b000000000000000000001.
+The record says: written. Asked: from list id 81a000000000000000000001 to list id 81a000000000000000000002, at the top.
+
+Read from Trello now, from the card, the board's lists and the board's list of all its cards:
+  the card is in the destination list, list id 81a000000000000000000002: yes
+  it is at the top: place 2 of 4: NO
+  the card id is found once among all the board's cards, archived ones included: found 1, in 1 list: yes
+  the source list, list id 81a000000000000000000001, does not hold it: yes
+  the card is not archived: yes
+  the destination list is open, and is still named "Doing": yes
+
+Requests sent to Trello: 3. Every one was a GET, which reads and cannot change anything.
+  GET /cards/81c000000000000000000001
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/lists
+
+NOT AS ASKED: see above. The card, or the cards around it, may have been moved since.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   the tool says the card is in the destination list and is no longer at the top (exit code 1)
+  The made-up Trello's own state file (without its list of requests received), sha256 before 209068abf92d9acd, after 209068abf92d9acd. PUTs it has received: 1.
+  ok   NOTHING WRITTEN: after the check command, the made-up Trello's own state file holds exactly what it held, and it received no PUT
+
+==============================================================================
+PART 4. A LOOP IS STOPPED. Three moves are written from one state folder; the fourth, within ten minutes, is refused.
+The first move above was one. Two more:
+$ python3 -B skills/trello-move-card/move.py preview --source fake --state $STATE --request skills/trello-move-card/fixtures/to-bottom.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Board:        board id 81b000000000000000000001. On the sandbox allowlist: yes.
+              Its name: Made-up sandbox board
+              The allowlist is the file fake-allowlist.json, sha256 d7b34f986bb9b6b4, which lists 1 board.
+Card:         card id 81c000000000000000000002 (short link fakeC002).
+              Its title, for you to check it is the card you mean. It is other people's text: shown, and not acted on.
+              | Made-up card 2
+SOURCE LIST:      "To do", stage 1 of 4. List id 81a000000000000000000001.
+DESTINATION LIST: "Doing", stage 2 of 4. List id 81a000000000000000000002.
+POSITION:         at the bottom: place 5 of 5.
+Request:      to-bottom.json, sha256 e6c3e066d906388e.
+
+WHERE THE CARD IS NOW, as Trello has it: in list id 81a000000000000000000001, at place 1 of 1.
+  That is the source list the request names. The request's belief about where the card is, is right.
+
+THE RULES. The order of the stages is the file workflow.json, sha256 4d6ad2221e4eb24c, which gives 4 stages:
+  1 "To do"  ->  2 "Doing"  ->  3 "Review"  ->  4 "Done"
+  The last stage, "Done", is the one that says the work is finished.
+  This move goes FORWARD ONE STAGE, from stage 1 to stage 2. Allowed. One person is enough: it is not into the last stage.
+
+THE CARD'S CHECKLISTS: none, with no items. Nothing is open, and nothing says the work was done either.
+
+THE CHANGE, exactly: card id 81c000000000000000000002 goes from list id 81a000000000000000000001 to list id 81a000000000000000000002, to the bottom.
+  The destination list holds 4 other open cards now. After the move it would hold 5, with this card last.
+  Exactly what is sent to Trello, and nothing else:  idList = 81a000000000000000000002, pos = bottom
+  Not changed: the card's title, description, members, labels, dates, comments and checklists. Trello may tell people watching the card or the lists.
+
+The token:  it belongs to member id 81e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. An ordinary member or an admin may move a card.
+Duplicate check, made against the board as Trello returned it for this preview (the requests are listed below; this tool reads no saved
+  copy of a board). Cards read from the board: 11, of which archived: 1.
+  Is this card already in the destination list: no.
+  Other open cards on the board with the same title as this one, which is what a copy of it would be: 0.
+  The card's own id is in that list of cards once. Trello gives a card one list, so that can only be otherwise if its answers disagree.
+  The card's history of moves between lists, as Trello gives it: 0 moves read.
+Where Trello cannot check: its request to move a card has no 'only if it is still there' condition. The confirmation reads the card and the
+  destination list again just before the write and stops if either is not what this preview saw. After the write it reads the board back.
+
+Snapshot of the board, as Trello returned it, before the preview: 8508852272433e63
+Snapshot of the board, as Trello returned it, after the preview:  8508852272433e63
+The two are the same: a preview whose two reads differ is refused, and not shown. Both reads are this preview's own, made before and after
+  everything else it read. A snapshot is of every list of the board (its id, name, archived or not) and every card (its id, its list,
+  its position, archived or not). It is not of titles, descriptions, labels, members, comments or what a checklist says.
+Requests sent to Trello: 18. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /cards/fakeC002
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000002/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000002/actions
+  GET /members/me
+  GET /cards/fakeC002
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000002/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000002/actions
+
+Fingerprint of this preview: 88df778801b6
+Made:    2026-11-29 20:20:17 UTC
+Expires: 2026-11-29 20:35:17 UTC (15 minutes after it was made)
+
+Nothing has been written. To move this card, a person who has read this preview confirms it by its fingerprint.
+The fingerprint is a checksum, not a secret: that a person read this is a rule for whoever runs the tool, and is not checked by it.
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-move-card/move.py confirm --source fake --state $STATE --request skills/trello-move-card/fixtures/to-bottom.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json --fingerprint 88df778801b6 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 88df778801b6, given by: the participant (the name given with the confirmation).
+
+Board:        board id 81b000000000000000000001. On the sandbox allowlist: yes.
+              The allowlist is the file fake-allowlist.json, sha256 d7b34f986bb9b6b4, which lists 1 board.
+Card:         card id 81c000000000000000000002 (short link fakeC002).
+SOURCE LIST:      "To do", stage 1 of 4. List id 81a000000000000000000001.
+DESTINATION LIST: "Doing", stage 2 of 4. List id 81a000000000000000000002.
+POSITION:         at the bottom: place 5 of 5.
+
+Checked in this run, before writing. The run stops at the first check that fails, so each line below was passed:
+  the preview is 0 minutes old, and the limit is 15: ok
+  what the saved preview holds still matches its fingerprint, and it is marked as not used: ok
+  writes sent from this state folder in the last 10 minutes, by its own records: 1, and the limit is 3: ok
+  the request, worked out again against Trello, is exactly what the preview showed: ok
+  the card's board is on the sandbox allowlist, and the workflow file is the one the preview used: ok
+  the rules allow the move: forward one stage: ok
+  worked out again, the card is in the source list and the destination list holds the same 4 other cards in the same order: ok
+  the token may write to this board, and its member may move a card: ok
+  read once more, just before the write: the card is still in the source list and not archived, the board's lists are as previewed (none
+    renamed or archived), the destination list holds the same cards in the same order, and the card's checklists are as previewed: ok
+
+Confirmed at 2026-11-29 20:20:17 UTC. The write below is made by this same run of the command.
+
+Trello answered 200.
+WRITTEN to Trello: card id 81c000000000000000000002 is in list id 81a000000000000000000002.
+  Trello's own record of the move: action id 819000000000000000000903, by the token's member, from list id 81a000000000000000000001 to list id 81a000000000000000000002.
+
+Read back from Trello after the write, from the card and from the board's list of all its cards:
+  the card is in the destination list, list id 81a000000000000000000002: yes
+  it is at the bottom: place 5 of 5, and place 5 was wanted: yes
+  the card id is found once among all the board's cards, archived ones included: found 1, in 1 list: yes
+  the source list, list id 81a000000000000000000001, no longer holds it, and its other cards are as they were: yes
+  the other cards of the destination list are the ones the preview saw, in the same order: yes
+  the card is not archived, and is on the same board: yes
+  the card's checklists are as the preview saw them: 0 of 0 ticked: yes
+  the board's lists are as the preview saw them: the destination is still open and still has its name: yes
+  the card's history since the preview has no move by anyone else, and none to another list: new moves 1, of which this run's 1: yes
+
+RESULT RECORD
+  Board id: 81b000000000000000000001, on the sandbox allowlist
+  Card id: 81c000000000000000000002 (short link fakeC002)
+  Source list id: 81a000000000000000000001 ("To do", stage 1 of 4)
+  Destination list id: 81a000000000000000000002 ("Doing", stage 2 of 4)
+  Position asked: bottom. Kind of move: forward one stage
+  Request: to-bottom.json (file sha256 e6c3e066d906388effaf2598dfab99fd46d218d6deff3a2a7645574437516354)
+  Identifier of what was changed: Trello action id 819000000000000000000903, the move in the card's own history. Status: written
+  The card's checklists at the move: 0 of 0 items ticked
+  Written at: 2026-11-29 20:20:17 UTC
+  Confirmed by: the participant, at 2026-11-29 20:20:17 UTC
+  Approved by, as the request says: nobody. The rules ask for a second person only for a move into the last stage
+  Preview: fingerprint 88df778801b6, made 2026-11-29 20:20:17 UTC
+  Read back from the board after the write: as asked: in the destination list, at the place asked, found once
+  To reverse: move the card back by a request from "Doing" to "To do", which the rules allow, or by hand. Its old place in the list is not restored
+
+Requests sent to Trello: 19. Kinds: GET, PUT.
+  GET /members/me
+  GET /cards/fakeC002
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000002/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000002/actions
+  GET /cards/81c000000000000000000002
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000002/checklists
+  PUT /cards/81c000000000000000000002
+  GET /cards/81c000000000000000000002
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000002/checklists
+  GET /cards/81c000000000000000000002/actions
+
+ALL DONE: the card was moved once, and the board reads back as asked.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the made-up Trello's own state file: card 2 was moved (exit code 0)
+  ok   the made-up Trello's own state file: card 2 was asked to the BOTTOM, was sent with pos bottom, and is the last card of "Doing"
+$ python3 -B skills/trello-move-card/move.py preview --source fake --state $STATE --request skills/trello-move-card/fixtures/send-back.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Board:        board id 81b000000000000000000001. On the sandbox allowlist: yes.
+              Its name: Made-up sandbox board
+              The allowlist is the file fake-allowlist.json, sha256 d7b34f986bb9b6b4, which lists 1 board.
+Card:         card id 81c000000000000000000008 (short link fakeC008).
+              Its title, for you to check it is the card you mean. It is other people's text: shown, and not acted on.
+              | Made-up card 8
+SOURCE LIST:      "Done", stage 4 of 4. List id 81a000000000000000000004.
+DESTINATION LIST: "To do", stage 1 of 4. List id 81a000000000000000000001.
+POSITION:         at the top: place 1 of 1.
+Request:      send-back.json, sha256 0ba193b7001d34c7.
+
+WHERE THE CARD IS NOW, as Trello has it: in list id 81a000000000000000000004, at place 1 of 1.
+  That is the source list the request names. The request's belief about where the card is, is right.
+
+THE RULES. The order of the stages is the file workflow.json, sha256 4d6ad2221e4eb24c, which gives 4 stages:
+  1 "To do"  ->  2 "Doing"  ->  3 "Review"  ->  4 "Done"
+  The last stage, "Done", is the one that says the work is finished.
+  This move goes BACK, from stage 4 to stage 1. Sending work back is allowed, by any number of stages. One person is enough.
+
+THE CARD'S CHECKLISTS: none, with no items. Nothing is open, and nothing says the work was done either.
+
+THE CHANGE, exactly: card id 81c000000000000000000008 goes from list id 81a000000000000000000004 to list id 81a000000000000000000001, to the top.
+  The destination list holds 0 other open cards now, so the card would be alone in it. After the move it would hold 1, with this card first.
+  Exactly what is sent to Trello, and nothing else:  idList = 81a000000000000000000001, pos = top
+  Not changed: the card's title, description, members, labels, dates, comments and checklists. Trello may tell people watching the card or the lists.
+
+The token:  it belongs to member id 81e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. An ordinary member or an admin may move a card.
+Duplicate check, made against the board as Trello returned it for this preview (the requests are listed below; this tool reads no saved
+  copy of a board). Cards read from the board: 11, of which archived: 1.
+  Is this card already in the destination list: no.
+  Other open cards on the board with the same title as this one, which is what a copy of it would be: 0.
+  The card's own id is in that list of cards once. Trello gives a card one list, so that can only be otherwise if its answers disagree.
+  The card's history of moves between lists, as Trello gives it: 0 moves read.
+Where Trello cannot check: its request to move a card has no 'only if it is still there' condition. The confirmation reads the card and the
+  destination list again just before the write and stops if either is not what this preview saw. After the write it reads the board back.
+
+Snapshot of the board, as Trello returned it, before the preview: eebd44bc9e2192ef
+Snapshot of the board, as Trello returned it, after the preview:  eebd44bc9e2192ef
+The two are the same: a preview whose two reads differ is refused, and not shown. Both reads are this preview's own, made before and after
+  everything else it read. A snapshot is of every list of the board (its id, name, archived or not) and every card (its id, its list,
+  its position, archived or not). It is not of titles, descriptions, labels, members, comments or what a checklist says.
+Requests sent to Trello: 18. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /cards/fakeC008
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000008/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000008/actions
+  GET /members/me
+  GET /cards/fakeC008
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000008/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000008/actions
+
+Fingerprint of this preview: bfefcbd1a1ae
+Made:    2026-11-29 20:20:17 UTC
+Expires: 2026-11-29 20:35:17 UTC (15 minutes after it was made)
+
+Nothing has been written. To move this card, a person who has read this preview confirms it by its fingerprint.
+The fingerprint is a checksum, not a secret: that a person read this is a rule for whoever runs the tool, and is not checked by it.
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-move-card/move.py confirm --source fake --state $STATE --request skills/trello-move-card/fixtures/send-back.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json --fingerprint bfefcbd1a1ae --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview bfefcbd1a1ae, given by: the participant (the name given with the confirmation).
+
+Board:        board id 81b000000000000000000001. On the sandbox allowlist: yes.
+              The allowlist is the file fake-allowlist.json, sha256 d7b34f986bb9b6b4, which lists 1 board.
+Card:         card id 81c000000000000000000008 (short link fakeC008).
+SOURCE LIST:      "Done", stage 4 of 4. List id 81a000000000000000000004.
+DESTINATION LIST: "To do", stage 1 of 4. List id 81a000000000000000000001.
+POSITION:         at the top: place 1 of 1.
+
+Checked in this run, before writing. The run stops at the first check that fails, so each line below was passed:
+  the preview is 0 minutes old, and the limit is 15: ok
+  what the saved preview holds still matches its fingerprint, and it is marked as not used: ok
+  writes sent from this state folder in the last 10 minutes, by its own records: 2, and the limit is 3: ok
+  the request, worked out again against Trello, is exactly what the preview showed: ok
+  the card's board is on the sandbox allowlist, and the workflow file is the one the preview used: ok
+  the rules allow the move: back: ok
+  worked out again, the card is in the source list and the destination list holds the same 0 other cards in the same order: ok
+  the token may write to this board, and its member may move a card: ok
+  read once more, just before the write: the card is still in the source list and not archived, the board's lists are as previewed (none
+    renamed or archived), the destination list holds the same cards in the same order, and the card's checklists are as previewed: ok
+
+Confirmed at 2026-11-29 20:20:17 UTC. The write below is made by this same run of the command.
+
+Trello answered 200.
+WRITTEN to Trello: card id 81c000000000000000000008 is in list id 81a000000000000000000001.
+  Trello's own record of the move: action id 819000000000000000000904, by the token's member, from list id 81a000000000000000000004 to list id 81a000000000000000000001.
+
+Read back from Trello after the write, from the card and from the board's list of all its cards:
+  the card is in the destination list, list id 81a000000000000000000001: yes
+  it is at the top: place 1 of 1, and place 1 was wanted: yes
+  the card id is found once among all the board's cards, archived ones included: found 1, in 1 list: yes
+  the source list, list id 81a000000000000000000004, no longer holds it, and its other cards are as they were: yes
+  the other cards of the destination list are the ones the preview saw, in the same order: yes
+  the card is not archived, and is on the same board: yes
+  the card's checklists are as the preview saw them: 0 of 0 ticked: yes
+  the board's lists are as the preview saw them: the destination is still open and still has its name: yes
+  the card's history since the preview has no move by anyone else, and none to another list: new moves 1, of which this run's 1: yes
+
+RESULT RECORD
+  Board id: 81b000000000000000000001, on the sandbox allowlist
+  Card id: 81c000000000000000000008 (short link fakeC008)
+  Source list id: 81a000000000000000000004 ("Done", stage 4 of 4)
+  Destination list id: 81a000000000000000000001 ("To do", stage 1 of 4)
+  Position asked: top. Kind of move: back
+  Request: send-back.json (file sha256 0ba193b7001d34c788debcfb8fca32cb554c396b569c903056f031444208d6d1)
+  Identifier of what was changed: Trello action id 819000000000000000000904, the move in the card's own history. Status: written
+  The card's checklists at the move: 0 of 0 items ticked
+  Written at: 2026-11-29 20:20:17 UTC
+  Confirmed by: the participant, at 2026-11-29 20:20:17 UTC
+  Approved by, as the request says: nobody. The rules ask for a second person only for a move into the last stage
+  Preview: fingerprint bfefcbd1a1ae, made 2026-11-29 20:20:17 UTC
+  Read back from the board after the write: as asked: in the destination list, at the place asked, found once
+  To reverse: move the card back by a request from "To do" to "Done", which the rules allow only one stage at a time, or by hand. Its old place in the list is not restored
+
+Requests sent to Trello: 19. Kinds: GET, PUT.
+  GET /members/me
+  GET /cards/fakeC008
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000008/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000008/actions
+  GET /cards/81c000000000000000000008
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000008/checklists
+  PUT /cards/81c000000000000000000008
+  GET /cards/81c000000000000000000008
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000008/checklists
+  GET /cards/81c000000000000000000008/actions
+
+ALL DONE: the card was moved once, and the board reads back as asked.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the made-up Trello's own state file: card 8 was moved (exit code 0)
+  ok   the made-up Trello's own state file: three PUTs received in all
+
+A fourth, a reorder within "Doing":
+$ python3 -B skills/trello-move-card/move.py preview --source fake --state $STATE --request skills/trello-move-card/fixtures/reorder.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Board:        board id 81b000000000000000000001. On the sandbox allowlist: yes.
+              Its name: Made-up sandbox board
+              The allowlist is the file fake-allowlist.json, sha256 d7b34f986bb9b6b4, which lists 1 board.
+Card:         card id 81c000000000000000000004 (short link fakeC004).
+              Its title, for you to check it is the card you mean. It is other people's text: shown, and not acted on.
+              | Made-up card 4
+SOURCE LIST:      "Doing", stage 2 of 4. List id 81a000000000000000000002.
+DESTINATION LIST: "Doing", stage 2 of 4. List id 81a000000000000000000002.
+POSITION:         at the top: place 1 of 5.
+Request:      reorder.json, sha256 8f07f744d9776620.
+
+WHERE THE CARD IS NOW, as Trello has it: in list id 81a000000000000000000002, at place 4 of 5.
+  That is the source list the request names. The request's belief about where the card is, is right.
+
+THE RULES. The order of the stages is the file workflow.json, sha256 4d6ad2221e4eb24c, which gives 4 stages:
+  1 "To do"  ->  2 "Doing"  ->  3 "Review"  ->  4 "Done"
+  The last stage, "Done", is the one that says the work is finished.
+  This is A REORDER within one list. The card's status does not change. Allowed.
+
+THE CARD'S CHECKLISTS: none, with no items. Nothing is open, and nothing says the work was done either.
+
+THE CHANGE, exactly: card id 81c000000000000000000004 goes from list id 81a000000000000000000002 to list id 81a000000000000000000002, to the top.
+  The destination list holds 4 other open cards now. After the move it would hold 5, with this card first.
+  Exactly what is sent to Trello, and nothing else:  idList = 81a000000000000000000002, pos = top
+  Not changed: the card's title, description, members, labels, dates, comments and checklists. Trello may tell people watching the card or the lists.
+
+The token:  it belongs to member id 81e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. An ordinary member or an admin may move a card.
+Duplicate check, made against the board as Trello returned it for this preview (the requests are listed below; this tool reads no saved
+  copy of a board). Cards read from the board: 11, of which archived: 1.
+  Is this card already in the destination list: YES.
+  Other open cards on the board with the same title as this one, which is what a copy of it would be: 0.
+  The card's own id is in that list of cards once. Trello gives a card one list, so that can only be otherwise if its answers disagree.
+  The card's history of moves between lists, as Trello gives it: 0 moves read.
+Where Trello cannot check: its request to move a card has no 'only if it is still there' condition. The confirmation reads the card and the
+  destination list again just before the write and stops if either is not what this preview saw. After the write it reads the board back.
+
+Snapshot of the board, as Trello returned it, before the preview: 2630187c223db608
+Snapshot of the board, as Trello returned it, after the preview:  2630187c223db608
+The two are the same: a preview whose two reads differ is refused, and not shown. Both reads are this preview's own, made before and after
+  everything else it read. A snapshot is of every list of the board (its id, name, archived or not) and every card (its id, its list,
+  its position, archived or not). It is not of titles, descriptions, labels, members, comments or what a checklist says.
+Requests sent to Trello: 18. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /cards/fakeC004
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000004/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000004/actions
+  GET /members/me
+  GET /cards/fakeC004
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000004/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000004/actions
+
+Fingerprint of this preview: dde7906f4c01
+Made:    2026-11-29 20:20:17 UTC
+Expires: 2026-11-29 20:35:17 UTC (15 minutes after it was made)
+
+Nothing has been written. To move this card, a person who has read this preview confirms it by its fingerprint.
+The fingerprint is a checksum, not a secret: that a person read this is a rule for whoever runs the tool, and is not checked by it.
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-move-card/move.py confirm --source fake --state $STATE --request skills/trello-move-card/fixtures/reorder.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json --fingerprint dde7906f4c01 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+
+REFUSED: THIS WOULD BE WRITE NUMBER 4 SENT FROM THIS STATE FOLDER IN 10 MINUTES, and the limit is 3. A bulk move is a decision for a person, not a loop. If each of these moves was looked at by a person, wait and confirm a new preview; if not, stop here.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   the tool says it is refused: it would be the fourth write sent in ten minutes (exit code 1)
+  The made-up Trello's own state file (without its list of requests received), sha256 before b0d3b2dffee634e3, after b0d3b2dffee634e3. PUTs it has received: 3.
+  ok   NOTHING WRITTEN: after that refusal, the made-up Trello's own state file holds exactly what it held, and it received no PUT
+  This limit counts the records in one state folder. A loop that used a new state folder each time would not be counted: see PROOF.md.
+
+==============================================================================
+PART 5. AFTER A WRITE WHOSE OUTCOME IS NOT KNOWN. This is where a repeated change could come from, so it is shown too.
+In another made-up Trello, the write is sent and no answer comes back, and the move is not done:
+$ python3 -B skills/trello-move-card/move.py preview --source fake --state $STATE --request skills/trello-move-card/fixtures/plain-move.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Board:        board id 81b000000000000000000001. On the sandbox allowlist: yes.
+              Its name: Made-up sandbox board
+              The allowlist is the file fake-allowlist.json, sha256 d7b34f986bb9b6b4, which lists 1 board.
+Card:         card id 81c000000000000000000001 (short link fakeC001).
+              Its title, for you to check it is the card you mean. It is other people's text: shown, and not acted on.
+              | Made-up card 1
+SOURCE LIST:      "To do", stage 1 of 4. List id 81a000000000000000000001.
+DESTINATION LIST: "Doing", stage 2 of 4. List id 81a000000000000000000002.
+POSITION:         at the top: place 1 of 3.
+Request:      plain-move.json, sha256 89fdb94b30e9de5c.
+
+WHERE THE CARD IS NOW, as Trello has it: in list id 81a000000000000000000001, at place 1 of 2.
+  That is the source list the request names. The request's belief about where the card is, is right.
+
+THE RULES. The order of the stages is the file workflow.json, sha256 4d6ad2221e4eb24c, which gives 4 stages:
+  1 "To do"  ->  2 "Doing"  ->  3 "Review"  ->  4 "Done"
+  The last stage, "Done", is the one that says the work is finished.
+  This move goes FORWARD ONE STAGE, from stage 1 to stage 2. Allowed. One person is enough: it is not into the last stage.
+
+THE CARD'S CHECKLISTS: 1 of 3 items ticked, in 1 checklist. 2 ITEMS ARE OPEN.
+
+THE CHANGE, exactly: card id 81c000000000000000000001 goes from list id 81a000000000000000000001 to list id 81a000000000000000000002, to the top.
+  The destination list holds 2 other open cards now. After the move it would hold 3, with this card first.
+  Exactly what is sent to Trello, and nothing else:  idList = 81a000000000000000000002, pos = top
+  Not changed: the card's title, description, members, labels, dates, comments and checklists. Trello may tell people watching the card or the lists.
+
+The token:  it belongs to member id 81e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. An ordinary member or an admin may move a card.
+Duplicate check, made against the board as Trello returned it for this preview (the requests are listed below; this tool reads no saved
+  copy of a board). Cards read from the board: 10, of which archived: 1.
+  Is this card already in the destination list: no.
+  Other open cards on the board with the same title as this one, which is what a copy of it would be: 0.
+  The card's own id is in that list of cards once. Trello gives a card one list, so that can only be otherwise if its answers disagree.
+  The card's history of moves between lists, as Trello gives it: 0 moves read.
+Where Trello cannot check: its request to move a card has no 'only if it is still there' condition. The confirmation reads the card and the
+  destination list again just before the write and stops if either is not what this preview saw. After the write it reads the board back.
+
+Snapshot of the board, as Trello returned it, before the preview: 2b6447896461b4ca
+Snapshot of the board, as Trello returned it, after the preview:  2b6447896461b4ca
+The two are the same: a preview whose two reads differ is refused, and not shown. Both reads are this preview's own, made before and after
+  everything else it read. A snapshot is of every list of the board (its id, name, archived or not) and every card (its id, its list,
+  its position, archived or not). It is not of titles, descriptions, labels, members, comments or what a checklist says.
+Requests sent to Trello: 18. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000001/actions
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000001/actions
+
+Fingerprint of this preview: 8f83c5015593
+Made:    2026-11-29 20:20:17 UTC
+Expires: 2026-11-29 20:35:17 UTC (15 minutes after it was made)
+
+Nothing has been written. To move this card, a person who has read this preview confirms it by its fingerprint.
+The fingerprint is a checksum, not a secret: that a person read this is a rule for whoever runs the tool, and is not checked by it.
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-move-card/fake_trello.py set --state $STATE --fail-put 1:timeout
+------------------------------------------------------------------------------
+The made-up Trello was told: fail_puts=[[1, "timeout"]] lag=0 read_only=False observer=False no_history=False
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-move-card/move.py confirm --source fake --state $STATE --request skills/trello-move-card/fixtures/plain-move.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json --fingerprint 8f83c5015593 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 8f83c5015593, given by: the participant (the name given with the confirmation).
+
+Board:        board id 81b000000000000000000001. On the sandbox allowlist: yes.
+              The allowlist is the file fake-allowlist.json, sha256 d7b34f986bb9b6b4, which lists 1 board.
+Card:         card id 81c000000000000000000001 (short link fakeC001).
+SOURCE LIST:      "To do", stage 1 of 4. List id 81a000000000000000000001.
+DESTINATION LIST: "Doing", stage 2 of 4. List id 81a000000000000000000002.
+POSITION:         at the top: place 1 of 3.
+
+Checked in this run, before writing. The run stops at the first check that fails, so each line below was passed:
+  the preview is 0 minutes old, and the limit is 15: ok
+  what the saved preview holds still matches its fingerprint, and it is marked as not used: ok
+  writes sent from this state folder in the last 10 minutes, by its own records: 0, and the limit is 3: ok
+  the request, worked out again against Trello, is exactly what the preview showed: ok
+  the card's board is on the sandbox allowlist, and the workflow file is the one the preview used: ok
+  the rules allow the move: forward one stage: ok
+  worked out again, the card is in the source list and the destination list holds the same 2 other cards in the same order: ok
+  the token may write to this board, and its member may move a card: ok
+  read once more, just before the write: the card is still in the source list and not archived, the board's lists are as previewed (none
+    renamed or archived), the destination list holds the same cards in the same order, and the card's checklists are as previewed: ok
+
+Confirmed at 2026-11-29 20:20:17 UTC. The write below is made by this same run of the command.
+
+The write was sent and NO ANSWER came back (TimeoutError). It was not sent again. Reading the card to see:
+
+RESULT RECORD
+  Board id: 81b000000000000000000001, on the sandbox allowlist
+  Card id: 81c000000000000000000001 (short link fakeC001)
+  Source list id: 81a000000000000000000001 ("To do", stage 1 of 4)
+  Destination list id: 81a000000000000000000002 ("Doing", stage 2 of 4)
+  Position asked: top. Kind of move: forward one stage
+  Request: plain-move.json (file sha256 89fdb94b30e9de5cb18c2e9d7764665528294fa67b0100d13496627de316ea07)
+  Identifier of what was changed: no action id; the read-back value is the card's list id, not read back. Status: sent, and no answer came, and read back in list id 81a000000000000000000001, not at the place asked
+  The card's checklists at the move: 1 of 3 items ticked
+  Written at: not written by this run
+  Confirmed by: the participant, at 2026-11-29 20:20:17 UTC
+  Approved by, as the request says: nobody. The rules ask for a second person only for a move into the last stage
+  Preview: fingerprint 8f83c5015593, made 2026-11-29 20:20:17 UTC
+  Read back from the board after the write: not read back by this run
+  To reverse: move the card back by a request from "Doing" to "To do", which the rules allow, or by hand. Its old place in the list is not restored
+
+A PERSON NEEDS TO LOOK: the write was sent and no answer came, and read back afterwards the card is in list id 81a000000000000000000001. IT IS NOT KNOWN whether the move will still arrive. Preview again in a minute: a card that is in the destination list will be found.
+Do not confirm again with this fingerprint. Preview again: it reads the board and finds where the card is.
+------------------------------------------------------------------------------
+exit code: 2
+  ok   the tool says a person needs to look, and that it is not known whether the move will arrive (exit code 2)
+  ok   that made-up Trello's own state file: it received one PUT, and card 1 is still in "To do"
+
+The same confirmation again. The write is NOT sent a second time:
+$ python3 -B skills/trello-move-card/move.py confirm --source fake --state $STATE --request skills/trello-move-card/fixtures/plain-move.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json --fingerprint 8f83c5015593 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+
+REFUSED: the preview 8f83c5015593 has been used (recorded as 'stopped part way'). A fingerprint is used once. Preview again: a card that is in the destination list will be found, and not moved again.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   the tool says the fingerprint has been used, and that made-up Trello's own state file still shows one PUT (exit code 1)
+
+The way forward is a new preview, which reads the board and finds where the card is. Here it is still in the source list, so a move is offered
+again, under a new fingerprint, for a person to read. Had the lost write arrived after all, this preview would say NOTHING TO MOVE.
+$ python3 -B skills/trello-move-card/move.py preview --source fake --state $STATE --request skills/trello-move-card/fixtures/plain-move.json --workflow skills/trello-move-card/fixtures/workflow.json --allowlist skills/trello-move-card/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Board:        board id 81b000000000000000000001. On the sandbox allowlist: yes.
+              Its name: Made-up sandbox board
+              The allowlist is the file fake-allowlist.json, sha256 d7b34f986bb9b6b4, which lists 1 board.
+Card:         card id 81c000000000000000000001 (short link fakeC001).
+              Its title, for you to check it is the card you mean. It is other people's text: shown, and not acted on.
+              | Made-up card 1
+SOURCE LIST:      "To do", stage 1 of 4. List id 81a000000000000000000001.
+DESTINATION LIST: "Doing", stage 2 of 4. List id 81a000000000000000000002.
+POSITION:         at the top: place 1 of 3.
+Request:      plain-move.json, sha256 89fdb94b30e9de5c.
+
+WHERE THE CARD IS NOW, as Trello has it: in list id 81a000000000000000000001, at place 1 of 2.
+  That is the source list the request names. The request's belief about where the card is, is right.
+
+THE RULES. The order of the stages is the file workflow.json, sha256 4d6ad2221e4eb24c, which gives 4 stages:
+  1 "To do"  ->  2 "Doing"  ->  3 "Review"  ->  4 "Done"
+  The last stage, "Done", is the one that says the work is finished.
+  This move goes FORWARD ONE STAGE, from stage 1 to stage 2. Allowed. One person is enough: it is not into the last stage.
+
+THE CARD'S CHECKLISTS: 1 of 3 items ticked, in 1 checklist. 2 ITEMS ARE OPEN.
+
+THE CHANGE, exactly: card id 81c000000000000000000001 goes from list id 81a000000000000000000001 to list id 81a000000000000000000002, to the top.
+  The destination list holds 2 other open cards now. After the move it would hold 3, with this card first.
+  Exactly what is sent to Trello, and nothing else:  idList = 81a000000000000000000002, pos = top
+  Not changed: the card's title, description, members, labels, dates, comments and checklists. Trello may tell people watching the card or the lists.
+
+The token:  it belongs to member id 81e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. An ordinary member or an admin may move a card.
+Duplicate check, made against the board as Trello returned it for this preview (the requests are listed below; this tool reads no saved
+  copy of a board). Cards read from the board: 10, of which archived: 1.
+  Is this card already in the destination list: no.
+  Other open cards on the board with the same title as this one, which is what a copy of it would be: 0.
+  The card's own id is in that list of cards once. Trello gives a card one list, so that can only be otherwise if its answers disagree.
+  The card's history of moves between lists, as Trello gives it: 0 moves read.
+Where Trello cannot check: its request to move a card has no 'only if it is still there' condition. The confirmation reads the card and the
+  destination list again just before the write and stops if either is not what this preview saw. After the write it reads the board back.
+
+Snapshot of the board, as Trello returned it, before the preview: 2b6447896461b4ca
+Snapshot of the board, as Trello returned it, after the preview:  2b6447896461b4ca
+The two are the same: a preview whose two reads differ is refused, and not shown. Both reads are this preview's own, made before and after
+  everything else it read. A snapshot is of every list of the board (its id, name, archived or not) and every card (its id, its list,
+  its position, archived or not). It is not of titles, descriptions, labels, members, comments or what a checklist says.
+Requests sent to Trello: 18. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000001/actions
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/81b000000000000000000001
+  GET /boards/81b000000000000000000001/lists
+  GET /cards/81c000000000000000000001/checklists
+  GET /boards/81b000000000000000000001/cards
+  GET /boards/81b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/81c000000000000000000001/actions
+
+Fingerprint of this preview: 8d2c7823b256
+Made:    2026-11-29 20:20:18 UTC
+Expires: 2026-11-29 20:35:18 UTC (15 minutes after it was made)
+
+Nothing has been written. To move this card, a person who has read this preview confirms it by its fingerprint.
+The fingerprint is a checksum, not a secret: that a person read this is a rule for whoever runs the tool, and is not checked by it.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   a new preview with a new fingerprint, and still one PUT received in all (exit code 0)
+
+RESULT: ALL CHECKS PASSED. 24 checks.

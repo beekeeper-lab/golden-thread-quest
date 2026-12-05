@@ -1,0 +1,377 @@
+Planted bugs in a copy of participant/skills/trello-add-checklist-item/checklist.py. trello-add-checklist-item, attempt trello-attempt-009
+Recorded by scripts/planted_bugs.py. One bug at a time is planted in a fresh copy of the tool's folder, in a temporary folder, and the tests are run
+against the copy. CAUGHT means at least one test failed. The real tool is not changed.
+
+First, with no bug planted, the tests against the copy: OK
+
+ 1. CAUGHT  an item already in the live checklist is added again: the quest's scenario
+            FAILED (failures=8): test_a_second_open_preview_confirmed_after_the_first_adds_nothing, test_a_used_fingerprint_is_refused_and_a_new_preview_finds_nothing_to_add ...
+ 2. CAUGHT  a ticked item does not count as there
+            FAILED (failures=1): test_it_is_detected_however_it_is_typed_and_not_offered
+ 3. CAUGHT  an item in ANOTHER checklist of the card counts as there
+            FAILED (failures=2): test_an_item_in_another_checklist_only_is_not_called_already_there, test_the_same_words_in_another_checklist_do_not_stop_the_add_and_are_said
+ 4. CAUGHT  the same words in another checklist are not said
+            FAILED (failures=2): test_a_checklists_name_is_trellos_exactly_and_the_same_words_elsewhere_are_found_tidied, test_the_same_words_in_another_checklist_do_not_stop_the_add_and_are_said
+ 5. CAUGHT  two items of one request that tidy to the same text are accepted
+            FAILED (failures=1): test_two_items_of_one_request_that_tidy_to_the_same_text_are_refused
+ 6. CAUGHT  a request of items all already there is given a fingerprint
+            FAILED (failures=4): test_a_used_fingerprint_is_refused_and_a_new_preview_finds_nothing_to_add, test_an_item_that_differs_only_in_what_cannot_be_seen_or_in_its_quotes_and_dashes_is_already_there ...
+ 7. CAUGHT  a checklist that does not exist is taken to be the card's first
+            FAILED (failures=2): test_a_checklist_that_does_not_exist, test_a_checklists_name_is_trellos_exactly_and_the_same_words_elsewhere_are_found_tidied
+ 8. CAUGHT  a checklist name is matched without regard to capitals
+            FAILED (failures=1): test_a_checklist_that_does_not_exist
+ 9. CAUGHT  of two checklists with one name the first is taken
+            FAILED (failures=1): test_two_checklists_of_one_name
+10. CAUGHT  the items are taken in the order Trello sends them, not the order the card shows
+            FAILED (failures=4): test_any_other_change_to_the_checklist_since_the_preview_is_refused_too, test_at_the_top_they_end_in_the_order_the_request_gives ...
+11. CAUGHT  a checklist of another card is accepted
+            FAILED (failures=1): test_checklists_that_cannot_be_read_are_not_guessed_at
+12. CAUGHT  an item with a state this tool does not know is read as unticked
+            FAILED (failures=1): test_checklists_that_cannot_be_read_are_not_guessed_at
+13. CAUGHT  one item listed twice is accepted
+            FAILED (failures=1): test_checklists_that_cannot_be_read_are_not_guessed_at
+14. CAUGHT  a board that is not on the allowlist is written to
+            FAILED (failures=2): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_a_card_moved_to_another_board_after_the_preview_is_not_written_to
+15. CAUGHT  an allowlist entry that is not a board id is accepted
+            FAILED (failures=1): test_an_allowlist_that_is_not_one
+16. CAUGHT  an archived card is written to
+            FAILED (failures=1): test_a_card_that_is_not_there_is_archived_or_is_on_a_closed_board_or_list
+17. CAUGHT  a card on a closed board is written to
+            FAILED (failures=1): test_a_card_that_is_not_there_is_archived_or_is_on_a_closed_board_or_list
+18. CAUGHT  a card in an archived list is written to
+            FAILED (failures=1): test_a_card_that_is_not_there_is_archived_or_is_on_a_closed_board_or_list
+19. CAUGHT  Trello's answer for another card is taken as this card's
+            FAILED (failures=1): test_a_card_may_be_named_by_its_id_or_its_short_link_and_trellos_answer_must_be_for_that_card
+20. CAUGHT  the permission check is not acted on
+            FAILED (failures=4): test_a_member_or_a_token_that_may_not_write, test_a_token_granted_for_this_board_alone_counts_and_read_and_write_are_told_apart ...
+21. CAUGHT  an observer may write
+            FAILED (failures=2): test_a_member_or_a_token_that_may_not_write, test_what_trello_does_not_say_about_the_member_or_the_token_is_not_assumed
+22. CAUGHT  a deactivated member counts as a member
+            FAILED (failures=1): test_what_trello_does_not_say_about_the_member_or_the_token_is_not_assumed
+23. CAUGHT  a token with no write scope is used
+            FAILED (failures=2): test_a_member_or_a_token_that_may_not_write, test_what_trello_does_not_say_about_the_member_or_the_token_is_not_assumed
+24. CAUGHT  a token of another member is accepted
+            FAILED (failures=1): test_what_trello_does_not_say_about_the_member_or_the_token_is_not_assumed
+25. CAUGHT  write scope for another board counts for this one
+            FAILED (failures=1): test_what_trello_does_not_say_about_the_member_or_the_token_is_not_assumed
+26. CAUGHT  write scope for members counts for boards
+            FAILED (failures=1): test_what_trello_does_not_say_about_the_member_or_the_token_is_not_assumed
+27. CAUGHT  a write scope that is not exactly true counts
+            FAILED (failures=1): test_what_trello_does_not_say_about_the_member_or_the_token_is_not_assumed
+28. CAUGHT  an expiry that cannot be read is passed over
+            FAILED (failures=2): test_a_member_or_a_token_that_may_not_write, test_a_token_granted_for_this_board_alone_counts_and_read_and_write_are_told_apart
+29. CAUGHT  the address that holds the token is shown
+            FAILED (failures=5): test_a_credential_in_the_output_stops_the_output_and_says_if_a_write_was_sent, test_a_live_confirm_sends_one_post_with_the_text_the_position_and_unticked_and_needs_a_terminal ...
+30. CAUGHT  the card's title is saved
+            FAILED (failures=1): test_other_peoples_text_is_shown_and_not_saved_and_not_acted_on
+31. CAUGHT  the board's name is saved
+            FAILED (failures=1): test_other_peoples_text_is_shown_and_not_saved_and_not_acted_on
+32. CAUGHT  the checklist's present items are saved
+            FAILED (failures=1): test_other_peoples_text_is_shown_and_not_saved_and_not_acted_on
+33. CAUGHT  a character that cannot be encoded in someone's item stops the preview
+            FAILED (failures=1): test_text_that_cannot_be_seen_or_would_break_a_line_is_made_safe_on_screen
+34. CAUGHT  a request may carry more than its four things
+            FAILED (failures=1): test_a_request_that_is_not_one_is_refused_before_trello_is_asked
+35. CAUGHT  an item may be of any length
+            FAILED (failures=1): test_a_request_that_is_not_one_is_refused_before_trello_is_asked
+36. CAUGHT  a request may hold any number of items
+            FAILED (failures=1): test_a_request_holds_one_to_five_items
+37. CAUGHT  a position other than top or bottom is taken as bottom
+            FAILED (failures=1): test_a_request_that_is_not_one_is_refused_before_trello_is_asked
+38. CAUGHT  a checklist that changed since the preview is written to
+            FAILED (failures=4): test_a_second_open_preview_confirmed_after_the_first_adds_nothing, test_any_other_change_to_the_checklist_since_the_preview_is_refused_too ...
+39. CAUGHT  the checklist's state leaves out the ticks
+            FAILED (failures=2): test_any_other_change_to_the_checklist_since_the_preview_is_refused_too, test_the_checklists_state_and_the_snapshot_cover_what_they_say
+40. CAUGHT  the checklist's state leaves out the texts
+            FAILED (failures=2): test_any_other_change_to_the_checklist_since_the_preview_is_refused_too, test_the_checklists_state_and_the_snapshot_cover_what_they_say
+41. CAUGHT  the checklist's state does not depend on the order
+            FAILED (failures=2): test_any_other_change_to_the_checklist_since_the_preview_is_refused_too, test_the_checklists_state_and_the_snapshot_cover_what_they_say
+42. CAUGHT  a checklist of the same name that is another checklist takes the item
+            FAILED (failures=2): test_a_checklist_renamed_or_replaced_since_the_preview_does_not_take_the_item, test_each_way_the_request_can_differ_from_the_preview_is_found
+43. CAUGHT  a card that moved since the preview is not looked for
+            FAILED (failures=1): test_each_way_the_request_can_differ_from_the_preview_is_found
+44. CAUGHT  a change of token or of role since the preview is not looked for
+            FAILED (failures=2): test_a_change_of_member_since_the_preview_is_said_as_such, test_each_way_the_request_can_differ_from_the_preview_is_found
+45. CAUGHT  the checklist is not read again just before each write
+            FAILED (failures=2): test_a_change_between_the_last_checks_and_the_write_is_caught_by_the_read_just_before_it, test_someone_adding_an_item_in_the_middle_of_a_batch_stops_it
+46. CAUGHT  a saved preview that names things in another shape is used
+            FAILED (failures=1): test_a_saved_preview_that_was_altered_renamed_or_made_up_is_refused
+47. CAUGHT  a saved write that names things in another shape is used by the check
+            FAILED (failures=1): test_the_check_command_reads_the_item_back_and_says_what_changed_since
+48. CAUGHT  the item is sent ticked
+            FAILED (failures=27): test_a_card_moved_in_the_middle_of_a_batch_stops_the_batch_and_one_moved_after_the_last_write_is_said, test_a_change_to_another_checklist_of_the_card_does_not_stop_the_add ...
+49. CAUGHT  the item is always sent to the bottom
+            FAILED (failures=1): test_at_the_top_they_end_in_the_order_the_request_gives
+50. CAUGHT  at the top, a batch ends in the reverse of the request's order
+            FAILED (failures=1): test_at_the_top_they_end_in_the_order_the_request_gives
+51. CAUGHT  the text read back is not compared with the text previewed
+            FAILED (failures=1): test_what_is_read_back_is_trellos_and_each_way_it_can_be_wrong_is_said
+52. CAUGHT  an item read back ticked is accepted
+            FAILED (failures=1): test_what_is_read_back_is_trellos_and_each_way_it_can_be_wrong_is_said
+53. CAUGHT  the position read back is not checked
+            FAILED (failures=1): test_what_is_read_back_is_trellos_and_each_way_it_can_be_wrong_is_said
+54. CAUGHT  the card is read again though the write was not accepted
+            FAILED (failures=1): test_trello_refuses_the_write_and_the_card_is_read_to_be_sure
+55. CAUGHT  a server error is taken as a refusal
+            FAILED (failures=1): test_an_answer_that_does_not_say_is_not_taken_as_a_refusal
+56. CAUGHT  a refusal is believed without looking at the card
+            FAILED (failures=1): test_a_refusal_is_not_believed_if_the_item_is_there_all_the_same
+57. CAUGHT  after Trello refuses, the record of the write still says sending
+            FAILED (failures=2): test_if_one_fails_the_run_stops_and_says_which_were_added, test_the_check_command_does_not_say_found_for_an_item_with_no_id_or_a_checklist_that_is_gone
+58. CAUGHT  the check command does not compare the text
+            FAILED (failures=1): test_the_check_command_reads_the_item_back_and_says_what_changed_since
+59. CAUGHT  the check command does not look at the tick
+            FAILED (failures=1): test_the_check_command_reads_the_item_back_and_says_what_changed_since
+60. CAUGHT  the check command does not count items of the same text
+            FAILED (failures=1): test_the_check_command_reads_the_item_back_and_says_what_changed_since
+61. CAUGHT  the result record leaves out the list
+            FAILED (failures=1): test_the_record_holds_the_identifiers_the_time_and_who_confirmed
+62. CAUGHT  the result record leaves out the new item's id
+            FAILED (failures=4): test_a_card_moved_in_the_middle_of_a_batch_stops_the_batch_and_one_moved_after_the_last_write_is_said, test_a_read_that_fails_after_trello_accepted_a_write_keeps_the_id_trello_gave ...
+63. CAUGHT  the key and token are put in the address
+            FAILED (failures=2): test_a_live_confirm_sends_one_post_with_the_text_the_position_and_unticked_and_needs_a_terminal, test_the_key_and_token_go_in_a_header_and_never_in_an_address_except_the_tokens_own_which_is_not_shown
+64. CAUGHT  the live connection will post anything
+            FAILED (failures=1): test_the_live_connection_will_post_nothing_but_one_unticked_item
+65. CAUGHT  the live connection will post a ticked item
+            FAILED (failures=1): test_the_live_connection_will_post_nothing_but_one_unticked_item
+66. CAUGHT  the live connection will post to any path under checklists
+            FAILED (failures=1): test_the_live_connection_will_post_nothing_but_one_unticked_item
+67. CAUGHT  only the token is searched for
+            FAILED (failures=2): test_a_credential_in_the_output_stops_the_output_and_says_if_a_write_was_sent, test_the_live_connection_will_post_nothing_but_one_unticked_item
+68. CAUGHT  a missing key is accepted
+            FAILED (failures=1): test_missing_variables_and_rejected_credentials_and_a_refusals_words_are_not_read
+69. CAUGHT  the preview command is given a way to write
+            FAILED (failures=1): test_the_preview_and_check_commands_have_no_way_to_write
+70. CAUGHT  the preview is made from one look at Trello
+            FAILED (failures=2): test_a_checklist_that_changes_while_the_preview_is_made_gives_no_preview, test_a_preview_is_refused_if_either_the_snapshot_or_the_request_worked_out_again_differs
+71. CAUGHT  a write with no fingerprint: the newest preview is taken
+            FAILED (failures=1): test_a_missing_confirmation_is_refused
+72. CAUGHT  a confirmation with no name is accepted
+            FAILED (failures=1): test_a_missing_confirmation_is_refused
+73. CAUGHT  a used preview can be confirmed again
+            FAILED (failures=4): test_a_read_that_fails_after_trello_accepted_a_write_keeps_the_id_trello_gave, test_a_used_fingerprint_cannot_be_replayed_after_the_item_is_deleted ...
+74. CAUGHT  a preview never expires
+            FAILED (failures=2): test_a_preview_older_than_the_limit_is_refused, test_no_result_record_for_a_refusal_and_a_save_that_fails_is_said
+75. CAUGHT  a preview exactly at the limit is too old
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused
+76. CAUGHT  the limit is 60 minutes
+            FAILED (failures=2): test_a_preview_older_than_the_limit_is_refused, test_the_times_recorded_are_when_things_happened
+77. CAUGHT  the test clock is not used
+            FAILED (failures=2): test_a_preview_older_than_the_limit_is_refused, test_no_result_record_for_a_refusal_and_a_save_that_fails_is_said
+78. CAUGHT  a preview dated in the future is accepted
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused
+79. CAUGHT  an altered saved preview is confirmed
+            FAILED (failures=1): test_a_saved_preview_that_was_altered_renamed_or_made_up_is_refused
+80. CAUGHT  the fingerprint does not cover the time the preview was made
+            FAILED (failures=2): test_a_saved_preview_that_was_altered_renamed_or_made_up_is_refused, test_a_second_open_preview_confirmed_after_the_first_adds_nothing
+81. CAUGHT  a preview made for another request file is confirmed
+            FAILED (failures=1): test_a_change_that_differs_from_the_preview_is_refused
+82. CAUGHT  a request file changed since the preview is confirmed
+            FAILED (failures=1): test_a_change_that_differs_from_the_preview_is_refused
+83. CAUGHT  what Trello holds differing from the preview is not looked for
+            FAILED (failures=5): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_a_checklist_renamed_or_replaced_since_the_preview_does_not_take_the_item ...
+84. CAUGHT  another allowlist than the preview used is accepted
+            FAILED (failures=2): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_each_way_the_request_can_differ_from_the_preview_is_found
+85. CAUGHT  two runs may confirm one request at once
+            FAILED (failures=1): test_two_runs_cannot_confirm_one_request_at_once_and_claims_are_looked_after
+86. CAUGHT  a run releases another run's claim
+            FAILED (failures=1): test_two_runs_cannot_confirm_one_request_at_once_and_claims_are_looked_after
+87. CAUGHT  the preview is not marked as used before the write
+            FAILED (failures=1): test_the_write_is_written_down_before_it_is_sent
+88. CAUGHT  a read that fails after the write is called a refusal
+            FAILED (failures=1): test_a_failure_after_the_write_is_never_reported_as_nothing_written
+89. CAUGHT  a failure after the write says nothing was written
+            FAILED (failures=2): test_a_failure_after_the_write_is_never_reported_as_nothing_written, test_a_write_counts_as_sent_from_the_moment_it_is_sent_whatever_comes_back
+90. CAUGHT  the result record leaves out who confirmed
+            FAILED (failures=1, errors=1): test_the_record_holds_the_identifiers_the_time_and_who_confirmed, test_the_times_recorded_are_when_things_happened
+91. CAUGHT  a result record is written for a refused run
+            FAILED (failures=1): test_no_result_record_for_a_refusal_and_a_save_that_fails_is_said
+92. CAUGHT  a name given twice in a file is accepted
+            FAILED (failures=2): test_a_request_that_is_not_one_is_refused_before_trello_is_asked, test_an_allowlist_that_is_not_one
+93. CAUGHT  a real write does not need a terminal
+            FAILED (failures=1): test_a_live_confirm_sends_one_post_with_the_text_the_position_and_unticked_and_needs_a_terminal
+94. CAUGHT  the output is not searched for the credentials
+            FAILED (failures=1): test_a_credential_in_the_output_stops_the_output_and_says_if_a_write_was_sent
+95. CAUGHT  redirects are followed
+            FAILED (failures=1): test_the_key_and_token_go_in_a_header_and_never_in_an_address_except_the_tokens_own_which_is_not_shown
+96. CAUGHT  a request may wait for ever
+            FAILED (failures=1): test_the_key_and_token_go_in_a_header_and_never_in_an_address_except_the_tokens_own_which_is_not_shown
+97. CAUGHT  something unforeseen is a crash
+            FAILED (errors=2): test_a_failure_after_the_write_is_never_reported_as_nothing_written, test_a_write_counts_as_sent_from_the_moment_it_is_sent_whatever_comes_back
+98. CAUGHT  the write is not written down before it is sent
+            FAILED (failures=1): test_the_write_is_written_down_before_it_is_sent
+99. CAUGHT  the last comparison with the preview, of everything, is not made
+            FAILED (failures=1): test_each_way_the_request_can_differ_from_the_preview_is_found
+100. CAUGHT  a saved preview is not tied to its file's name
+            FAILED (failures=1): test_a_saved_preview_that_was_altered_renamed_or_made_up_is_refused
+101. CAUGHT  a killed run's claim is never cleared
+            FAILED (failures=1): test_two_runs_cannot_confirm_one_request_at_once_and_claims_are_looked_after
+102. CAUGHT  the time of the confirmation is the test clock's
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused
+103. CAUGHT  the places files are saved to are not looked at
+            FAILED (failures=2): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked, test_places_for_files_differing_only_in_capitals_or_that_are_not_paths
+104. CAUGHT  a stranger's file is written over
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+105. CAUGHT  a file is written through a link or a second name
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+106. CAUGHT  the request or the allowlist may be written over
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+107. CAUGHT  a refusal for the place of the log is saved in that place
+            FAILED (failures=2): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked, test_output_the_terminal_cannot_show_or_a_terminal_that_is_gone_does_not_lose_the_run
+108. CAUGHT  output the terminal cannot show is a crash
+            FAILED (failures=1): test_output_the_terminal_cannot_show_or_a_terminal_that_is_gone_does_not_lose_the_run
+109. CAUGHT  a terminal that has gone away is a crash
+            FAILED (errors=1): test_output_the_terminal_cannot_show_or_a_terminal_that_is_gone_does_not_lose_the_run
+110. CAUGHT  an interruption is a crash with no output
+            FAILED (failures=2): test_a_failure_after_the_write_is_never_reported_as_nothing_written, test_a_preview_older_than_the_limit_is_refused
+111. CAUGHT  a claim dated in the future blocks the request for ever
+            FAILED (failures=1): test_two_runs_cannot_confirm_one_request_at_once_and_claims_are_looked_after
+112. CAUGHT  names keep the characters that mean something to a page
+            FAILED (failures=1): test_names_from_the_request_cannot_break_a_page_or_a_line
+113. CAUGHT  items are compared exactly, so a capital or a space makes a duplicate look new
+            FAILED (failures=9): test_a_checklists_name_is_trellos_exactly_and_the_same_words_elsewhere_are_found_tidied, test_an_item_that_differs_only_in_what_cannot_be_seen_or_in_its_quotes_and_dashes_is_already_there ...
+114. CAUGHT  capitals count when items are compared
+            FAILED (failures=8): test_a_checklists_name_is_trellos_exactly_and_the_same_words_elsewhere_are_found_tidied, test_it_is_compared_with_the_live_checklist_and_not_a_copy ...
+115. CAUGHT  look-alike characters count when items are compared
+            FAILED (failures=2): test_it_is_detected_however_it_is_typed_and_not_offered, test_the_tidying_is_what_the_decision_says_and_no_more
+116. CAUGHT  capitals are not ignored for letters whose capital is two letters
+            FAILED (failures=1): test_the_tidying_is_what_the_decision_says_and_no_more
+117. CAUGHT  characters that cannot be seen count when items are compared
+            FAILED (failures=2): test_an_item_that_differs_only_in_what_cannot_be_seen_or_in_its_quotes_and_dashes_is_already_there, test_the_tidying_is_what_the_decision_says_and_no_more
+118. CAUGHT  curly quotes and dashes count when items are compared
+            FAILED (failures=2): test_an_item_that_differs_only_in_what_cannot_be_seen_or_in_its_quotes_and_dashes_is_already_there, test_the_tidying_is_what_the_decision_says_and_no_more
+119. CAUGHT  an item may hold a character that cannot be seen
+            FAILED (failures=2): test_a_request_that_is_not_one_is_refused_before_trello_is_asked, test_an_item_that_differs_only_in_what_cannot_be_seen_or_in_its_quotes_and_dashes_is_already_there
+120. CAUGHT  an item may hold a line break or spaces at its ends
+            FAILED (failures=2): test_a_request_that_is_not_one_is_refused_before_trello_is_asked, test_the_live_connection_will_post_nothing_but_one_unticked_item
+121. CAUGHT  variation selectors and fillers are not counted as unseen
+            FAILED (failures=2): test_an_item_that_differs_only_in_what_cannot_be_seen_or_in_its_quotes_and_dashes_is_already_there, test_the_tidying_is_what_the_decision_says_and_no_more
+122. CAUGHT  unseen characters in other people's text are shown as they are
+            FAILED (failures=2): test_an_item_that_differs_only_in_what_cannot_be_seen_or_in_its_quotes_and_dashes_is_already_there, test_text_that_cannot_be_seen_or_would_break_a_line_is_made_safe_on_screen
+123. CAUGHT  an item counts as there if it is part of an existing item
+            FAILED (failures=1): test_an_item_that_is_only_part_of_another_or_holds_another_is_not_already_there
+124. CAUGHT  an item counts as there if an existing item is part of it
+            FAILED (failures=1): test_an_item_that_is_only_part_of_another_or_holds_another_is_not_already_there
+125. CAUGHT  the same words elsewhere are looked for exactly
+            FAILED (failures=1): test_a_checklists_name_is_trellos_exactly_and_the_same_words_elsewhere_are_found_tidied
+126. CAUGHT  the checklist's state leaves out the items' ids
+            FAILED (failures=1): test_the_checklists_state_and_the_snapshot_cover_what_they_say
+127. CAUGHT  the snapshot is of the one checklist only
+            FAILED (errors=1): test_the_checklists_state_and_the_snapshot_cover_what_they_say
+128. CAUGHT  the preview compares its two snapshots and not the two requests worked out
+            FAILED (failures=1): test_a_preview_is_refused_if_either_the_snapshot_or_the_request_worked_out_again_differs
+129. CAUGHT  the preview compares the two requests worked out and not its two snapshots
+            FAILED (failures=1): test_a_preview_is_refused_if_either_the_snapshot_or_the_request_worked_out_again_differs
+130. CAUGHT  a change of member since the preview is not looked for by its own check
+            FAILED (failures=1): test_a_change_of_member_since_the_preview_is_said_as_such
+131. CAUGHT  the read back does not look for anything else having changed
+            FAILED (failures=1): test_the_read_back_says_no_when_something_else_in_the_checklist_changed_with_the_write
+132. CAUGHT  the time written is the preview's
+            FAILED (failures=1): test_the_times_recorded_are_when_things_happened
+133. CAUGHT  the time confirmed is the preview's
+            FAILED (failures=1): test_the_times_recorded_are_when_things_happened
+134. CAUGHT  the result record leaves out the position
+            FAILED (failures=1): test_the_times_recorded_are_when_things_happened
+135. CAUGHT  the check says found for an item with no id recorded
+            FAILED (failures=1): test_the_check_command_does_not_say_found_for_an_item_with_no_id_or_a_checklist_that_is_gone
+136. CAUGHT  the check does not fail when the checklist is gone
+            FAILED (failures=1): test_the_check_command_does_not_say_found_for_an_item_with_no_id_or_a_checklist_that_is_gone
+137. CAUGHT  the test clock does not say it is in use
+            FAILED (failures=1): test_the_test_clock_only_goes_forward_and_says_so
+138. CAUGHT  a write is not written down as sent
+            FAILED (failures=10): test_a_card_moved_in_the_middle_of_a_batch_stops_the_batch_and_one_moved_after_the_last_write_is_said, test_a_credential_in_the_output_stops_the_output_and_says_if_a_write_was_sent ...
+139. CAUGHT  an answer for another board is taken as the card's board
+            FAILED (failures=1): test_answers_for_another_board_or_list_and_a_card_that_does_not_say_plainly_whether_it_is_archived
+140. CAUGHT  a list of another board is taken as the card's list
+            FAILED (failures=1): test_answers_for_another_board_or_list_and_a_card_that_does_not_say_plainly_whether_it_is_archived
+141. CAUGHT  an answer for another list is taken as the card's list
+            FAILED (failures=1): test_answers_for_another_board_or_list_and_a_card_that_does_not_say_plainly_whether_it_is_archived
+142. CAUGHT  a token granted for this board alone does not count
+            FAILED (failures=1): test_a_token_granted_for_this_board_alone_counts_and_read_and_write_are_told_apart
+143. CAUGHT  read scope is taken from the write flag
+            FAILED (failures=1): test_a_token_granted_for_this_board_alone_counts_and_read_and_write_are_told_apart
+144. CAUGHT  too many requests (429) is taken as a refusal
+            FAILED (failures=1): test_only_200_is_an_acceptance_and_429_is_not_a_refusal
+145. CAUGHT  any 2xx answer counts as accepted
+            FAILED (failures=1): test_only_200_is_an_acceptance_and_429_is_not_a_refusal
+146. CAUGHT  a card that does not say plainly whether it is archived is taken as open
+            FAILED (failures=1): test_answers_for_another_board_or_list_and_a_card_that_does_not_say_plainly_whether_it_is_archived
+147. CAUGHT  an expiry is anything that ends in Z
+            FAILED (failures=1): test_a_token_granted_for_this_board_alone_counts_and_read_and_write_are_told_apart
+148. CAUGHT  a token that has expired is used
+            FAILED (failures=1): test_a_token_that_has_expired_and_a_place_that_is_not_a_number
+149. CAUGHT  a second preview with the same fingerprint writes over the first
+            FAILED (failures=1): test_a_fingerprint_typed_in_capitals_is_the_same_fingerprint_and_a_saved_preview_is_not_written_over
+150. CAUGHT  the header is not the form Trello documents
+            FAILED (failures=1): test_the_key_and_token_go_in_a_header_and_never_in_an_address_except_the_tokens_own_which_is_not_shown
+151. CAUGHT  the write does not say it is JSON
+            FAILED (failures=1): test_a_live_confirm_sends_one_post_with_the_text_the_position_and_unticked_and_needs_a_terminal
+152. CAUGHT  the checklists are asked for without their items
+            FAILED (failures=72, errors=4): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_a_card_may_be_named_by_its_id_or_its_short_link_and_trellos_answer_must_be_for_that_card ...
+153. CAUGHT  the items are asked for without their ticks
+            FAILED (failures=71, errors=4): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_a_card_may_be_named_by_its_id_or_its_short_link_and_trellos_answer_must_be_for_that_card ...
+154. CAUGHT  the card is asked for without its board
+            FAILED (failures=77, errors=2): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_a_card_may_be_named_by_its_id_or_its_short_link_and_trellos_answer_must_be_for_that_card ...
+155. CAUGHT  the board's members are asked for without the filter that gives all of them
+            FAILED (failures=73, errors=2): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_a_card_may_be_named_by_its_id_or_its_short_link_and_trellos_answer_must_be_for_that_card ...
+156. CAUGHT  the card is not looked at again before each write
+            FAILED (failures=2): test_a_card_moved_in_the_middle_of_a_batch_stops_the_batch_and_one_moved_after_the_last_write_is_said, test_a_card_that_leaves_the_sandbox_board_or_is_archived_after_the_checks_is_not_written_to
+157. CAUGHT  the card is not looked at after the last write
+            FAILED (failures=1): test_a_card_moved_in_the_middle_of_a_batch_stops_the_batch_and_one_moved_after_the_last_write_is_said
+158. CAUGHT  the names of the card's other checklists are saved
+            FAILED (failures=1): test_a_checklist_that_does_not_exist
+159. CAUGHT  the account's id is saved
+            FAILED (failures=1): test_an_accounts_id_is_shown_and_not_saved
+160. CAUGHT  a new item that is not the one Trello answered with is taken as this run's
+            FAILED (failures=2): test_an_id_in_trellos_answer_that_is_not_the_new_items_is_said, test_someone_elses_new_item_is_not_taken_for_this_runs_when_this_runs_is_late_to_show
+161. CAUGHT  a batch that stopped part way ends with the code that means nothing was written
+            FAILED (failures=2): test_if_one_fails_the_run_stops_and_says_which_were_added, test_the_check_command_does_not_say_found_for_an_item_with_no_id_or_a_checklist_that_is_gone
+162. CAUGHT  a batch that stopped part way leaves no result record
+            FAILED (failures=2, errors=2): test_a_card_moved_in_the_middle_of_a_batch_stops_the_batch_and_one_moved_after_the_last_write_is_said, test_a_read_that_fails_after_trello_accepted_a_write_keeps_the_id_trello_gave ...
+163. CAUGHT  the id Trello gave is lost if the read back fails
+            FAILED (failures=1): test_a_read_that_fails_after_trello_accepted_a_write_keeps_the_id_trello_gave
+164. CAUGHT  a place that is not a number is taken as a place
+            FAILED (failures=1): test_a_token_that_has_expired_and_a_place_that_is_not_a_number
+165. CAUGHT  an item that was already there is recorded as created by the run
+            FAILED (failures=1): test_one_preview_and_one_fingerprint_cover_them_and_those_already_there_are_left_out
+166. CAUGHT  the check fails an item that was already there, typed another way
+            FAILED (failures=1): test_one_preview_and_one_fingerprint_cover_them_and_those_already_there_are_left_out
+167. CAUGHT  a path that is not a path is taken
+            FAILED (failures=1): test_places_for_files_differing_only_in_capitals_or_that_are_not_paths
+168. CAUGHT  the confirming name may hold the characters of a link
+            FAILED (failures=1): test_places_for_files_differing_only_in_capitals_or_that_are_not_paths
+169. CAUGHT  a fingerprint typed in capitals is refused
+            FAILED (failures=1): test_a_fingerprint_typed_in_capitals_is_the_same_fingerprint_and_a_saved_preview_is_not_written_over
+170. CAUGHT  the card is not read back: the tool believes Trello's answer
+            FAILED (failures=9): test_a_failure_after_the_write_is_never_reported_as_nothing_written, test_a_read_that_fails_after_trello_accepted_a_write_keeps_the_id_trello_gave ...
+171. CAUGHT  a write Trello accepted that does not show yet is sent again
+            FAILED (failures=1): test_an_item_trello_accepted_that_does_not_show_at_once_is_read_again_and_never_sent_again
+172. CAUGHT  the card is read only once after the write
+            FAILED (failures=1): test_an_item_trello_accepted_that_does_not_show_at_once_is_read_again_and_never_sent_again
+173. CAUGHT  two new items after one write are called one
+            FAILED (failures=1): test_two_new_items_of_the_text_after_one_write_are_not_called_one
+174. CAUGHT  a batch goes on after an item fails to read back
+            FAILED (failures=2): test_the_read_back_says_no_when_something_else_in_the_checklist_changed_with_the_write, test_what_is_read_back_is_trellos_and_each_way_it_can_be_wrong_is_said
+175. CAUGHT  a write that fails in the network, other than by timing out, is a crash
+            FAILED (failures=1): test_no_answer_and_the_item_was_added_or_was_not
+176. CAUGHT  the confirming name may be long or hold unseen characters
+            FAILED (failures=1): test_a_missing_confirmation_is_refused
+177. CAUGHT  a file may be saved inside the state folder
+            FAILED (failures=2): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked, test_places_for_files_differing_only_in_capitals_or_that_are_not_paths
+
+Last, with the copy put back as it was: OK
+The real tool is byte for byte what it was before: yes
+Git reports the same state of the whole repository as before the run: yes
+
+NOT PLANTED, AND WHY
+  The turning of a refusal raised after a write into 'a person needs to look', taken out of the last place it is done: the confirmation already does it itself, one step earlier.
+  The test clock taking a negative number: the command line already refuses one before the tool sees it.
+  The state folder compared without regard to capitals: it matters only on a disk that does not tell capitals apart, so the test for it runs only there.
+  The count of items with the same text after a write, taken away: two such items would already have been reported as two new items, or kept out by the preview.
+  What Trello says in refusing a write, read after all: it would be parsed and still never used, because only the status of a refusal is looked at.
+  The fingerprint check for another site: Trello has one address, and this tool has no such check.
+  The search for credentials not covering the result record: it is made from the same text as the output.
+  The claim not checked just before the write (`holds`): a second run is already refused when it tries to make its own claim.
+  The gap between the last read and the write: it is a stated limit, not a check that could be removed.
+
+RESULT: 177 OF 177 PLANTED BUGS CAUGHT.

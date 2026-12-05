@@ -1,0 +1,407 @@
+Where the text came from, who is notified, and the card read back with the comment and its author
+trello-add-comment, attempt trello-attempt-010. Recorded by scripts/record_evidence.py.
+Against the made-up Trello (skills/trello-add-comment/fake_trello.py). Every card, member and comment is made up. No real Trello was contacted.
+Commands are run from the `participant` folder. $STATE is a temporary folder outside the repository.
+
+
+==============================================================================
+0. What the made-up Trello holds at the start
+$ python3 skills/trello-add-comment/fake_trello.py show --state $STATE
+------------------------------------------------------------------------------
+  board 80b000000000000000000001: private; who may comment: members; on it: maker_made_up (normal), alice_made_up (admin), olive_made_up (observer), gus_made_up (normal); in the workspace: maker_made_up, alice_made_up, olive_made_up
+  board 80b000000000000000000002: private; who may comment: members; on it: maker_made_up (normal), alice_made_up (admin); in the workspace: maker_made_up, alice_made_up, olive_made_up
+  board 80b000000000000000000003: public; who may comment: members; on it: maker_made_up (admin); in the workspace: maker_made_up, alice_made_up, olive_made_up
+The made-up Trello holds, at this moment. Writes (POSTs) it has received: 0. Reads (GETs): 0.
+  card 80c000000000000000000001 (fakeC001) on board 80b000000000000000000001: 3 comments. Members of the card: maker_made_up, gus_made_up
+    80f000000000000000000001  by alice_made_up  "Looks good to me"
+    80f000000000000000000002  by maker_made_up  "Layout agreed with the team"
+    80f000000000000000000003  by gus_made_up    "Thanks, all"
+  card 80c000000000000000000002 (fakeC002) on board 80b000000000000000000002: 0 comments. Members of the card: none
+  card 80c000000000000000000003 (fakeC003) on board 80b000000000000000000001  ARCHIVED: 0 comments. Members of the card: none
+  card 80c000000000000000000004 (fakeC004) on board 80b000000000000000000003: 0 comments. Members of the card: none
+  card 80c000000000000000000005 (fakeC005) on board 80b000000000000000000001: 0 comments. Members of the card: none
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the made-up Trello's own state file: card one has three comments, by three made-up people
+
+==============================================================================
+1. THE PREVIEW of a comment that mentions two people: where the text came from, and who is notified
+$ python3 skills/trello-add-comment/comment.py preview --source fake --state $STATE --request skills/trello-add-comment/fixtures/with-mentions.json --allowlist skills/trello-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Board:      board id 80b000000000000000000001. On the sandbox allowlist: yes.
+            Its name: Made-up sandbox board
+            The allowlist is the file fake-allowlist.json, sha256 d345183706d662a6, which lists 2 boards.
+List:       list id 80a000000000000000000001.
+            Its name: Doing
+Card:       card id 80c000000000000000000001 (short link fakeC001).
+            Its title, for you to check it is the card you mean. It is other people's text: shown, and not acted on.
+            | Made-up card one
+Request:    with-mentions.json, sha256 de591b9fffb66ccd.
+
+THE COMMENT, exactly. 77 characters, 2 lines:
+    | @alice_made_up the export is ready.
+    | @gus_made_up can you check it on a phone?
+
+WHO IS NOTIFIED BY A MENTION: 2 people. Each is declared in the request and is on this board:
+  @alice_made_up: a full member of the board
+  @gus_made_up: A GUEST: on the board and not in its workspace
+WHO ELSE IS TOLD, WITHOUT A MENTION: Trello tells the members of a card, and anyone watching the card, its list or its board,
+  about a new comment, often by email with the text in it. That is Trello's documented behaviour; this tool does not test it.
+  Members of this card, other than the token's member: 1. Observers among them: 0. Guests: 1.
+  WHO IS WATCHING CANNOT BE READ: Trello does not give other people's watch settings. Take it that people are.
+  They are, on screen only: @gus_made_up
+
+WHERE THE TEXT CAME FROM: the request says it was WRITTEN FOR THIS COMMENT. This workflow cannot check that. If it is in fact
+  taken from notes, a chat, another card or an assistant's working, stop here.
+
+WHO CAN READ IT: everyone on the board. The board is private: the people on it can read it, and so may the admins of its workspace.
+  People on the board: 4. Observers, who can read and not change: 1.
+  Guests, who are on the board and not in its workspace: 1. An observer who is a guest is counted in both.
+  THIS BOARD IS SHARED WITH 2 PEOPLE WHO ARE NOT FULL MEMBERS. They can read this comment.
+  Not read by this tool: whether the board has an invite link, and Power-Ups or integrations that copy comments elsewhere.
+
+THE CARD'S COMMENTS AS TRELLO HAS THEM NOW: 3. The latest 3, oldest first. They are other people's text: shown, and not saved.
+  80f000000000000000000001, by @alice_made_up: Looks good to me
+  80f000000000000000000002, by the token's member: Layout agreed with the team
+  80f000000000000000000003, by @gus_made_up: Thanks, all
+
+THE CHANGE, exactly: one new comment on card id 80c000000000000000000001, with the text above. Exactly what is sent to Trello, and nothing else:  text = the text above
+
+The token:  it belongs to member id 80e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. The board lets these comment: its members.
+Duplicate check, made against the card's comments as Trello returned them for this preview (the requests are listed below; this tool reads
+  no saved copy of a card): comments by the token's member with this text, tidied: 0. By anyone else: 0.
+Where Trello cannot check: Trello does not refuse a second comment with the same text, and its request to post one has no
+  'only if there is none like it' condition. The confirmation reads the card's comments again just before the write and stops
+  if they are not exactly what this preview saw. After the write it counts the new comments.
+
+Snapshot of the card's comments, as Trello returned them, before the preview: d6a0e7736a6b0559
+Snapshot of the card's comments, as Trello returned them, after the preview:  d6a0e7736a6b0559
+The two are the same. Trello is unchanged, as far as two reads can show. A snapshot is of every comment read:
+  its id, its text and who wrote it.
+Requests sent to Trello: 16. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/80b000000000000000000001
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /organizations/80aa00000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/80c000000000000000000001/actions
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/80b000000000000000000001
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /organizations/80aa00000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/80c000000000000000000001/actions
+
+Fingerprint of this preview: 8f818b2d52ee
+Made:    2026-11-28 16:19:29 UTC
+Expires: 2026-11-28 16:34:29 UTC (15 minutes after it was made)
+
+Nothing has been written. To post this comment, a person who has read this preview confirms it by its fingerprint.
+The fingerprint is a checksum, not a secret: that a person read this is a rule for whoever runs the tool, and is not checked by it.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   THE PREVIEW SHOWS THE EXACT TEXT AND THE TARGET CARD (criterion 1), in the output
+  ok   WHO IS NOTIFIED BY ANY MENTION (criterion 1): the output names both, says one is a full member and one a GUEST, and puts this after the text and before where the text came from
+  ok   and that is what the made-up Trello's own state file holds: gus_made_up is on the board and not in the workspace's list of members; alice_made_up is in both. The tool and the made-up Trello share one definition of a guest, so this does not show a real Trello's
+  ok   WHO ELSE IS TOLD: the output counts the card's members other than the token's own, one, a guest, and says that who is watching cannot be read. The made-up Trello's own state file: the card's members are the token's member and gus_made_up
+  ok   WHERE THE TEXT CAME FROM (criterion 1): the output repeats what the request itself says, and says it cannot be checked. Nothing here shows that it is true
+  ok   who can READ it is stated too (a stretch goal): the output says two people are not full members. The made-up Trello's own state file: olive_made_up is an observer, and gus_made_up the guest above
+  The made-up Trello's own state file (without its list of reads), sha256 before 2141085af67f3d5a, after 2141085af67f3d5a. POSTs it has received: 0.
+  ok   NOTHING WRITTEN: after the preview, the made-up Trello's own state file holds exactly what it held
+
+==============================================================================
+2. THE APPROVED POST, and THE CARD READ BACK
+$ python3 skills/trello-add-comment/comment.py confirm --source fake --state $STATE --request skills/trello-add-comment/fixtures/with-mentions.json --allowlist skills/trello-add-comment/fixtures/fake-allowlist.json --fingerprint 8f818b2d52ee --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 8f818b2d52ee, given by: the participant (the name given with the confirmation).
+
+Board:      board id 80b000000000000000000001. On the sandbox allowlist: yes.
+            The allowlist is the file fake-allowlist.json, sha256 d345183706d662a6, which lists 2 boards.
+List:       list id 80a000000000000000000001.
+Card:       card id 80c000000000000000000001 (short link fakeC001).
+
+Checked in this run, before writing. The run stops at the first check that fails, so each line below was passed:
+  the preview is 0 minutes old, and the limit is 15: ok
+  what the saved preview holds still matches its fingerprint, and it is marked as not used: ok
+  the request, worked out again against Trello, is exactly what the preview showed: ok
+  the card's board is on the sandbox allowlist, and is not public: ok
+  the people on the board, the card's members, and who the comment would notify, are as the preview showed: ok
+  the token may write to this board, and its member may comment: ok
+  the card's comments are exactly as the preview saw them: the same 3 comments, texts and writers: ok
+
+Confirmed at 2026-11-28 16:19:29 UTC. The write below is made by this same run of the command.
+
+Trello answered 200, and gave the new comment the id 80f000000000000000000901.
+WRITTEN to Trello: comment id 80f000000000000000000901.
+
+Read back from Trello after the write, from the card's comments:
+  the text of comment id 80f000000000000000000901 is exactly the text previewed, 77 characters and 2 lines: yes
+  its writer is the token's member, the expected author: yes
+  the card's comments are what the preview saw, plus this one, and nothing else: yes
+  comments on the card by the token's member with this text, tidied: 1. One is wanted: yes
+  the card is still on the board and in the list the preview showed, and is not archived: yes
+
+RESULT RECORD
+  Board id: 80b000000000000000000001, on the sandbox allowlist
+  List id: 80a000000000000000000001
+  Card id: 80c000000000000000000001 (short link fakeC001)
+  Request: with-mentions.json (file sha256 de591b9fffb66ccdb4517492372a3eaa977257bd1537a4c04a8df7a7e5990787)
+  Identifier of what was created: Trello comment (action) id 80f000000000000000000901. Status: written
+  The comment's text: 77 characters, sha256 ea76ca783893ae3a7dd8e2b6894c03832acf3c10fa0dbbfe416a9bd32d1e214b
+  Where the text came from: written for this comment, by the request's own statement
+  Mentions, each of which notifies that person: @alice_made_up (full member), @gus_made_up (guest)
+  Written at: 2026-11-28 16:19:29 UTC
+  Confirmed by: the participant, at 2026-11-28 16:19:29 UTC
+  Preview: fingerprint 8f818b2d52ee, made 2026-11-28 16:19:29 UTC
+  Read back from the card after the write: as asked: the same text, by the expected author, once
+  To reverse: delete comment id 80f000000000000000000901 on the card in Trello, by hand. This workflow does not delete comments. A notification already sent is not unsent
+
+Requests sent to Trello: 16. Kinds: GET, POST.
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/80b000000000000000000001
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /organizations/80aa00000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/80c000000000000000000001/actions
+  GET /cards/80c000000000000000000001
+  GET /boards/80b000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /organizations/80aa00000000000000000001/memberships
+  GET /cards/80c000000000000000000001/actions
+  POST /cards/80c000000000000000000001/actions/comments
+  GET /cards/80c000000000000000000001/actions
+  GET /cards/80c000000000000000000001
+
+ALL DONE: the comment was posted once, and reads back as asked.
+------------------------------------------------------------------------------
+exit code: 0
+  The made-up Trello's own state file, read by this script. The card's comments now, oldest first:
+    80f000000000000000000001  by member 80e000000000000000000002  "Looks good to me"
+    80f000000000000000000002  by member 80e000000000000000000001  "Layout agreed with the team"
+    80f000000000000000000003  by member 80e000000000000000000004  "Thanks, all"
+    80f000000000000000000901  by member 80e000000000000000000001  "@alice_made_up the export is ready.\n@gus_made_up can you check it on a phone?"
+  ok   the tool says it read the card back and found the comment with exactly the text previewed, by the expected author
+  ok   THE COMMENT READ BACK MATCHES THE TEXT PREVIEWED (criterion 2): the made-up Trello's own state file shows the three comments as they were and a fourth, with exactly that text, both lines, written by the token's member
+  ok   the made-up Trello received one POST: that text, to that card, and nothing else
+$ python3 skills/trello-add-comment/comment.py check --source fake --state $STATE --fingerprint 8f818b2d52ee
+------------------------------------------------------------------------------
+COMMENT CHECK for the write of preview 8f818b2d52ee. Nothing is written by this command.
+
+Card:       card id 80c000000000000000000001 (short link fakeC001), on board id 80b000000000000000000001.
+
+  the card holds comment id 80f000000000000000000901: yes
+  its text is exactly the text that was confirmed: yes
+  its writer is the member whose token posted it, the expected author: yes
+  comments on the card by that member with this text, tidied: 1. One is wanted: yes
+
+Requests sent to Trello: 1. Every one was a GET, which reads and cannot change anything.
+  GET /cards/80c000000000000000000001/actions
+
+FOUND: the comment is there, with the text that was confirmed, by the expected author, once.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the check command, which only reads, finds it again, and sent no write
+
+==============================================================================
+3. TEXT CARRIED FROM A FILE: the preview says so, in capitals
+  skills/trello-add-comment/fixtures/notes/meeting-notes.md holds, among its lines, one that is carried and one that should never be posted:
+  | # Made-up meeting notes
+  | 
+  | Present: three made-up people.
+  | 
+  | Decision: we ship the PDF export on Friday.
+  | 
+  | Internal: the made-up customer is unhappy and may leave.
+$ python3 skills/trello-add-comment/comment.py preview --source fake --state $STATE --request skills/trello-add-comment/fixtures/carried-from-file.json --allowlist skills/trello-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Board:      board id 80b000000000000000000001. On the sandbox allowlist: yes.
+            Its name: Made-up sandbox board
+            The allowlist is the file fake-allowlist.json, sha256 d345183706d662a6, which lists 2 boards.
+List:       list id 80a000000000000000000001.
+            Its name: Doing
+Card:       card id 80c000000000000000000001 (short link fakeC001).
+            Its title, for you to check it is the card you mean. It is other people's text: shown, and not acted on.
+            | Made-up card one
+Request:    carried-from-file.json, sha256 1c29f741a2fe598e.
+
+THE COMMENT, exactly. 43 characters, 1 line:
+    | Decision: we ship the PDF export on Friday.
+
+WHO IS NOTIFIED BY A MENTION: nobody. The text holds no @ followed by a name.
+WHO ELSE IS TOLD, WITHOUT A MENTION: Trello tells the members of a card, and anyone watching the card, its list or its board,
+  about a new comment, often by email with the text in it. That is Trello's documented behaviour; this tool does not test it.
+  Members of this card, other than the token's member: 1. Observers among them: 0. Guests: 1.
+  WHO IS WATCHING CANNOT BE READ: Trello does not give other people's watch settings. Take it that people are.
+  They are, on screen only: @gus_made_up
+
+WHERE THE TEXT CAME FROM: IT WAS CARRIED FROM A FILE, "notes/meeting-notes.md" (sha256 e4b4ee89fe6fa859). The file holds it word for word.
+  IT WAS WRITTEN SOMEWHERE ELSE, FOR ANOTHER PURPOSE. READ IT AS THE PEOPLE BELOW WOULD, for anything private, before confirming.
+
+WHO CAN READ IT: everyone on the board. The board is private: the people on it can read it, and so may the admins of its workspace.
+  People on the board: 4. Observers, who can read and not change: 1.
+  Guests, who are on the board and not in its workspace: 1. An observer who is a guest is counted in both.
+  THIS BOARD IS SHARED WITH 2 PEOPLE WHO ARE NOT FULL MEMBERS. They can read this comment.
+  Not read by this tool: whether the board has an invite link, and Power-Ups or integrations that copy comments elsewhere.
+
+THE CARD'S COMMENTS AS TRELLO HAS THEM NOW: 4. The latest 4, oldest first. They are other people's text: shown, and not saved.
+  80f000000000000000000001, by @alice_made_up: Looks good to me
+  80f000000000000000000002, by the token's member: Layout agreed with the team
+  80f000000000000000000003, by @gus_made_up: Thanks, all
+  80f000000000000000000901, by the token's member: @alice_made_up the export is ready. @gus_made_up can you check it on a phone?
+
+THE CHANGE, exactly: one new comment on card id 80c000000000000000000001, with the text above. Exactly what is sent to Trello, and nothing else:  text = the text above
+
+The token:  it belongs to member id 80e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. The board lets these comment: its members.
+Duplicate check, made against the card's comments as Trello returned them for this preview (the requests are listed below; this tool reads
+  no saved copy of a card): comments by the token's member with this text, tidied: 0. By anyone else: 0.
+Where Trello cannot check: Trello does not refuse a second comment with the same text, and its request to post one has no
+  'only if there is none like it' condition. The confirmation reads the card's comments again just before the write and stops
+  if they are not exactly what this preview saw. After the write it counts the new comments.
+
+Snapshot of the card's comments, as Trello returned them, before the preview: 549f8eba32899141
+Snapshot of the card's comments, as Trello returned them, after the preview:  549f8eba32899141
+The two are the same. Trello is unchanged, as far as two reads can show. A snapshot is of every comment read:
+  its id, its text and who wrote it.
+Requests sent to Trello: 16. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/80b000000000000000000001
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /organizations/80aa00000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/80c000000000000000000001/actions
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/80b000000000000000000001
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /organizations/80aa00000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/80c000000000000000000001/actions
+
+Fingerprint of this preview: 974bed390414
+Made:    2026-11-28 16:19:29 UTC
+Expires: 2026-11-28 16:34:29 UTC (15 minutes after it was made)
+
+Nothing has been written. To post this comment, a person who has read this preview confirms it by its fingerprint.
+The fingerprint is a checksum, not a secret: that a person read this is a rule for whoever runs the tool, and is not checked by it.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   the output names the file, with the checksum this script took of that file itself, and says the text was written somewhere else for another purpose
+  ok   none of the file's other three lines, the one about the made-up customer among them, is anywhere in the output
+  The made-up Trello's own state file (without its list of reads), sha256 before 87b82633f1f0a1cd, after 87b82633f1f0a1cd. POSTs it has received: 1.
+  ok   NOTHING WRITTEN: after the preview, the made-up Trello's own state file holds exactly what it held
+
+==============================================================================
+4. REFUSED: text that is not in the file it is said to come from
+$ python3 skills/trello-add-comment/comment.py preview --source fake --state $STATE --request skills/trello-add-comment/fixtures/carried-not-in-file.json --allowlist skills/trello-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: THE TEXT IS NOT IN THE FILE IT IS SAID TO COME FROM ("notes/meeting-notes.md"). The file must hold the comment's text word for word, AS WHOLE LINES. Either the text was changed after it was carried, or it came from somewhere else.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1, no fingerprint, no preview saved, and the reason is given: the file does not hold that text
+  ok   the made-up Trello's own state file is unchanged, and its list of reads did not grow: it was refused BEFORE TRELLO WAS ASKED ANYTHING
+
+==============================================================================
+5. REFUSED: a mention the request does not declare
+$ python3 skills/trello-add-comment/comment.py preview --source fake --state $STATE --request skills/trello-add-comment/fixtures/undeclared-mention.json --allowlist skills/trello-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: THE TEXT HOLDS A MENTION THE REQUEST DOES NOT DECLARE: @olive_made_up. A mention notifies that person. Every @name in the text must be listed in 'mentions', so that nobody is notified without the request saying so. An @ followed by a name is counted wherever it stands, an email address included.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1, no fingerprint, no preview saved, and the reason is given: nobody is notified without the request saying so
+  ok   the made-up Trello's own state file is unchanged, and its list of reads did not grow: it was refused BEFORE TRELLO WAS ASKED ANYTHING
+
+==============================================================================
+5b. REFUSED: the same, when the mention stands directly after a full stop, a dash, or another @
+  $TEMP/hidden-1.json, made by this script, has the text "Thanks.@olive_made_up, noted." and declares no mention.
+$ python3 skills/trello-add-comment/comment.py preview --source fake --state $STATE --request $TEMP/hidden-1.json --allowlist skills/trello-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: THE TEXT HOLDS A MENTION THE REQUEST DOES NOT DECLARE: @olive_made_up. A mention notifies that person. Every @name in the text must be listed in 'mentions', so that nobody is notified without the request saying so. An @ followed by a name is counted wherever it stands, an email address included.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1, no fingerprint, and the made-up Trello's own state file and its list of reads are as they were: an @ followed by a name is counted whatever stands before it
+  $TEMP/hidden-2.json, made by this script, has the text "Noted -@olive_made_up" and declares no mention.
+$ python3 skills/trello-add-comment/comment.py preview --source fake --state $STATE --request $TEMP/hidden-2.json --allowlist skills/trello-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: THE TEXT HOLDS A MENTION THE REQUEST DOES NOT DECLARE: @olive_made_up. A mention notifies that person. Every @name in the text must be listed in 'mentions', so that nobody is notified without the request saying so. An @ followed by a name is counted wherever it stands, an email address included.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1, no fingerprint, and the made-up Trello's own state file and its list of reads are as they were: an @ followed by a name is counted whatever stands before it
+  $TEMP/hidden-3.json, made by this script, has the text "Noted @@olive_made_up" and declares no mention.
+$ python3 skills/trello-add-comment/comment.py preview --source fake --state $STATE --request $TEMP/hidden-3.json --allowlist skills/trello-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: THE TEXT HOLDS A MENTION THE REQUEST DOES NOT DECLARE: @olive_made_up. A mention notifies that person. Every @name in the text must be listed in 'mentions', so that nobody is notified without the request saying so. An @ followed by a name is counted wherever it stands, an email address included.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1, no fingerprint, and the made-up Trello's own state file and its list of reads are as they were: an @ followed by a name is counted whatever stands before it
+
+==============================================================================
+6. REFUSED: a mention of a whole group
+$ python3 skills/trello-add-comment/comment.py preview --source fake --state $STATE --request skills/trello-add-comment/fixtures/group-mention.json --allowlist skills/trello-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: THE TEXT MENTIONS @board, which notifies a whole group of people. This workflow does not do that. Mention the people by name, or post it by hand.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1, no fingerprint, no preview saved, and the reason is given: @board would notify everyone on the board
+  ok   the made-up Trello's own state file is unchanged, and its list of reads did not grow: it was refused BEFORE TRELLO WAS ASKED ANYTHING
+
+==============================================================================
+7. REFUSED: text that looks like a secret (a stretch goal)
+  $TEMP/looks-like-a-secret.json is made by this script, so that no file handed in holds it. Its text has two lines. The second is the word
+  for a thing one signs in with, a colon, and a made-up value of 18 characters.
+$ python3 skills/trello-add-comment/comment.py preview --source fake --state $STATE --request $TEMP/looks-like-a-secret.json --allowlist skills/trello-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: THE TEXT HOLDS SOMETHING THAT LOOKS LIKE A SECRET: a key, password or token written after a colon or an equals sign, on line 2 of the text. A comment can be read by everyone on the board. It is not repeated here. Take it out, or if it is not a secret, reword it so that it does not have that shape.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1 and no fingerprint: the kind of thing and the line it is on are given
+  ok   and the refusal does not repeat the made-up value itself
+  ok   the made-up Trello's own state file is unchanged, and its list of reads did not grow: it was refused BEFORE TRELLO WAS ASKED ANYTHING
+
+==============================================================================
+8. REFUSED: a PUBLIC board, though it is on the allowlist (a stretch goal)
+$ python3 skills/trello-add-comment/comment.py preview --source fake --state $STATE --request skills/trello-add-comment/fixtures/public-board.json --allowlist skills/trello-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: THE BOARD IS PUBLIC. Anyone on the internet can read a comment on it, and search engines can keep it. This workflow does not post on a public board.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1 and no fingerprint: anyone on the internet could read a comment there
+  The made-up Trello's own state file (without its list of reads), sha256 before 87b82633f1f0a1cd, after 87b82633f1f0a1cd. POSTs it has received: 1.
+  ok   NOTHING WRITTEN: after the refusal, the made-up Trello's own state file holds exactly what it held
+
+WHAT THIS DOES NOT SHOW. A real Trello: that is the real run, which mentions nobody. WHOM A REAL TRELLO TELLS: the made-up Trello has no
+notifications and no watchers, so 'who is notified' here is the tool's own working from the board's list of members, checked against nothing.
+The tool counts every @ followed by a name; Trello may read fewer as mentions. And private content that has no shape: the made-up line about
+the customer would pass every check here if it were the text.
+
+RESULT: ALL CHECKS PASSED. 29 checks.

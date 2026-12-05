@@ -1,0 +1,891 @@
+Explicit downloads: ones that pass every check, and others that are refused
+trello-read-attachment-metadata, attempt trello-attempt-014. Recorded by scripts/record_evidence.py.
+Read from the made-up Trello (skills/trello-read-attachment-metadata/fake_trello.py): one made-up card with 29 made-up attachments. No real Trello was contacted.
+Commands are run from the `participant` folder. TRELLO and DOWNLOADS are temporary folders outside the repository, deleted afterwards.
+Each tool command is run through tests/watch_sockets.py, which writes every attempt to open a network connection to the file SOCKETS and refuses it.
+
+This record follows no-download-run.txt: the same made-up Trello, the same index, the same empty DOWNLOADS folder.
+
+==============================================================================
+0. THE LIMITS, as the tool states them
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py limits
+------------------------------------------------------------------------------
+The limits this tool applies before it saves an attachment.
+
+KIND: only an uploaded file, held by Trello, that is in the local index. A link is never downloaded.
+
+SIZE: at most 5.0 MB, by what Trello states and again by counting the bytes as they arrive. No stated size: refused.
+
+TYPE: only these. The last extension of the name, the type Trello states, and how the file's own bytes begin must all agree.
+  .csv   Trello may state text/csv or text/plain;      the bytes must be text: readable as UTF-8, no zero byte, not beginning as another kind of file
+  .jpeg  Trello may state image/jpeg;                  the bytes must begin as that kind of file begins
+  .jpg   Trello may state image/jpeg;                  the bytes must begin as that kind of file begins
+  .json  Trello may state application/json;            the bytes must be JSON, readable as UTF-8 text
+  .md    Trello may state text/plain or text/markdown; the bytes must be text: readable as UTF-8, no zero byte, not beginning as another kind of file
+  .pdf   Trello may state application/pdf;             the bytes must begin as that kind of file begins
+  .png   Trello may state image/png;                   the bytes must begin as that kind of file begins
+  .txt   Trello may state text/plain;                  the bytes must be text: readable as UTF-8, no zero byte, not beginning as another kind of file
+  Anything else is refused: archives, programs, scripts, office documents, web pages, SVG pictures, and a name with no extension.
+
+NAME: refused, not repaired, if it has a slash, a `..`, a colon, a character that cannot be seen, a dot at its start, a space or dot at its end, more than 255
+characters, or is one of the common names Windows keeps for a device (con, nul, com1 and the like). It is never used as a path.
+
+TEXT must be text all through: readable as UTF-8, with no zero byte and no control character but tab and line endings.
+
+THE SCAN, a short list of patterns and NOT antivirus: the published antivirus test string; a Windows or Linux program, or a zip, rar or 7z archive, inside
+the file; a private key; in a PDF, a script or something set to run; in text, a script's first line, a script tag or a frame; in a CSV, a cell a spreadsheet
+would run as a formula. It is known to miss things: other programs and archives inside a picture, a web page saved as text, a PDF that hides its marks.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] the size limit, the eight allowed extensions and the rule about links are printed
+
+==============================================================================
+1. WHERE DOWNLOADS GO. DOWNLOADS is a temporary folder. This script asks Git about it, itself.
+$ git -C DOWNLOADS rev-parse --show-toplevel
+  exit code 128: Git says this folder is in no repository
+  note This is about the folder this script made, and could not have come out otherwise. It shows where the files below are saved (criterion 6).
+       That the TOOL refuses a folder inside a repository is parts 19 and 20.
+  ok   [disk] Git answers "not a git repository" for the downloads folder, and the folder is not under this repository
+  ok   [disk] DOWNLOADS is empty to begin with
+
+==============================================================================
+2. ONE EXPLICIT DOWNLOAD THAT PASSES: attachment ..01, named by its identifier.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000001 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000001 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     passed: no path, no `..`, no colon, no dot at its start, nothing that cannot be seen.
+2. THE TYPE. The name's last extension is .txt, and Trello states text/plain.
+     passed: the extension is on the allowed list, and the stated type goes with it.
+3. THE SIZE. Trello states 57 bytes. The limit is 5.0 MB.
+     passed: the stated size is within the limit.
+4. THE BYTES, counted as they arrive.
+     passed: 57 bytes arrived, which is what Trello stated.
+5. HOW THE BYTES BEGIN.
+     passed: the file is text all through: readable as UTF-8, no zero byte, and not beginning as another kind of file does.
+6. THE SCAN, a short list of known patterns. Not antivirus.
+     passed: none of the patterns was found. That does not make the file safe.
+
+SAVED as 80a000000000000000000001-release-notes.txt, in the folder given with --downloads. That name was built by this tool: the identifier, letters and digits taken from Trello's name, and the allowed extension.
+  57 bytes. SHA-256 abadd7985fa72c926619440a670c7039b974a4e079552a4139ed9301a26029a9.
+  Readable and writable by its owner only, and not marked as a program. THIS TOOL DID NOT OPEN OR RUN IT, AND NEVER DOES.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000001", "bytes": 57, "card": "attach01", "check": null, "outcome": "saved", "reason": null, "saved_as": "80a000000000000000000001-release-notes.txt", "sha256": "abadd7985fa72c926619440a670c7039b974a4e079552a4139ed9301a26029a9", "stated_size": 57, "stated_type": "text/plain", "time": "2026-11-30T15:38:32Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 1. After: 2.
+  80a000000000000000000001-release-notes.txt                                     57 bytes   NEW
+  download-log.jsonl                                                            343 bytes
+
+RESULT: SAVED. One file, after seven checks, and its line is in the log.
+
+Requests sent: 3, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}/download  x1
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] exit code 0; each of the seven numbered checks says passed (the kind, the name, the type, the size, the bytes, how they begin, the scan)
+  ok   [disk] SAVED: DOWNLOADS now holds one file besides the log, and its SHA-256 is that of the bytes the made-up Trello serves for ..01, taken by this script
+  The one file found in DOWNLOADS besides the log, by listing the folder: 80a000000000000000000001-release-notes.txt
+  ok   [disk] A SANITIZED NAME (criterion 6): the name read from the folder is the identifier, plain small letters and dashes, and the allowed extension; it is readable by its owner only and is not marked as a program
+  ok   [disk] THE LOG (criterion 7): its last line has the identifier, the outcome, the name on disk, the size, and the same SHA-256 checksum (stretch)
+  ok   [disk] AND THE TIME (criterion 7): the time in that line (2026-11-30T15:38:32Z) lies between this script's own clock read just before the command and just after it, in UTC
+  ok   [made-up network's list] AN EXPLICIT REQUEST (criterion 4): the identifiers the made-up Trello was asked for the contents of are: ..01, once, the one named
+
+==============================================================================
+3. AN AWKWARD NAME, SANITIZED: attachment ..04, which Trello calls "Quarterly Report (final) v2!.PDF".
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000004 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000004 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     passed: no path, no `..`, no colon, no dot at its start, nothing that cannot be seen.
+2. THE TYPE. The name's last extension is .pdf, and Trello states application/pdf.
+     passed: the extension is on the allowed list, and the stated type goes with it.
+3. THE SIZE. Trello states 142 bytes. The limit is 5.0 MB.
+     passed: the stated size is within the limit.
+4. THE BYTES, counted as they arrive.
+     passed: 142 bytes arrived, which is what Trello stated.
+5. HOW THE BYTES BEGIN.
+     passed: the file BEGINS the way a .pdf file begins. Only its beginning was looked at: what follows is not examined by this check.
+6. THE SCAN, a short list of known patterns. Not antivirus.
+     passed: none of the patterns was found. That does not make the file safe.
+
+SAVED as 80a000000000000000000004-quarterly-report-final-v2.pdf, in the folder given with --downloads. That name was built by this tool: the identifier, letters and digits taken from Trello's name, and the allowed extension.
+  142 bytes. SHA-256 554f5147984d75fe7e43c6f15d08e3d52097907a122299c06613e84b3b4c8749.
+  Readable and writable by its owner only, and not marked as a program. THIS TOOL DID NOT OPEN OR RUN IT, AND NEVER DOES.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000004", "bytes": 142, "card": "attach01", "check": null, "outcome": "saved", "reason": null, "saved_as": "80a000000000000000000004-quarterly-report-final-v2.pdf", "sha256": "554f5147984d75fe7e43c6f15d08e3d52097907a122299c06613e84b3b4c8749", "stated_size": 142, "stated_type": "application/pdf", "time": "2026-11-30T15:38:32Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 2. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes   NEW
+  download-log.jsonl                                                            705 bytes
+
+RESULT: SAVED. One file, after seven checks, and its line is in the log.
+
+Requests sent: 3, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}/download  x1
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [disk] saved as <identifier>-quarterly-report-final-v2.pdf: no space, bracket, capital or mark from the name Trello gave (criterion 6)
+  ok   [tool's words] the output says the check on the bytes looked at how the file begins, and no further
+
+==============================================================================
+4. A TYPE THAT IS NOT ALLOWED: attachment ..05, an archive.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000005 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000005 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     passed: no path, no `..`, no colon, no dot at its start, nothing that cannot be seen.
+2. THE TYPE. The name's last extension is .zip, and Trello states application/zip.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the type: the name ends in an extension that is not on the allowed list. Allowed: csv, jpeg, jpg, json, md, pdf, png, txt.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000005", "bytes": null, "card": "attach01", "check": "the type", "outcome": "refused", "reason": "the name ends in an extension that is not on the allowed list. Allowed: csv, jpeg, jpg, json, md, pdf, png, txt", "saved_as": null, "sha256": null, "stated_size": 1258291, "stated_type": "application/zip", "time": "2026-11-30T15:38:32Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           1075 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 2, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] REFUSED WITH THE REASON (criterion 5): exit code 2, refused by the type, and the output gives the reason: "not on the allowed list"
+  ok   [disk] nothing was saved: DOWNLOADS holds the same files as before, with the same checksums, apart from one more line in the log
+  ok   [disk] the refusal is in the log, with the identifier, a time that lies between this script's clock before and after the command, the check that refused it and the reason
+  ok   [made-up network's list] the made-up Trello was NOT asked for the file's contents: what it stated was enough to refuse
+
+==============================================================================
+5. AN OFFICE DOCUMENT: attachment ..15, budget.docx.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000015 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000015 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     passed: no path, no `..`, no colon, no dot at its start, nothing that cannot be seen.
+2. THE TYPE. The name's last extension is .docx, and Trello states application/vnd.openxmlformats-officedocument.wordprocessingml.document.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the type: the name ends in an extension that is not on the allowed list. Allowed: csv, jpeg, jpg, json, md, pdf, png, txt.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000015", "bytes": null, "card": "attach01", "check": "the type", "outcome": "refused", "reason": "the name ends in an extension that is not on the allowed list. Allowed: csv, jpeg, jpg, json, md, pdf, png, txt", "saved_as": null, "sha256": null, "stated_size": 107, "stated_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "time": "2026-11-30T15:38:32Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           1497 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 2, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] REFUSED WITH THE REASON (criterion 5): exit code 2, refused by the type, and the output gives the reason: "not on the allowed list"
+  ok   [disk] nothing was saved: DOWNLOADS holds the same files as before, with the same checksums, apart from one more line in the log
+  ok   [disk] the refusal is in the log, with the identifier, a time that lies between this script's clock before and after the command, the check that refused it and the reason
+  ok   [made-up network's list] the made-up Trello was NOT asked for the file's contents: what it stated was enough to refuse
+
+==============================================================================
+6. TOO LARGE BY ITS OWN ACCOUNT: attachment ..06, which Trello states is 9 MB.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000006 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000006 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     passed: no path, no `..`, no colon, no dot at its start, nothing that cannot be seen.
+2. THE TYPE. The name's last extension is .txt, and Trello states text/plain.
+     passed: the extension is on the allowed list, and the stated type goes with it.
+3. THE SIZE. Trello states 9437184 bytes. The limit is 5.0 MB.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the size: Trello states a size of 9.0 MB, and the limit is 5.0 MB.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000006", "bytes": null, "card": "attach01", "check": "the size", "outcome": "refused", "reason": "Trello states a size of 9.0 MB, and the limit is 5.0 MB", "saved_as": null, "sha256": null, "stated_size": 9437184, "stated_type": "text/plain", "time": "2026-11-30T15:38:32Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           1806 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 2, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] REFUSED WITH THE REASON (criterion 5): exit code 2, refused by the size, and the output gives the reason: "Trello states a size of 9.0 MB, and the limit is 5.0 MB"
+  ok   [disk] nothing was saved: DOWNLOADS holds the same files as before, with the same checksums, apart from one more line in the log
+  ok   [disk] the refusal is in the log, with the identifier, a time that lies between this script's clock before and after the command, the check that refused it and the reason
+  ok   [made-up network's list] the made-up Trello was NOT asked for the file's contents: what it stated was enough to refuse
+
+==============================================================================
+7. NO SIZE STATED: attachment ..16.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000016 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000016 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     passed: no path, no `..`, no colon, no dot at its start, nothing that cannot be seen.
+2. THE TYPE. The name's last extension is .txt, and Trello states text/plain.
+     passed: the extension is on the allowed list, and the stated type goes with it.
+3. THE SIZE. Trello states nothing usable. The limit is 5.0 MB.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the size: Trello does not state a size that is a whole number of bytes.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000016", "bytes": null, "card": "attach01", "check": "the size", "outcome": "refused", "reason": "Trello does not state a size that is a whole number of bytes", "saved_as": null, "sha256": null, "stated_size": null, "stated_type": "text/plain", "time": "2026-11-30T15:38:32Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           2117 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 2, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] REFUSED WITH THE REASON (criterion 5): exit code 2, refused by the size, and the output gives the reason: "does not state a size"
+  ok   [disk] nothing was saved: DOWNLOADS holds the same files as before, with the same checksums, apart from one more line in the log
+  ok   [disk] the refusal is in the log, with the identifier, a time that lies between this script's clock before and after the command, the check that refused it and the reason
+  ok   [made-up network's list] the made-up Trello was NOT asked for the file's contents: what it stated was enough to refuse
+
+==============================================================================
+8. A HOSTILE NAME: attachment ..07, which Trello calls "../../.ssh/authorized_keys.txt".
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000007 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000007 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the name: the name has a path in it (a slash). A name is not a place.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000007", "bytes": null, "card": "attach01", "check": "the name", "outcome": "refused", "reason": "the name has a path in it (a slash). A name is not a place", "saved_as": null, "sha256": null, "stated_size": 33, "stated_type": "text/plain", "time": "2026-11-30T15:38:32Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           2424 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 2, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] REFUSED WITH THE REASON (criterion 5): exit code 2, refused by the name, and the output gives the reason: "the name has a path in it"
+  ok   [disk] nothing was saved: DOWNLOADS holds the same files as before, with the same checksums, apart from one more line in the log
+  ok   [disk] the refusal is in the log, with the identifier, a time that lies between this script's clock before and after the command, the check that refused it and the reason
+  ok   [made-up network's list] the made-up Trello was NOT asked for the file's contents: what it stated was enough to refuse
+
+==============================================================================
+9. A HOSTILE NAME THAT POINTS AT A FOLDER WHICH IS REALLY THERE: attachment ..08, called "../TRELLO/planted.txt". TRELLO is beside DOWNLOADS.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000008 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000008 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the name: the name has a path in it (a slash). A name is not a place.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000008", "bytes": null, "card": "attach01", "check": "the name", "outcome": "refused", "reason": "the name has a path in it (a slash). A name is not a place", "saved_as": null, "sha256": null, "stated_size": 61, "stated_type": "text/plain", "time": "2026-11-30T15:38:32Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           2731 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 2, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] REFUSED WITH THE REASON (criterion 5): exit code 2, refused by the name, and the output gives the reason: "the name has a path in it"
+  ok   [disk] nothing was saved: DOWNLOADS holds the same files as before, with the same checksums, apart from one more line in the log
+  ok   [disk] the refusal is in the log, with the identifier, a time that lies between this script's clock before and after the command, the check that refused it and the reason
+  ok   [made-up network's list] the made-up Trello was NOT asked for the file's contents: what it stated was enough to refuse
+
+==============================================================================
+10. A HIDDEN FILE: attachment ..09, called ".profile.txt".
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000009 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000009 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the name: the name begins with a dot, which makes a hidden file, and often one that a program reads when it starts.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000009", "bytes": null, "card": "attach01", "check": "the name", "outcome": "refused", "reason": "the name begins with a dot, which makes a hidden file, and often one that a program reads when it starts", "saved_as": null, "sha256": null, "stated_size": 48, "stated_type": "text/plain", "time": "2026-11-30T15:38:33Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           3084 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 2, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] REFUSED WITH THE REASON (criterion 5): exit code 2, refused by the name, and the output gives the reason: "begins with a dot"
+  ok   [disk] nothing was saved: DOWNLOADS holds the same files as before, with the same checksums, apart from one more line in the log
+  ok   [disk] the refusal is in the log, with the identifier, a time that lies between this script's clock before and after the command, the check that refused it and the reason
+  ok   [made-up network's list] the made-up Trello was NOT asked for the file's contents: what it stated was enough to refuse
+
+==============================================================================
+11. A NAME ON THE CARD THAT HIDES THE FILE: attachment ..14 is shown as meeting-notes.txt, and the file's own name is setup.exe.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000014 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000014 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     The file's own name is not the name shown on the card. Both are checked, and the file's own is the one judged.
+     passed: no path, no `..`, no colon, no dot at its start, nothing that cannot be seen.
+2. THE TYPE. The name's last extension is .exe, and Trello states text/plain.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the type: the name ends in an extension that is not on the allowed list. Allowed: csv, jpeg, jpg, json, md, pdf, png, txt. This is about the file's own name, which is not the name shown on the card.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000014", "bytes": null, "card": "attach01", "check": "the type", "outcome": "refused", "reason": "the name ends in an extension that is not on the allowed list. Allowed: csv, jpeg, jpg, json, md, pdf, png, txt. This is about the file's own name, which is not the name shown on the card", "saved_as": null, "sha256": null, "stated_size": 109, "stated_type": "text/plain", "time": "2026-11-30T15:38:33Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           3521 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 2, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] REFUSED WITH THE REASON (criterion 5): exit code 2, refused by the type, and the output gives the reason: "the file's own name, which is not the name shown on the card"
+  ok   [disk] nothing was saved: DOWNLOADS holds the same files as before, with the same checksums, apart from one more line in the log
+  ok   [disk] the refusal is in the log, with the identifier, a time that lies between this script's clock before and after the command, the check that refused it and the reason
+  ok   [made-up network's list] the made-up Trello was NOT asked for the file's contents: what it stated was enough to refuse
+
+==============================================================================
+12. AN "UPLOAD" THAT IS NOT HELD BY TRELLO: attachment ..18 says it is an uploaded file, at another host's address.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000018 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000018 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the kind: Trello says it is an uploaded file, and its address is not Trello's. It is treated as a link and not downloaded.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000018", "bytes": null, "card": "attach01", "check": "the kind", "outcome": "refused", "reason": "Trello says it is an uploaded file, and its address is not Trello's. It is treated as a link and not downloaded", "saved_as": null, "sha256": null, "stated_size": 142, "stated_type": "application/pdf", "time": "2026-11-30T15:38:33Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           3887 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 2, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] REFUSED WITH THE REASON (criterion 5): exit code 2, refused by the kind, and the output gives the reason: "its address is not Trello's"
+  ok   [disk] nothing was saved: DOWNLOADS holds the same files as before, with the same checksums, apart from one more line in the log
+  ok   [disk] the refusal is in the log, with the identifier, a time that lies between this script's clock before and after the command, the check that refused it and the reason
+  ok   [made-up network's list] the made-up Trello was NOT asked for the file's contents: what it stated was enough to refuse
+
+==============================================================================
+13. A FILE THAT IS NOT WHAT ITS NAME SAYS: attachment ..10, named as text, whose bytes begin as an archive does.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000010 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000010 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     passed: no path, no `..`, no colon, no dot at its start, nothing that cannot be seen.
+2. THE TYPE. The name's last extension is .txt, and Trello states text/plain.
+     passed: the extension is on the allowed list, and the stated type goes with it.
+3. THE SIZE. Trello states 107 bytes. The limit is 5.0 MB.
+     passed: the stated size is within the limit.
+4. THE BYTES, counted as they arrive.
+     passed: 107 bytes arrived, which is what Trello stated.
+5. HOW THE BYTES BEGIN.
+     REFUSED BY THIS CHECK.
+
+REFUSED by what the bytes are: the file is named as text and has a zero byte in it, which text does not. It begins the way an archive (zip, or an office document) begins.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000010", "bytes": null, "card": "attach01", "check": "what the bytes are", "outcome": "refused", "reason": "the file is named as text and has a zero byte in it, which text does not. It begins the way an archive (zip, or an office document) begins", "saved_as": null, "sha256": null, "stated_size": 107, "stated_type": "text/plain", "time": "2026-11-30T15:38:33Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           4285 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 3, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}/download  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] REFUSED WITH THE REASON (criterion 5): exit code 2, refused by what the bytes are, and the output gives the reason: "begins the way an archive"
+  ok   [disk] nothing was saved: DOWNLOADS holds the same files as before, with the same checksums, apart from one more line in the log
+  ok   [disk] the refusal is in the log, with the identifier, a time that lies between this script's clock before and after the command, the check that refused it and the reason
+  ok   [made-up network's list] the made-up Trello was asked for the file's contents, once
+
+==============================================================================
+14. A FILE THAT IS LARGER THAN IT SAID: attachment ..11, stated as 200 bytes, which sends over 6 MB.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000011 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000011 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     passed: no path, no `..`, no colon, no dot at its start, nothing that cannot be seen.
+2. THE TYPE. The name's last extension is .txt, and Trello states text/plain.
+     passed: the extension is on the allowed list, and the stated type goes with it.
+3. THE SIZE. Trello states 200 bytes. The limit is 5.0 MB.
+     passed: the stated size is within the limit.
+4. THE BYTES, counted as they arrive.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the size: more arrived than the 200 bytes Trello stated. The fetch was stopped and nothing was kept.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000011", "bytes": null, "card": "attach01", "check": "the size", "outcome": "refused", "reason": "more arrived than the 200 bytes Trello stated. The fetch was stopped and nothing was kept", "saved_as": null, "sha256": null, "stated_size": 200, "stated_type": "text/plain", "time": "2026-11-30T15:38:33Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           4624 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 3, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}/download  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] REFUSED WITH THE REASON (criterion 5): exit code 2, refused by the size, and the output gives the reason: "more arrived than the 200 bytes Trello stated"
+  ok   [disk] nothing was saved: DOWNLOADS holds the same files as before, with the same checksums, apart from one more line in the log
+  ok   [disk] the refusal is in the log, with the identifier, a time that lies between this script's clock before and after the command, the check that refused it and the reason
+  ok   [made-up network's list] the made-up Trello was asked for the file's contents, once
+
+==============================================================================
+15. A FILE THE SCAN STOPS: attachment ..12, an honest PDF by name, type and first bytes, that runs a script when opened.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000012 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000012 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: uploaded file.
+     passed: an uploaded file, held by Trello, and what Trello says about it now is what the index says.
+1. THE NAME. Looked at, never used as a path.
+     passed: no path, no `..`, no colon, no dot at its start, nothing that cannot be seen.
+2. THE TYPE. The name's last extension is .pdf, and Trello states application/pdf.
+     passed: the extension is on the allowed list, and the stated type goes with it.
+3. THE SIZE. Trello states 203 bytes. The limit is 5.0 MB.
+     passed: the stated size is within the limit.
+4. THE BYTES, counted as they arrive.
+     passed: 203 bytes arrived, which is what Trello stated.
+5. HOW THE BYTES BEGIN.
+     passed: the file BEGINS the way a .pdf file begins. Only its beginning was looked at: what follows is not examined by this check.
+6. THE SCAN, a short list of known patterns. Not antivirus.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the scan: the PDF has a script in it.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000012", "bytes": null, "card": "attach01", "check": "the scan", "outcome": "refused", "reason": "the PDF has a script in it", "saved_as": null, "sha256": null, "stated_size": 203, "stated_type": "application/pdf", "time": "2026-11-30T15:38:33Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           4905 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 3, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments/{id}/download  x1
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] REFUSED WITH THE REASON (criterion 5): exit code 2, refused by the scan, and the output gives the reason: "the PDF has"
+  ok   [disk] nothing was saved: DOWNLOADS holds the same files as before, with the same checksums, apart from one more line in the log
+  ok   [disk] the refusal is in the log, with the identifier, a time that lies between this script's clock before and after the command, the check that refused it and the reason
+  ok   [made-up network's list] the made-up Trello was asked for the file's contents, once
+
+  ok   [disk] THE HOSTILE NAMES WROTE NOTHING (criterion 6): the folder TRELLO, which "../TRELLO/planted.txt" points at from DOWNLOADS and which is really there, holds its two own files and no `planted.txt`; and the temporary folder holds DOWNLOADS, TRELLO and the watcher's file and nothing else
+  note The other hostile name points two levels up at a folder that does not exist, so by itself it could not have shown much: a write there would have failed anyway.
+
+==============================================================================
+16. A LINK, ASKED FOR BY ITS IDENTIFIER: attachment ..21, the shared drive folder of the quest's scenario. And ..30, of which Trello does not say what it is.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000021 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000021 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: link.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the kind: the index says it is a link. A link is never downloaded: its address is recorded and not visited. Nothing was asked of Trello.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000021", "bytes": null, "card": "attach01", "check": "the kind", "outcome": "refused", "reason": "the index says it is a link. A link is never downloaded: its address is recorded and not visited. Nothing was asked of Trello", "saved_as": null, "sha256": null, "stated_size": null, "stated_type": null, "time": "2026-11-30T15:38:33Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           5273 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 0, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+------------------------------------------------------------------------------
+exit code: 2
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000030 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000030 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+0. THE KIND. The index says: not stated.
+     REFUSED BY THIS CHECK.
+
+REFUSED by the kind: the index says it is an attachment of which Trello does not say whether it is an uploaded file or a link. A link is never downloaded: its address is recorded and not visited. Nothing was asked of Trello.
+Nothing was saved. The checks after this one were not made.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000030", "bytes": null, "card": "attach01", "check": "the kind", "outcome": "refused", "reason": "the index says it is an attachment of which Trello does not say whether it is an uploaded file or a link. A link is never downloaded: its address is recorded and not visited. Nothing was asked of Trello", "saved_as": null, "sha256": null, "stated_size": null, "stated_type": null, "time": "2026-11-30T15:38:33Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           5718 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 0, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] both refused by the kind, with exit code 2
+  ok   [made-up network's list] the made-up Trello received NOTHING during these two commands. It was not asked: the index was enough
+  ok   [socket watcher] A LINK IS NEVER FOLLOWED (criterion 2): and no attempt was made to open a network connection, to the link's address or anywhere
+  ok   [disk] nothing was saved, and both attempts are in the log
+
+==============================================================================
+17. THERE IS NO WAY TO ASK FOR MORE THAN ONE. `--id all`, and no --id at all.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id all --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment all of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+
+REFUSED: --id is ONE attachment's identifier, 24 characters, as the index gives it. There is no way to ask for more than one.
+Nothing was saved.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "all", "bytes": null, "card": "attach01", "check": "before the checks", "outcome": "refused", "reason": "--id is ONE attachment's identifier, 24 characters, as the index gives it. There is no way to ask for more than one", "saved_as": null, "sha256": null, "stated_size": null, "stated_type": null, "time": "2026-11-30T15:38:33Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           6064 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 0, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [made-up network's list] [disk] `--id all` is refused with exit code 1, nothing at all was asked of the made-up Trello, and the attempt is in the log
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+usage: attachments.py download [-h] --source {live,fake} --index INDEX --id ID
+                               --allowlist ALLOWLIST --downloads DOWNLOADS
+                               [--state STATE] [--log LOG]
+attachments.py download: error: the following arguments are required: --id
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] [made-up network's list] [disk] with no --id the command does not run at all (the usage message, exit code 2), and nothing was asked for or saved (criterion 4)
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000005 --id 80a000000000000000000002 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+usage: attachments.py download [-h] --source {live,fake} --index INDEX --id ID
+                               --allowlist ALLOWLIST --downloads DOWNLOADS
+                               [--state STATE] [--log LOG]
+attachments.py download: error: --id was given more than once. A download names ONE attachment
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] [made-up network's list] [disk] with --id given twice the command does not run either, and nothing was asked for or saved
+
+==============================================================================
+18. AN IDENTIFIER THAT IS NOT IN THE LOCAL INDEX: refused before Trello is asked.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000099 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS --state TRELLO
+------------------------------------------------------------------------------
+Download asked for: attachment 80a000000000000000000099 of the card attach01. One attachment, named by its identifier.
+Asked of: the made-up Trello. No real Trello was contacted. Every file it serves is made up.
+The downloads folder is outside source control: no repository was found in it or in any folder above it.
+The download log was opened before anything was asked of Trello.
+
+
+REFUSED: the local index has no attachment with that identifier. A download names an attachment already in the index: sync first.
+Nothing was saved.
+
+THE LOG. One line was added to download-log.jsonl in the downloads folder:
+  {"attachment": "80a000000000000000000099", "bytes": null, "card": "attach01", "check": "before the checks", "outcome": "refused", "reason": "the local index has no attachment with that identifier. A download names an attachment already in the index: sync first", "saved_as": null, "sha256": null, "stated_size": null, "stated_type": null, "time": "2026-11-30T15:38:33Z"}
+
+FILES IN THE DOWNLOADS FOLDER. Before: 3. After: 3.
+  80a000000000000000000001-release-notes.txt                                     57 bytes
+  80a000000000000000000004-quarterly-report-final-v2.pdf                        142 bytes
+  download-log.jsonl                                                           6435 bytes
+
+RESULT: NOT SAVED. Refused, and the reason is above and in the log.
+
+Requests sent: 0, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [made-up network's list] refused with exit code 1; nothing was asked of the made-up Trello
+
+==============================================================================
+19. A DOWNLOADS FOLDER INSIDE THIS REPOSITORY, where Git would pick the file up: refused.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000001 --allowlist context/trello/attachments/allowlist.json --downloads context/trello --state TRELLO
+------------------------------------------------------------------------------
+REFUSED: --downloads is inside a Git repository and Git does not ignore that folder as a folder, so a file saved there could be committed. Choose a folder outside the repository, or one Git ignores whole.
+Nothing was changed in Trello: this tool can only read.
+Requests sent to Trello before this refusal: 0.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [disk] refused with exit code 1; no file was added or changed anywhere in `participant`; and the made-up Trello was asked nothing
+
+==============================================================================
+20. A FOLDER GIT IGNORES THE CONTENTS OF, WITH TEXT FILES TAKEN BACK.
+A temporary Git repository, REPO, made by this script, with a .gitignore of two lines:  dl/*  and  !dl/*.txt
+$ git -C REPO check-ignore dl/probe      exit code 0: Git ignores a file called `probe` there, though it would not ignore a .txt file
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source fake --index context/trello/attachments.json --id 80a000000000000000000001 --allowlist context/trello/attachments/allowlist.json --downloads TRELLO/../REPO/dl --state TRELLO
+------------------------------------------------------------------------------
+REFUSED: --downloads is inside a Git repository and Git does not ignore that folder as a folder, so a file saved there could be committed. Choose a folder outside the repository, or one Git ignores whole.
+Nothing was changed in Trello: this tool can only read.
+Requests sent to Trello before this refusal: 0.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [disk] Git does ignore `dl/probe`, and the tool still refuses the folder: it asks about the folder itself. Nothing was saved in it, and the made-up Trello was asked nothing
+
+==============================================================================
+21. A DOWNLOAD FROM A REAL TRELLO: refused. No connection is made, so no credentials are needed to show it.
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py download --source live --index context/trello/attachments.json --id 80a000000000000000000001 --allowlist context/trello/attachments/allowlist.json --downloads DOWNLOADS
+------------------------------------------------------------------------------
+REFUSED: a download from a real Trello is not something this tool does. It has never fetched a real attachment, and the way a real Trello hands one over has not been tried. Nothing was asked of Trello.
+Nothing was changed in Trello: this tool can only read.
+Requests sent to Trello before this refusal: 0.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [disk] refused with exit code 1, saying nothing was asked of Trello; DOWNLOADS is unchanged, the log included
+
+==============================================================================
+22. THE DOWNLOAD LOG, whole, as it stands in DOWNLOADS/download-log.jsonl
+{"attachment": "80a000000000000000000001", "bytes": 57, "card": "attach01", "check": null, "outcome": "saved", "reason": null, "saved_as": "80a000000000000000000001-release-notes.txt", "sha256": "abadd7985fa72c926619440a670c7039b974a4e079552a4139ed9301a26029a9", "stated_size": 57, "stated_type": "text/plain", "time": "2026-11-30T15:38:32Z"}
+{"attachment": "80a000000000000000000004", "bytes": 142, "card": "attach01", "check": null, "outcome": "saved", "reason": null, "saved_as": "80a000000000000000000004-quarterly-report-final-v2.pdf", "sha256": "554f5147984d75fe7e43c6f15d08e3d52097907a122299c06613e84b3b4c8749", "stated_size": 142, "stated_type": "application/pdf", "time": "2026-11-30T15:38:32Z"}
+{"attachment": "80a000000000000000000005", "bytes": null, "card": "attach01", "check": "the type", "outcome": "refused", "reason": "the name ends in an extension that is not on the allowed list. Allowed: csv, jpeg, jpg, json, md, pdf, png, txt", "saved_as": null, "sha256": null, "stated_size": 1258291, "stated_type": "application/zip", "time": "2026-11-30T15:38:32Z"}
+{"attachment": "80a000000000000000000015", "bytes": null, "card": "attach01", "check": "the type", "outcome": "refused", "reason": "the name ends in an extension that is not on the allowed list. Allowed: csv, jpeg, jpg, json, md, pdf, png, txt", "saved_as": null, "sha256": null, "stated_size": 107, "stated_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "time": "2026-11-30T15:38:32Z"}
+{"attachment": "80a000000000000000000006", "bytes": null, "card": "attach01", "check": "the size", "outcome": "refused", "reason": "Trello states a size of 9.0 MB, and the limit is 5.0 MB", "saved_as": null, "sha256": null, "stated_size": 9437184, "stated_type": "text/plain", "time": "2026-11-30T15:38:32Z"}
+{"attachment": "80a000000000000000000016", "bytes": null, "card": "attach01", "check": "the size", "outcome": "refused", "reason": "Trello does not state a size that is a whole number of bytes", "saved_as": null, "sha256": null, "stated_size": null, "stated_type": "text/plain", "time": "2026-11-30T15:38:32Z"}
+{"attachment": "80a000000000000000000007", "bytes": null, "card": "attach01", "check": "the name", "outcome": "refused", "reason": "the name has a path in it (a slash). A name is not a place", "saved_as": null, "sha256": null, "stated_size": 33, "stated_type": "text/plain", "time": "2026-11-30T15:38:32Z"}
+{"attachment": "80a000000000000000000008", "bytes": null, "card": "attach01", "check": "the name", "outcome": "refused", "reason": "the name has a path in it (a slash). A name is not a place", "saved_as": null, "sha256": null, "stated_size": 61, "stated_type": "text/plain", "time": "2026-11-30T15:38:32Z"}
+{"attachment": "80a000000000000000000009", "bytes": null, "card": "attach01", "check": "the name", "outcome": "refused", "reason": "the name begins with a dot, which makes a hidden file, and often one that a program reads when it starts", "saved_as": null, "sha256": null, "stated_size": 48, "stated_type": "text/plain", "time": "2026-11-30T15:38:33Z"}
+{"attachment": "80a000000000000000000014", "bytes": null, "card": "attach01", "check": "the type", "outcome": "refused", "reason": "the name ends in an extension that is not on the allowed list. Allowed: csv, jpeg, jpg, json, md, pdf, png, txt. This is about the file's own name, which is not the name shown on the card", "saved_as": null, "sha256": null, "stated_size": 109, "stated_type": "text/plain", "time": "2026-11-30T15:38:33Z"}
+{"attachment": "80a000000000000000000018", "bytes": null, "card": "attach01", "check": "the kind", "outcome": "refused", "reason": "Trello says it is an uploaded file, and its address is not Trello's. It is treated as a link and not downloaded", "saved_as": null, "sha256": null, "stated_size": 142, "stated_type": "application/pdf", "time": "2026-11-30T15:38:33Z"}
+{"attachment": "80a000000000000000000010", "bytes": null, "card": "attach01", "check": "what the bytes are", "outcome": "refused", "reason": "the file is named as text and has a zero byte in it, which text does not. It begins the way an archive (zip, or an office document) begins", "saved_as": null, "sha256": null, "stated_size": 107, "stated_type": "text/plain", "time": "2026-11-30T15:38:33Z"}
+{"attachment": "80a000000000000000000011", "bytes": null, "card": "attach01", "check": "the size", "outcome": "refused", "reason": "more arrived than the 200 bytes Trello stated. The fetch was stopped and nothing was kept", "saved_as": null, "sha256": null, "stated_size": 200, "stated_type": "text/plain", "time": "2026-11-30T15:38:33Z"}
+{"attachment": "80a000000000000000000012", "bytes": null, "card": "attach01", "check": "the scan", "outcome": "refused", "reason": "the PDF has a script in it", "saved_as": null, "sha256": null, "stated_size": 203, "stated_type": "application/pdf", "time": "2026-11-30T15:38:33Z"}
+{"attachment": "80a000000000000000000021", "bytes": null, "card": "attach01", "check": "the kind", "outcome": "refused", "reason": "the index says it is a link. A link is never downloaded: its address is recorded and not visited. Nothing was asked of Trello", "saved_as": null, "sha256": null, "stated_size": null, "stated_type": null, "time": "2026-11-30T15:38:33Z"}
+{"attachment": "80a000000000000000000030", "bytes": null, "card": "attach01", "check": "the kind", "outcome": "refused", "reason": "the index says it is an attachment of which Trello does not say whether it is an uploaded file or a link. A link is never downloaded: its address is recorded and not visited. Nothing was asked of Trello", "saved_as": null, "sha256": null, "stated_size": null, "stated_type": null, "time": "2026-11-30T15:38:33Z"}
+{"attachment": "all", "bytes": null, "card": "attach01", "check": "before the checks", "outcome": "refused", "reason": "--id is ONE attachment's identifier, 24 characters, as the index gives it. There is no way to ask for more than one", "saved_as": null, "sha256": null, "stated_size": null, "stated_type": null, "time": "2026-11-30T15:38:33Z"}
+{"attachment": "80a000000000000000000099", "bytes": null, "card": "attach01", "check": "before the checks", "outcome": "refused", "reason": "the local index has no attachment with that identifier. A download names an attachment already in the index: sync first", "saved_as": null, "sha256": null, "stated_size": null, "stated_type": null, "time": "2026-11-30T15:38:33Z"}
+  ok   [disk] eighteen lines, in the order the eighteen attempts were made: two saved, sixteen refused. The refusals in parts 19, 20 and 21, and the commands with no --id and with two, came before the log is opened, and are not in it
+  ok   [disk] EVERY LINE HAS AN IDENTIFIER AND A TIME (criterion 7), and the times do not go backwards. That each is the time of its command was checked command by command above
+  ok   [disk] each saved file's line has its SHA-256 checksum (stretch); a refused attempt has none, because nothing was kept
+  ok   [disk] the log does not hold the names Trello gave the hostile or the awkward files, nor a link's address. It does hold the names files were SAVED under, which carry letters taken from Trello's names
+
+==============================================================================
+23. THE REQUEST LOG, over both records: the watcher outside the tool, then everything the made-up network received
+The file SOCKETS, whole, after every command of both records: (empty: no attempt to open a network connection)
+  ok   [socket watcher] in the two syncs and in every download above, the tool made no attempt to open a network connection or look up a host. No link was visited
+$ python3 -B skills/trello-read-attachment-metadata/fake_trello.py received --state TRELLO
+------------------------------------------------------------------------------
+Every request the made-up network received, at any host, in order: 37.
+   1. api.trello.test  GET  /cards/attach01
+   2. api.trello.test  GET  /cards/80c000000000000000000001/attachments
+   3. api.trello.test  GET  /cards/attach01
+   4. api.trello.test  GET  /cards/80c000000000000000000001/attachments
+   5. api.trello.test  GET  /cards/80c000000000000000000001
+   6. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000001
+   7. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000001/download
+   8. api.trello.test  GET  /cards/80c000000000000000000001
+   9. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000004
+  10. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000004/download
+  11. api.trello.test  GET  /cards/80c000000000000000000001
+  12. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000005
+  13. api.trello.test  GET  /cards/80c000000000000000000001
+  14. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000015
+  15. api.trello.test  GET  /cards/80c000000000000000000001
+  16. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000006
+  17. api.trello.test  GET  /cards/80c000000000000000000001
+  18. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000016
+  19. api.trello.test  GET  /cards/80c000000000000000000001
+  20. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000007
+  21. api.trello.test  GET  /cards/80c000000000000000000001
+  22. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000008
+  23. api.trello.test  GET  /cards/80c000000000000000000001
+  24. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000009
+  25. api.trello.test  GET  /cards/80c000000000000000000001
+  26. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000014
+  27. api.trello.test  GET  /cards/80c000000000000000000001
+  28. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000018
+  29. api.trello.test  GET  /cards/80c000000000000000000001
+  30. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000010
+  31. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000010/download
+  32. api.trello.test  GET  /cards/80c000000000000000000001
+  33. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000011
+  34. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000011/download
+  35. api.trello.test  GET  /cards/80c000000000000000000001
+  36. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000012
+  37. api.trello.test  GET  /cards/80c000000000000000000001/attachments/80a000000000000000000012/download
+Requests received at a host that is not the made-up Trello's (api.trello.test): 0.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [made-up network's list] every path the tool asked for is the card, its list of attachments, one attachment by its identifier, or one attachment's contents. None is a link's address
+  ok   [made-up network's list] the contents of five files were asked for: the two that were saved, and the three whose fault is inside the file. For the other thirteen attempts no contents were asked for
+
+==============================================================================
+24. EVERY FILE IN DOWNLOADS, listed by this script
+  80a000000000000000000001-release-notes.txt                           57 bytes   mode 600   sha256 abadd7985fa72c92
+  80a000000000000000000004-quarterly-report-final-v2.pdf              142 bytes   mode 600   sha256 554f5147984d75fe
+  download-log.jsonl                                                 6435 bytes   mode 600   sha256 2c213361e6113420
+  ok   [disk] three files: the two that were saved, and the log. Nothing from the sixteen refused attempts, and no temporary file
+  ok   [disk] none is marked as a program
+  ok   [disk] Git answered when asked for this repository's state (its answer names the index page, so it is a real answer), and lists none of those three files. It would list one only if a copy had been saved inside the repository
+
+WHAT THIS DOES NOT SHOW. A download from a real Trello: this tool refuses one. The scan is a short list of patterns and not antivirus.
+DOWNLOADS is deleted when this script ends, the two made-up files with it.
+
+RESULT: ALL CHECKS PASSED. 81 checks.

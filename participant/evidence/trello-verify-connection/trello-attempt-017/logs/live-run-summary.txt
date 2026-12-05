@@ -1,0 +1,25 @@
+The steps of the real run, in order
+trello-verify-connection, attempt trello-attempt-017. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+No key or token is in a command: they come from the environment. Every step only reads.
+
+The tool that was run: skills/trello-verify-connection/verify.py, sha256 5233739b572c65f815c480c901b5e853250cf88236de63f839b3a35046129533.
+The boards the connection is meant to reach: context/trello/verify-expected.json, which lists 1.
+
+Step 1. check the connection: the member, the token's scope and expiry, the boards, one safe read. Expected: usable, with or without warnings
+  $ python3 skills/trello-verify-connection/verify.py check --source live --log evidence/trello-verify-connection/trello-attempt-017/logs/live-01-check.txt --expected context/trello/verify-expected.json --purpose read
+  at 2026-12-01 00:59:29 UTC. Exit status: 3. Expected: 0 or 3 or 4, and a line beginning: RESULT: USABLE
+  As expected: yes
+
+Step 2. probe a board id that is not yours (an invented one). Expected: INACCESSIBLE, and not empty
+  $ python3 skills/trello-verify-connection/verify.py probe --source live --log evidence/trello-verify-connection/trello-attempt-017/logs/live-02-probe-denied.txt --board ffffffffffffffffffffffff
+  at 2026-12-01 00:59:29 UTC. Exit status: 1. Expected: 1, and a line beginning: RESULT: INACCESSIBLE. Trello answered 
+  As expected: yes
+
+Step 3. probe a sandbox board, for the contrast. Expected: REACHABLE
+  $ python3 skills/trello-verify-connection/verify.py probe --source live --log evidence/trello-verify-connection/trello-attempt-017/logs/live-03-probe-sandbox.txt --board 6afdf376f8b9111df7e27f99
+  at 2026-12-01 00:59:30 UTC. Exit status: 0. Expected: 0, and a line beginning: RESULT: REACHABLE
+  As expected: yes
+
+The check listed 10 open boards and 9 closed. The person at the terminal was asked whether 10 is the number of open boards they see in Trello. Answered: yes
+
+DONE. Three steps, each ended as expected. Every one only read.

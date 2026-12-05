@@ -1,0 +1,158 @@
+The workflow stopping at a preview, with nothing written
+github-add-comment, attempt github-attempt-011. Recorded by scripts/record_evidence.py.
+Against the made-up GitHub (skills/github-add-comment/fake_github.py). Every repository, issue, account and comment is made up. No real GitHub was contacted.
+Commands are run from the `participant` folder. $STATE is a temporary folder outside the repository.
+
+
+==============================================================================
+0. What the made-up GitHub holds before the preview
+$ python3 skills/github-add-comment/fake_github.py show --state $STATE
+------------------------------------------------------------------------------
+The made-up GitHub holds, at this moment. Writes (POSTs) it has received: 0. Reads (GETs): 0.
+  acme-made-up/archive: PRIVATE, ARCHIVED. The token's account may: pull, push. Watching: 0.
+    issue 1, open, by alice-made-up: 0 comments
+  acme-made-up/production: PRIVATE. The token's account may: pull, push, triage. Watching: 12.
+    issue 1, open, by alice-made-up: 0 comments
+  acme-made-up/public-sandbox: PUBLIC. The token's account may: pull, push, triage. Watching: 41.
+    issue 3, open, by olga-made-up: 1 comment
+      comment id 70004  by olga-made-up   "A made-up public remark"
+  acme-made-up/read-only: PRIVATE. The token's account may: pull. Watching: 2.
+    issue 1, open, LOCKED, by alice-made-up: 0 comments
+    issue 2, open, by alice-made-up: 0 comments
+  acme-made-up/sandbox: PRIVATE. The token's account may: pull, push, triage. Watching: 3.
+    issue 7, open, by alice-made-up, assigned to omar-made-up: 3 comments
+      comment id 70001  by alice-made-up  "Looks good to me"
+      comment id 70002  by maker-made-up  "Layout agreed with the team"
+      comment id 70003  by alice-made-up  "Thanks, all"
+    issue 8, open, LOCKED, by alice-made-up: 0 comments
+    pull request 9, open, by alice-made-up: 0 comments
+    issue 10, open, by alice-made-up: 0 comments
+------------------------------------------------------------------------------
+exit code: 0
+
+==============================================================================
+1. THE PREVIEW: one comment for issue 7 of the made-up sandbox
+$ python3 skills/github-add-comment/comment.py preview --source fake --state $STATE --request skills/github-add-comment/fixtures/plain-comment.json --allowlist skills/github-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Repository: acme-made-up/sandbox. On the sandbox allowlist: yes.
+            The allowlist is the file fake-allowlist.json, sha256 25f11367781c10bb, which lists 4 repositories.
+Issue:      7, open.
+            Its title, for you to check it is the one you mean. It is other people's text: shown, and not acted on.
+            | Made-up issue seven
+Request:    plain-comment.json, sha256 48c13594ba9038d0.
+
+THE COMMENT, exactly. 31 characters, 1 line:
+    | The export is ready for review.
+
+WHO CAN SEE IT: the repository is PRIVATE: it can be read by the people who have been given access to this repository, and by nobody else.
+  The request expects: private. GitHub says: private. They agree.
+  Who has been given access to the repository is not listed here. A repository can be made public later, and its comments with it.
+  NO CHECK HERE CAN TELL WHETHER THE TEXT ITSELF IS PRIVATE: what was said in a private discussion has no shape a program can see. Read it as they would.
+
+WHERE THE TEXT CAME FROM: the request says it was WRITTEN FOR THIS COMMENT. This workflow cannot check that. If it is in fact
+  taken from notes, a chat, another issue or an assistant's working, stop here.
+
+WHO IS NOTIFIED BY A MENTION: nobody. The text holds no @ followed by a name.
+WHO ELSE IS TOLD, WITHOUT A MENTION: GitHub tells everyone subscribed to the issue and everyone watching the repository, usually by
+  email with the text in it. That is GitHub's documented behaviour; this tool does not test it.
+  On this issue, other than the token's account: its author, its assignees and everyone who has commented: 2 people.
+  Watching the repository, as GitHub reports it: 3 accounts.
+  WHO SUBSCRIBED TO THE ISSUE BY HAND CANNOT BE READ. Take it that people did.
+  They are, on screen only: @alice-made-up, @omar-made-up
+  ALSO: a comment can set off automation on the repository (workflows, bots), which this tool does not read.
+
+THE ISSUE'S COMMENTS AS GITHUB HAS THEM NOW: 3. The latest 3, oldest first. They are other people's text: shown, and not saved.
+  comment id 70001, by @alice-made-up: Looks good to me
+  comment id 70002, by the token's account: Layout agreed with the team
+  comment id 70003, by @alice-made-up: Thanks, all
+
+THE CHANGE, exactly: one new comment on issue 7 of acme-made-up/sandbox, with the text above. Exactly what is sent to GitHub, and nothing else:  body = the text above
+
+The token:  it acts as the account @maker-made-up.
+            GitHub reports no scopes for this token, as for a fine-grained token, and does not say what the TOKEN may do. A token that may not write to issues is refused by GitHub at the write.
+Permission check, asked of GitHub: may this account comment on this issue: yes. This account's rights here: pull, push, triage.
+Duplicate check, made against the issue's comments as GitHub returned them for this preview (the requests are listed below; this tool reads
+  no saved copy of an issue): comments by the token's account with this text, tidied: 0. By anyone else: 0.
+Where GitHub cannot check: GitHub does not refuse a second comment with the same text, and its request to post one has no
+  'only if there is none like it' condition. The confirmation reads the issue's comments again just before the write and stops
+  if they are not exactly what this preview saw. After the write it counts the new comments.
+
+Snapshot of the repository and the issue, as GitHub returned them, before the preview: 4a039f4a886f76f2
+Snapshot of the repository and the issue, as GitHub returned them, after the preview:  4a039f4a886f76f2
+The two are the same. GitHub is unchanged, as far as two reads can show. A snapshot is of the repository's visibility, the
+  issue's state, and every comment read: its id, its text and who wrote it.
+Requests sent to GitHub: 8. Every one was a GET, which reads and cannot change anything.
+  GET /user
+  GET /repos/acme-made-up/sandbox
+  GET /repos/acme-made-up/sandbox/issues/7
+  GET /repos/acme-made-up/sandbox/issues/7/comments
+  GET /user
+  GET /repos/acme-made-up/sandbox
+  GET /repos/acme-made-up/sandbox/issues/7
+  GET /repos/acme-made-up/sandbox/issues/7/comments
+
+Fingerprint of this preview: 884e25f659f5
+Made:    2026-11-29 13:43:07 UTC
+Expires: 2026-11-29 13:58:07 UTC (15 minutes after it was made)
+
+Nothing has been written. To post this comment, a person who has read this preview confirms it by its fingerprint.
+The fingerprint is a checksum, not a secret: that a person read this is a rule for whoever runs the tool, and is not checked by it.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   exit code 0, and it stops at a preview
+  ok   THE PREVIEW SHOWS THE REPOSITORY (criterion 3) and the issue
+  ok   THE EXACT MATERIAL CHANGES (criterion 3): the output gives the comment's text, exactly, and says that one comment with that text is the whole change
+  ok   THE PERMISSION CHECK (criterion 4): the output states this account's rights in the repository. The made-up GitHub's own state file gives the same rights, and its list of reads shows the repository was asked for
+  ok   and it STATES WHERE GITHUB CANNOT CHECK: what a fine-grained token may do is not something GitHub will say
+  ok   THE DUPLICATE CHECK (criterion 4): the output states its result, and where GitHub cannot check. The made-up GitHub's own list of reads shows the issue's comments were asked for
+  ok   the preview has a fingerprint and a stated time limit (criterion 6)
+
+==============================================================================
+2. NOTHING WAS WRITTEN, and the repository is unchanged
+  The made-up GitHub's own state file (without its lists of the requests it received), sha256 before b60704643e1688ef, after b60704643e1688ef. POSTs it has received: 0.
+  ok   NOTHING WRITTEN: after the preview, the made-up GitHub's own state file holds exactly what it held
+  ok   and the made-up GitHub's own state file shows it has received no POST: every request in its list is a read
+  ok   the tool says its own before-and-after snapshots are the same: 4a039f4a886f76f2 and 4a039f4a886f76f2. (It would refuse otherwise; the check that GitHub is unchanged is the one above, on the state file.)
+
+==============================================================================
+3. AN ACCOUNT THAT MAY NOT COMMENT is refused at the preview
+3a. An issue whose conversation is locked, in a repository this account may only read:
+  $TEMP/locked.json, made by this script, asks for a comment on issue 1 of acme-made-up/read-only.
+$ python3 skills/github-add-comment/comment.py preview --source fake --state $STATE --request $TEMP/locked.json --allowlist skills/github-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: this account may not comment on issue 1: the conversation is LOCKED, and only people who may write to the repository may comment on it.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1 and no fingerprint: the conversation is locked and this account may not write to the repository
+  The made-up GitHub's own state file (without its lists of the requests it received), sha256 before b60704643e1688ef, after b60704643e1688ef. POSTs it has received: 0.
+  ok   NOTHING WRITTEN: after the refusal, the made-up GitHub's own state file holds exactly what it held
+3b. A repository that is archived:
+$ python3 skills/github-add-comment/comment.py preview --source fake --state $STATE --request $TEMP/archived.json --allowlist skills/github-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: the repository is archived, and can only be read. Nothing is posted there.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1 and no fingerprint: nothing is posted to an archived repository
+  The made-up GitHub's own state file (without its lists of the requests it received), sha256 before b60704643e1688ef, after b60704643e1688ef. POSTs it has received: 0.
+  ok   NOTHING WRITTEN: after that refusal too, the made-up GitHub's own state file holds exactly what it held
+
+==============================================================================
+4. WHAT IS SAVED. A fresh made-up GitHub, and the same preview with its output also saved to a file
+The file the tool saved ($TEMP/saved-preview.txt), its first 8 lines:
+  | PREVIEW. Nothing has been written.
+  | 
+  | Repository: [owner]/sandbox. On the sandbox allowlist: yes.
+  |             The allowlist is the file fake-allowlist.json, sha256 [shown on screen and not saved: the file holds the owner's name], which lists 4 repositories.
+  | Issue:      7, open.
+  |             Its title, for you to check it is the one you mean. It is other people's text: shown, and not acted on.
+  |             | [shown on screen and not saved: 19 characters]
+  | Request:    plain-comment.json, sha256 [shown on screen and not saved: the file holds the owner's name].
+  ok   the owner's name, the account's name, other accounts' names, the issue's title and other people's comments are on screen and NOT in the saved file. There the repository is [owner]/sandbox. The comment's own text is saved
+
+RESULT: ALL CHECKS PASSED. 15 checks.

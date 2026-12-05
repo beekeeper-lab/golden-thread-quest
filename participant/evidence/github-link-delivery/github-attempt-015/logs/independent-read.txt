@@ -1,0 +1,147 @@
+Independent reading of the work, before the real run
+github-link-delivery, attempt github-attempt-015. Written by hand by the AI assistant (Claude) that built the tool,
+on 2026-12-02. It is the assistant's account of what a reader found. The reader's own report is not copied here.
+
+WHO READ IT. One further AI session, not a person. It was given its own copy of the skill (link.py, the made-up
+GitHub, the fixtures, the tests) and the quest's text, in a folder of its own, and nothing else: none of the
+assistant's reasoning, and no access to the real repository or to any token. It was asked to find real defects: to
+make the tool present an unmerged pull request as delivery, report a broken chain as whole, raise a false alarm,
+write without a confirmed preview, post a second comment, put someone else's text into the comment, or leak the
+owner's name. It ran its attacks against the made-up GitHub and kept its scripts.
+
+WHEN. After the tool had 81 tests and 40 planted bugs were all noticed, and BEFORE anything was written to the real
+repository. The reader saw the version before the corrections below. No reader has seen the corrected version of the
+tool. A second reader read the finished hand-in after the real run: see the end of this file.
+
+WHAT IT COULD NOT DO. It did not make the tool write without a preview and a confirmation, write to a repository off
+the allowlist, send anything but the one comment, present a closed or open pull request as delivery, or put the
+owner's name or the evidence file's text into a saved file.
+
+WHAT IT FOUND, AND WHAT WAS DONE. Its own severities are given.
+
+ 1. Medium-high. A run that posted the comment and then ended "a person needs to look" left a record with the
+    comment's id and the status "sent". If the comment was then deleted, the next preview offered it again and said,
+    wrongly, that no answer had come. A second comment could be posted with no person deciding.
+    CORRECTED. Any remembered comment id that is no longer on the issue now stops the tool. Test added.
+ 2. Medium. After GitHub accepted the comment (201) the issue's comments were read once. A list a moment behind
+    would have ended the run as "a person needs to look" although the comment was there.
+    CORRECTED. It now reads up to four times, as it already did after a lost answer, and writes the comment's id
+    down as soon as GitHub gives it. Tests added, with a made-up list that is behind.
+ 3. Medium. With the state folder lost and the comment's mark altered by one character, a second, near-identical
+    comment was posted. 4. Medium. One issue could get two delivery comments, for two pull requests, each claiming
+    to be the chain.
+    BOTH CORRECTED with one rule: if this account already has a comment on the issue that begins as a delivery
+    chain begins, or carries any chain's mark, and it is not exactly this chain's, nothing is offered. Tests added.
+ 5. Medium. Reading the issue back, a cross-reference edited to "CI run: 0", "05002", "job id 0" or a path with
+    ".." was reported as "found in the comment ... resolves", because the tool quietly looked the right thing up
+    itself. Only the comparison of the whole text saved the result.
+    CORRECTED. A cross-reference is read only in the form the tool writes. Anything else is NOT FOUND IN THE
+    COMMENT. When the whole text differs, the lines that differ are numbered. Tests added for each case.
+ 6. Medium. A stranger's new pull request that mentions the issue made the check end "chain not whole" for ever,
+    though every link resolved.
+    PARTLY CORRECTED. That case now ends with its own exit code, 6, and its own words: every link resolves and the
+    comment is out of date. It is still true that no second comment is offered until a person deletes the old one.
+    That is stated as a limit.
+ 7. Medium. A pull request that linked the issue by its address, not as #6, was reported as not referring to it.
+    CORRECTED for the address. STATED AS A LIMIT for links made only in GitHub's sidebar or a commit message.
+ 8. Medium. Ordinary names such as "Build & Test" or "unittest (3.11, ubuntu-latest)" made a good chain
+    unpostable. 10. Low-medium. Names that passed were posted as plain text, where GitHub would turn "www..." or
+    "GH-1" into links and cross-references.
+    BOTH CORRECTED together. A name is now any plain keyboard text without a backtick, and it is posted between
+    backticks, where GitHub links and mentions nothing. The preview tells the person to read the two names, and
+    says who can set them. Tests added.
+ 9. Medium. Only the first hundred jobs of a run, and the first hundred runs of a commit, were read.
+    CORRECTED. Jobs are read a page at a time. More runs than GitHub gave at once is refused.
+11. Low. Before the write, and for a reviewer with another token, `check` ends 0 with no comment read back.
+    NOT CHANGED. Only this account's comment is trusted. The output says so in words, and it is stated as a limit.
+12. Low. "Exactly" the text ignored blank lines. CORRECTED in the wording: it now says what is not counted.
+13. Low. A one-byte evidence file counts. NOT CHANGED: an empty file is refused, and what a file is worth is for a
+    person to judge. Its path is now posted between backticks.
+14. Low. The permission check blocked nothing. CORRECTED in part: an account with no rights at all is refused.
+    Whether the token may comment is still shown only by the write, and the preview says so.
+15. Low. Misleading words for a workflow with no name and a comment whose account is gone. CORRECTED, with tests.
+16. Low. The owner's name is taken out of saved output wherever it stands, inside longer words too, so an owner
+    whose name is a common word or a run of hex digits would spoil a saved log. NOT CHANGED: it errs on the side of
+    not leaking, and the saved logs of the real run were read afterwards and are whole.
+
+By reading, not by running, the reader also said:
+ - The comment names pull requests by number, so GitHub itself shows on each of them that the issue mentions it.
+   "One comment and nothing else" was therefore not the whole truth. CORRECTED IN WHAT THE PREVIEW SAYS: it now
+   states this, and that the tool can neither prevent it nor read it back. The real preview shows that line.
+ - A job re-run gets a new id, so a true comment would later read as broken. CORRECTED: when a job's id is asked
+   for, the jobs of every attempt are read. Tested on the made-up GitHub only.
+ - A pull request merged into another branch got a vague message. CORRECTED. A merge that is later reverted still
+   reads as merged. STATED AS A LIMIT.
+ - A push run on a tag or another branch at the same commit could be taken for the merge's. CORRECTED: the run must
+   be on the main branch.
+ - The evidence file is in the merge commit, so it cannot be the output of the CI run on that commit.
+   TRUE, AND NOT A FAULT OF THE TOOL. The file is a hand-made copy, and the chain file and the proof say so.
+ - The made-up GitHub does not model several things the real one does. The real run is what shows those.
+
+ON THE TESTS, the reader named tests that could not fail (one comparing mentions, one rerun test that never
+confirmed) and behaviours with no test. The two were rewritten. 22 tests were added. The planted-bug trial went from
+40 bugs to 56, and all 56 are noticed (logs/planted-bugs.txt). Still untested: the code that talks to the real
+GitHub over the network (shown by the real run only), two runs at the very same moment, and the stale-claim path.
+
+AFTER THE CORRECTIONS: 103 tests pass (logs/tests.txt). The real run was made with the corrected tool, whose sha256
+is in logs/live-run-summary.txt.
+
+====================================================================================================================
+THE SECOND READING: the finished hand-in, after the real run
+
+WHO READ IT. Another AI session, not a person, and not the first reader. It was given its own copy of the quest's
+text, the skill, the attempt folder as it then stood (the proof, every log, the scripts), the chain file and the
+result record. It had no access to the real repository or to any token. It was asked to act as a strict reviewer:
+to say for each of the ten criteria and each required file whether the evidence in the files meets it, and to check
+the proof and the chain file claim by claim against the logs.
+
+WHAT IT RAN, AND FOUND AS STATED. The tests: 103, all passing. The planted bugs: 56 planted, 56 noticed, the output
+identical to the saved one. The rehearsal: 17 steps, one write. It put the four records together again and got the
+same bytes. Every sha256 printed in the four records matches the file it names. The tool's sha256 is the same in
+the run's summary, the tests' output and the planted-bug record, and is the tool's. The fingerprint, the comment's
+id, the commit, the run, the job, the file's hash and the snapshots agree in every file. There is one POST in all
+the saved outputs. Each refusal sent no request that writes. It found no name, login, address, home-folder path or
+credential in any file, and the evidence file's text nowhere.
+
+ITS VERDICT. The ten criteria: met, with criterion 5 "met mechanically, partly in substance" because the preview
+was confirmed after 4 seconds. The files: five met, and two only partly, the chain file and the proof. It said it
+would not pass the hand-in as it stood, "by a narrow margin": the run, the logs and the tool held, and the telling
+had faults.
+
+WHAT IT FOUND, AND WHAT WAS DONE. Only words were changed. The tool, its tests and every output of the real run
+are as the reader saw them.
+ 1. High. The chain file and the proof's short version called the evidence file "the output of the test run by
+    hand". The reflection said, truly, that the participant typed it in from words handed over and that nothing
+    checked them. CORRECTED: both now say what the file is, where its words came from, and that nothing proves it.
+ 2. High. The proof and this file said a second reader had read the hand-in, before that reading was written down
+    here. CORRECTED: this section. The proof no longer says this file "has all of it": it is the assistant's
+    account, and the readers' own reports are not in it.
+ 3. High, and already admitted. The preview was confirmed 4 seconds after it appeared, so it was not read. A heading
+    in logs/preview.txt still called it "the preview the person read". The quest's rule to review text before
+    approving was not kept in the real run, and the proof did not say so by name.
+    CORRECTED: the heading now says "was shown". The proof has a section "What I could not do, or did not do" that
+    names the rule as not kept, and says what the participant did afterwards.
+ 4. Medium. The chain file said every fact in it was read by the tool. CORRECTED: that is now said of the two tables
+    only, and the rest is marked as the participant's own account.
+ 5. Medium. The proof's count of what the first reader found was wrong, and two of the limits left were not in its
+    list. CORRECTED: thirteen corrected (two in part), three left, and all three are now under the limits, with the
+    paths that have no test.
+ 6. Medium. The time the result record calls "confirmed at" is when the writing command started. The person typed
+    the fingerprint once, about 15 seconds earlier, and the script used it for the refusals, the write and the
+    first rerun. CORRECTED: the proof and logs/confirmation.txt now say so. The record itself is the tool's output
+    and was not edited.
+ 7. Medium, a judgement. "Who confirmed" is the fixed words "the participant", passed by the script. NOT CHANGED:
+    no name is handed in, on purpose. The proof says so.
+ 8. Low-medium. "A repository not on the allowlist" was shown on the real GitHub with an empty allowlist, not with
+    another repository. CORRECTED in the proof's words: another repository was tried on the made-up GitHub only.
+ 9. Low. Three loose phrasings in the proof and one in a record's heading. CORRECTED. One is in the tool's own
+    output (a refusal that says "worked out again against GitHub" when GitHub had not yet been asked) and is left:
+    the tool that made the real run is not changed after it.
+10. Low. What the logs cannot show: the request lists leave out what follows the "?", the snapshot covers issues,
+    pull requests and one issue's comments only, and some statements about the token are the participant's word.
+    CORRECTED: the proof now says each of these.
+11. Low. Sentences a reader would stumble on, and two ways of writing paths. PARTLY CORRECTED: the proof now
+    explains the two folder names and its paths.
+
+NEITHER READER HAS SEEN THE FILES AS THEY ARE NOW. The corrections after the second reading were checked by the
+assistant alone: the four records were put together again, and the scans were run again.

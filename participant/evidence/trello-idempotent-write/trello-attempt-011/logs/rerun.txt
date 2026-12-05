@@ -1,0 +1,158 @@
+The approved workflow run a second time
+trello-idempotent-write, attempt trello-attempt-011. Recorded by scripts/record_evidence.py.
+Against the made-up Trello (skills/trello-idempotent-write/fake_trello.py). Every board, list, card and label is made up. No real Trello was contacted.
+Commands are run from the `participant` folder. $STATE is a temporary folder outside the repository.
+
+
+==============================================================================
+0. Two previews of the same request, a second apart, and the first is confirmed
+  ok   two previews, two fingerprints: 66bfcf6395bb and 56c4dae7582b
+  ok   the first is confirmed. The made-up Trello's own state file: one card with the key, complete, and six POSTs
+
+==============================================================================
+1. THE WORKFLOW RUN AGAIN: its preview
+$ python3 skills/trello-idempotent-write/write.py preview --source fake --state $STATE --request skills/trello-idempotent-write/fixtures/plain-write.json --allowlist skills/trello-idempotent-write/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+NOTHING TO DO. Nothing has been written.
+
+Board:      board id 80b000000000000000000001. On the sandbox allowlist: yes.
+            Its name: Made-up sandbox board
+            The allowlist is the file fake-allowlist.json, sha256 e144a064dc66f11f, which lists 2 boards.
+List:       list id 80a000000000000000000001.
+            Its name: To do
+Key:        made-up-write-1. On the card it is the last line of the description: `gtq-write-key: made-up-write-1`
+Request:    plain-write.json, sha256 7bf59af43c4f35fe.
+
+THE SEARCH FOR THE KEY, made now against Trello: every card of the board, open and archived, was read (3 cards), and each description
+  searched for the key line. ONE CARD CARRIES THE KEY: card id 80c000000000000000000901 (short link fakeC901). IT IS THIS WRITE'S CARD. NO CARD WOULD BE CREATED.
+  It agrees with the request: the same title, in the list named, not archived, and nothing on it that the request does not have.
+
+WHAT THE CARD IS TO BE, exactly:
+    title        | Made-up export card
+    description  | A made-up card for a made-up export.
+                 | 
+                 | gtq-write-key: made-up-write-1
+    checklist    | Done when
+    item 1       | First check
+    item 2       | Second check
+    labels       | green (label id 80d000000000000000000001), yellow (label id 80d000000000000000000002)
+
+THE STEPS OF THIS WRITE, and what Trello holds of each now:
+   1. ALREADY THERE create the card, with the key line in its description. It is card id 80c000000000000000000901
+   2. ALREADY THERE add the checklist "Done when" to the card. It is checklist id 80b000000000000000000902
+   3. ALREADY THERE add item 1 to the checklist: "First check". It is item id 80f000000000000000000903
+   4. ALREADY THERE add item 2 to the checklist: "Second check". It is item id 80f000000000000000000904
+   5. ALREADY THERE attach the label green to the card (label id 80d000000000000000000001). It is label id 80d000000000000000000001
+   6. ALREADY THERE attach the label yellow to the card (label id 80d000000000000000000002). It is label id 80d000000000000000000002
+
+EVERY STEP IS ALREADY THERE. The write of the key made-up-write-1 is complete, as card id 80c000000000000000000901. Nothing is sent.
+
+The token:  it belongs to member id 80e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. That role may create and change cards. The board is private.
+Duplicate check: the search for the key above. Cards on the board that carry the key: 1.
+Where Trello cannot check: Trello has no rule against a second card, checklist or item with the same name, and its requests have no
+  'only if there is none like it' condition. So before each call the confirmation reads Trello again, and stops if it is not what
+  this preview saw plus what the run itself has added. A call that gets no answer is never sent again.
+
+Snapshot of every card of the board, as Trello returned them, before the preview: 1562b482467f7b38
+Snapshot of every card of the board, as Trello returned them, after the preview:  1562b482467f7b38
+The two are the same. The board is unchanged, as far as two reads can show. A snapshot is of every card read: its id,
+  title, description, list, whether it is archived, and its labels.
+Requests sent to Trello: 16. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /boards/80b000000000000000000001/labels
+  GET /boards/80b000000000000000000001/cards
+  GET /cards/80c000000000000000000901/checklists
+  GET /members/me
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /boards/80b000000000000000000001/labels
+  GET /boards/80b000000000000000000001/cards
+  GET /cards/80c000000000000000000901/checklists
+
+No fingerprint is issued, because there is nothing to confirm, and nothing was sent.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   exit code 0, NOTHING TO DO: all six steps are found ALREADY THERE, and NO FINGERPRINT is issued, so there is nothing that could be confirmed (criterion 9)
+  The made-up Trello's own state file (without its lists of the requests it received), sha256 before 438dd616ce9ebca5, after 438dd616ce9ebca5. POSTs it has received: 6.
+  ok   NOTHING WRITTEN: after running it again, the made-up Trello's own state file holds exactly what it held
+
+==============================================================================
+2. The used fingerprint, confirmed again
+$ python3 skills/trello-idempotent-write/write.py confirm --source fake --state $STATE --request skills/trello-idempotent-write/fixtures/plain-write.json --allowlist skills/trello-idempotent-write/fixtures/fake-allowlist.json --fingerprint 66bfcf6395bb --confirmed-by "the participant"
+------------------------------------------------------------------------------
+
+REFUSED: the preview 66bfcf6395bb has been used (recorded as 'written'). A fingerprint is used once. Preview again: it finds what is there, and offers only what is missing.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1: a fingerprint is used once
+  The made-up Trello's own state file (without its lists of the requests it received), sha256 before 438dd616ce9ebca5, after 438dd616ce9ebca5. POSTs it has received: 6.
+  ok   NOTHING WRITTEN: after the refusal, the made-up Trello's own state file holds exactly what it held
+
+==============================================================================
+3. THE OTHER PREVIEW, made BEFORE the write and confirmed AFTER it: the conflicting change
+$ python3 skills/trello-idempotent-write/write.py confirm --source fake --state $STATE --request skills/trello-idempotent-write/fixtures/plain-write.json --allowlist skills/trello-idempotent-write/fixtures/fake-allowlist.json --fingerprint 56c4dae7582b --confirmed-by "the participant"
+------------------------------------------------------------------------------
+
+REFUSED: the change is not the one that was previewed: THE PREVIEW FOUND NO CARD WITH THE KEY, AND ONE IS THERE NOW, so no card is created. Make a new preview and read it.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1: that preview saw no card, and one carries the key now. No second card is created (criterion 9)
+  ok   the made-up Trello's own state file is exactly what it was: six POSTs, one card with the key, three cards on the board
+
+==============================================================================
+4. Run again from another computer, which remembers nothing
+  This script has deleted $STATE/keys, $STATE/previews and $STATE/written.
+  The preview's first line: NOTHING TO DO. Nothing has been written.
+  ok   NOTHING TO DO again: the key on the card says the write is complete, with nothing local to go on
+  The made-up Trello's own state file (without its lists of the requests it received), sha256 before 438dd616ce9ebca5, after 438dd616ce9ebca5. POSTs it has received: 6.
+  ok   NOTHING WRITTEN: after that preview, the made-up Trello's own state file holds exactly what it held
+
+==============================================================================
+5. WOULD THE MADE-UP TRELLO ITSELF HAVE REFUSED A SECOND CARD? A person copies the card, key line and all
+$ python3 skills/trello-idempotent-write/fake_trello.py edit --key made-up-write-1 copy --state $STATE
+------------------------------------------------------------------------------
+A person edited the card with the key made-up-write-1 in the made-up Trello: copy.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   no: the made-up Trello's own state file now holds two cards with the key line. Trello's documentation gives no rule against it; this script did not try a real Trello
+$ python3 skills/trello-idempotent-write/write.py preview --source fake --state $STATE --request skills/trello-idempotent-write/fixtures/plain-write.json --allowlist skills/trello-idempotent-write/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+CANNOT TELL: 2 CARDS CARRY THE KEY made-up-write-1: card id 80c000000000000000000901, 80c000000000000000000905. Which of them is this write's cannot be told, so nothing is added to either. Look at them in Trello, and take the key line out of the one that is not wanted, or archive it and take its key line out.
+Nothing has been written by this run. A person needs to look.
+------------------------------------------------------------------------------
+exit code: 2
+  ok   and the workflow then stops: exit code 2, CANNOT TELL, no fingerprint. It adds nothing to either card. That is how a person would notice
+  The made-up Trello's own state file (without its lists of the requests it received), sha256 before 5b3fd6f44b7b7a84, after 5b3fd6f44b7b7a84. POSTs it has received: 6.
+  ok   NOTHING WRITTEN: after that preview, the made-up Trello's own state file holds exactly what it held
+
+==============================================================================
+6. What the made-up Trello holds at the end
+$ python3 skills/trello-idempotent-write/fake_trello.py show --state $STATE
+------------------------------------------------------------------------------
+The made-up Trello holds, at this moment. Writes (POSTs) it has received: 6. Reads (GETs): 120.
+  card 80c000000000000000000001 (fakeC001) on board 80b000000000000000000001, list 80a000000000000000000001: "Made-up older card". Labels: red. No key line.
+  card 80c000000000000000000002 (fakeC002) on board 80b000000000000000000001, list 80a000000000000000000001  ARCHIVED: "Made-up archived card". Labels: none. No key line.
+  card 80c000000000000000000901 (fakeC901) on board 80b000000000000000000001, list 80a000000000000000000001: "Made-up export card". Labels: green, yellow. Key line: gtq-write-key: made-up-write-1
+      checklist 80b000000000000000000902 "Done when": "First check", "Second check"
+  card 80c000000000000000000905 (fakeC904) on board 80b000000000000000000001, list 80a000000000000000000001: "Made-up export card". Labels: green, yellow. Key line: gtq-write-key: made-up-write-1
+------------------------------------------------------------------------------
+exit code: 0
+
+THE LIMIT (criterion 9). Trello has no rule against a second card, checklist or item with the same name, and its requests have no 'only if
+there is none like it' condition. The tool searches the board for the key just before it creates the card. Between that search and the
+create there is a moment in which another run, on another computer with the same key, could create the same card; two would then carry the
+key. A person would notice because every later preview stops with CANNOT TELL and names both cards, as part 5 shows, and they would see
+two cards on the board. One run at a time may confirm a key in one state folder on one computer. That is this script's statement of the
+limit, not something it tested.
+
+RESULT: ALL CHECKS PASSED. 13 checks.

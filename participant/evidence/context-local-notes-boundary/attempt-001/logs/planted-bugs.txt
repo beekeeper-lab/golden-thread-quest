@@ -1,0 +1,85 @@
+Planted bugs: does the test set of the notes-boundary sync notice each one?
+sync.py sha256 a2404a476e72ca136d4fe4353f15377d3803db3e75521a5ab7d851ff2950ead2.
+tests/test_sync.py sha256 8c8274af8da12b1c63d30df89edc231d1e861649ac7c61fd9611f9c6082157f0.
+Each bug is planted in a copy of the skill in a temporary folder. The real skill is not changed. Nothing is contacted.
+'by what the tool does' counts the failing tests that run the tool. Three tests read its source instead.
+
+  With no bug planted: every test passes (Ran 94 tests: OK)
+   1. a notes file is created by emptying whatever is there (criteria 2, 3): noticed by 5 test(s), 3 of them by what the tool does
+   2. a note that is there is handed a fresh heading whenever its item changes (criteria 2, 3): noticed by 1 test(s), 1 of them by what the tool does
+   3. the function that writes in items/ also accepts notes/ (criterion 2): noticed by 1 test(s), 1 of them by what the tool does
+   4. an items file is written in place, so a hard link carries the write elsewhere (criterion 2): noticed by 1 test(s), 1 of them by what the tool does
+   5. a conflict is settled silently: the note is rewritten with the new value (criterion 6): noticed by 35 test(s), 34 of them by what the tool does
+   6. the note of a record that vanished is deleted (criterion 5): noticed by 22 test(s), 21 of them by what the tool does
+   7. a note that is a link is passed over instead of refused: noticed by 1 test(s), 1 of them by what the tool does
+   8. a folder that is a link is accepted: noticed by 2 test(s), 2 of them by what the tool does
+   9. the 'after' checksum is not taken from the file: the 'before' one is printed again (criterion 3): noticed by 4 test(s), 4 of them by what the tool does
+  10. a note that changed while the sync ran does not change the exit code: noticed by 4 test(s), 4 of them by what the tool does
+  11. a changed note is still called 'same': noticed by 3 test(s), 3 of them by what the tool does
+  12. a new record gets no notes file (criterion 4): noticed by 25 test(s), 25 of them by what the tool does
+  13. a new notes file is not empty: a heading is written into it (criterion 4): noticed by 92 test(s), 91 of them by what the tool does
+  14. a new notes file that is no longer empty is still called empty: noticed by 1 test(s), 1 of them by what the tool does
+  15. a new notes file that is no longer empty does not change the exit code: noticed by 1 test(s), 1 of them by what the tool does
+  16. a record that vanished is forgotten: no flag, no report (criterion 5): noticed by 9 test(s), 9 of them by what the tool does
+  17. a record that vanished is not marked in its items file (criterion 5): noticed by 3 test(s), 3 of them by what the tool does
+  18. the date a record went missing moves forward at every sync: noticed by 1 test(s), 1 of them by what the tool does
+  19. a record that comes back keeps its MISSING mark: noticed by 1 test(s), 1 of them by what the tool does
+  20. conflicts are never reported (criterion 6): noticed by 23 test(s), 23 of them by what the tool does
+  21. a conflict is reported once, then forgotten (criterion 6): noticed by 10 test(s), 10 of them by what the tool does
+  22. the old value is found inside longer words: noticed by 2 test(s), 2 of them by what the tool does
+  23. an underscore before the words hides them (markdown italics): noticed by 1 test(s), 1 of them by what the tool does
+  24. the old value is found at the start of longer words: noticed by 2 test(s), 2 of them by what the tool does
+  25. capitals are not ignored: noticed by 7 test(s), 7 of them by what the tool does
+  26. the words of a value must be exactly one space apart: noticed by 1 test(s), 1 of them by what the tool does
+  27. a value of two characters is looked for: noticed by 1 test(s), 1 of them by what the tool does
+  28. a value of three characters is not looked for: noticed by 1 test(s), 1 of them by what the tool does
+  29. a conflict stays open after the field has the old value again: noticed by 3 test(s), 3 of them by what the tool does
+  30. the line number of a conflict counts from 0: noticed by 5 test(s), 5 of them by what the tool does
+  31. a form feed in a note is counted as the end of a line: noticed by 1 test(s), 1 of them by what the tool does
+  32. the same conflict listed twice is reported twice: noticed by 1 test(s), 1 of them by what the tool does
+  33. the note's line is shown as it came, not as code: noticed by 6 test(s), 6 of them by what the tool does
+  34. a conflict closed because the value is back is said to be closed because the note changed: noticed by 1 test(s), 1 of them by what the tool does
+  35. nothing is said when a conflict closes because the value is back: noticed by 2 test(s), 2 of them by what the tool does
+  36. a conflict is closed when the notes file is not there to be read: noticed by 2 test(s), 2 of them by what the tool does
+  37. a record that vanishes loses its open conflicts: noticed by 1 test(s), 1 of them by what the tool does
+  38. a record that comes back loses its open conflicts: noticed by 1 test(s), 1 of them by what the tool does
+  39. a closed conflict is not said to be closed: noticed by 3 test(s), 3 of them by what the tool does
+  40. an open conflict is not listed in the items file: noticed by 5 test(s), 5 of them by what the tool does
+  41. an items file a person changed is written over: noticed by 7 test(s), 7 of them by what the tool does
+  42. an items file the sync never wrote is written over: noticed by 7 test(s), 7 of them by what the tool does
+  43. a changed field is reported but the items file is not replaced (criterion 3's 'changes source data'): noticed by 17 test(s), 17 of them by what the tool does
+  44. a value from the source is written into the items file as it came, not as code: noticed by 12 test(s), 12 of them by what the tool does
+  45. the items file does not name the notes file: noticed by 1 test(s), 1 of them by what the tool does
+  46. the same snapshot twice writes the state file again: noticed by 2 test(s), 2 of them by what the tool does
+  47. a vanished record's note is said to be kept when there is no note: noticed by 1 test(s), 1 of them by what the tool does
+  48. an items file that is a link or a folder is refused without being named: noticed by 2 test(s), 2 of them by what the tool does
+  49. a state file may list any number of open conflicts: noticed by 1 test(s), 1 of them by what the tool does
+  50. a state file may hold any number of items: noticed by 1 test(s), 1 of them by what the tool does
+  51. a notes file whose name differs only in its capitals is not refused: noticed by 2 test(s), 2 of them by what the tool does
+  52. a folder the sync may not read gives a crash, not a refusal: noticed by 2 test(s), 2 of them by what the tool does
+  53. a note that cannot be read again after the writes is called a refusal with nothing written: noticed by 1 test(s), 1 of them by what the tool does
+  54. a failed swap leaves the half-written file behind: noticed by 2 test(s), 1 of them by what the tool does
+  55. a leftover temporary file in .sync/ is ignored: noticed by 1 test(s), 1 of them by what the tool does
+  56. a character the terminal cannot show stops the report: noticed by 1 test(s), 1 of them by what the tool does
+  57. an identifier may be any text, a path included: noticed by 2 test(s), 2 of them by what the tool does
+  58. the same identifier twice in a snapshot is accepted: noticed by 1 test(s), 1 of them by what the tool does
+  59. the same name twice in one object is accepted: noticed by 1 test(s), 1 of them by what the tool does
+  60. a value with a line break in it is accepted: noticed by 2 test(s), 2 of them by what the tool does
+  61. a value of 201 characters is accepted: noticed by 1 test(s), 1 of them by what the tool does
+  62. a field the tool does not know is accepted: noticed by 3 test(s), 3 of them by what the tool does
+  63. 501 items are accepted: noticed by 1 test(s), 1 of them by what the tool does
+  64. a snapshot older than the last one is accepted: noticed by 2 test(s), 2 of them by what the tool does
+  65. a snapshot of the same date as the last one is refused: noticed by 5 test(s), 5 of them by what the tool does
+  66. a date that is no real date is accepted: noticed by 1 test(s), 1 of them by what the tool does
+  67. a leftover temporary file is ignored: noticed by 1 test(s), 1 of them by what the tool does
+  68. a checksum in the state file may be anything: noticed by 1 test(s), 1 of them by what the tool does
+  69. an open conflict in the state file may name any field: noticed by 1 test(s), 1 of them by what the tool does
+  70. a state file of another format is used: noticed by 1 test(s), 1 of them by what the tool does
+  71. an option the tool does not know is passed over: noticed by 1 test(s), 1 of them by what the tool does
+  72. items are listed in the order of their text, not their numbers: noticed by 1 test(s), 1 of them by what the tool does
+  73. a write the operating system refuses is reported as done: noticed by 2 test(s), 2 of them by what the tool does
+  74. the report gives the workspace's full path: noticed by 2 test(s), 2 of them by what the tool does
+
+74 bugs planted. Noticed: 74. Not noticed, or not planted: 0.
+Noticed only by a test that reads the source: 0.
+What this shows: for these 74 ways of breaking the program, a test fails. It does not show that no other way exists.

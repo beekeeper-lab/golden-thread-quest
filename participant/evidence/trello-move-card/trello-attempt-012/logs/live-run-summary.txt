@@ -1,0 +1,91 @@
+The steps of the real run, in order
+trello-move-card, attempt trello-attempt-012. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+$STATE is local-data/trello-move-card/state, which Git ignores. $MADE is a temporary folder for requests this script makes. No key or token is in a command: they come from the environment.
+
+The tool that was run: skills/trello-move-card/move.py, sha256 0818a9bc243eceaff9178b4d073c32e18260e16156790a4de22f6119fc50d300.
+
+Before anything else, Git was asked whether it ignores local-data/trello-move-card/state: yes
+
+Step 1. preview with an allowlist that lists no board. Expected: refused
+  $ python3 skills/trello-move-card/move.py preview --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-01-refused-allowlist.txt --request context/trello/move/move-request.json --workflow context/trello/move/workflow.json --allowlist context/trello/move/empty-allowlist.json
+  at 2026-11-29 20:28:03 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the card 
+  As expected: yes
+
+Step 2. preview a move to a list that does not exist. Expected: refused before any preview
+  $ python3 skills/trello-move-card/move.py preview --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-02-refused-no-such-list.txt --request $MADE/to-no-such-list.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-29 20:28:03 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE DESTINATION LIST DOES NOT EXIST
+  As expected: yes
+
+A move that skips a stage was NOT tried: the card's stage has only the last stage after it. A move INTO THE LAST STAGE, with no second person named, is tried in its place.
+
+Step 3. preview a move into the last stage, with no second person named. Expected: refused by the rules, for an open checklist item or for want of a second person
+  $ python3 skills/trello-move-card/move.py preview --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-03-refused-into-the-last-stage.txt --request $MADE/into-the-last-stage.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-29 20:28:04 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE RULES DO NOT ALLOW THIS MOVE
+  As expected: yes
+
+Step 4. preview a move from a list the card is not in. Expected: refused
+  $ python3 skills/trello-move-card/move.py preview --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-04-refused-wrong-source.txt --request $MADE/wrong-source.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-29 20:28:06 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE CARD IS NOT IN THE LIST THE REQUEST SAYS IT IS IN
+  As expected: yes
+
+Step 5. preview a request that gives a list of cards. Expected: refused before Trello is asked
+  $ python3 skills/trello-move-card/move.py preview --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-05-refused-bulk.txt --request $MADE/bulk.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-29 20:28:06 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: ONE REQUEST MOVES ONE CARD
+  As expected: yes
+
+Step 6. the preview. READ IT: the card, the source list, the destination list, the position, the rules, the checklists
+  $ python3 skills/trello-move-card/move.py preview --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-06-preview.txt --request context/trello/move/move-request.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-29 20:28:09 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+
+The person at the terminal was shown the preview of step 6 and asked for its fingerprint. Typed, 24 seconds after it was shown: the fingerprint of that preview, 43e2a39b78f6
+
+Step 7. confirm with no fingerprint. Expected: refused
+  $ python3 skills/trello-move-card/move.py confirm --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-07-refused-missing.txt --request context/trello/move/move-request.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json --confirmed-by "the participant"
+  at 2026-11-29 20:28:33 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: no confirmation was given
+  As expected: yes
+
+Step 8. confirm a changed copy of the request. Expected: refused
+  $ python3 skills/trello-move-card/move.py confirm --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-08-refused-differs.txt --request $MADE/move-request.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 43e2a39b78f6 --confirmed-by "the participant"
+  at 2026-11-29 20:28:33 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: the request is not the file the preview showed
+  As expected: yes
+
+Step 9. confirm with the test clock 16 minutes on. Expected: refused
+  $ python3 skills/trello-move-card/move.py confirm --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-09-refused-stale.txt --request context/trello/move/move-request.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 43e2a39b78f6 --confirmed-by "the participant" --pretend-minutes-later 16
+  at 2026-11-29 20:28:33 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: this preview is too old
+  As expected: yes
+
+Step 10. a second preview of the same request, made before the move. Expected: Trello is as the first preview saw it
+  $ python3 skills/trello-move-card/move.py preview --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-10-second-preview.txt --request context/trello/move/move-request.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-29 20:28:37 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+  The snapshot of the board in this preview is e2eb96d33f2d2147. In the first preview it was e2eb96d33f2d2147. The same, so Trello is as it was after the three refused confirmations: yes
+
+Step 11. THE REAL WRITE. Expected: the card is moved and the board is read back
+  $ python3 skills/trello-move-card/move.py confirm --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-11-confirmation.txt --request context/trello/move/move-request.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 43e2a39b78f6 --confirmed-by "the participant" --result context/trello/results/move-card.md
+  at 2026-11-29 20:28:42 UTC. Exit status: 0. Expected: 0, and a line beginning: ALL DONE: the card was moved once, and the board reads back as asked.
+  As expected: yes
+
+Step 12. check: read the board back again. Expected: found
+  $ python3 skills/trello-move-card/move.py check --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-12-check.txt --fingerprint 43e2a39b78f6
+  at 2026-11-29 20:28:43 UTC. Exit status: 0. Expected: 0, and a line beginning: FOUND: the card is in the destination list
+  As expected: yes
+
+Step 13. preview again. Expected: nothing to move
+  $ python3 skills/trello-move-card/move.py preview --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-13-rerun-preview.txt --request context/trello/move/move-request.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-29 20:28:46 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING TO MOVE. Nothing has been written.
+  As expected: yes
+
+Step 14. confirm again with the used fingerprint. Expected: refused
+  $ python3 skills/trello-move-card/move.py confirm --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-14-rerun-confirm.txt --request context/trello/move/move-request.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 43e2a39b78f6 --confirmed-by "the participant"
+  at 2026-11-29 20:28:46 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the preview 43e2a39b78f6 has been used
+  As expected: yes
+
+Step 15. confirm the SECOND preview, which was made before the move. Expected: refused, the card has been moved and is in the destination list now
+  $ python3 skills/trello-move-card/move.py confirm --source live --state $STATE --log evidence/trello-move-card/trello-attempt-012/logs/live-15-stale-confirm.txt --request context/trello/move/move-request.json --workflow context/trello/move/workflow.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint c84960cbf6d6 --confirmed-by "the participant"
+  at 2026-11-29 20:28:47 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: THE CARD HAS BEEN MOVED SINCE THE PREVIEW
+  As expected: yes
+
+The person at the terminal was asked to look at the board in their browser: is the card at the top of the destination list, and no longer in the source list? Answered: yes
+
+DONE. One write was sent: the approved move, once. Every step ended as expected, and the person looking at the board answered yes.

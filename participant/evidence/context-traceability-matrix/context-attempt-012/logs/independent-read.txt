@@ -1,0 +1,173 @@
+Independent reading of the work
+context-traceability-matrix, attempt context-attempt-012. Written by hand by the AI assistant (Claude) that built
+the tool, on 2026-12-03. It is the assistant's account of what the readers found. The readers' own reports are not
+copied here, and what a reader did cannot be checked from the files handed in.
+
+THE FIRST READING: the tool, before the proof was written
+
+WHO READ IT. One further AI session, not a person. It was given its own copy of: the quest's text, the made-up
+data (data.md), and the skill (trace.py, SKILL.md and the tests). It was NOT given the built matrix, the logs, the
+planted bugs, the assistant's by-hand answers or any of the assistant's reasoning. The tool it read had 101 tests
+and eight lists of findings; the tool handed in has 123 and nine.
+
+WHAT IT WAS ASKED. First, before running the tool or reading its tests: to work out, from the 11 rules at the top
+of trace.py and the data alone, the matrix and its gaps, the orphans, the broken links, the intents with no test
+and tests with no intent, the dead ends, the links that skip a stage, the outcomes at risk, and what a backward
+trace from OUT-01 and a forward trace from INT-01 reach; and to write that down. Then to run the tool and report
+every difference. Then to attack: to make the tool show a link with no identifier behind it, link by title, leave
+a cell blank, miss an orphan or call a reached record one, miss a test with no intent or an intent with no test,
+give a wrong trace, give different output for the same data, print a false sentence, print a stack trace, write a
+file when it says it wrote none, or write over a file it did not write. Then to compare the rules, SKILL.md and
+the code, and to name behaviours no test covers. Nothing could enforce the order: its copy held the tool from the
+start.
+
+WHAT IT GOT BY HAND. The tool's result on every item, with no difference: the 20 cells of the matrix and their 10
+gaps, the six orphans, the one broken link, both one-sided lists, three dead ends, three links that skip a stage,
+three outcomes at risk, and both traces. It said it had to guess in three places where the rules were not exact,
+and that all three guesses matched the tool. One of them is finding 10.
+
+ITS HEADLINE. No blocking finding. It reported that it could not make a cell or a link appear without an
+identifier behind it, and could not make the tool link by title. Its findings are at the edges: odd files, odd
+names, odd arguments.
+
+WHAT HELD UP, as it reported. Titles with pipes, backticks, a backslash, HTML, the word GAP in bold, text written
+as an instruction, and an identifier as a title: each stayed inside one code cell and linked nothing. Identifiers
+in small letters, with two dashes, with seven digits, with digits of another script: refused. JSON that is null,
+an empty object, numbers, NaN, a list in a list, a name twice, a trailing comma, 100,000 levels deep: refused in
+one line. Data that is empty, not text, a folder, unreadable or missing: refused. --out that is a pipe, a folder,
+a link, or the data file by the same path: refused, and no file left. A screen that shows only plain ASCII: no
+crash. Two builds: the same bytes. The limits on records, bytes, title length and digits: applied exactly.
+
+WHAT IT FOUND, most serious first. It rated two high, nine medium and eight low, and gave a list of behaviours
+with no test (20).
+
+ 1. HIGH. On a volume that does not tell capitals from small letters, `build --data mydata.md --out MYDATA.md`
+    wrote the matrix over the data, when the data began with the tool's own first line. FIXED: --out is compared
+    with the data file as a file, not as a name. A hard link to the data is refused the same way.
+ 2. HIGH. Records could go missing without a word: a file that begins with a byte-order mark lost its first
+    block, and blocks opened as ```{.json}, ``` {json}, inside a quote or a list item, or after a backslash were
+    skipped. FIXED: each is refused.
+ 3. MEDIUM. Records that are not data were counted: a json block inside a four-backtick example, inside a block
+    that was never closed, or inside a comment was read. FIXED: each is refused, with the two line numbers.
+ 4. MEDIUM. A stack trace instead of a refusal when --out or its folder could not be looked at, and when there
+    was no screen to print to. FIXED.
+ 5. MEDIUM. A refusal could run over two lines, or carry a terminal escape, when a name in a record or an
+    argument held a line break or an escape. A forged "Matrix written" line could so reach a log. FIXED: a name
+    that cannot be shown is not repeated, and a refusal is always one line.
+ 6. MEDIUM. The name of the data file went onto the page as it was, so a file named with a heading in it added a
+    heading. FIXED: a data file whose name is not letters, digits, dot, dash and underscore is refused. Also
+    noted, and NOT CHANGED: the same data under another file name gives a page that differs in the line naming
+    it. The rule now says "the same data file".
+ 7. MEDIUM. A forward trace on 2000 records took over two minutes. FIXED: the dead ends are worked out once. A
+    test counts how often; no test measures time.
+ 8. MEDIUM. INT-1, INT-01 and INT-001 were accepted side by side as three intents. CHANGED, by the participant's
+    choice: the same number written two ways is refused. A broken link to a number that is in the data written
+    another way now says so.
+ 9. MEDIUM. "The thread stops here" was printed with an outcome under it, and "the thread breaks here" with a
+    good source under it. FIXED: the lines now say only what is true of the record: "no test after it", "this
+    link is broken".
+10. MEDIUM. The rule on dead ends can be read two ways: every record of a thread that never reaches a test, or
+    only the record where it stops. The tool lists the last record only. NOT CHANGED. The rule and SKILL.md now
+    say so.
+11. MEDIUM. A test linked straight to an intent counts as that intent's test with nothing built. CHANGED, by the
+    participant's choice: a ninth list, "Tests with nothing built behind them".
+12. LOW. "No ```json block was found" was printed for a block holding an empty list. FIXED: the two cases have
+    two messages.
+13. LOW. Any file whose first line is the tool's mark is replaced by a build, and a real matrix saved with
+    Windows line ends is refused as not the tool's own. NOT CHANGED. Both are stated as limits, and the rule no
+    longer says "a file this tool did not write".
+14. LOW. A leftover working file blocked every later build with a message that did not name it. FIXED in part:
+    the message names the file and the rules mention it. The tool still does not remove it.
+15. LOW. A pipe given as the data file made the tool wait for ever. FIXED: refused before it is opened.
+16. LOW. --out is held to a plain name only in its last part; any folder that exists is accepted. NOT CHANGED.
+    The wording now says so.
+17. LOW. With no intent in the data the page showed a row of five gaps and the lists said there were no gaps.
+    FIXED: no row, and a sentence saying why.
+18. LOW. Wording: "Shared with another intent" from a record that is not an intent; no word that a record traced
+    forward is an orphan; "1 records". FIXED. NOT CHANGED: a forward trace that starts at a test says "Tests
+    reached: NONE", meaning none after it.
+19. LOW. The rules at the top of the tool left out refusals that the code and SKILL.md had. FIXED. Also noted,
+    and NOT CHANGED: which characters "cannot be shown" depends on the version of Python, and a title made only
+    of a blank-looking letter, or of stacked accents, is accepted. Stated as limits.
+20. Behaviours with no test. Tests ADDED for: a byte-order mark, Windows line ends, a json block inside another
+    block or a comment, the further ways of opening a block, INT-1 beside INT-01, INT-0, a hard link to the data,
+    a page or folder that cannot be looked at, no screen, a line break in a name and in an argument, a hostile
+    data file name, the reworded trace lines, NaN, null and deep nesting, the exact largest file, a pipe, the two
+    "no record" messages, and one of a thing. A test of --out in other capitals runs only where the volume
+    ignores capitals. NOT ADDED: line ends that are a lone carriage return, and any measure of time.
+
+The reader has NOT seen the changes made after its report. Nobody but the assistant has checked that the fixes do
+what is said here, except through the tests and the planted bugs.
+
+
+THE SECOND READING: the whole hand-in, after the proof was written
+
+WHO READ IT. A second further AI session, not a person, and not the first reader. It was given its own copy of
+everything then to be handed in: the quest's text, data.md, matrix.md, the skill, both scripts, the three logs
+they produce, this file as it then stood (the first reading only), the README and the proof. The secret scan had
+not been made yet, and the proof did not yet describe this second reading; it was told both.
+
+WHAT IT WAS ASKED. To assume the proof claims too much. To decide for itself whether each required file and each
+of the seven criteria is met. To check every sentence of the proof, the README, this file and the scripts' own
+descriptions against the files, running things again where it could. To judge each numbered check of the log:
+whether its label is honest, whether it can fail, whether a "by hand" check really compares with something stated
+beforehand. To look for planted bugs that cannot change behaviour or are noticed for another reason than the one
+written. To try the tool once more where the first reader's fixes had been made. To check how the proof is
+written.
+
+ITS HEADLINE. No blocking finding. All seven criteria met; all four required files present and in order. Two
+sentences false as written (findings 1 and 2).
+
+WHAT IT CONFIRMED BY ITS OWN RUNS, as it reported. matrix.md is byte for byte a fresh build. The script run with
+--dry gives trace-run.txt exactly. tests.txt and planted-bugs.txt match a fresh run, apart from the time. The
+counts in the proof add up. Every check number the proof cites shows what is claimed. The first reader's tally
+is as written above. The second way of working out the matrix shares no code with the tool. The three "not
+planted" notes in the planted-bug script are right, and no planted bug was a copy of another or unable to change
+behaviour. No personal name, address, login, home-folder path or credential in any file. The proof keeps to its
+rules of writing, but for finding 3.
+
+WHAT IT FOUND, most serious first. Two high, seven medium, six low, and one note of what it could not check.
+
+ 1. HIGH. The README said every run in the logs used read-only copies in a temporary folder. True of
+    trace-run.txt only: the tests run on the real tool in its own folder, and the planted-bug copies are written
+    over. FIXED: the README now says where each log's runs took place.
+ 2. HIGH. The proof cited "a test" for orphans being listed in order whatever the order of the file. No test
+    read the orphans list in such a case, and a copy of the tool that listed them in file order passed all 123
+    tests. FIXED: the test was added, and two planted bugs for it.
+ 3. MEDIUM. The reflection said one gap "was also the easiest gap to plant", in the participant's voice, though
+    the assistant wrote the data and nothing supports "easiest". CHANGED, with the participant's approval of the
+    new sentence, which says only what the data shows.
+ 4. MEDIUM. A json block was still read as data inside a comment, when a comment closed and another opened on
+    one line. FIXED. Also noted, and NOT CHANGED: a json block inside other HTML, such as <pre>, is read. Stated
+    as a limit.
+ 5. MEDIUM. Four planted bugs were noticed for another reason than the one written: one broken copy still
+    refused cleanly, in other words; three stopped with an error. FIXED: two labels are corrected, and the log
+    now counts apart the bugs noticed only because the broken copy stops with an error. There are 9 of 101.
+ 6. MEDIUM. A check tagged as reading the data file read only the by-hand answers in the script, and could not
+    fail. FIXED: it is tagged [this script] and is counted among the checks that do not test the tool.
+ 7. MEDIUM. "Never the tool's wording" was too strong: checks find their lines by the tool's labels and stage
+    words, and one looks for the word NONE. FIXED: the proof and the script say which words are leaned on.
+ 8. MEDIUM. Weak checks: "the traces wrote nothing" compared file names only; two "byte for byte" checks read
+    text, not bytes; one compares two outputs of one part of the tool. FIXED: the first now compares checksums,
+    the next two read bytes, and the last says in its own line what it does not show.
+ 9. MEDIUM. The message "a file this tool did not write" was still printed, for a real matrix saved with Windows
+    line ends. FIXED: the message now says the first line is not the tool's mark. The refusal itself is NOT
+    CHANGED and is stated as a limit.
+10. LOW. Tests: a build that printed only the first orphan passed; a fence line with a word after it closing a
+    block was untested; three tests compared with the tool's own constants. FIXED: tests and planted bugs added,
+    and the constants are written out in the tests.
+11. LOW. The rule on the data file's name also asked for a letter or digit first and 81 characters at most,
+    which the message and the pages did not say. FIXED: they say it.
+12. LOW. Wording: "a intent"; no hint for --id INT-1 when INT-01 is there; a line of prose that mentions the
+    json fence refused as "opens a json block"; a leftover-file message that blamed a stopped build; -h printing
+    a page of help. FIXED. NOT CHANGED: such prose is still refused, with a truer message; output piped to a
+    program that stops reading makes Python print a note of its own. Both stated as limits.
+13. LOW. One line of the rules at the top of the tool was 197 characters long. FIXED.
+14. LOW. "Loads nothing able to reach another system or read a clock" rested on a test of module names, with os
+    among them. FIXED: the proof says what the test checks.
+15. LOW. The proof's list of first-reader findings left as they are named four of seven. FIXED.
+16. NOT CHECKABLE in its copy: that the two folders hold the same files, and the earlier counts of tests and
+    planted bugs. The proof now says so.
+
+The second reader has NOT seen the changes made after its report. The tool handed in has 124 tests and 101
+planted bugs; the one it read had 123 and 94.

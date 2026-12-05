@@ -1,0 +1,381 @@
+Planted bugs in a copy of participant/skills/github-query-issues/query.py. github-query-issues, attempt github-attempt-012
+Recorded by scripts/planted_bugs.py. One bug at a time is planted in a fresh copy of the tool's folder, in a temporary folder, and the tests are run
+against the copy. CAUGHT means at least one test failed. The real tool is not changed.
+
+First, with no bug planted, the tests against the copy: OK
+
+ 1. CAUGHT  a run stops after the first page, whatever GitHub says
+            FAILED (failures=37, errors=9): test_a_configuration_with_something_unseen_in_it_is_refused, test_a_connection_that_breaks_is_a_page_that_did_not_arrive ...
+ 2. CAUGHT  a short page is taken for the last page
+            FAILED (failures=3): test_a_link_past_the_last_page_ends_at_an_empty_page_and_is_still_complete, test_every_check_is_made_on_a_resumed_run_too ...
+ 3. CAUGHT  a link to a previous page is taken for a link to a further page
+            FAILED (failures=22, errors=7): test_a_configuration_with_something_unseen_in_it_is_refused, test_a_date_given_at_run_time ...
+ 4. CAUGHT  no link to a further page is ever seen
+            FAILED (failures=39, errors=9): test_a_configuration_with_something_unseen_in_it_is_refused, test_a_connection_that_breaks_is_a_page_that_did_not_arrive ...
+ 5. CAUGHT  the Link header is found only if GitHub spells it with a capital
+            FAILED (failures=3, errors=1): test_a_link_to_a_further_page_is_read_from_the_header, test_a_rate_limit_can_be_resumed_and_a_plain_refusal_cannot ...
+ 6. CAUGHT  fewer issues than the total stated is not a failure
+            FAILED (failures=6): test_a_failure_that_is_not_a_missing_page_drops_what_was_kept, test_an_older_result_is_left_alone_and_named_as_not_this_runs ...
+ 7. CAUGHT  more issues than the total stated is not a failure
+            FAILED (failures=1): test_more_issues_than_the_total_stated_is_a_mismatch
+ 8. CAUGHT  the number saved is never compared with the total stated
+            FAILED (failures=7): test_a_failure_that_is_not_a_missing_page_drops_what_was_kept, test_an_older_result_is_left_alone_and_named_as_not_this_runs ...
+ 9. CAUGHT  the total stated is taken from the last page, not held from the first
+            FAILED (failures=3): test_a_total_that_changed_since_the_first_run_stops_the_resume, test_a_total_that_changes_between_pages_is_a_failure ...
+10. CAUGHT  a total that changes between pages is not noticed
+            FAILED (failures=3): test_a_total_that_changed_since_the_first_run_stops_the_resume, test_a_total_that_changes_between_pages_is_a_failure ...
+11. CAUGHT  GitHub saying its results are incomplete is not a failure
+            FAILED (failures=2): test_every_check_is_made_on_a_resumed_run_too, test_github_saying_its_results_are_incomplete_is_a_failure
+12. CAUGHT  more than a thousand results is not said to be more than search can give
+            FAILED (failures=1): test_more_than_a_thousand_results_cannot_be_fetched_whole
+13. CAUGHT  exactly a thousand results is said to be more than search can give
+            FAILED (failures=2): test_a_page_past_the_first_thousand_results_is_not_asked_for, test_more_than_a_thousand_results_cannot_be_fetched_whole
+14. CAUGHT  an issue that comes twice is saved twice
+            FAILED (failures=4): test_an_issue_in_a_kept_page_coming_again_is_caught, test_an_issue_that_comes_twice_is_a_failure ...
+15. CAUGHT  an issue twice on one page is not noticed
+            FAILED (failures=3): test_an_issue_that_comes_twice_is_a_failure, test_every_check_is_made_on_a_resumed_run_too ...
+16. CAUGHT  an issue from an earlier page coming again is not noticed
+            FAILED (failures=2): test_an_issue_in_a_kept_page_coming_again_is_caught, test_an_issue_that_comes_twice_is_a_failure
+17. CAUGHT  a page with more items than asked for is accepted
+            FAILED (failures=2): test_a_page_larger_than_asked_or_empty_with_more_to_come_is_a_failure, test_every_check_is_made_on_a_resumed_run_too
+18. CAUGHT  an empty page with a link to a further one is followed
+            FAILED (failures=2): test_a_page_larger_than_asked_or_empty_with_more_to_come_is_a_failure, test_every_check_is_made_on_a_resumed_run_too
+19. CAUGHT  a pull request is saved as an issue
+            FAILED (failures=2, errors=1): test_every_check_is_made_on_a_resumed_run_too, test_items_that_are_not_issues_of_this_repository_are_a_failure ...
+20. CAUGHT  an item of another repository is saved
+            FAILED (failures=3): test_every_check_is_made_on_a_resumed_run_too, test_items_that_are_not_issues_of_this_repository_are_a_failure ...
+21. CAUGHT  a repository whose name only begins the same is taken for this one
+            FAILED (failures=1): test_what_is_kept_of_an_issue_and_what_makes_one_unusable
+22. CAUGHT  an item with no number is saved
+            FAILED (failures=2): test_items_that_are_not_issues_of_this_repository_are_a_failure, test_what_is_kept_of_an_issue_and_what_makes_one_unusable
+23. CAUGHT  an item with a state that is neither open nor closed is saved
+            FAILED (failures=1): test_what_is_kept_of_an_issue_and_what_makes_one_unusable
+24. CAUGHT  an item without its times is saved
+            FAILED (failures=1): test_what_is_kept_of_an_issue_and_what_makes_one_unusable
+25. CAUGHT  an issue's title is kept
+            FAILED (failures=14): test_a_joined_result_says_that_it_was_joined_and_when_its_first_page_was_read, test_a_parameter_is_part_of_what_must_be_the_same ...
+26. CAUGHT  the issues are asked for newest first
+            FAILED (failures=5): test_a_query_over_several_pages_is_complete_when_the_total_is_met, test_an_issue_in_a_kept_page_coming_again_is_caught ...
+27. CAUGHT  the page size asked for is always thirty
+            FAILED (failures=38, errors=8): test_a_configuration_with_something_unseen_in_it_is_refused, test_a_date_given_at_run_time ...
+28. CAUGHT  the same page is asked for again and again
+            FAILED (failures=37, errors=9): test_a_configuration_with_something_unseen_in_it_is_refused, test_a_connection_that_breaks_is_a_page_that_did_not_arrive ...
+29. CAUGHT  a run that is incomplete writes its pages as a result all the same
+            FAILED (failures=27): test_a_failure_that_is_not_a_missing_page_drops_what_was_kept, test_a_page_larger_than_asked_or_empty_with_more_to_come_is_a_failure ...
+30. CAUGHT  an incomplete run ends with the code for success
+            FAILED (failures=39): test_a_connection_that_breaks_is_a_page_that_did_not_arrive, test_a_failure_that_is_not_a_missing_page_drops_what_was_kept ...
+31. CAUGHT  an incomplete run does not say how many issues did not arrive
+            FAILED (failures=5): test_a_page_past_the_first_thousand_results_is_not_asked_for, test_a_page_that_fails_partway_is_a_shortfall_and_not_a_result ...
+32. CAUGHT  a status that is not 200 is read as a page
+            FAILED (failures=3): test_a_page_that_fails_partway_is_a_shortfall_and_not_a_result, test_statuses_that_are_not_a_page ...
+33. CAUGHT  a rejected token is not said to be that
+            FAILED (failures=1): test_statuses_that_are_not_a_page
+34. CAUGHT  a search GitHub cannot run is not said to be that
+            FAILED (failures=4): test_a_refused_search_names_the_repository_as_a_possible_cause, test_a_repository_github_does_not_know_is_a_failure_and_not_zero ...
+35. CAUGHT  a rate limit is not told apart from a plain refusal
+            FAILED (failures=1): test_a_rate_limit_can_be_resumed_and_a_plain_refusal_cannot
+36. CAUGHT  a rate limit is never seen
+            FAILED (failures=1, errors=1): test_a_rate_limit_can_be_resumed_and_a_plain_refusal_cannot, test_the_resume_clock_runs_from_the_first_page_and_is_not_restarted_by_resuming
+37. CAUGHT  an answer that is not a page of results is read as an empty page
+            FAILED (failures=2): test_an_answer_without_its_flag_or_with_a_total_below_zero_is_not_a_page, test_statuses_that_are_not_a_page
+38. CAUGHT  an older result is not said to be older
+            FAILED (failures=1): test_an_older_result_is_left_alone_and_named_as_not_this_runs
+39. CAUGHT  a result that could not be written is called complete
+            FAILED (failures=1): test_a_result_that_cannot_be_written_is_not_called_complete
+40. CAUGHT  the tool failing in an unforeseen way ends with the code for success
+            FAILED (failures=1): test_the_tool_failing_in_a_way_nobody_foresaw_leaves_no_result
+41. CAUGHT  zero issues is reported as an error
+            FAILED (failures=2): test_a_date_given_at_run_time, test_a_query_that_matches_nothing_reports_zero_and_is_complete
+42. CAUGHT  zero issues is not said to be an answer
+            FAILED (failures=1): test_a_query_that_matches_nothing_reports_zero_and_is_complete
+43. CAUGHT  pages are kept after a failure that is not a missing page
+            FAILED (failures=6): test_a_failure_that_is_not_a_missing_page_drops_what_was_kept, test_a_page_past_the_first_thousand_results_is_not_asked_for ...
+44. CAUGHT  pages are kept when not one page arrived
+            FAILED (failures=1): test_the_first_page_failing_states_no_total_and_keeps_nothing
+45. CAUGHT  the pages kept are written where the result goes
+            FAILED (failures=20, errors=3): test_a_connection_that_breaks_is_a_page_that_did_not_arrive, test_a_failure_that_is_not_a_missing_page_drops_what_was_kept ...
+46. CAUGHT  the pages kept say they are complete
+            FAILED (failures=13): test_a_joined_result_says_that_it_was_joined_and_when_its_first_page_was_read, test_a_parameter_is_part_of_what_must_be_the_same ...
+47. CAUGHT  the pages kept are in the form of a result
+            FAILED (failures=13): test_a_joined_result_says_that_it_was_joined_and_when_its_first_page_was_read, test_a_parameter_is_part_of_what_must_be_the_same ...
+48. CAUGHT  the reason kept with the pages holds the owner's name
+            FAILED (failures=2): test_the_kept_pages_say_they_are_not_a_result_and_are_not_where_a_result_goes, test_the_owners_name_is_in_nothing_shown_or_saved
+49. CAUGHT  pages of another search are joined on
+            FAILED (failures=3): test_a_parameter_is_part_of_what_must_be_the_same, test_pages_from_the_made_up_github_are_not_joined_to_pages_from_the_real_one ...
+50. CAUGHT  the page size is not part of what must be the same to resume
+            FAILED (failures=1): test_pages_of_another_search_are_not_joined_on
+51. CAUGHT  old pages are resumed
+            FAILED (failures=3): test_exactly_fifteen_minutes_is_still_in_time, test_old_pages_are_not_resumed ...
+52. CAUGHT  pages dated in the future are resumed
+            FAILED (failures=1): test_old_pages_are_not_resumed
+53. CAUGHT  a run is resumed for half an hour
+            FAILED (failures=3): test_exactly_fifteen_minutes_is_still_in_time, test_old_pages_are_not_resumed ...
+54. CAUGHT  a resumed run does not hold GitHub to the total stated before
+            FAILED (failures=10): test_a_joined_result_says_that_it_was_joined_and_when_its_first_page_was_read, test_a_parameter_is_part_of_what_must_be_the_same ...
+55. CAUGHT  a resumed run starts from page one and joins it to the kept pages
+            FAILED (failures=9, errors=1): test_a_joined_result_says_that_it_was_joined_and_when_its_first_page_was_read, test_a_parameter_is_part_of_what_must_be_the_same ...
+56. CAUGHT  an issue in a kept page coming again is not noticed
+            FAILED (failures=1): test_an_issue_in_a_kept_page_coming_again_is_caught
+57. CAUGHT  kept pages marked complete are resumed
+            FAILED (failures=1): test_kept_pages_that_were_edited_are_not_trusted_blindly
+58. CAUGHT  a result file is resumed as if it were kept pages
+            FAILED (failures=1): test_kept_pages_that_were_edited_are_not_trusted_blindly
+59. CAUGHT  kept pages whose failed page does not follow them are resumed
+            FAILED (failures=1): test_kept_pages_that_were_edited_are_not_trusted_blindly
+60. CAUGHT  kept pages with something else in an issue are resumed
+            FAILED (failures=1): test_kept_pages_that_were_edited_are_not_trusted_blindly
+61. CAUGHT  kept pages with no pages are resumed
+            FAILED (failures=1): test_kept_pages_that_were_edited_are_not_trusted_blindly
+62. CAUGHT  the kept pages are not removed when a run completes
+            FAILED (failures=2): test_a_fresh_run_does_not_use_kept_pages_and_clears_them_when_it_completes, test_a_resumed_run_asks_only_for_the_pages_that_did_not_arrive_and_gets_the_same_result
+63. CAUGHT  the kept pages are not removed after a failure that cannot be resumed
+            FAILED (failures=2): test_a_failure_that_is_not_a_missing_page_drops_what_was_kept, test_a_total_that_changed_since_the_first_run_stops_the_resume
+64. CAUGHT  a fresh run uses the kept pages without being asked to
+            FAILED (failures=2): test_a_failure_that_is_not_a_missing_page_drops_what_was_kept, test_a_fresh_run_does_not_use_kept_pages_and_clears_them_when_it_completes
+65. CAUGHT  the result does not say it was resumed
+            FAILED (failures=1): test_a_resumed_run_asks_only_for_the_pages_that_did_not_arrive_and_gets_the_same_result
+66. CAUGHT  the result may be written inside the folder of kept pages
+            FAILED (failures=2): test_the_result_and_the_kept_pages_do_not_share_a_place, test_two_spellings_of_one_file_are_one_place
+67. CAUGHT  the log may be the result file
+            FAILED (failures=1): test_the_result_and_the_kept_pages_do_not_share_a_place
+68. CAUGHT  is:issue is left out, so pull requests are asked for
+            FAILED (failures=41, errors=8): test_a_configuration_with_something_unseen_in_it_is_refused, test_a_date_given_at_run_time ...
+69. CAUGHT  the label is left out of the search
+            FAILED (failures=22): test_a_fresh_run_does_not_use_kept_pages_and_clears_them_when_it_completes, test_a_label_is_matched_whatever_its_capitals_and_an_issue_may_have_two_assignees ...
+70. CAUGHT  a label is sent without quotes, so a label of two words is cut
+            FAILED (failures=4): test_changing_the_configuration_changes_the_run_with_no_code_change, test_each_kind_of_filter_gets_the_issues_it_names_and_no_others ...
+71. CAUGHT  the milestone is left out of the search
+            FAILED (failures=3): test_a_whole_live_run_through_a_stub_and_the_search_for_the_token, test_each_kind_of_filter_gets_the_issues_it_names_and_no_others ...
+72. CAUGHT  the project is left out of the search
+            FAILED (failures=5): test_a_search_github_cannot_run_is_a_failure_and_not_zero, test_each_kind_of_filter_gets_the_issues_it_names_and_no_others ...
+73. CAUGHT  the project is sent without its owner
+            FAILED (failures=5): test_an_owner_whose_name_is_inside_the_repositorys_name_is_hidden_there_too, test_each_kind_of_filter_gets_the_issues_it_names_and_no_others ...
+74. CAUGHT  the assignee is left out of the search
+            FAILED (failures=3): test_a_search_github_cannot_run_is_a_failure_and_not_zero, test_each_kind_of_filter_gets_the_issues_it_names_and_no_others ...
+75. CAUGHT  the state is left out of the search
+            FAILED (failures=2): test_each_kind_of_filter_gets_the_issues_it_names_and_no_others, test_the_search_text_is_built_from_the_filters_in_one_order
+76. CAUGHT  the date is left out of the search
+            FAILED (failures=4): test_a_date_given_at_run_time, test_a_parameter_is_part_of_what_must_be_the_same ...
+77. CAUGHT  issues updated AFTER the date are asked for, not on or after
+            FAILED (failures=4): test_a_date_given_at_run_time, test_a_parameter_is_part_of_what_must_be_the_same ...
+78. CAUGHT  a date given at run time is not checked
+            FAILED (failures=2): test_a_parameter_is_a_real_date_and_nothing_else, test_a_parameter_missing_or_wrong_is_refused_before_github_is_asked
+79. CAUGHT  a date that does not exist is accepted
+            FAILED (failures=2): test_a_filters_value_cannot_carry_more_search_text, test_a_parameter_is_a_real_date_and_nothing_else
+80. CAUGHT  digits of other scripts are accepted in a date
+            FAILED (failures=1): test_a_parameter_is_a_real_date_and_nothing_else
+81. CAUGHT  parameters the query does not take are ignored
+            FAILED (failures=2): test_a_parameter_missing_or_wrong_is_refused_before_github_is_asked, test_the_parameters_given_must_be_the_ones_the_query_takes
+82. CAUGHT  a parameter given twice is accepted
+            FAILED (failures=1): test_a_parameter_missing_or_wrong_is_refused_before_github_is_asked
+83. CAUGHT  a query may hold a setting the tool does not know
+            FAILED (failures=1): test_only_the_named_filters_are_accepted
+84. CAUGHT  a label may hold a double quote
+            FAILED (failures=1): test_a_filters_value_cannot_carry_more_search_text
+85. CAUGHT  a label may hold a backslash
+            FAILED (failures=1): test_a_filters_value_cannot_carry_more_search_text
+86. CAUGHT  a label may begin with a space
+            FAILED (failures=1): test_a_filters_value_cannot_carry_more_search_text
+87. CAUGHT  a milestone's name is not checked
+            FAILED (failures=1): test_a_filters_value_cannot_carry_more_search_text
+88. CAUGHT  a project may be given with an owner
+            FAILED (failures=1): test_a_filters_value_cannot_carry_more_search_text
+89. CAUGHT  an assignee may be any text
+            FAILED (failures=1): test_a_filters_value_cannot_carry_more_search_text
+90. CAUGHT  a state may be any word
+            FAILED (failures=1): test_a_filters_value_cannot_carry_more_search_text
+91. CAUGHT  a date in the configuration is not checked
+            FAILED (failures=1): test_a_filters_value_cannot_carry_more_search_text
+92. CAUGHT  a blank need not be declared, nor a parameter used
+            FAILED (failures=1): test_a_blank_is_declared_and_a_parameter_is_used
+93. CAUGHT  a parameter may be of any kind
+            FAILED (failures=1): test_a_blank_is_declared_and_a_parameter_is_used
+94. CAUGHT  a query needs no purpose
+            FAILED (failures=2): test_a_query_needs_a_name_and_a_purpose, test_yaml_this_tool_does_not_read_is_refused_with_its_line
+95. CAUGHT  one word is enough for a purpose
+            FAILED (failures=2): test_a_query_needs_a_name_and_a_purpose, test_yaml_this_tool_does_not_read_is_refused_with_its_line
+96. CAUGHT  two queries may have one name
+            FAILED (failures=1): test_a_query_needs_a_name_and_a_purpose
+97. CAUGHT  a query's name may be any text
+            FAILED (failures=1): test_a_query_needs_a_name_and_a_purpose
+98. CAUGHT  a setting given twice in a query is accepted, and the second wins
+            FAILED (failures=2): test_a_blank_is_declared_and_a_parameter_is_used, test_only_the_named_filters_are_accepted
+99. CAUGHT  a setting of the file given twice is accepted
+            FAILED (failures=1): test_the_page_size_and_the_format_are_checked
+100. CAUGHT  a page size over a hundred is accepted
+            FAILED (failures=1): test_the_page_size_and_the_format_are_checked
+101. CAUGHT  a configuration of another format is read
+            FAILED (failures=1): test_the_page_size_and_the_format_are_checked
+102. CAUGHT  a configuration with a tab in it is read
+            FAILED (failures=1): test_yaml_this_tool_does_not_read_is_refused_with_its_line
+103. CAUGHT  a value YAML would read as true or as a number is taken as text
+            FAILED (failures=1): test_yaml_this_tool_does_not_read_is_refused_with_its_line
+104. CAUGHT  a quote written twice inside single quotes stays written twice
+            FAILED (failures=3): test_a_quote_inside_single_quotes_is_written_twice, test_list_shows_each_query_with_its_purpose_and_filters ...
+105. CAUGHT  a colon with no space after it is read as key and value
+            FAILED (failures=1): test_yaml_this_tool_does_not_read_is_refused_with_its_line
+106. CAUGHT  a repository file may hold more than the repository
+            FAILED (failures=1): test_the_repository_file_holds_one_repository_and_nothing_else
+107. CAUGHT  a repository may be given with more text after it
+            FAILED (failures=1): test_the_repository_file_holds_one_repository_and_nothing_else
+108. CAUGHT  a query not in the configuration is run all the same
+            FAILED (failures=2): test_a_query_that_is_not_in_the_configuration_is_refused, test_the_exit_code_of_the_command_itself
+109. CAUGHT  the owner's name is shown and saved
+            FAILED (failures=3): test_a_short_owner_name_does_not_spoil_the_words_and_numbers_of_the_output, test_an_owner_whose_name_is_inside_the_repositorys_name_is_hidden_there_too ...
+110. CAUGHT  the owner's name is hidden only as GitHub spells it in small letters
+            FAILED (failures=2): test_an_owner_whose_name_is_inside_the_repositorys_name_is_hidden_there_too, test_the_owner_is_hidden_however_it_is_capitalised
+111. CAUGHT  the owner's name is read as a pattern, so a dot in it matches anything
+            FAILED (failures=1): test_the_owner_is_hidden_however_it_is_capitalised
+112. CAUGHT  the result holds the owner's name in its search text
+            FAILED (failures=2): test_an_owner_whose_name_is_inside_the_repositorys_name_is_hidden_there_too, test_the_owners_name_is_in_nothing_shown_or_saved
+113. CAUGHT  the result holds the owner's name as its repository
+            FAILED (failures=2): test_an_owner_whose_name_is_inside_the_repositorys_name_is_hidden_there_too, test_the_owners_name_is_in_nothing_shown_or_saved
+114. CAUGHT  the log is not saved
+            FAILED (errors=3): test_a_whole_live_run_through_a_stub_and_the_search_for_the_token, test_an_owner_whose_name_is_inside_the_repositorys_name_is_hidden_there_too ...
+115. CAUGHT  the output is not searched for the token
+            FAILED (failures=1): test_a_whole_live_run_through_a_stub_and_the_search_for_the_token
+116. CAUGHT  the result is not searched for the token
+            FAILED (failures=1): test_a_whole_live_run_through_a_stub_and_the_search_for_the_token
+117. CAUGHT  the live sender sends whatever it is given
+            FAILED (errors=1): test_the_live_sender_builds_no_other_request
+118. CAUGHT  the live sender lets a search carry more than its five parts
+            FAILED (errors=1): test_the_live_sender_builds_no_other_request
+119. CAUGHT  the token is put in the address
+            FAILED (failures=1): test_the_one_request_is_a_get_of_the_search_with_the_token_in_a_header
+120. CAUGHT  the request is sent as a POST
+            FAILED (failures=1): test_the_one_request_is_a_get_of_the_search_with_the_token_in_a_header
+121. CAUGHT  the token is sent in another form than Bearer
+            FAILED (failures=1): test_the_one_request_is_a_get_of_the_search_with_the_token_in_a_header
+122. CAUGHT  the version of GitHub's API is not named
+            FAILED (failures=1): test_the_one_request_is_a_get_of_the_search_with_the_token_in_a_header
+123. CAUGHT  what GitHub says in refusing is read as its answer
+            FAILED (failures=1): test_an_error_from_github_is_its_status_and_what_it_says_is_not_read
+124. CAUGHT  an error from GitHub is read as a success
+            FAILED (failures=1): test_an_error_from_github_is_its_status_and_what_it_says_is_not_read
+125. CAUGHT  redirects are followed
+            FAILED (failures=1): test_a_redirect_is_not_followed
+126. CAUGHT  options for the made-up GitHub are accepted against the real one
+            FAILED (failures=1): test_fake_options_are_refused_against_the_real_github
+127. CAUGHT  a request that got no answer is counted as one of the tool's own
+            FAILED (failures=2): test_an_answer_cut_off_in_the_middle_is_a_connection_that_broke, test_no_answer_is_a_shortfall
+128. CAUGHT  a resumed run with a shortfall is called complete
+            FAILED (failures=1): test_every_check_is_made_on_a_resumed_run_too
+129. CAUGHT  results GitHub calls incomplete are accepted on a resumed run
+            FAILED (failures=1): test_every_check_is_made_on_a_resumed_run_too
+130. CAUGHT  on a resumed run an item that cannot be used is skipped, not a failure
+            FAILED (failures=1): test_every_check_is_made_on_a_resumed_run_too
+131. CAUGHT  on a resumed run an empty page with a link to another ends the pages
+            FAILED (failures=1): test_every_check_is_made_on_a_resumed_run_too
+132. CAUGHT  on a resumed run a page larger than asked for is accepted
+            FAILED (failures=1): test_every_check_is_made_on_a_resumed_run_too
+133. CAUGHT  the order is not asked for, so GitHub gives its own
+            FAILED (failures=5): test_a_query_over_several_pages_is_complete_when_the_total_is_met, test_an_issue_in_a_kept_page_coming_again_is_caught ...
+134. CAUGHT  a total that falls between pages is not noticed
+            FAILED (failures=1): test_a_total_that_changes_between_pages_is_a_failure
+135. CAUGHT  a rate limit answered 429 is not seen as one
+            FAILED (failures=1): test_a_rate_limit_can_be_resumed_and_a_plain_refusal_cannot
+136. CAUGHT  a Retry-After header is not taken as the sign of a rate limit
+            FAILED (failures=1): test_a_rate_limit_can_be_resumed_and_a_plain_refusal_cannot
+137. CAUGHT  a connection that breaks is not a page that did not arrive
+            FAILED (failures=1, errors=1): test_a_connection_that_breaks_is_a_page_that_did_not_arrive, test_an_answer_cut_off_in_the_middle_is_a_connection_that_broke
+138. CAUGHT  an answer cut off in the middle is not handled
+            FAILED (errors=1): test_an_answer_cut_off_in_the_middle_is_a_connection_that_broke
+139. CAUGHT  the start of a query's name is enough to run it
+            FAILED (failures=1): test_a_query_that_is_not_in_the_configuration_is_refused
+140. CAUGHT  every issue is saved as open
+            FAILED (failures=1): test_each_kind_of_filter_gets_the_issues_it_names_and_no_others
+141. CAUGHT  the times created and updated are swapped
+            FAILED (failures=4): test_a_date_given_at_run_time, test_each_kind_of_filter_gets_the_issues_it_names_and_no_others ...
+142. CAUGHT  an empty first page makes the total zero, whatever GitHub stated
+            FAILED (failures=1): test_fewer_issues_than_the_total_stated_is_a_mismatch
+143. CAUGHT  the list does not show the filters of a query that has a parameter
+            FAILED (failures=1): test_list_shows_each_query_with_its_purpose_and_filters
+144. CAUGHT  an answer that does not say whether it is incomplete is accepted
+            FAILED (failures=1): test_an_answer_without_its_flag_or_with_a_total_below_zero_is_not_a_page
+145. CAUGHT  a total below zero is accepted
+            FAILED (failures=1): test_an_answer_without_its_flag_or_with_a_total_below_zero_is_not_a_page
+146. CAUGHT  a total of true is taken for a total of one
+            FAILED (failures=1): test_an_answer_without_its_flag_or_with_a_total_below_zero_is_not_a_page
+147. CAUGHT  two items with one id and two numbers are two issues
+            FAILED (failures=1): test_two_items_with_one_id_or_one_number_are_one_issue_twice
+148. CAUGHT  two items with one number and two ids are two issues
+            FAILED (failures=1): test_two_items_with_one_id_or_one_number_are_one_issue_twice
+149. CAUGHT  a value with a space and a hash is read whole, where YAML would cut it
+            FAILED (failures=1): test_yaml_this_tool_does_not_read_is_refused_with_its_line
+150. CAUGHT  a value that ends in a colon is read as text
+            FAILED (failures=1): test_yaml_this_tool_does_not_read_is_refused_with_its_line
+151. CAUGHT  a backslash in double quotes is read as it stands
+            FAILED (failures=1): test_yaml_this_tool_does_not_read_is_refused_with_its_line
+152. CAUGHT  a plain value may begin with an @
+            FAILED (failures=1): test_yaml_this_tool_does_not_read_is_refused_with_its_line
+153. CAUGHT  a plain value may be anything YAML might read as a number
+            FAILED (failures=3): test_a_plain_value_is_a_plain_word_or_a_whole_number, test_the_page_size_and_the_format_are_checked ...
+154. CAUGHT  a run resumed one second past the fifteen minutes is accepted
+            FAILED (failures=1): test_exactly_fifteen_minutes_is_still_in_time
+155. CAUGHT  a run resumed at exactly fifteen minutes is refused
+            FAILED (failures=1): test_exactly_fifteen_minutes_is_still_in_time
+156. CAUGHT  the purpose is left out of the result
+            FAILED (failures=1): test_each_kind_of_filter_gets_the_issues_it_names_and_no_others
+157. CAUGHT  the command ends with the code for success whatever happened
+            FAILED (failures=1): test_the_exit_code_of_the_command_itself
+158. CAUGHT  the resume clock is restarted every time a resumed run fails
+            FAILED (failures=1): test_the_resume_clock_runs_from_the_first_page_and_is_not_restarted_by_resuming
+159. CAUGHT  the age of kept pages is taken from the last failure, not the first page
+            FAILED (failures=2): test_kept_pages_that_were_edited_are_not_trusted_blindly, test_the_resume_clock_runs_from_the_first_page_and_is_not_restarted_by_resuming
+160. CAUGHT  a joined result does not say that it was joined
+            FAILED (failures=1): test_a_joined_result_says_that_it_was_joined_and_when_its_first_page_was_read
+161. CAUGHT  a joined result records the time of its last run as the time of its first page
+            FAILED (failures=1): test_a_joined_result_says_that_it_was_joined_and_when_its_first_page_was_read
+162. CAUGHT  pages from the made-up GitHub are joined to pages from the real one
+            FAILED (failures=1): test_pages_from_the_made_up_github_are_not_joined_to_pages_from_the_real_one
+163. CAUGHT  a kept issue with any text as its state is resumed
+            FAILED (failures=1): test_kept_pages_that_were_edited_are_not_trusted_blindly
+164. CAUGHT  a kept issue with any text as its times is resumed
+            FAILED (failures=1): test_kept_pages_that_were_edited_are_not_trusted_blindly
+165. CAUGHT  a kept issue with a number below one is resumed
+            FAILED (failures=1): test_kept_pages_that_were_edited_are_not_trusted_blindly
+166. CAUGHT  the owner's name is not hidden inside the repository's name
+            FAILED (failures=1): test_an_owner_whose_name_is_inside_the_repositorys_name_is_hidden_there_too
+167. CAUGHT  the owner's name is not hidden inside the repository's name in the search shown
+            FAILED (failures=2): test_an_owner_whose_name_is_inside_the_repositorys_name_is_hidden_there_too, test_the_owner_is_hidden_however_it_is_capitalised
+168. CAUGHT  the owner's name is not hidden inside the repository's name in the result
+            FAILED (failures=1): test_an_owner_whose_name_is_inside_the_repositorys_name_is_hidden_there_too
+169. CAUGHT  the whole output is searched for the owner's name and changed, so short names spoil it
+            FAILED (failures=1): test_a_short_owner_name_does_not_spoil_the_words_and_numbers_of_the_output
+170. CAUGHT  two spellings of one file are taken for two files
+            FAILED (failures=1): test_two_spellings_of_one_file_are_one_place
+171. CAUGHT  the log may be inside the folder of kept pages
+            FAILED (failures=1): test_two_spellings_of_one_file_are_one_place
+172. CAUGHT  a run may write its result or its log over a file it reads
+            FAILED (failures=1): test_a_run_does_not_write_over_the_files_it_reads
+173. CAUGHT  a refusal for a place is saved in that place
+            FAILED (failures=1): test_a_run_does_not_write_over_the_files_it_reads
+174. CAUGHT  a refused search does not name the repository as a possible cause
+            FAILED (failures=2): test_a_refused_search_names_the_repository_as_a_possible_cause, test_a_repository_github_does_not_know_is_a_failure_and_not_zero
+175. CAUGHT  an issue in another state than the one asked for is saved
+            FAILED (failures=1): test_an_issue_in_another_state_than_the_one_asked_for_is_a_failure
+176. CAUGHT  a link to a further page in capitals is not seen
+            FAILED (failures=1): test_a_link_to_a_further_page_is_read_from_the_header
+177. CAUGHT  a link to a further page in single quotes is not seen
+            FAILED (failures=1): test_a_link_to_a_further_page_is_read_from_the_header
+178. CAUGHT  only the first entry of the Link header is read
+            FAILED (failures=2): test_a_link_header_sent_twice_is_read_whole, test_a_link_to_a_further_page_is_read_from_the_header
+179. CAUGHT  a Link header sent twice is read once
+            FAILED (failures=1): test_a_link_header_sent_twice_is_read_whole
+180. CAUGHT  a page past the first thousand results is asked for
+            FAILED (failures=1): test_a_page_past_the_first_thousand_results_is_not_asked_for
+181. CAUGHT  a line with a character that cannot be seen is read
+            FAILED (failures=1): test_a_configuration_with_something_unseen_in_it_is_refused
+182. CAUGHT  a failed run does not say that it failed
+            FAILED (failures=18): test_a_failure_that_is_not_a_missing_page_drops_what_was_kept, test_a_page_larger_than_asked_or_empty_with_more_to_come_is_a_failure ...
+
+Last, with the copy put back as it was: OK
+The real tool is byte for byte what it was before: yes
+Git reports the same state of the whole repository as before the run: yes
+
+NOT PLANTED, AND WHY
+  The limit on the number of pages, taken away: a made-up GitHub that gives a link to a further page for ever also sends an issue twice or an empty page, and each of those stops the run first.
+  The search for the token in the output, moved after the output is printed: every test reads what was printed, and none can tell when.
+  The kept pages written straight to their place and not through a temporary file: it matters only if the computer stops in the middle of the write.
+
+RESULT: 182 OF 182 PLANTED BUGS CAUGHT.

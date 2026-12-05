@@ -1,0 +1,187 @@
+Two independent readings of the next-card workflow, made BEFORE the real board was read
+trello-next-work, attempt trello-attempt-013. Written by hand by the AI assistant from the two readers' reports.
+
+WHO READ IT. Two fresh AI sessions that had not seen the work being made. Each was given ITS OWN copy of the two
+steps, the made-up Trello, the tests, the rules, the recommendation, the scripts and the records, in a temporary
+folder, with no network and no credentials. Neither could change the real files. Reader 1 was asked to break the
+tool. Reader 2 was asked whether the evidence shows what it says it shows. They are AI readers, not people, and not
+the reviewer.
+
+NEITHER READER SAW THE CORRECTED VERSION. What follows is what they found in the version before, and what was then
+changed. Nobody independent has read the tool as it is now.
+
+WHEN. Both read it before anything was asked of the real Trello. The real, read-only run was made afterwards, with
+the corrected tool.
+
+At that time there were 86 tests, 51 checks in the record, and 132 of 132 planted bugs caught.
+
+
+WHAT BOTH FOUND
+
+ 1. HIGH. THE REAL RUN WOULD HAVE STOPPED AT ITS SECOND STEP. The run's script read the clock, then made the copy,
+    which stamps its own time a moment later. The ranking refuses a clock value earlier than the copy. The rehearsal
+    passed only because the made-up Trello answers within the same second. Both readers showed it by adding a delay.
+ 2. MEDIUM. THE PERSON'S COUNT OF CARDS WOULD NOT HAVE MATCHED on a board with an archived list that still holds
+    cards: the script counted them and a browser does not show them. The rehearsal's "right" answer, 23, was itself
+    wrong: a person looking at the made-up board would count 22.
+ 3. LOW. Some spellings of a blocker were not seen at all: "Blocked-by:", "Blocked  by:" with two spaces, and one
+    with a non-breaking space. The card stayed unblocked and nothing was reported.
+ 4. A `dueComplete` that Trello did not give was recorded as "not read" by the copy and then ignored by the
+    ranking, which could recommend the card with HIGH confidence.
+ 5. Tracebacks instead of a refusal when a file could not be written.
+
+
+WHAT READER 1 FOUND (asked to break it)
+
+It could not get a blocked, archived, last-stage or someone-else's card into the ranked list: not with blocker
+cycles, a blocker in an archived list, an archived list named like the last stage, two lists of one name, repeated
+names in the files, or capitals in the blocked label. It could not get two outputs from one input, a title into a
+saved file, or a request that was not a GET. What it found:
+
+HIGH
+ 6. THE COPY STEP WROTE NAMES THAT THE RANKING STEP REFUSED. A list or a label with a comma, a colon, an emoji or
+    any letter outside a to z was kept with a question mark in its place, and the ranking then refused the whole
+    file, with a message that blamed the file. One such name anywhere on the real board would have stopped the run.
+    It warned of a trap in the obvious repair: a label "blocked" followed by a symbol would stop matching the label
+    `blocked`, and the card would silently stop being blocked.
+
+MEDIUM
+ 7. The run's search of its saved files for titles would have failed on a card whose title is a word the tool
+    itself writes, such as the name of a stage.
+ 8. A KEY OR TOKEN ENDING IN A LINE BREAK, as from a pasted value, made Python raise an error whose text holds both
+    values, past the search of the output.
+ 9. `rank.py diff` named a recommendation from a copy 25 days old with no warning.
+10. A REASON CITED `pos` WHEN THE TWO CARDS' `pos` WAS EQUAL and the id had decided.
+11. The rules file's NAME went into the recommendation unchecked. A file name with Markdown in it forged a second
+    "Recommendation" heading.
+
+LOW
+12. A due date hand-edited into the records without its zeros ("2026-12-2") was accepted and then ordered as text.
+13. Words that said more than the code: "nothing was changed but the recommendation file" when no file was asked
+    for; a copy stale by one second described as "24 hours" old with "the limit is 24 hours"; a blocker in an
+    archived list called "in a list that is not a stage"; "nothing in a description can move a card up", when a
+    "Blocked by" line on one card moves the cards below it up; "refused, nothing written" when the log is written.
+14. --out and --log could name any file: a rules file, a program. One file under two spellings of an accent was
+    taken for two files. A hand-edited title was printed to the screen with its unseen characters.
+15. The table for a second rules file carried no stale warning and could give a place to a card that is blocked
+    under the first.
+16. From memory, not checked, with its own confidence: that the real Trello gives every field the copy asks for in
+    the shape the made-up one does (about 0.9 each); that 1000 is accepted as a limit (0.7); that two listings of an
+    untouched board are the same (0.85); that a card address pasted into a description may be stored in a form the
+    tool cannot read (0.5), in which case the card would stay blocked, on the safe side.
+
+
+WHAT READER 2 FOUND (asked about the evidence)
+
+It reproduced the tests, the record, the rehearsal and the planted bugs, and found the saved record, rules.md and
+recommendation.md to be exactly what the scripts produce. IT WORKED OUT ALL 15 PLACES, the blocked cards, the order
+after the blocker was resolved, the order under the second rules file and the confidences FROM THE FIXTURE AND
+rules.md WITHOUT THE TOOL, and got the hand-written expectation. Then it planted 84 bugs of its own. THE TESTS
+MISSED 53 OF THEM, and the record script noticed 15 of the 84.
+
+HIGH
+17. CRITERION 1 WAS NOT MET BY THE REQUIRED FILE. Two lines of recommendation.md gave a reason with no field:
+    "BLOCKED BY aaaa0008: it is in Doing..." and "BLOCKED BY zzzz9999: CANNOT CHECK...". A test excused exactly
+    those lines, and the record's check of "each reason line" left the lines about blockers out.
+18. That check asked only that SOME field name appear in a line. With the two cards' values swapped in every "It is
+    below" line, with "4 of 3 checklist items", and with "stage 1 of 4: started" for a started stage, every test
+    and every check still passed.
+
+MEDIUM
+19. `rank.py diff`, THE ONLY THING IN THE RECORD THAT SAYS "WHY", COULD SAY SOMETHING FALSE. It compared how many
+    labels a card has, not which, and did not look at `pos`. A card whose label was changed was reported as "none
+    of its own fields changed. Its place changed because a card around it moved."
+20. The record pointed to logs of the real run that did not exist yet. And what that run can show of "nothing was
+    changed" is the tool's own word: its snapshot is worked out from its own reads.
+21. The record's part about "nothing in Trello changed" is about the made-up Trello only. A real request sent as a
+    POST would pass every check of the record. Only tests with a stand-in for the network hold that part.
+22. Checks that could not fail or said more than they tested: "the file says it is the tie-break" (the words were
+    elsewhere in the file too, and were on 13 of 14 lines, so they marked nothing); "no clock value is stopped"
+    (it passed when the run stopped for another reason); "each excluded card with its reason" (it tested that a
+    backtick followed); the two snapshot codes being equal (the tool's own code); half of the check on the card
+    that asks to be first compared a constant with itself. The second of the two identical runs, and the ranking
+    after the blocker was resolved, were not shown in the record at all.
+23. Of its 53 survivors, 45 it judged real: wrong counts in the header, the wrong card's confidence on screen, a
+    checksum of nothing printed as the recommendation's, six ways for the comparison to be wrong, the copy's counts,
+    a log not written when a run is stopped, the snapshot of the second listing saved as the first's, the listing
+    asked for with no limit, an answer about another board accepted.
+
+LOW
+24. A blocked label that needs cleaning could never match (the same point as reader 1's 6).
+25. In the stale file confidence runs out: a card with one field missing and a card with four both read "low".
+26. "The two rules files differ in two lines": three, with the note.
+27. The planted-bugs script would say "Git reports the same state" if Git failed both times.
+28. The record script saved the tests' output without looking whether they passed.
+29. The run's script deleted the earlier run's records before starting, saved what was typed as the count as it
+    was typed, and left an old recommendation in place if the ranking failed.
+30. rules.md's list of what is in the records left three things out.
+
+It found no personal name, email address, home-folder path or credential in any saved file.
+
+
+WHAT WAS CHANGED
+
+ 1       The run's script reads the clock when the copy is done, and never uses a value earlier than the copy's own.
+ 2       It counts open cards in open lists, and the question says archived cards and lists are not counted.
+ 3       A line is taken to say "blocked by" when it has the two words in any capitals with anything that is not a
+         letter between or around them. If it cannot then be read as a short link it is counted, and the card is
+         treated as blocked.
+ 4       A `dueComplete` that could not be read is reported as that, in the card's reason and under Missing fields,
+         and lowers confidence a step.
+ 5, 14   Every file write that fails is a refusal in words. --out of the copy must end in .json and is written over
+         only if it is already a records file; --out of the ranking must end in .md and is written over only if
+         this program wrote it; --log must end in .txt. Two spellings of one file name are one file. A title is
+         shown on screen with its unseen characters as question marks.
+ 6, 24   The ranking accepts the names the copy writes. A label on a card is matched with a label in the rules file
+         with capitals ignored AND with those question marks taken out, so "blocked" followed by a symbol is still
+         the label `blocked`. A test copies a board with such names and ranks it.
+ 7       The run's script checks titles in two ways. It ranks once more from a copy of the local records with every
+         title emptied, and the recommendation and its log must be the saved ones, byte for byte. And it searches,
+         leaving out and counting any title that is a word the tools themselves write.
+ 8       A key or a token with a character that neither ever has is refused by name before anything is built, and
+         the words of an error raised while sending are dropped.
+ 9       The comparison warns, for each side, when that copy is stale.
+10       Cards of one list with the same `pos` share a place, the reason says so, and the id decides.
+11       A rules file whose name is not plain letters, digits, dots, hyphens and underscores stops the run.
+12       A time in the records must be exactly in the form the copy writes.
+13       Each of those sentences now says what the code does.
+15       The table says it is a comparison and not a second recommendation, and carries the stale warning.
+17       Every line about a blocker now names its field: the description (`desc`), and the blocker's `idList` or
+         `closed`. The test's excuse is removed, and the record's check covers the lines about blockers.
+18       The record checks three whole reason lines against hand-written ones, values and all, and the tests check
+         twelve whole lines of the recommendation. The check of "a field is named" says in its own words that it
+         does not show the value is right.
+19       The comparison was rewritten. It compares everything the ranking uses: archived or not, the list, the due
+         date, whether it is complete, the best label and the number of labels, the members, the checklist, `pos`
+         and the "Blocked by" lines; and for a blocker, its list and whether it is archived. A test changes five
+         cards in five ways and checks each reason.
+20, 21   The record says the real run is recorded separately, and says in its last lines that a real request sent
+         as a POST would pass every check in it. Part 8's heading says "the made-up Trello".
+22       Each check was corrected or reworded. A tie-break line now names the criteria on which the two cards are
+         equal. The second identical run and the ranking after the blocker was resolved are shown in the record.
+23       Tests were added for the survivors. Tests went from 86 to 115. Planted bugs went from 132 to 194, which
+         include reader 2's survivors: see logs/planted-bugs.txt. On the first run of the longer list the tests
+         MISSED 6 of 197. Three were real gaps (the log written over a file the ranking reads, in two forms, and a
+         count in the copy's output that took in archived cards) and have tests now. Three change nothing that can
+         be seen from outside and are listed in that file as not planted, with the reason.
+26-30    Corrected. The earlier run's records are moved aside, not deleted. Only a number is saved as the count.
+ A refusal by the copy step now says how many requests had been sent before it.
+ The made-up Trello gives only fifty cards when no limit is asked for, so that dropping the limit shows.
+
+
+WHAT WAS NOT CHANGED, AND WHY
+
+ 16      Not checkable without the real Trello. The real run is what shows it, for one small board.
+ 20      What the real run shows of "nothing changed" is still the tool's own snapshot of its own reads, twice, and
+         the count of requests is the tool's count. The one thing in it that does not come from the tool is the
+         person's count of cards in their browser. Stated in PROOF.md.
+ 25      Confidence still stops at low. The reasons after it tell one card from another.
+ Of reader 2's 53 survivors: "a duplicate list id accepted by the copy" (the ranking refuses such a file), "the
+     upper bound of a checklist count", "the cap on unreadable lines" and "the lists kept in another order" (the
+     ranking does not depend on it) are not planted. More are listed in logs/planted-bugs.txt as not planted,
+     with the reason.
+ A stage whose name has a comma or an accent cannot be written in a rules file. Stated in PROOF.md.
+ A blocker written in other words than "blocked by" is not seen. Stated in rules.md and PROOF.md.
+
+Not verified by anyone: both readers' statements about how the real Trello behaves were from memory, with their own
+confidence given.

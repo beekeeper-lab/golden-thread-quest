@@ -1,0 +1,97 @@
+The verification of the connection
+trello-verify-connection, attempt trello-attempt-017. Put together by scripts/assemble_records.py from the saved output of the real run against Trello.
+The member's id, username and name are not in it: they were shown on screen to the person running it. Board names were never asked for.
+Every request in it is a read.
+
+==============================================================================
+THE CHECK  (step 1 of the run: logs/live-01-check.txt)
+==============================================================================
+TRELLO CONNECTION CHECK. It only reads.
+Purpose of this connection, as given to the check: to read. Boards it is meant to reach: the file verify-expected.json, sha256 499f81094482d935, which lists 1 board.
+
+THE MEMBER THIS CONNECTION ACTS AS, read from Trello (GET /members/me), not typed in:
+  member id [an account's id: shown on screen and not saved], code bccd4b155f3d. Username and name: shown on screen and not saved.
+
+THE TOKEN, from its own record at Trello (/tokens/[the token]):
+  Scope, boards:                      read: yes  write: YES  for every one (*)
+  Scope, the member's account:        read: yes  write: YES  for 1 named by id
+  Scope, organisations (workspaces):  read: yes  write: YES  for every one (*)
+  Made: 2026-11-28T13:53:37.931Z.
+  Expires: NEVER. Trello gives no expiry for this token.
+  PERMISSIONS THE TOKEN HAS AND, FOR A CONNECTION WHOSE PURPOSE IS TO READ, SHOULD NOT NEED:
+    - write on boards. A connection that only reads needs a token made with read scope alone
+    - write on the member's account (Trello's "account" scope): it could change the member's profile and settings
+    - write on organisations (workspaces)
+  NOTED, AND NOT A WARNING: the token is for every board of the member, not only the boards this connection is meant for. Trello's ordinary
+    tokens cannot be narrowed to one board, so there is nothing to put right. Which boards that is, is listed below.
+
+THE BOARDS THIS MEMBER IS A MEMBER OF, by id (GET /members/me/boards). Names are not asked for. 19 boards:
+  This is Trello's list of the member's own boards. A board the member can see only because a workspace shows it, or because it is public, is not in it.
+  board id 559966706fa3a2b338bfd682   open     not on the expected list
+  board id 5b2f0755777a0d920793eb9f   closed   not on the expected list
+  board id 5d5d96925bfae06d54a53ab1   open     not on the expected list
+  board id 5d5d99350777491da0585fe7   open     not on the expected list
+  board id 5d5d995ae698e9557fc504a8   open     not on the expected list
+  board id 5d5d9a5f857459539b7edfa2   open     not on the expected list
+  board id 5d5da182d51ab93362a591e2   open     not on the expected list
+  board id 5d5da22a5242ae7e364b5c16   open     not on the expected list
+  board id 5d5da29f79e2b93d91a2297c   open     not on the expected list
+  board id 5d5e9df84dc98d53329270b3   open     not on the expected list
+  board id 5d5e9e13e1acd17be5630324   closed   not on the expected list
+  board id 5d5e9e47a77b4b2eb0b02990   closed   not on the expected list
+  board id 5d5e9eb1460b0c4cff1c8cff   closed   not on the expected list
+  board id 5d5e9eda48f5d3782d1810c5   closed   not on the expected list
+  board id 5d5ea3e879b2e08482fd5b85   closed   not on the expected list
+  board id 5d5ea5aa9b1d83497f71487a   closed   not on the expected list
+  board id 611971741a829362c7b28a8b   closed   not on the expected list
+  board id 614227301aa8f5444f1d1fb2   closed   not on the expected list
+  board id 6afdf376f8b9111df7e27f99   open     EXPECTED
+
+ONE SAFE READ of each expected board: how many open lists it has (GET /boards/{id}/lists). No name or text is read.
+  board id 6afdf376f8b9111df7e27f99   READ. Open lists: 4.
+
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 4. Every one was a GET, which reads and cannot change anything.
+  This tool has one way to send a request, and it sends a GET. The list is the tool's own.
+  GET /members/me
+  GET /tokens/[the token]
+  GET /members/me/boards
+  GET /boards/6afdf376f8b9111df7e27f99/lists
+
+RESULT: USABLE, WITH 5 WARNINGS. It works today. Each of these should be looked at:
+  1. THE TOKEN NEVER EXPIRES. If it leaks, it works until someone revokes it by hand. Nothing will ever remind anyone that it exists.
+  2. THE TOKEN'S SCOPE IS BROADER THAN NEEDED: it has write on boards.
+  3. THE TOKEN'S SCOPE IS BROADER THAN NEEDED: it has write on the member's account (Trello's "account" scope).
+  4. THE TOKEN'S SCOPE IS BROADER THAN NEEDED: it has write on organisations (workspaces).
+  5. THE CONNECTION REACHES 18 BOARDS THE EXPECTED FILE DOES NOT LIST. A job using it could read them.
+
+SEARCHED FOR THE KEY AND THE TOKEN: the 57 lines of this output, as shown and as saved, and the 3 addresses this run built other than the one that reads the token's own record. NEITHER WAS FOUND. Each was looked for whole, and as every run of 12 characters in it. (Had either been found, this output would not have been shown or saved.)
+The one address not searched is /tokens/[the token]: Trello's API puts the token in it. It is never shown or saved.
+
+==============================================================================
+THE RUN'S OWN RECORD of its steps (logs/live-run-summary.txt)
+==============================================================================
+The steps of the real run, in order
+trello-verify-connection, attempt trello-attempt-017. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+No key or token is in a command: they come from the environment. Every step only reads.
+
+The tool that was run: skills/trello-verify-connection/verify.py, sha256 5233739b572c65f815c480c901b5e853250cf88236de63f839b3a35046129533.
+The boards the connection is meant to reach: context/trello/verify-expected.json, which lists 1.
+
+Step 1. check the connection: the member, the token's scope and expiry, the boards, one safe read. Expected: usable, with or without warnings
+  $ python3 skills/trello-verify-connection/verify.py check --source live --log evidence/trello-verify-connection/trello-attempt-017/logs/live-01-check.txt --expected context/trello/verify-expected.json --purpose read
+  at 2026-12-01 00:59:29 UTC. Exit status: 3. Expected: 0 or 3 or 4, and a line beginning: RESULT: USABLE
+  As expected: yes
+
+Step 2. probe a board id that is not yours (an invented one). Expected: INACCESSIBLE, and not empty
+  $ python3 skills/trello-verify-connection/verify.py probe --source live --log evidence/trello-verify-connection/trello-attempt-017/logs/live-02-probe-denied.txt --board ffffffffffffffffffffffff
+  at 2026-12-01 00:59:29 UTC. Exit status: 1. Expected: 1, and a line beginning: RESULT: INACCESSIBLE. Trello answered 
+  As expected: yes
+
+Step 3. probe a sandbox board, for the contrast. Expected: REACHABLE
+  $ python3 skills/trello-verify-connection/verify.py probe --source live --log evidence/trello-verify-connection/trello-attempt-017/logs/live-03-probe-sandbox.txt --board 6afdf376f8b9111df7e27f99
+  at 2026-12-01 00:59:30 UTC. Exit status: 0. Expected: 0, and a line beginning: RESULT: REACHABLE
+  As expected: yes
+
+The check listed 10 open boards and 9 closed. The person at the terminal was asked whether 10 is the number of open boards they see in Trello. Answered: yes
+
+DONE. Three steps, each ended as expected. Every one only read.

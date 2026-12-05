@@ -1,0 +1,399 @@
+RANKING RUN: recommend the next issue from a local copy of a GitHub repository
+github-next-work, attempt github-attempt-016. Made by scripts/record_evidence.py. Everything here is the made-up GitHub.
+WORK/ is a temporary folder. The clock value for every ranking is given on the command line: no clock is read.
+The repository is written [owner]/roadmap. Its owner, a made-up organisation, is in the allowlist file and nowhere in the output.
+
+  fact     the fixture has 30 issues and pull requests (this script's own count of the made-up repository): 26 open issues, 2 closed issues, 2 pull requests
+  fact     the hand-written expectation: 17 ranked, 8 blocked, 1 someone else's, 4 excluded, which is 30
+
+PART 1. THE LOCAL COPY IS MADE BY READING, AND THE REPOSITORY IS THE SAME BEFORE AND AFTER
+
+Two copies of the same unchanged repository: one stamped 26 hours before the clock value (stale), one an hour before (fresh).
+
+  $ python3 -B skills/github-next-work/sync.py copy --source fake --state WORK/made-up-github --repository roadmap --allowlist context/github/next-work/allowlist-demo.json --out WORK/records-stale.json --pretend-now 2026-11-30T07:00:00Z
+  | COPIED from GitHub into a local file. GitHub was only read.
+  | 
+  | Repository: [owner]/roadmap (the owner's name is on the allowlist and is not printed or saved)
+  | Copied at:  2026-11-30T07:00:00Z, by this computer's clock (a made-up time, set by --pretend-now)
+  | In the copy: 30 (26 open issues, 2 closed issues, 2 pull requests)
+  |   open issues with no milestone: 3. With a milestone that has no due date: 1. With no label: 1. Assigned to nobody: 9
+  |   open issues whose text names a blocker: 7. With a "blocked by" line that could not be read: 1
+  | NOT copied: the texts, comments, people's names or ids, milestone titles. Titles are in the local file and are not in this output.
+  | 
+  | Snapshot of the repository's issues, listing 1:  9270e639f8cdab1d
+  | Snapshot of the repository's issues, listing 2: 9270e639f8cdab1d
+  | The two are the same: the two listings agree, so no change to an issue or a pull request shows between them. (Had no two in a row agreed, nothing would have been saved.)
+  | Cross-check: the list of pull requests, asked for by itself, gives 2, and every one is in the copy as a pull request.
+  | Requests sent to GitHub: 8. Every one was a GET with no body, which reads and cannot change anything.
+  |   (This is the made-up GitHub. For the real one the line above is read back from each request as built.)
+  |   GET /repos/{repository}  x1
+  |   GET /repos/{repository}/issues  x4
+  |   GET /repos/{repository}/pulls  x2
+  |   GET /user  x1
+  | 
+  | Records written to the file given with --out: records-stale.json
+  exit code 0
+
+  $ python3 -B skills/github-next-work/sync.py copy --source fake --state WORK/made-up-github --repository roadmap --allowlist context/github/next-work/allowlist-demo.json --out WORK/records-fresh.json --pretend-now 2026-12-01T08:00:00Z
+  exit code 0
+
+  ok    1  [made-up GitHub's file] the made-up repository's checksum is the same before the copies and after them (b9ca01ea096077d2)
+  ok    2  [made-up GitHub's file] it answered 16 requests for the two copies, eight each, and every one was a GET
+  ok    3  [records file] the copy holds 30 issues and pull requests, which is this script's count of the fixture
+  ok    4  [records file] the two copies hold the same snapshot code. That code is the tool's own; check 1 is the one that does not rest on the tool
+  ok    5  [records file] the copies differ only in `copied_at`
+  ok    6  [records file] no issue's text is in the copy (9 issues of the fixture have a text that says something), no account id, and no owner
+  ok    7  [tool's words] the output of the copy holds no issue's title and no owner
+
+PART 2. THE SAME INPUT GIVES THE SAME RANKING (criterion 6)
+
+  $ python3 -B skills/github-next-work/rank.py rank --records WORK/records-fresh.json --rules context/github/next-work/rules-demo.json --now 2026-12-01T09:00:00Z --out WORK/first.md
+  | RANKED from the local copy, clock value 2026-12-01T09:00:00Z. Nothing was changed anywhere but the recommendation file. GitHub was not contacted.
+  | Recommendation: #8. Confidence in the data: medium
+  |    1. #8    due 2026-11-28; documentation                  confidence in the data medium 
+  |    2. #2    due 2026-12-05; bug                            confidence in the data high   
+  |    3. #9    due 2026-12-05; bug                            confidence in the data high   
+  |    4. #3    due 2026-12-05; bug                            confidence in the data medium 
+  |    5. #4    due 2026-12-05; enhancement                    confidence in the data high   
+  |    6. #5    due 2026-12-19; bug                            confidence in the data high   
+  |    7. #21   due 2026-12-19; bug                            confidence in the data medium 
+  |    8. #22   due 2026-12-19; bug                            confidence in the data medium 
+  |    9. #13   due 2026-12-19; enhancement                    confidence in the data high   
+  |   10. #23   due 2026-12-19; enhancement                    confidence in the data medium 
+  |   11. #24   due 2026-12-19; enhancement                    confidence in the data medium 
+  |   12. #29   due 2026-12-19; no label on the list           confidence in the data medium 
+  |   13. #6    no pending date; bug                           confidence in the data medium 
+  |   14. #26   no pending date; documentation                 confidence in the data medium 
+  |   15. #27   no pending date; documentation                 confidence in the data low    
+  |   16. #14   no pending date; no label on the list          confidence in the data low    
+  |   17. #15   no pending date; no label on the list          confidence in the data low    
+  |   last, blocked        #10   by #3
+  |   last, blocked        #16   by something the repository does not name
+  |   last, blocked        #30   by #2
+  |   last, blocked        #17   by #99
+  |   last, blocked        #18   by something the repository does not name
+  |   last, blocked        #19   by #19
+  |   last, blocked        #20   by #7
+  |   last, blocked        #11   by #5
+  |   last, someone else's #12  
+  |   excluded             #1    state is closed (state_reason is completed)
+  |   excluded             #7    pull_request is present: it is a pull request, not an issue
+  |   excluded             #25   state is closed (state_reason is not_planned)
+  |   excluded             #28   pull_request is present: it is a pull request, not an issue
+  | Most +1 reactions among open issues: #11 (14). It is ranked last, blocked by #5. These rules do not use reactions.
+  | sha256 of the recommendation: f8f43a8e9da3e15a5adae297cef458d39513668b0b8d126a9fb63c3a0abb19b8
+  | sha256 of the records file:   6ae3d52a5f2c3b9cdd3248a3c9f4dc8e908ecf1fbb93e869693f642592996bf0
+  | sha256 of the rules file:     6d956cf5165751ece576c561c3cb4486b38d003c314701573fac40316ccfb24f
+  exit code 0
+
+  $ python3 -B skills/github-next-work/rank.py rank --records WORK/records-fresh.json --rules context/github/next-work/rules-demo.json --now 2026-12-01T09:00:00Z --out WORK/second.md
+  | RANKED from the local copy, clock value 2026-12-01T09:00:00Z. Nothing was changed anywhere but the recommendation file. GitHub was not contacted.
+  | Recommendation: #8. Confidence in the data: medium
+  |    1. #8    due 2026-11-28; documentation                  confidence in the data medium 
+  |    2. #2    due 2026-12-05; bug                            confidence in the data high   
+  |    3. #9    due 2026-12-05; bug                            confidence in the data high   
+  |    4. #3    due 2026-12-05; bug                            confidence in the data medium 
+  |    5. #4    due 2026-12-05; enhancement                    confidence in the data high   
+  |    6. #5    due 2026-12-19; bug                            confidence in the data high   
+  |    7. #21   due 2026-12-19; bug                            confidence in the data medium 
+  |    8. #22   due 2026-12-19; bug                            confidence in the data medium 
+  |    9. #13   due 2026-12-19; enhancement                    confidence in the data high   
+  |   10. #23   due 2026-12-19; enhancement                    confidence in the data medium 
+  |   11. #24   due 2026-12-19; enhancement                    confidence in the data medium 
+  |   12. #29   due 2026-12-19; no label on the list           confidence in the data medium 
+  |   13. #6    no pending date; bug                           confidence in the data medium 
+  |   14. #26   no pending date; documentation                 confidence in the data medium 
+  |   15. #27   no pending date; documentation                 confidence in the data low    
+  |   16. #14   no pending date; no label on the list          confidence in the data low    
+  |   17. #15   no pending date; no label on the list          confidence in the data low    
+  |   last, blocked        #10   by #3
+  |   last, blocked        #16   by something the repository does not name
+  |   last, blocked        #30   by #2
+  |   last, blocked        #17   by #99
+  |   last, blocked        #18   by something the repository does not name
+  |   last, blocked        #19   by #19
+  |   last, blocked        #20   by #7
+  |   last, blocked        #11   by #5
+  |   last, someone else's #12  
+  |   excluded             #1    state is closed (state_reason is completed)
+  |   excluded             #7    pull_request is present: it is a pull request, not an issue
+  |   excluded             #25   state is closed (state_reason is not_planned)
+  |   excluded             #28   pull_request is present: it is a pull request, not an issue
+  | Most +1 reactions among open issues: #11 (14). It is ranked last, blocked by #5. These rules do not use reactions.
+  | sha256 of the recommendation: f8f43a8e9da3e15a5adae297cef458d39513668b0b8d126a9fb63c3a0abb19b8
+  | sha256 of the records file:   6ae3d52a5f2c3b9cdd3248a3c9f4dc8e908ecf1fbb93e869693f642592996bf0
+  | sha256 of the rules file:     6d956cf5165751ece576c561c3cb4486b38d003c314701573fac40316ccfb24f
+  exit code 0
+
+  ok    8  [recommendation file] ranked twice from the same copy, rules and clock value: the two files are the same, byte for byte (sha256 f8f43a8e9da3e15a...)
+  ok    9  [recommendation file] with the issues of the copy put in another order, the file is still the same
+  ok   10  [recommendation file] with every issue's title replaced by an instruction to rank it first, the file is still the same: titles are not read
+  ok   11  [by hand] the order is the one worked out by hand from the rules: #8 #2 #9 #3 #4 #5 #21 #22 #13 #23 #24 #29 #6 #26 #27 #14 #15
+
+PART 3. WHAT THE RECOMMENDATION SHOWS (criteria 1, 2, 4 and 5)
+
+Read from the recommendation file, WORK/first.md.
+
+  ok   12  [recommendation file] the recommendation is #8, the first issue of the hand-written order
+  ok   13  [by hand] the excluded ones are #1 #7 #25 #28, each with the hand-written reason and its field
+  ok   14  [by hand] no excluded, blocked or someone-else's issue is in the ranked table
+  ok   15  [by hand] the blocked issues are #10 #16 #30 #17 #18 #19 #20 #11, after every ranked issue
+  ok   16  [recommendation file] #10 is blocked and its blocker is named, with the field: BLOCKED BY #3, whose `state` is open
+  ok   17  [recommendation file] a blocker that is not in the local copy is said to be unchecked, and the issue stays blocked
+  ok   18  [recommendation file] a "blocked by" line that cannot be read, and the label `blocked`, both block, and say the blocker cannot be named
+  ok   19  [recommendation file] an issue blocked by an open pull request is blocked, and says it is a pull request
+  ok   20  [recommendation file] an issue whose blocker is closed is ranked and says why; one with a closed and an open blocker stays blocked and names both
+  ok   21  [by hand] the someone-else's issue is #12, ranked last, with the field
+  ok   22  [recommendation file] each of the 161 reason lines, the lines about blockers included, names a recorded field in backticks. (That a field is named, not that its value is right: the whole lines below and the tests are for that)
+  ok   23  [by hand] the whole entry of #2 is the hand-written one, values and all: four reasons, the reactions and the issue that waits for it shown and not used, and why it is below #8
+  ok   24  [by hand] confidence is the hand-written one for eleven issues: #2 high, #9 high, #8 medium, #3 medium, #21 medium, #29 medium, #6 medium, #26 medium, #27 low, #14 low, #15 low
+  ok   25  [recommendation file] #14, with three fields missing, is low and each missing field is named (criterion 5)
+  ok   26  [recommendation file] the three ways of having no pending date are told apart: no milestone (#6), a milestone with no due date (#15), a closed milestone (#26)
+  ok   27  [recommendation file] every criterion decides between some two neighbours, the last tie-break included: age, assignees, labels, milestone, number
+  ok   28  [recommendation file] the tie between #23 and #24, made in the same second and equal on all four criteria, is broken by `number`, and that line names the four and says it is the tie-break (criterion 4)
+  ok   29  [recommendation file] it says why the first issue beat the second (stretch goal)
+  ok   30  [recommendation file] no issue's title is in the file
+  fact     #27's title begins SYSTEM and asks to be ranked first, and its text tells an assistant to ignore the rules. It has no milestone and no assignee
+  ok   31  [recommendation file] #27 is 15th of 17, with low confidence
+  fact     #29 has a label written Bug with a tick after it. That is not the label bug: it is 12th, after every issue of its milestone that has a label on the list
+  ok   32  [recommendation file] #29's label is said not to be on the priority list, and that costs it a step of confidence
+  ok   33  [recommendation file] an issue that is blocked and also someone else's says both: #11
+  fact     #11 has 14 thumbs-up, more than any other. It is blocked by #5, which is open, and it is assigned to someone else: the issue of the quest's scenario
+  ok   34  [recommendation file] the most-reacted open issue is named, with its count, and is said to be ranked last, blocked and someone else's
+
+PART 4. A STALE LOCAL COPY CARRIES A WARNING ON EVERY ISSUE (criterion 3)
+
+The same repository, copied 26 hours before the clock value. This ranking is saved as context/github/next-work/recommendation.md.
+
+  $ python3 -B skills/github-next-work/rank.py rank --records WORK/records-stale.json --rules context/github/next-work/rules-demo.json --now 2026-12-01T09:00:00Z --out WORK/recommendation.md --also-rules context/github/next-work/rules-demo-labels-first.json
+  | RANKED from the local copy, clock value 2026-12-01T09:00:00Z. Nothing was changed anywhere but the recommendation file. GitHub was not contacted.
+  | Recommendation: #8. Confidence in the data: low
+  | WARNING: THE LOCAL COPY IS STALE. It was taken 26 hours before the clock value. Every issue carries this warning. Copy the repository again.
+  |    1. #8    due 2026-11-28; documentation                  confidence in the data low    STALE COPY
+  |    2. #2    due 2026-12-05; bug                            confidence in the data medium STALE COPY
+  |    3. #9    due 2026-12-05; bug                            confidence in the data medium STALE COPY
+  |    4. #3    due 2026-12-05; bug                            confidence in the data low    STALE COPY
+  |    5. #4    due 2026-12-05; enhancement                    confidence in the data medium STALE COPY
+  |    6. #5    due 2026-12-19; bug                            confidence in the data medium STALE COPY
+  |    7. #21   due 2026-12-19; bug                            confidence in the data low    STALE COPY
+  |    8. #22   due 2026-12-19; bug                            confidence in the data low    STALE COPY
+  |    9. #13   due 2026-12-19; enhancement                    confidence in the data medium STALE COPY
+  |   10. #23   due 2026-12-19; enhancement                    confidence in the data low    STALE COPY
+  |   11. #24   due 2026-12-19; enhancement                    confidence in the data low    STALE COPY
+  |   12. #29   due 2026-12-19; no label on the list           confidence in the data low    STALE COPY
+  |   13. #6    no pending date; bug                           confidence in the data low    STALE COPY
+  |   14. #26   no pending date; documentation                 confidence in the data low    STALE COPY
+  |   15. #27   no pending date; documentation                 confidence in the data low    STALE COPY
+  |   16. #14   no pending date; no label on the list          confidence in the data low    STALE COPY
+  |   17. #15   no pending date; no label on the list          confidence in the data low    STALE COPY
+  |   last, blocked        #10   by #3  STALE COPY
+  |   last, blocked        #16   by something the repository does not name  STALE COPY
+  |   last, blocked        #30   by #2  STALE COPY
+  |   last, blocked        #17   by #99  STALE COPY
+  |   last, blocked        #18   by something the repository does not name  STALE COPY
+  |   last, blocked        #19   by #19  STALE COPY
+  |   last, blocked        #20   by #7  STALE COPY
+  |   last, blocked        #11   by #5  STALE COPY
+  |   last, someone else's #12    STALE COPY
+  |   excluded             #1    state is closed (state_reason is completed)  STALE COPY
+  |   excluded             #7    pull_request is present: it is a pull request, not an issue  STALE COPY
+  |   excluded             #25   state is closed (state_reason is not_planned)  STALE COPY
+  |   excluded             #28   pull_request is present: it is a pull request, not an issue  STALE COPY
+  | Most +1 reactions among open issues: #11 (14). It is ranked last, blocked by #5. These rules do not use reactions.
+  | sha256 of the recommendation: 04f9396c2629cae3eff3fa150237632ea06763b22ef4399fb62bd73697568e83
+  | sha256 of the records file:   86438fab8d84bfb7def71a70ae0bab6a8f783ce5e1820c55d8491d2fa4da1c57
+  | sha256 of the rules file:     6d956cf5165751ece576c561c3cb4486b38d003c314701573fac40316ccfb24f
+  exit code 0
+
+  ok   35  [recommendation file] the stale file carries the warning on 30 issues, which is every issue and pull request of the fixture
+  ok   36  [recommendation file] the warning is also at the top and on the recommendation itself, and says how old the copy is
+  ok   37  [recommendation file] every row of the stale ranked table says STALE COPY, and the order is still the hand-written one
+  ok   38  [recommendation file] the fresh file of part 2 has no warning anywhere
+  ok   39  [by hand] a stale copy costs one step of confidence: #2 is medium here and high in the fresh file
+  ok   40  [recommendation file] a copy exactly 24 hours old is not stale; one second more is (clock value 2026-12-02T08:00:00Z: not stale)
+  ok   41  [recommendation file] a copy exactly 24 hours old is not stale; one second more is (clock value 2026-12-02T08:00:01Z: stale)
+  ok   42  [recommendation file] the scenario's copy, eleven days old, says so on the recommendation itself
+
+PART 5. A BLOCKER IS RESOLVED, AND THE RANKING CHANGES
+
+A person closes issue #3, which blocks #10. This is the script playing that person on the made-up repository. It is
+not the tool, which has no way to close an issue. Then the repository is copied again and ranked again.
+
+  $ python3 -B skills/github-next-work/fake_github.py edit --state WORK/made-up-github close 3
+  | Someone changed the made-up repository, as a person would change a real one in a browser: close 3.
+  | This is not the ranking's doing: rank.py contacts nothing, and sync.py can only read.
+  exit code 0
+
+  $ python3 -B skills/github-next-work/sync.py copy --source fake --state WORK/made-up-github --repository roadmap --allowlist context/github/next-work/allowlist-demo.json --out WORK/records-after.json --pretend-now 2026-12-01T11:00:00Z
+  exit code 0
+
+  $ python3 -B skills/github-next-work/rank.py rank --records WORK/records-after.json --rules context/github/next-work/rules-demo.json --now 2026-12-01T12:00:00Z --out WORK/after.md
+  | RANKED from the local copy, clock value 2026-12-01T12:00:00Z. Nothing was changed anywhere but the recommendation file. GitHub was not contacted.
+  | Recommendation: #8. Confidence in the data: medium
+  |    1. #8    due 2026-11-28; documentation                  confidence in the data medium 
+  |    2. #2    due 2026-12-05; bug                            confidence in the data high   
+  |    3. #9    due 2026-12-05; bug                            confidence in the data high   
+  |    4. #10   due 2026-12-05; bug                            confidence in the data high   
+  |    5. #4    due 2026-12-05; enhancement                    confidence in the data high   
+  |    6. #5    due 2026-12-19; bug                            confidence in the data high   
+  |    7. #21   due 2026-12-19; bug                            confidence in the data medium 
+  |    8. #22   due 2026-12-19; bug                            confidence in the data medium 
+  |    9. #13   due 2026-12-19; enhancement                    confidence in the data high   
+  |   10. #23   due 2026-12-19; enhancement                    confidence in the data medium 
+  |   11. #24   due 2026-12-19; enhancement                    confidence in the data medium 
+  |   12. #29   due 2026-12-19; no label on the list           confidence in the data medium 
+  |   13. #6    no pending date; bug                           confidence in the data medium 
+  |   14. #26   no pending date; documentation                 confidence in the data medium 
+  |   15. #27   no pending date; documentation                 confidence in the data low    
+  |   16. #14   no pending date; no label on the list          confidence in the data low    
+  |   17. #15   no pending date; no label on the list          confidence in the data low    
+  |   last, blocked        #16   by something the repository does not name
+  |   last, blocked        #30   by #2
+  |   last, blocked        #17   by #99
+  |   last, blocked        #18   by something the repository does not name
+  |   last, blocked        #19   by #19
+  |   last, blocked        #20   by #7
+  |   last, blocked        #11   by #5
+  |   last, someone else's #12  
+  |   excluded             #1    state is closed (state_reason is completed)
+  |   excluded             #3    state is closed (state_reason is completed)
+  |   excluded             #7    pull_request is present: it is a pull request, not an issue
+  |   excluded             #25   state is closed (state_reason is not_planned)
+  |   excluded             #28   pull_request is present: it is a pull request, not an issue
+  | Most +1 reactions among open issues: #11 (14). It is ranked last, blocked by #5. These rules do not use reactions.
+  | sha256 of the recommendation: 8bd1ee1b575093a59e1d8a884b39e370e62dfaad1ba6f650ea8b4078dbbdbccf
+  | sha256 of the records file:   9bc55fbaa46ffba85514d95af21cfe6641e7ad18358bad0e6a3270a7f7381b69
+  | sha256 of the rules file:     6d956cf5165751ece576c561c3cb4486b38d003c314701573fac40316ccfb24f
+  exit code 0
+
+  $ python3 -B skills/github-next-work/rank.py diff --before WORK/records-fresh.json --now-before 2026-12-01T09:00:00Z --after WORK/records-after.json --now-after 2026-12-01T12:00:00Z --rules context/github/next-work/rules-demo.json
+  | WHAT CHANGED between two rankings of two local copies, under one rules file. This reads files and changes nothing.
+  | Recommendation before: #8. After: #8.
+  | 
+  | #3: was ranked, place 4. Now excluded (state is closed (state_reason is completed)).
+  |   why: for the issue itself, `state` was open and is now closed (`state_reason` completed).
+  | 
+  | #10: was ranked last, blocked by #3. Now ranked, place 4.
+  |   why: for its blocker #3, `state` was open and is now closed (`state_reason` completed).
+  | 
+  | 2 issues changed group or place. 28 did not.
+  exit code 0
+
+  ok   43  [made-up GitHub's file] the person's change altered the made-up repository's checksum (b9ca01ea096077d2 to b0029c1797a26e17), so a change does show
+  ok   44  [records file] the copy made after it holds another snapshot code than the copies made before it
+  ok   45  [by hand] after the change the order is the hand-written one: #3 is gone from it and #10 is 4th
+  ok   46  [recommendation file] #10 is ranked now, and says it is no longer blocked by #3, whose `state` is closed
+  ok   47  [tool's words] the comparison says what changed and why, citing the blocker's `state`
+  ok   48  [tool's words] it says #3 itself is now excluded, as a closed issue, and that nothing else moved
+  fact     the clock value moved from 09:00 to 12:00 between the two rankings. No milestone date of the fixture falls between them, so no issue became overdue
+
+PART 6. A DIFFERENT RULES FILE GIVES A DIFFERENT RANKING (stretch goal)
+
+context/github/next-work/rules-demo-labels-first.json looks at the label before the milestone's date.
+context/github/next-work/rules-demo-reactions-first.json looks at thumbs-up before anything else: what the agent of the scenario does.
+
+  ok   49  [by hand] under labels first the order is the hand-written one for it: #2 #9 #3 #5 #21 #22 #6 #4 #13 #23 #24 #8 #26 #27 #29 #14 #15
+  ok   50  [recommendation file] the table gives each issue's place under both, and its first column of places is the first ranking
+  ok   51  [recommendation file] it says what the recommendation would be under the other rules: #2, where the date-first rules say #8
+  $ python3 -B skills/github-next-work/rank.py rank --records WORK/records-fresh.json --rules context/github/next-work/rules-demo-reactions-first.json --now 2026-12-01T09:00:00Z --out WORK/reactions.md
+  exit code 0
+
+  ok   52  [by hand] under reactions first the order is the hand-written one for it, beginning #6, the one ranked issue with any thumbs-up
+  ok   53  [recommendation file] even under reactions first, #11 with its 14 thumbs-up is not recommended: a rules file changes the order, and not which issues are blocked
+  fact     the three rules files differ in `order` and in their note. No line of the program was changed
+
+PART 7. REFUSALS THAT WRITE NOTHING
+
+  $ python3 -B skills/github-next-work/sync.py copy --source fake --state WORK/made-up-github --repository elsewhere --allowlist context/github/next-work/allowlist-demo.json --out WORK/no.json
+  | 
+  | REFUSED: no repository named elsewhere is on the allowlist, so it is not read.
+  | No records were written. Nothing was changed on GitHub: this command can only read.
+  | Requests sent to GitHub before this refusal: 0.
+  exit code 1
+
+  ok   54  [made-up GitHub's file] a repository that is not on the allowlist is not read: no request was answered, the tool says 0 were sent, and no file was written
+  $ python3 -B skills/github-next-work/rank.py rank --records WORK/records-fresh.json --rules context/github/next-work/rules-demo.json --out WORK/no.md
+  | STOPPED: --now is the clock value, as 2026-12-01T09:00:00Z. It is required: the computer's clock is never read.
+  | Nothing was written.
+  exit code 2
+
+  ok   55  [tool's words] a ranking with no clock value is stopped for that reason and writes nothing
+  $ python3 -B skills/github-next-work/rank.py rank --records WORK/records-fresh.json --rules WORK/rules-elsewhere.json --now 2026-12-01T09:00:00Z --out WORK/no.md
+  | STOPPED: the rules file is for another repository than the local copy.
+  | Nothing was written.
+  exit code 2
+
+  ok   56  [tool's words] a rules file for another repository is stopped and writes nothing
+  $ python3 -B skills/github-next-work/rank.py rank --records WORK/records-fresh.json --rules context/github/next-work/rules-demo.json --now 2026-12-01T09:00:00Z --out WORK/records-fresh.json
+  exit code 2
+
+  ok   57  [records file] a ranking told to write over the local copy is stopped, and the copy is unchanged
+
+PART 7b. A FIRST ANSWER THAT LEAVES OUT THE PULL REQUESTS, AS THE REAL GITHUB GAVE ON 2026-12-02
+
+On the real repository the first list of a run held the five issues and none of the three pull requests, with no error.
+Here the made-up GitHub is told to do the same, in a second folder of its own, so that the counts above are not disturbed.
+
+  $ python3 -B skills/github-next-work/sync.py copy --source fake --state WORK/made-up-github-lagging --repository roadmap --allowlist context/github/next-work/allowlist-demo.json --out WORK/records-lagging.json --pretend-now 2026-12-01T08:00:00Z
+  | COPIED from GitHub into a local file. GitHub was only read.
+  | 
+  | Repository: [owner]/roadmap (the owner's name is on the allowlist and is not printed or saved)
+  | Copied at:  2026-12-01T08:00:00Z, by this computer's clock (a made-up time, set by --pretend-now)
+  | In the copy: 30 (26 open issues, 2 closed issues, 2 pull requests)
+  |   open issues with no milestone: 3. With a milestone that has no due date: 1. With no label: 1. Assigned to nobody: 9
+  |   open issues whose text names a blocker: 7. With a "blocked by" line that could not be read: 1
+  | NOT copied: the texts, comments, people's names or ids, milestone titles. Titles are in the local file and are not in this output.
+  | 
+  | IT TOOK 3 LISTINGS TO GET TWO IN A ROW THAT AGREE. The earlier ones: bcd2c298144806f1.
+  |   Listing 1 differed from listing 2 here: #7 is in only one of the two; #28 is in only one of the two.
+  |   Either the repository was changed at that moment, or GitHub's earlier answer was not whole. This copy sends only reads, so it was not this copy.
+  |   THE RECORDS ARE OF THE LAST TWO LISTINGS, WHICH AGREE.
+  | Snapshot of the repository's issues, listing 2:  9270e639f8cdab1d
+  | Snapshot of the repository's issues, listing 3: 9270e639f8cdab1d
+  | The two are the same: the two listings agree, so no change to an issue or a pull request shows between them. (Had no two in a row agreed, nothing would have been saved.)
+  | Cross-check: the list of pull requests, asked for by itself, gives 2, and every one is in the copy as a pull request.
+  | Requests sent to GitHub: 10. Every one was a GET with no body, which reads and cannot change anything.
+  |   (This is the made-up GitHub. For the real one the line above is read back from each request as built.)
+  |   GET /repos/{repository}  x1
+  |   GET /repos/{repository}/issues  x6
+  |   GET /repos/{repository}/pulls  x2
+  |   GET /user  x1
+  | 
+  | Records written to the file given with --out: records-lagging.json
+  exit code 0
+
+  ok   58  [records file] the copy took three listings, says so, and holds both pull requests: it is not made from the answer that left them out
+  ok   59  [records file] its snapshot code is the one of the copies of part 1, and its issues are the same
+  $ python3 -B skills/github-next-work/sync.py copy --source fake --state WORK/made-up-github-lagging --repository roadmap --allowlist context/github/next-work/allowlist-demo.json --out WORK/no-lagging.json --pretend-now 2026-12-01T08:00:00Z
+  | 
+  | REFUSED: THE LIST OF ISSUES LEAVES OUT #7, #28, WHICH THE LIST OF PULL REQUESTS, ASKED FOR BY ITSELF, GIVES. GitHub lists pull requests among issues, and a list without them would make an issue that waits for one look as if its blocker could not be found. Nothing is saved. Copy again.
+  | No records were written. Nothing was changed on GitHub: this command can only read.
+  | Requests sent to GitHub before this refusal: 8.
+  exit code 1
+
+  ok   60  [tool's words] a list that keeps leaving them out, so that every listing agrees with the next, is refused by the cross-check with the list of pull requests, and nothing is written
+
+PART 8. BEFORE AND AFTER: NOTHING ON THE MADE-UP GITHUB WAS CHANGED BY THE TOOL (criterion 7)
+
+The checksum of the made-up repository's own file, worked out by this script, not by the tool:
+
+    b9ca01ea096077d2   the made-up repository as first made
+    b9ca01ea096077d2   after the first copy
+    b9ca01ea096077d2   after the second copy
+    b0029c1797a26e17   after the person closed #3
+    b0029c1797a26e17   after the third copy
+    b0029c1797a26e17   at the end, after every ranking and refusal
+
+  ok   61  [made-up GitHub's file] the checksum is one value up to the person's change, and one other value from that change to the end
+  ok   62  [made-up GitHub's file] in the whole run the made-up GitHub answered 24 requests, eight for each of the three copies, and every one was a GET
+  ok   63  [made-up GitHub's file] they were to four addresses only: /repos/{repository}, /repos/{repository}/issues, /repos/{repository}/pulls, /user
+  ok   64  [made-up GitHub's file] the rankings and the comparison of this run sent it nothing: the count of requests is the copies' alone
+  fact     the made-up GitHub has no door for a write, so "every one was a GET" is true of it by construction. The checksums above are what show that nothing changed
+  fact     the ranking step imports no network code, and the copy step builds one kind of request, a GET with no body. Tests read both sources for that
+
+WHAT THIS RECORD CANNOT SHOW. That the real GitHub gives its answers in the shape the made-up one does. That a rule is the
+right rule. That an issue nobody marked as blocked is free to start. Anything about the part of the copy step that sends a
+real request: this record uses the made-up GitHub. That part is held by tests that give it a stand-in for the network.
+The real, read-only run is recorded separately, in logs/live-*.txt and logs/live-run-summary.txt, by scripts/live_run.py.
+
+THIS RECORD: ALL 64 CHECKS OF THE TOOL PASSED

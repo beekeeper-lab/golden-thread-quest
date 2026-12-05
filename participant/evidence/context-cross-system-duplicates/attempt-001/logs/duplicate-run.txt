@@ -1,0 +1,179 @@
+Record of the detection run: likely duplicates across systems
+Every record read here is made up. Nothing was contacted, and nothing here needed redacting: the records hold no real
+name, identifier or address. This record holds no time of day, so making it again gives the same file.
+
+dupes.py   sha256 978506236bbbbe06e8a47c8b6817728517a8df6d90d9528928f01bf0974bca06
+rules.json sha256 c35b5da21c7458cec59f55deae70b6e902f915369efa2a2caed80df3ae06a331
+records.md sha256 44f496c746c5ec18a33a48fc48694c3f006af1f070e77a385518fe86e80fe7b8
+
+A. THE RUN, on a read-only copy of records.md in a temporary folder
+
+  $ dupes.py report --records records.md --rules rules.json --out report.md
+  | COMPARED 13 records from 3 systems: 56 pairs, each of two different systems.
+  | Likely duplicate: 3. Worth a look: 1. Rejected: 52. Sum: 56.
+  | Groups of three or more: 1.
+  | Written: report.md
+  | The records file: sha256 before 44f496c746c5ec18a33a48fc48694c3f006af1f070e77a385518fe86e80fe7b8
+  |                   sha256 after  44f496c746c5ec18a33a48fc48694c3f006af1f070e77a385518fe86e80fe7b8
+  | NO RECORD WAS MERGED, CHANGED OR DELETED: the records file is the same, byte for byte.
+  exit code 0
+
+B. NO RECORD MERGED, CHANGED OR DELETED (criterion 5)
+
+   1. [the folder] the copy of the records has the same sha256 after the run as before it: yes
+   2. [the folder] the copy is still read-only, and the only new file in the folder is report.md: yes
+   3. [tool's words] the tool printed the same sha256 before and after, and it is the one this script took: yes
+   4. [report file] the report made now is the kept report.md, byte for byte: yes
+      What this does not show: that the tool COULD not change a record. That rests on reading dupes.py: it opens
+      one file for writing, the one --out names, and refuses if that is a file it reads.
+
+C. EVERY PAIR IS ANSWERED ONCE, AND THE REJECTED ARE LISTED WITH A REASON (criteria 2 and 6)
+
+   5. [by hand] pairs of two different systems, counted by hand from the records: 56. This script counts 56: yes
+   6. [report file] proposed 4 + rejected 52 = 56, and no pair is in both lists: yes
+   7. [report file] the pairs in the report are exactly the pairs of different systems: yes
+   8. [report file] each proposed pair lists the signals that matched, a confidence and a recommendation: yes
+   9. [report file] each of the 52 rejected pairs has a reason: yes
+
+D. THE CONFIDENCE CAN BE ADDED UP AGAIN (criterion 7)
+
+  10. [report file] for each proposed pair, the points listed beside its signals add up to its confidence and to its written sum: yes
+  11. [report file] for each rejected pair, the left side of its written sum adds up to its right side: yes
+  12. [second sum] this script's own sum, from records.md, rules.json and the list of common words in scoring.md, gives the report's answer, signals and sum for all 56 pairs: yes
+      The second sum was written by the same assistant that wrote the tool, from the same understanding of the
+      rules. It catches a slip that changes a signal, a sum or an answer ON THESE 13 RECORDS. It does not catch a
+      rule both got wrong, a wrong list of common words, or a fault these records do not turn on: the second
+      reader planted the 51 bugs of planted_bugs.py and this check failed for 6 of them.
+
+E. A TRUE DUPLICATE WITH DIFFERENT TITLES IS FOUND (criterion 4), BY SIGNALS OTHER THAN THE TITLE (criterion 1)
+
+  13. [report file] jira:PAY-311 and github:issue-88 is proposed: likely duplicate, 30 + 25 + 15 + 10 = 80: yes
+  14. [records file] its two titles have no word in common, common words included: yes
+  15. [report file] the title is not among its signals: link, description, component, dates: yes
+  16. [report file] every proposed pair has at least two matched signals other than the title, one of them a link or the description: yes
+  17. [report file] signals other than the title that matched in a proposed pair: component, dates, description, link, reporter: yes
+  18. [report file] the three records of that one piece of work are shown as one group, and it is the only group: yes
+  19. [report file] the near duplicate jira:CAT-120 and trello:card-63 is proposed as worth a look, not as likely: 15 + 15 + 10 = 40: yes
+
+F. A SAME-TITLE LOOK-ALIKE IS NOT REPORTED AS A DUPLICATE (criterion 3)
+
+  20. [records file] jira:OPS-77 and github:issue-140 have the same title, letter for letter: "Login fails": yes
+  21. [report file] it is not among the proposed pairs, and has no heading of its own: yes
+  22. [report file] it is in the rejected list, marked as the same title: matched title; sum -15 - 10 - 5 + 10 = -20, counted as 0; only the title matched. **Same title, different substance**: yes
+  23. [records file] trello:card-70 and github:issue-151 have the same title, letter for letter: "Export broken": yes
+  24. [report file] it is not among the proposed pairs, and has no heading of its own: yes
+  25. [report file] it is in the rejected list, marked as the same title: matched component, reporter, dates, title; sum -15 + 15 + 10 + 10 + 10 = 30; no substance signal matched: neither a link nor the description. Component, reporter and dates say where, who and when, not what. **Same title, different substance**: yes
+
+G. THE ANSWERS WRITTEN BEFORE THE TOOL WAS RUN ON THESE RECORDS, AGAINST THE REPORT
+
+      jira:PAY-311     and github:issue-88  by hand: duplicate        the tool: likely duplicate  agree
+      jira:PAY-311     and trello:card-51   by hand: duplicate        the tool: likely duplicate  agree
+      github:issue-88  and trello:card-51   by hand: duplicate        the tool: likely duplicate  agree
+      jira:CAT-120     and trello:card-63   by hand: near duplicate   the tool: worth a look      agree
+      jira:OPS-77      and github:issue-140 by hand: not a duplicate  the tool: rejected          agree
+      trello:card-70   and github:issue-151 by hand: not a duplicate  the tool: rejected          agree
+      github:issue-95  and jira:PAY-311     by hand: not a duplicate  the tool: rejected          agree
+      github:issue-95  and trello:card-51   by hand: not a duplicate  the tool: rejected          agree
+      jira:CAT-131     and trello:card-90   by hand: duplicate        the tool: rejected          DO NOT AGREE
+  26. [report file] the tool agrees with 8 of the 9 answers. The one it misses is a true duplicate in different words with no link: yes
+  27. [report file] no pair without a hand-written answer was proposed: yes
+      "Before the tool was run" cannot be checked from the files. And the same assistant wrote the records, the
+      answers and the tool, so these records were not unseen by the tool's writer: only not used for tuning.
+
+H. THE SAME INPUT GIVES THE SAME REPORT, AND THE OTHER KEPT FILES ARE WHAT THE TOOL WRITES
+
+  28. [the folder] a second run wrote the same bytes: yes
+  29. [the folder] scoring.md made again is the kept one, byte for byte: yes
+  30. [the folder] tuning.md made again is the kept one, byte for byte: yes
+
+I. THE FIRST READER'S OWN RECORDS: 30 records. The rules were changed after them, so they are not unseen
+
+  31. [the folder] reader-report.md made again is the kept one, byte for byte: yes
+      jira:OPS-900 and trello:card-900
+          the reader: not the same work: same title, link, component, reporter and week
+          the tool before the rules were changed: likely duplicate. Now: worth a look (30 - 15 + 15 + 10 + 10 + 10 = 60). STILL PROPOSED, though no longer called likely: counted as wrong
+      github:issue-610 and trello:card-610
+          the reader: not the same work: same title, and one bug form filled in twice
+          the tool before the rules were changed: likely duplicate. Now: likely duplicate (25 + 15 + 10 + 10 = 60). STILL WRONG
+      jira:SUP-11 and github:issue-811
+          the reader: not the same work: both cite one team page
+          the tool before the rules were changed: worth a look. Now: worth a look (30 - 15 + 15 + 10 = 40). STILL WRONG
+      jira:M-1 and trello:m-2
+          the reader: the same work: the same text, one has no component
+          the tool before the rules were changed: rejected. Now: worth a look (25 + 10 = 35). Right
+      github:n-1 and trello:n-2
+          the reader: the same work: the same title and text, nothing else filled in
+          the tool before the rules were changed: rejected. Now: rejected (25 + 10 = 35). STILL WRONG
+      jira:PAY-700 and github:issue-700
+          the reader: the same work: one component under two names
+          the tool before the rules were changed: rejected. Now: rejected (25 - 10 + 10 = 25). STILL WRONG
+      jira:APP-1 and github:issue-501
+          the reader: the same work, in different words, no link
+          the tool before the rules were changed: rejected. Now: rejected (-15 - 10 + 10 = -15, counted as 0). STILL WRONG
+      jira:UN-1 and github:un-2
+          the reader: the same work: the same text, in another alphabet
+          the tool before the rules were changed: rejected. Now: rejected (15). STILL WRONG
+      jira:CH-1 and github:ch-3
+          the reader: not the same work, though each matches a third record
+          the tool before the rules were changed: rejected. Now: rejected (-15 + 15 = 0). Right
+      Every pair the tool now proposes on those 30 records (13):
+          github:grp-3       and jira:GRP-1         likely duplicate   80   no answer of the reader's was typed in
+          github:grp-3       and jira:GRP-2         likely duplicate   80   no answer of the reader's was typed in
+          github:grp-3       and trello:grp-4       likely duplicate   80   no answer of the reader's was typed in
+          jira:GRP-1         and trello:grp-4       likely duplicate   80   no answer of the reader's was typed in
+          jira:GRP-2         and trello:grp-4       likely duplicate   80   no answer of the reader's was typed in
+          github:issue-610   and trello:card-610    likely duplicate   60   the reader's answer is above
+          jira:OPS-900       and trello:card-900    worth a look       60   the reader's answer is above
+          github:issue-707   and jira:DOC-7         worth a look       50   no answer of the reader's was typed in
+          github:ch-3        and trello:ch-2        worth a look       40   no answer of the reader's was typed in
+          github:issue-811   and jira:SUP-11        worth a look       40   the reader's answer is above
+          github:nm-1        and jira:NM-1          worth a look       40   no answer of the reader's was typed in
+          jira:CH-1          and trello:ch-2        worth a look       40   no answer of the reader's was typed in
+          jira:M-1           and trello:m-2         worth a look       35   the reader's answer is above
+  32. [by hand] of these nine, the tool is still wrong on 7, counted by hand. This script counts 7: yes
+      These records were written to break the tool, so the count says where it breaks, not how often it would.
+
+J. WHAT THE TOOL REFUSES
+
+  33. [tool's words] asked to write its report over the records, it refuses (exit 1) and the records are the same. Two of its rules would each stop this, and this does not show which did: yes
+  34. [tool's words] asked to write over a file it did not write, it refuses (exit 1) and the file is the same: yes
+
+K. THE THRESHOLD, ON THE RECORDS IT WAS TUNED ON AND ON THE RECORDS OF THE REPORT
+
+  tuning-records.md (tuned on)
+    | Proposed at | Duplicates found | Near duplicates found | Pairs that are not duplicates, proposed |
+    | 20 | 2 of 2 | 1 of 1 | 2 |
+    | 25 | 2 of 2 | 1 of 1 | 2 |
+    | 30 | 2 of 2 | 1 of 1 | 2 |
+    | 35 (the rules' value) | 2 of 2 | 1 of 1 | 0 |
+    | 40 | 2 of 2 | 1 of 1 | 0 |
+    | 45 | 2 of 2 | 1 of 1 | 0 |
+    | 50 | 2 of 2 | 1 of 1 | 0 |
+    | 55 | 1 of 2 | 0 of 1 | 0 |
+    | 60 | 1 of 2 | 0 of 1 | 0 |
+    | 65 | 1 of 2 | 0 of 1 | 0 |
+    | 70 | 1 of 2 | 0 of 1 | 0 |
+    | 75 | 1 of 2 | 0 of 1 | 0 |
+    | 80 | 1 of 2 | 0 of 1 | 0 |
+
+  records.md (not tuned on)
+    | Proposed at | Duplicates found | Near duplicates found | Pairs that are not duplicates, proposed |
+    | 20 | 3 of 4 | 1 of 1 | 0 |
+    | 25 | 3 of 4 | 1 of 1 | 0 |
+    | 30 | 3 of 4 | 1 of 1 | 0 |
+    | 35 (the rules' value) | 3 of 4 | 1 of 1 | 0 |
+    | 40 | 3 of 4 | 1 of 1 | 0 |
+    | 45 | 3 of 4 | 0 of 1 | 0 |
+    | 50 | 3 of 4 | 0 of 1 | 0 |
+    | 55 | 3 of 4 | 0 of 1 | 0 |
+    | 60 | 3 of 4 | 0 of 1 | 0 |
+    | 65 | 3 of 4 | 0 of 1 | 0 |
+    | 70 | 3 of 4 | 0 of 1 | 0 |
+    | 75 | 2 of 4 | 0 of 1 | 0 |
+    | 80 | 2 of 4 | 0 of 1 | 0 |
+
+L. THE KEPT FILES, AFTER EVERYTHING ABOVE
+
+  35. [the folder] every file kept under context/duplicates has the sha256 it had when this script began, and no file was added: yes
+
+35 checks. Failed: 0.

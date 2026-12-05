@@ -1,0 +1,140 @@
+Two independent readings of the update-card workflow, made BEFORE the real board was touched
+trello-update-card, attempt trello-attempt-016. Written by hand by the AI assistant that built the work, from the two
+readers' reports. It is that assistant's account.
+
+WHO READ IT. Two fresh AI sessions that had not seen the work being made. Each was given ITS OWN copy of the tool, the
+made-up Trello, the tests, the scripts and the records, in a temporary folder, with no network and no credentials.
+Neither could change the real files, and neither ran anything against the real Trello. Reader 1 was asked to break
+the tool. Reader 2 was asked whether the evidence shows what it says it shows. They are AI readers of the same make
+as the assistant. They are not people and not the reviewer.
+
+NEITHER READER SAW THE CORRECTED VERSION. What follows is what they found in the version before, and what was then
+changed. Nobody independent has read the tool as it is now.
+
+WHEN. Both read it before anything was asked of the real Trello. The real run was made afterwards, with the corrected
+tool. The tool was not changed after the real run: the run's summary records its checksum, and it is the checksum of
+the tool handed in.
+
+At that time there were 45 tests, 20 checks in the made-up record, and 106 of 106 planted bugs caught.
+
+
+WHAT READER 1 FOUND (asked to break it)
+
+It found no way to get anything written without a valid, unexpired, matching fingerprint; to a board off the
+allowlist, a card moved to one included; or to a field other than the five, by duplicate names, nested values,
+numbers, nulls or look-alike names. It could not overwrite a field changed after the preview, for any kind of field,
+a label deleted and made again and a member taken off the board included. Six confirmations started at once wrote
+once. It found no username, member id or text of the board in a saved file. Its findings are about what the output
+says:
+
+MEDIUM
+ 1. THE REAL RUN'S SCRIPT COULD RAISE A FALSE ALARM. If the person set the due date by hand to the very date the
+    request asks for, a preview was refused, and the script said A WRITE MAY HAVE BEEN SENT and "do not run this
+    again", when a preview cannot write and nothing had been sent. Any preview that failed after the first refused
+    confirmation would have done the same.
+ 2. THE TOOL COULD SAY "NOTHING WAS WRITTEN" WHEN THE CARD HAD BEEN CHANGED: if Trello answers a refusal to a write
+    it has in fact made, and the card goes on reading as before for more than six seconds. It judged this unlikely
+    on the real Trello, by a guess.
+ 3. An old value longer than 200 characters on a line was cut on screen with no mark, so a person could approve
+    replacing text they had not seen the end of.
+
+LOW
+ 4. ONLY THE FIRST WRITE WAS GUARDED BY THE LAST READ. A card archived or moved after that read still received
+    every later write, each of which may take up to 30 seconds. "A fraction of a second" understated the gap.
+ 5. SKILL.md said the tool "stops if a field was changed in Trello after the preview". A field changed and changed
+    back, a card moved and moved back, or archived and brought back, is not noticed.
+ 6. Exit code 0 and ALL DONE when the log or the result record could not be saved; only a note at the end said so.
+ 7. A traceback, holding a path, when the state folder could not be used with the made-up Trello.
+ 8. From reading, not run: Ctrl-C during a step of the real run kills the tool before its read-back.
+ 9. The "codes" given for other people's text are plain checksums, so a guessable title can be checked against one.
+
+About the real Trello, which no test can reach, it separated what it knew from the published API from what it
+guessed, with its own confidence: that a JSON body is accepted on a write, a null due date included (90%); that
+all cards can be read with a limit of 1000 (85%); that a colour-only label has an empty name and not none (90%);
+that Trello stores a name exactly as sent (85%).
+
+
+WHAT READER 2 FOUND (asked about the evidence)
+
+It reproduced the tests, the made-up record, the planted bugs, the rehearsal and the assembled records. Then it
+planted 52 bugs of its own. THE TESTS MISSED 29, of which it judged 18 real gaps.
+
+HIGH
+10. A TEST PASSED ONLY WHEN RUN WITHOUT A TERMINAL. Run by a person at their own terminal, the record script would
+    have said THE TESTS DID NOT PASS.
+
+MEDIUM
+11. THE RESULT RECORD CALLED THE VALUE ASKED FOR "THE READ-BACK VALUE". Where the card did not read back as asked,
+    the record still printed the new value under those words.
+12. Sentences about the real run were typed in advance and checked by nothing: "the real run shows that, for a
+    name, a due date and a label". The real run's script required only a due date.
+13. The quest asks for the confirmation "given in the same session as the write". The record held only the tool's
+    own fixed sentence. The typed fingerprint and the command were in the run's summary only.
+14. "Only the approved run lists a request that is not a GET" could not fail for nine of the steps: a refusal
+    printed no list of requests at all.
+15. The fourth refusal, "a board that is not on the sandbox allowlist", was a preview, which cannot write, and of
+    the same board.
+16. The check on the stated limit (a change at the moment of the write) still passed with that change taken out.
+17. The 18 real gaps: the last check before the write; a due date compared by day; a label with the same name and
+    another id; a description compared after trimming; the order of the label and member writes; the record of the
+    write made before the first request; the credential search missing the result record; a "written" preview
+    with no finished record; the second confirmation not looking at labels; the ten-minute window and what is
+    counted in it; a bare list taken as an allowlist; a name given twice in a request; a token for another board; a
+    deactivated member; another member's token; the snapshot leaving the lists out.
+
+LOW
+18. A check whose "and" and "or" bound the wrong way, so that "refused" was never tested.
+19. Checks that tested less than their sentence, or carried a loose label. One that could not fail: the two
+    snapshots inside one preview are always equal, because the tool refuses to show a preview where they differ.
+20. Steps of the real run that passed on the first words of a line, which other refusals also begin with.
+21. Weakly shown against the quest's wording: "who confirmed" is the fixed words "the participant"; the old name
+    is saved as a length and a code; the expired preview is made with a test clock.
+
+It found no real name, email address, home-folder path or credential, and one stray empty folder.
+
+
+WHAT WAS CHANGED
+
+ 1      A preview that does not end as expected stops the run saying that a preview cannot write and that no write
+        was sent. The preview made after the change by hand may fail without stopping the run in alarm: the run then
+        stops with NOTHING WAS WRITTEN. The alarm is kept for a confirm step that is not refused.
+ 2      The refusal now says what was read and no more: the card held none of the values, four times over six
+        seconds; that this is TAKEN to mean nothing was written; and that a write made later would not have been
+        seen. The real run's script tells the person to look at the card all the same.
+ 3      A line cut on screen says how many characters are not shown, and how many lines.
+ 4      Before each write after the first the card is read again. If it has been moved or archived, or that label or
+        member is no longer as the preview showed, that write and the rest are not sent. The docstring gives the
+        gap as it is: as long as one request takes, at most 30 seconds.
+ 5      SKILL.md and the docstring say that "still has the old value" means that and no more.
+ 6      The real run's script stops if a step's output was not saved.
+ 7      A state folder that cannot be used is a refusal in words.
+ 8      The script tells the person not to press Ctrl-C during the write.
+ 10     The test sets what it needs. The record and planted-bug scripts run the tests with no terminal.
+ 11     The record gives the value read from the card after the writes, and "none: the card was not read back"
+        where it was not. A test makes the two differ.
+ 12     The real run's script requires a request that sets the name and the due date and adds one label, and
+        nothing else. The sentence in supported-fields.md is worked out from the confirmed preview.
+ 13     confirmation.txt begins with the summary's lines: the fingerprint as typed, how many seconds after the
+        preview was shown, and the confirm command that was run next.
+ 14     Every refusal lists the requests it sent, and the check requires that list in every step.
+ 15     A fifth confirmation was added to the run: the first preview confirmed with an allowlist that lists no board.
+        It is refusal 4 of 4. The preview-time refusal is kept as well.
+ 16, 18, 19  Each check was rebuilt or reworded. The one that cannot fail is now a note that says so.
+ 17     Tests were added for all 18. Tests went from 45 to 56. Planted bugs went from 106 to 131, which include
+        reader 2's. ON THE FIRST RUN OF THE LONGER LIST THE TESTS MISSED 1 OF 131, and before that, on the first
+        list, 5 OF 106. Each has a test now.
+ 20     Those steps must now also hold the words that tell one refusal from another.
+
+
+WHAT WAS NOT CHANGED, AND WHY
+
+ 2      A write Trello refuses and still makes, showing later than six seconds, is not seen. Stated.
+ 5      A field changed and changed back is not noticed: the tool compares values, and has no history to read.
+ 6      The tool itself still ends with 0 if only its log could not be saved: the write was made and read back.
+ 9      The codes are plain checksums. A salt would stop a reviewer checking a code against a value they know.
+ 21     "Who confirmed" is fixed words, by the participant's rule that records hold no person's name. The old name
+        is not saved because it is other people's text. The expired preview is made with the test clock, and says so.
+ Reader 1's guesses about the real Trello: the real run is what shows them, for one card. In it a JSON body was
+        accepted on the PUT and the POST, and the name read back as sent. A null due date, a label taken off, and
+        members were not sent to the real Trello.
+ The stray empty folder is made by the assistant's own harness and can only be removed by the participant.

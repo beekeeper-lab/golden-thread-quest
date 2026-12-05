@@ -1,0 +1,162 @@
+Independent reading of the work
+context-local-notes-boundary, attempt context-attempt-011. Written by hand by the AI assistant (Claude) that built
+the tool, on 2026-12-03. It is the assistant's account of what the readers found. The readers' own reports are not
+copied here, and what a reader did cannot be checked from the files handed in.
+
+THE FIRST READING: the tool, before the proof was written
+
+WHO READ IT. One further AI session, not a person. It was given its own copy of: the quest's text, the layout page
+(layout.md), the three made-up snapshots, the three notes a person "writes", and the skill (sync.py, SKILL.md and
+the tests). It was NOT given the logs, the planted bugs, the hand answers or any of the assistant's reasoning.
+
+WHAT IT WAS ASKED. First, before running or reading the tool: to work out from the layout page and the snapshots
+alone what each of the three syncs should report and leave on disk, and to write that down. Then to run the three
+syncs and compare, taking its own checksums of the notes. Then to attack: to find any input or state of the
+workspace in which a sync changes, empties, replaces, renames, moves or deletes a note, loses a record, gives a new
+record no notes file or one that is not empty, misses or silently settles a conflict, writes over what a person
+typed, or prints a sentence that is false. Then to read the tests for weak ones. Nothing could enforce the order:
+its copy held the tool from the start.
+
+WHAT IT GOT BY HAND. The tool's result for all three syncs, with one difference: it expected a new notes file of 0
+bytes, and found 20 bytes, a heading line. It judged the pages to be the wrong side (finding 1). Its own checksums
+of the notes before and after the second and third syncs were the same, and were the ones the tool printed.
+
+ITS HEADLINE. It reported that it could not make a sync change, empty, replace, rename, move or delete a notes
+file that exists, by any route it tried, and that it had no blocking finding.
+
+WHAT HELD UP, as it reported. An items file hard-linked to a note, and a note hard-linked to an items file: the
+note stayed the same bytes. Links for notes/, for a note, for a new item's note pointing nowhere, for an items file
+pointing at a note, for the temporary file and for the state file: all refused with nothing written. A folder or a
+pipe named like a note. A 30 MB note that is not text, a note with Windows line ends, read-only notes and a
+read-only notes folder. 1,024 hostile changes to the state file and 436 to a snapshot: no crash, no write after a
+refusal, no note changed. A person's edits in items/ never written over. Missing records flagged at every sync and
+nothing deleted. The same snapshot twice writing nothing.
+
+WHAT IT FOUND, most serious first. None was rated blocking or high.
+
+ 1. "Empty" was not empty. The layout page and the report said a new notes file was empty; it held a heading
+    line. CHANGED, by the participant's choice: a new notes file is now 0 bytes, and the sync writes nothing into
+    it. This also removes finding 10.
+ 2. A notes file whose name differs from its item's only in capitals (x-1.md for X-1), on a file system that
+    ignores capitals, made the sync print several false sentences and exit with code 3 at every run, and hid a
+    conflict. The note's bytes were not changed. FIXED: such a name, in notes/ or items/, is refused before
+    anything is written, with the name to rename it to.
+ 3. A folder the sync was not allowed to read, a workspace path under a plain file, and a 300-character name gave a
+    crash with a stack trace. Nothing had been written. FIXED: each is a plain refusal.
+ 4. A terminal set to show only plain ASCII made the report fail to print after the files had been written. FIXED:
+    a character the terminal cannot show is printed as its number.
+ 5. After a write the operating system refused, the report said "run the same sync again", but a half-written
+    temporary file was left and the next sync was refused because of it. FIXED: the sync removes its own
+    half-written file, and the message says what to do if one is still found.
+ 6. "Conflict closed: the note no longer says ..." was printed when the field had gone back to its old value and
+    the note still said it. FIXED: the sentence is now "the status is `In review` again".
+ 7. A conflict was forgotten if the notes file was away for one sync and then put back. FIXED: while the notes file
+    is not there to be read, an open conflict stays open. NOT CHANGED: a note that first quotes the old value after
+    the change is never found. This is now stated as a limit.
+ 8. "Items file kept and marked" was printed for a vanished record whose items file a person had changed, which the
+    sync had rightly left alone and so had not marked. FIXED: the sentence no longer says so, and the report says
+    that such a file does not show the latest values, marks or conflicts.
+ 9. "Note kept" was printed for a vanished record that had no notes file. FIXED.
+10. The sync's own heading line could be reported as a stale note. GONE with finding 1.
+11. If a note became unreadable while the sync ran, the sync printed "REFUSED ... Nothing was written" after it had
+    written. FIXED: that note is reported as CHANGED, with exit code 3.
+12. If another program swaps the notes/ folder for a link in the instant between the sync's check and its creating
+    a file, the empty file is created in the other folder. Nothing that exists can be written over that way. NOT
+    CHANGED. Stated as a limit.
+13. Matching: `_In review_` (the old value between underscores) was missed. FIXED: only a letter or a digit touching
+    the words prevents a match. NOT CHANGED, and stated as limits: `In_review`, a note in another text encoding, a
+    chance match such as "pre-In review", and a vanished record going unflagged once the state file has been
+    deleted. The sentence "was changed by hand" for a file left by a stopped sync was false: REWORDED to "is not as
+    the sync last wrote it (changed by hand, or left by a sync that was stopped)".
+14. Three small differences between the pages and the tool (what an identifier may be, values that begin or end
+    with a space, exit code 3). FIXED in the pages.
+
+ON THE TESTS. It named four changes to the tool that no test noticed: the leftover-file check dropped for .sync/, a
+vanished record losing its open conflicts, no "closed" sentence when a value goes back, and a returning record
+losing its open conflicts. Each now has a test, and each is a planted bug that is noticed. It called two tests weak
+because they count words in the tool's source: they are kept, and the proof says what they are (it did not at
+first: see the second reading, M3). It pointed out that
+a test named "checksums another program gives" took them in the same program: that test now runs shasum.
+
+ON CRITERION 7. It judged that a newcomer could tell from the layout page where to write a note. It listed what
+would confuse one: "empty" for a file with a heading; no word on where the workspace is; "it cannot" stated flatly;
+a hard-to-read table cell; no word on what to do about a conflict or that capitals in a file's name matter. The
+page was changed on each point.
+
+WHAT IT COULD NOT CHECK, as it reported. A truly full disk, a process killed in mid-write and two syncs at once
+(each only imitated). A file system that tells capitals apart. Another operating system. Running as an
+administrator.
+
+AFTER THE FIRST READING. The tool went from 77 tests to 90, and from 56 planted bugs to 69. The first reader has
+not seen any of these changes. (These counts are the assistant's record. Only the final state is in the files.)
+
+THE SECOND READING: the finished hand-in
+
+WHO READ IT. Another AI session, not a person, and not the first reader. It was given its own copy of everything
+handed in: the quest's text, the layout page and example, the skill, and this folder (the proof, the README, the
+logs and the two scripts) as they stood then. logs/secret-scan.txt had not yet been made and it was told so. It was
+not given the assistant's reasoning or the first reader's own report.
+
+WHAT IT WAS ASKED. To find where what is claimed is not supported by what is there: each required file against the
+quest's wording, clause by clause; each number, quoted sentence and statement in the proof, the README and this
+account; each check in record_evidence.py against its label; the three pages against each other and the tool; weak
+tests and planted bugs; the style rules. It was asked to run everything again and to break copies of the tool.
+
+ITS VERDICT, as it reported. No blocking finding. All four required files present with every clause the quest
+asks for. The tests, planted_bugs.py and record_evidence.py --dry gave the saved logs again, byte for byte apart
+from the time the tests took. It could not make the tool change a note that exists. It broke copies of the tool in
+20 ways and ran the evidence script on each: every change that touched a note, a conflict, a missing record or an
+items file failed a check or stopped the script; one that only changed a note's permissions passed.
+
+WHAT IT FOUND. Two rated high, seven medium, twelve low.
+
+H1. The README said tests.txt had two typed lines above it and "(time not kept)" in place of the time. It had
+    neither. FIXED: tests.txt was made again so that the sentence is true.
+H2. The checks marked [by hand] compared the tool's exact sentences, and this account shows those sentences were
+    reworded after the first reading. So the expectations in the script could not have been "written before the
+    tool ran". FIXED: those checks now compare facts (which item is new, changed with which field and values,
+    unchanged or missing; which note is in conflict over which value on which line). The script's header, both logs
+    and the proof now say that the tool's wording was not predicted.
+M1. "Only two functions can write" was wrong: a third place creates the three folders. The code-reading test
+    looked only inside named functions. FIXED: the sentences were corrected in the proof and the tool's own
+    description, and the test now reads the whole file and checks the exact settings of every file the tool opens.
+M2. The proof said the read-only tests would stop a write, a rename or a delete. Each test stops only some of
+    these. FIXED: the proof says which test stops what, and names the test that would catch a swapped copy.
+M3. This account said the proof described the tests that count words in the source. It did not. FIXED in the proof.
+M4. "Twelve fixed, two left" did not match the list above (eleven fixed or removed, two in part, one left), and
+    two things left were not among the proof's limits. FIXED.
+M5. History was stated as fact: 54 of 56 on the first run, 77 tests then 90, a heading at first. FIXED: the proof
+    lists these as not checkable from the files.
+M6. Criterion 7 rested on the first reader's judgement of a page that was then changed. The second reader read the
+    present page and judged "Where to write a note" clear. The proof now says who judged which page, and that no
+    person other than the participant has tried it.
+M7. secret-scan.txt and the second folder were cited but absent from its copy. Both were made after its reading.
+L1. "A file the sync would read or write that is a link is refused" was too wide: the snapshot may be reached
+    through a link, and a link in notes/ for no known item is only reported. FIXED in the pages and the proof.
+L2. "Closing only when a person rewrites the note": a conflict also closes when the value goes back. FIXED.
+L3. "Running the same snapshot again finishes it" is not so after a kill in mid-write: a leftover file must be
+    deleted first. FIXED in the proof and SKILL.md.
+L4. The limit about a deleted state file was understated. FIXED: stated in full.
+L5. The layout page did not say the sync creates the three folders or reads the snapshot from outside the
+    workspace; its list of refusals read as complete; "each file in notes/" left out folders inside it; the
+    snapshot's size limit was nowhere. FIXED.
+L6. In record_evidence.py: two labels did not match what the check reads; three checks test only the made-up
+    inputs; the same-file check left out permissions; and for three kinds of broken tool the script stopped with
+    an error instead of recording a failure. FIXED: labels corrected; each log's last line now counts the checks
+    that test the inputs or guard the script; permissions are compared; a check that cannot be made is recorded as
+    FAILED (tried on a broken copy).
+L7. Three rules had no test (the same conflict listed twice, and two limits on the state file). The test of the
+    watch tried 2 of its 16 calls, and the watch ran on two stories only. FIXED: tests added for each, the watch
+    is tried on every kind of call, and a longer story is watched.
+L8. One of the nine planted bugs counted as "at the boundary" only changed a message. One of the four changes the
+    first reader named had no planted bug of its own. FIXED: eight are counted, and the missing one was added.
+L9. The proof spoke of one reader. FIXED.
+L10. The conflict shown in missing-record.txt is a repeat; its first report is in sync-run.txt. The clause is met.
+    The proof now says where the first report is.
+L11. The reflection said the tests would catch code added to the sync that writes notes. True for code in sync.py;
+    code added in another file would not be seen. CHANGED: the assistant showed the participant the finding and a
+    corrected third paragraph, and the participant approved the new wording.
+L12. A form feed in a note was counted as the end of a line. FIXED: a line ends at a line feed.
+
+AFTER THE SECOND READING. 94 tests and 74 planted bugs, all noticed. The second reader has not seen any of these
+changes.

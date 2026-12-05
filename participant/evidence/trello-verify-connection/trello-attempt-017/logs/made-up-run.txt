@@ -1,0 +1,282 @@
+A run against the MADE-UP Trello: what the real token cannot show
+trello-verify-connection, attempt trello-attempt-017. Recorded by scripts/record_evidence.py. Every member, board and token here is made up.
+No real Trello was contacted. The made-up Trello is a model, and can be wrong about the real one. $TEMP is a temporary folder.
+
+==============================================================================
+1. A CONNECTION AS IT SHOULD BE: a read-only token for one board, far from expiring. The whole output is shown.
+$ python3 -B skills/trello-verify-connection/fake_trello.py set --state $TEMP/state-1 --for-board 82b000000000000000000001
+------------------------------------------------------------------------------
+The made-up Trello was told: expires=2027-06-01T00:00:00.000Z board_read=True board_write=False account_write=False for_board=82b000000000000000000001 revoked=False hidden=0 fail=[]
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-verify-connection/verify.py check --source fake --state $TEMP/state-1 --expected skills/trello-verify-connection/fixtures/expected.json
+------------------------------------------------------------------------------
+TRELLO CONNECTION CHECK. It only reads.
+Purpose of this connection, as given to the check: to read. Boards it is meant to reach: the file expected.json, sha256 c46bfbc812273ed6, which lists 1 board.
+
+THE MEMBER THIS CONNECTION ACTS AS, read from Trello (GET /members/me), not typed in:
+  member id 82e000000000000000000001, username checker_made_up, name Made-up Checker
+
+THE TOKEN, from its own record at Trello (/tokens/[the token]):
+  Scope, boards:                      read: yes  write: no   for 1 named by id
+  Scope, the member's account:        read: yes  write: no   for 1 named by id
+  Scope, organisations (workspaces):  read: yes  write: no   for every one (*)
+  Made: 2026-06-01T00:00:00.000Z.
+  Expires: 2027-06-01T00:00:00.000Z. DAYS UNTIL IT EXPIRES: 181 (whole days, counted from now, 2026-12-01 01:02:22 UTC).
+  PERMISSIONS THE TOKEN HAS AND, FOR A CONNECTION WHOSE PURPOSE IS TO READ, SHOULD NOT NEED:
+    none
+
+THE BOARDS THIS MEMBER IS A MEMBER OF, by id (GET /members/me/boards). Names are not asked for. 1 board:
+  This is Trello's list of the member's own boards. A board the member can see only because a workspace shows it, or because it is public, is not in it.
+  board id 82b000000000000000000001   open     EXPECTED
+
+ONE SAFE READ of each expected board: how many open lists it has (GET /boards/{id}/lists). No name or text is read.
+  board id 82b000000000000000000001   READ. Open lists: 3.
+
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 4. Every one was a GET, which reads and cannot change anything.
+  This tool has one way to send a request, and it sends a GET. The list is the tool's own.
+  GET /members/me
+  GET /tokens/[the token]
+  GET /members/me/boards
+  GET /boards/82b000000000000000000001/lists
+
+RESULT: USABLE. The member was read, the token may read, it does not expire within 14 days, and each expected board was read.
+
+This run used the made-up Trello: there is no key or token to search for.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] exit code 0, USABLE, and no warning
+  ok   [fake's file] [typed] THE MADE-UP TRELLO'S OWN LIST of what it was asked for is four requests, the four typed here, in that order, and it is the list the tool printed
+$ python3 -B skills/trello-verify-connection/fake_trello.py show --state $TEMP/state-1
+------------------------------------------------------------------------------
+The made-up Trello's own list of the requests it has received: 4. Kinds: GET.
+  GET /members/me
+  GET /tokens/[the token]
+  GET /members/me/boards
+  GET /boards/82b000000000000000000001/lists
+------------------------------------------------------------------------------
+exit code: 0
+
+==============================================================================
+2. THE TOKEN THAT EXPIRES NEXT WEEK. The made-up token is set to expire six days and an hour from now.
+$ python3 -B skills/trello-verify-connection/fake_trello.py set --state $TEMP/state-2 --for-board 82b000000000000000000001 --expires 2026-12-07T02:02:22.000Z
+------------------------------------------------------------------------------
+The made-up Trello was told: expires=2026-12-07T02:02:22.000Z board_read=True board_write=False account_write=False for_board=82b000000000000000000001 revoked=False hidden=0 fail=[]
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-verify-connection/verify.py check --source fake --state $TEMP/state-2 --expected skills/trello-verify-connection/fixtures/expected.json
+------------------------------------------------------------------------------
+  Expires: 2026-12-07T02:02:22.000Z. DAYS UNTIL IT EXPIRES: 6 (whole days, counted from now, 2026-12-01 01:02:22 UTC).
+  board id 82b000000000000000000001   open     EXPECTED
+  board id 82b000000000000000000001   READ. Open lists: 3.
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 4. Every one was a GET, which reads and cannot change anything.
+RESULT: USABLE, WITH 1 WARNING. It works today. Each of these should be looked at:
+  1. THE TOKEN EXPIRES IN 6 DAYS, at 2026-12-07T02:02:22.000Z. That is within the 14 days this check warns at. After that every read will be refused, not answered with an empty board: make a new token before then.
+EXIT CODE 4, NOT 3: one of the warnings is that THE TOKEN EXPIRES SOON. That one has a code of its own, so that a job which goes on at 3 still stops for it.
+(34 lines of output in all. Shown here: those that give the result.)
+------------------------------------------------------------------------------
+exit code: 4
+  ok   [tool's words] [typed] EXIT CODE 4, not 0 and not 3: usable today, with one warning that names the date and the six days left. A job that goes on at 0, or at 0 and 3, stops here, a week early
+$ python3 -B skills/trello-verify-connection/fake_trello.py set --state $TEMP/state-2 --board-write
+------------------------------------------------------------------------------
+The made-up Trello was told: expires=2026-12-07T02:02:22.000Z board_read=True board_write=True account_write=False for_board=82b000000000000000000001 revoked=False hidden=0 fail=[]
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-verify-connection/verify.py check --source fake --state $TEMP/state-2 --expected skills/trello-verify-connection/fixtures/expected.json
+------------------------------------------------------------------------------
+  Expires: 2026-12-07T02:02:22.000Z. DAYS UNTIL IT EXPIRES: 6 (whole days, counted from now, 2026-12-01 01:02:22 UTC).
+  board id 82b000000000000000000001   open     EXPECTED
+  board id 82b000000000000000000001   READ. Open lists: 3.
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 4. Every one was a GET, which reads and cannot change anything.
+RESULT: USABLE, WITH 2 WARNINGS. It works today. Each of these should be looked at:
+  1. THE TOKEN EXPIRES IN 6 DAYS, at 2026-12-07T02:02:22.000Z. That is within the 14 days this check warns at. After that every read will be refused, not answered with an empty board: make a new token before then.
+  2. THE TOKEN'S SCOPE IS BROADER THAN NEEDED: it has write on boards.
+EXIT CODE 4, NOT 3: one of the warnings is that THE TOKEN EXPIRES SOON. That one has a code of its own, so that a job which goes on at 3 still stops for it.
+(35 lines of output in all. Shown here: those that give the result.)
+------------------------------------------------------------------------------
+exit code: 4
+  ok   [tool's words] with another warning beside it (the token may write), the exit code is still 4
+$ python3 -B skills/trello-verify-connection/fake_trello.py set --state $TEMP/state-2 --expires 2026-12-21T02:02:22.000Z
+------------------------------------------------------------------------------
+The made-up Trello was told: expires=2026-12-21T02:02:22.000Z board_read=True board_write=True account_write=False for_board=82b000000000000000000001 revoked=False hidden=0 fail=[]
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-verify-connection/verify.py check --source fake --state $TEMP/state-2 --expected skills/trello-verify-connection/fixtures/expected.json
+------------------------------------------------------------------------------
+  Expires: 2026-12-21T02:02:22.000Z. DAYS UNTIL IT EXPIRES: 20 (whole days, counted from now, 2026-12-01 01:02:22 UTC).
+  board id 82b000000000000000000001   open     EXPECTED
+  board id 82b000000000000000000001   READ. Open lists: 3.
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 4. Every one was a GET, which reads and cannot change anything.
+RESULT: USABLE, WITH 1 WARNING. It works today. Each of these should be looked at:
+  1. THE TOKEN'S SCOPE IS BROADER THAN NEEDED: it has write on boards.
+(33 lines of output in all. Shown here: those that give the result.)
+------------------------------------------------------------------------------
+exit code: 3
+  ok   [tool's words] THE CONTRAST: the same connection with twenty days left ends with 3. So 4 says the expiry, and nothing else does
+$ python3 -B skills/trello-verify-connection/fake_trello.py set --state $TEMP/state-2 --expires 2026-12-07T02:02:22.000Z
+------------------------------------------------------------------------------
+The made-up Trello was told: expires=2026-12-07T02:02:22.000Z board_read=True board_write=True account_write=False for_board=82b000000000000000000001 revoked=False hidden=0 fail=[]
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-verify-connection/verify.py check --source fake --state $TEMP/state-2 --expected skills/trello-verify-connection/fixtures/expected.json --pretend-days-later 7
+------------------------------------------------------------------------------
+TEST CLOCK: pretending it is 7 days later than it is.
+  Expires: 2026-12-07T02:02:22.000Z. THAT IS IN THE PAST.
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 2. Every one was a GET, which reads and cannot change anything.
+RESULT: NOT USABLE. THE TOKEN EXPIRED at 2026-12-07T02:02:22.000Z. Make a new one.
+(22 lines of output in all. Shown here: those that give the result.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] the same token a week on (the test clock): exit code 1, NOT USABLE, expired. No board is read and none is called empty
+
+==============================================================================
+3. A TOKEN THAT WAS REVOKED. Trello answers 401 to everything.
+$ python3 -B skills/trello-verify-connection/fake_trello.py set --state $TEMP/state-3 --revoked
+------------------------------------------------------------------------------
+The made-up Trello was told: expires=2027-06-01T00:00:00.000Z board_read=True board_write=False account_write=False for_board=* revoked=True hidden=0 fail=[]
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-verify-connection/verify.py check --source fake --state $TEMP/state-3 --expected skills/trello-verify-connection/fixtures/expected.json
+------------------------------------------------------------------------------
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 1. Every one was a GET, which reads and cannot change anything.
+RESULT: NOT USABLE. TRELLO REJECTED THE KEY OR THE TOKEN (401). The token has expired, has been revoked, or is not the right one. Nothing else was asked.
+(11 lines of output in all. Shown here: those that give the result.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] exit code 1, NOT USABLE, rejected. The made-up Trello received one request and no more: the check stopped at the first refusal
+$ python3 -B skills/trello-verify-connection/verify.py probe --source fake --state $TEMP/state-3 --board 82b000000000000000000001
+------------------------------------------------------------------------------
+RESULT: INACCESSIBLE. Trello answered 401. NOTHING WAS READ.
+  THIS IS NOT AN EMPTY BOARD. No list and no card was read, so none is counted, and no count of 0 is given.
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 1. Every one was a GET, which reads and cannot change anything.
+(12 lines of output in all. Shown here: those that give the result.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] THE QUEST'S STORY: with that token, a read of the sandbox board is reported INACCESSIBLE, exit code 1. It is not reported as a board with nothing on it
+
+==============================================================================
+4. INACCESSIBLE IS NOT EMPTY. Three boards: somebody else's private board, which exists; an id that is nobody's; and a board that is really empty.
+$ python3 -B skills/trello-verify-connection/verify.py probe --source fake --state $TEMP/state-4 --board 82b000000000000000000005
+------------------------------------------------------------------------------
+TRELLO BOARD PROBE. It only reads. One board is asked for by its id: 82b000000000000000000005.
+
+RESULT: INACCESSIBLE. Trello answered 401. NOTHING WAS READ.
+  THIS IS NOT AN EMPTY BOARD. No list and no card was read, so none is counted, and no count of 0 is given.
+  Trello does not say whether the board does not exist or this token may not see it, and this tool does not guess.
+  A token that has expired or been revoked gives the same answer for every board: run `check` to tell that apart.
+
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 1. Every one was a GET, which reads and cannot change anything.
+  This tool has one way to send a request, and it sends a GET. The list is the tool's own.
+  GET /boards/82b000000000000000000005
+
+This run used the made-up Trello: there is no key or token to search for.
+------------------------------------------------------------------------------
+exit code: 1
+$ python3 -B skills/trello-verify-connection/verify.py probe --source fake --state $TEMP/state-4 --board 82b000000000000000000099
+------------------------------------------------------------------------------
+RESULT: INACCESSIBLE. Trello answered 404. NOTHING WAS READ.
+  THIS IS NOT AN EMPTY BOARD. No list and no card was read, so none is counted, and no count of 0 is given.
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 1. Every one was a GET, which reads and cannot change anything.
+(12 lines of output in all. Shown here: those that give the result.)
+------------------------------------------------------------------------------
+exit code: 1
+$ python3 -B skills/trello-verify-connection/verify.py probe --source fake --state $TEMP/state-4 --board 82b000000000000000000002
+------------------------------------------------------------------------------
+TRELLO BOARD PROBE. It only reads. One board is asked for by its id: 82b000000000000000000002.
+
+RESULT: REACHABLE, AND EMPTY. Trello answered 200. The board is open. Open lists: 0. Open cards: 0.
+  IT WAS READ, AND THERE IS NOTHING ON IT. That is what an empty board looks like. A board that cannot be read never looks like this.
+
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 3. Every one was a GET, which reads and cannot change anything.
+  This tool has one way to send a request, and it sends a GET. The list is the tool's own.
+  GET /boards/82b000000000000000000002
+  GET /boards/82b000000000000000000002/lists
+  GET /boards/82b000000000000000000002/cards
+
+This run used the made-up Trello: there is no key or token to search for.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [typed] the board that exists and is somebody else's (401) and the id that is nobody's (404) are both INACCESSIBLE, exit code 1, with no count of lists or cards
+  ok   [tool's words] [typed] the board that is really empty is REACHABLE, AND EMPTY, exit code 0, with its counts: 0 and 0. The two cannot be taken for each other
+  ok   [fake's file] [typed] for the two inaccessible boards the made-up Trello was asked one thing each and no more: after the refusal, no list and no card was asked for. For the empty board, three things
+
+==============================================================================
+5. SCOPE BROADER THAN NEEDED, AND A TOKEN THAT NEVER EXPIRES. The made-up token is told to be like the real one: write scope, every board, no expiry.
+$ python3 -B skills/trello-verify-connection/fake_trello.py set --state $TEMP/state-5 --board-write --expires never
+------------------------------------------------------------------------------
+The made-up Trello was told: expires=never board_read=True board_write=True account_write=False for_board=* revoked=False hidden=0 fail=[]
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-verify-connection/verify.py check --source fake --state $TEMP/state-5 --expected skills/trello-verify-connection/fixtures/expected.json
+------------------------------------------------------------------------------
+  Expires: NEVER. Trello gives no expiry for this token.
+  board id 82b000000000000000000001   open     EXPECTED
+  board id 82b000000000000000000002   open     not on the expected list
+  board id 82b000000000000000000003   open     not on the expected list
+  board id 82b000000000000000000004   closed   not on the expected list
+  board id 82b000000000000000000001   READ. Open lists: 3.
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 4. Every one was a GET, which reads and cannot change anything.
+RESULT: USABLE, WITH 3 WARNINGS. It works today. Each of these should be looked at:
+  1. THE TOKEN NEVER EXPIRES. If it leaks, it works until someone revokes it by hand. Nothing will ever remind anyone that it exists.
+  2. THE TOKEN'S SCOPE IS BROADER THAN NEEDED: it has write on boards.
+  3. THE CONNECTION REACHES 3 BOARDS THE EXPECTED FILE DOES NOT LIST. A job using it could read them.
+(40 lines of output in all. Shown here: those that give the result.)
+------------------------------------------------------------------------------
+exit code: 3
+  ok   [tool's words] exit code 3, with three warnings: it never expires, it may write, and it reaches three boards that were not listed. That it is for every board is noted and is not a warning
+
+==============================================================================
+6. TRELLO CANNOT BE REACHED, OR ANSWERS WITH AN ERROR. That is not the same as a bad token, or an empty board.
+$ python3 -B skills/trello-verify-connection/fake_trello.py set --state $TEMP/state-6 --fail /members/me:timeout
+------------------------------------------------------------------------------
+The made-up Trello was told: expires=2027-06-01T00:00:00.000Z board_read=True board_write=False account_write=False for_board=* revoked=False hidden=0 fail=[["/members/me", "timeout"]]
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-verify-connection/verify.py check --source fake --state $TEMP/state-6 --expected skills/trello-verify-connection/fixtures/expected.json
+------------------------------------------------------------------------------
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 1. Every one was a GET, which reads and cannot change anything.
+RESULT: NOT USABLE. Trello could not be reached (TimeoutError), so nothing could be checked. This says nothing about the token.
+(11 lines of output in all. Shown here: those that give the result.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] no answer: NOT USABLE, and it says that nothing could be checked
+
+==============================================================================
+   The same, for a probe of one board that Trello answers 500 to.
+$ python3 -B skills/trello-verify-connection/fake_trello.py set --state $TEMP/state-7 --fail /boards/82b000000000000000000001:500
+------------------------------------------------------------------------------
+The made-up Trello was told: expires=2027-06-01T00:00:00.000Z board_read=True board_write=False account_write=False for_board=* revoked=False hidden=0 fail=[["/boards/82b000000000000000000001", "500"]]
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-verify-connection/verify.py probe --source fake --state $TEMP/state-7 --board 82b000000000000000000001
+------------------------------------------------------------------------------
+RESULT: COULD NOT BE CHECKED. Trello answered 500, which says neither that the board was read nor that it may not be. Neither is known.
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 1. Every one was a GET, which reads and cannot change anything.
+(9 lines of output in all. Shown here: those that give the result.)
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] exit code 2, COULD NOT BE CHECKED: neither reachable nor inaccessible is claimed
+
+==============================================================================
+7. THE SEQUENCE OF THE REAL RUN, REHEARSED against the made-up Trello, and its records put together and checked
+$ python3 -B evidence/trello-verify-connection/trello-attempt-017/scripts/live_run.py --rehearse --keep-logs=$TEMP/rehearsal
+------------------------------------------------------------------------------
+--- step 1: check the connection: the member, the token's scope and expiry, the boards, one safe read. Expected: usable, with or without warnings
+--- step 2: probe a board id that is not yours (an invented one). Expected: INACCESSIBLE, and not empty
+--- step 3: probe a sandbox board, for the contrast. Expected: REACHABLE
+DONE. Three steps, each ended as expected. Nothing in Trello was changed.
+(80 lines of output in all. Shown here: those that give the result.)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B evidence/trello-verify-connection/trello-attempt-017/scripts/assemble_records.py --from $TEMP/rehearsal --to $TEMP/assembled
+------------------------------------------------------------------------------
+RESULT: ALL CHECKS PASSED. 10 checks.
+(19 lines of output in all. Shown here: those that give the result.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [the scripts' words] the rehearsal ran its 3 steps, each as expected, and the records put together from it pass their checks
+
+WHAT THIS DOES NOT SHOW. That the real Trello answers as the made-up one does. Only a run against the real one can show that, and it is recorded
+separately, in the files live-NN-*.txt. No person other than the participant is shown here to have read any of it.
+
+RESULT: ALL CHECKS PASSED. 15 checks.

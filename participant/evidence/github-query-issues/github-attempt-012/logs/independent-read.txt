@@ -1,0 +1,151 @@
+Two independent readings of the saved-query workflow, made BEFORE it was run against the real GitHub
+github-query-issues, attempt github-attempt-012. Written by hand by the AI assistant from the two readers' reports.
+
+WHO READ IT. Two fresh AI sessions that had not seen the work being made. Each was given its own copy of the tool, the
+made-up GitHub, the tests, the fixture, the saved queries, the scripts and the records, in a temporary folder, with
+no network and no credentials. Neither could change the real files. Reader 1 was asked to break the tool. Reader 2
+was asked whether the evidence shows what it says it shows. They are AI readers, not people, and not the reviewer.
+
+NEITHER READER SAW THE CORRECTED VERSION. What follows is what they found in the version before, and what was then
+changed. Nobody independent has read the tool as it is now.
+
+WHEN. Both read it before the real GitHub was asked anything. The real run was made afterwards, with the corrected
+tool.
+
+
+WHAT READER 1 FOUND (asked to break it)
+
+It found no way to get a false COMPLETE out of the checks on pages, totals, issues that come twice, pull requests or
+the repository. What it found was in resuming, in hiding the owner's name, and in claims about the real GitHub.
+
+MEDIUM
+ 1. THE 15-MINUTE LIMIT ON RESUMING WAS NOT A LIMIT. Each resumed run that failed again stamped the kept pages with
+    the time of that failure. Under a rate limit, which is what resuming is for, the first page could be hours old
+    when the run at last said COMPLETE.
+ 2. A RESUMED RUN SAID COMPLETE WITH ONE ISSUE MISSING AND ONE THAT HAD LEFT. Between the two runs one issue left
+    the query and another joined it; the total was the same; every check passed. Nothing on the COMPLETE line said
+    the result had been joined from two runs.
+ 3. THE OWNER'S NAME WAS SAVED IN THE RESULT FILE when the repository's name held it (owner/owner-tools).
+ 4. Hiding the owner's name was a search of the whole output. An owner named `7` turned "stated 75" into "stated
+    [owner]5"; an owner named `e` spoiled the word RESULT. The real-run script would then have stopped a good run,
+    and its last search would have "found" a username such as `bug` inside ordinary words.
+ 5. The file of kept pages was trusted on its shape alone: the reader put a line of free text in an issue's state
+    and it reached the result. Pages kept from the made-up GitHub could be joined to pages from the real one.
+
+LOW TO MEDIUM
+ 6. On a disk that takes two spellings for one file, --out could be the kept-pages file: the tool wrote the result,
+    said COMPLETE, and then deleted it.
+ 7. The message for a refused search (status 422) named filters and the 1000-result limit, and not the likeliest
+    cause on a first real run: a repository that does not exist or that the token may not see.
+ 8. The real-run script sent its steps with no pause and could use up GitHub's 30 searches a minute on a large
+    repository, with no way to go on.
+ 9. It left the step records of an earlier run beside the summary of a later one.
+
+LOW
+10. The saved queries' comments said a project number GitHub does not know "makes GitHub refuse the search". The
+    reader thinks it more likely that GitHub answers zero, so "the board is empty" could be a wrong answer.
+11. Issues were not checked against the filters: a closed issue in answer to a query for open ones was saved.
+12. A link to a further page written in capitals, in single quotes, or in a second Link header, was not seen.
+13. Words that said more than the code: "the output says an older result is not this run's" (only an incomplete
+    run says so); "it only reads" (true of GitHub; --out or --log could be pointed at the configuration and
+    overwrite it); exit code 2 also comes from a mistyped command line; "the last line says RESULT".
+14. The reader of the configuration: no way found to put other search text in. Two values YAML would read as
+    numbers were read as text, and a comment line holding an unseen line-break character hid a setting from this
+    reader that another reader would show.
+15. From memory, not checked: GitHub probably refuses a page when page number times page size is over 1000, so a
+    query of 991 to 1000 results could never complete at a page size of 30.
+
+
+WHAT READER 2 FOUND (asked about the evidence)
+
+It reproduced the 69 tests, both records, the 127 planted bugs and the rehearsal. Then it planted 70 bugs of its own.
+THE TESTS MISSED 49, of which about 12 change nothing that can be seen. The record script noticed 6 of the 70.
+
+HIGH
+16. NOTHING TESTED THE CHECKS ON A RESUMED RUN. A tool that called a resumed run complete with a shortfall, with
+    results GitHub called incomplete, or with pull requests quietly skipped, passed every test.
+17. The command's own exit code was untested: the tests call the tool from inside Python. A tool that always ended
+    with the code for success passed all of them. (The record script did notice that one.)
+
+MEDIUM
+18. Record checks that could not fail: five of 44 said ok with a tool that could not run at all, because they were
+    about the fixture or about what the script itself did. "NO CODE CHANGE: the tool's file is byte for byte what
+    it was" compared a file with itself.
+19. The record script crashed, and left an old passing record in place, when the kept-pages file was not there.
+20. In the changed query, `state: closed` changed nothing: every issue with that label in the fixture was closed.
+    The record did not show the changed file, and printed the old purpose above the new filters.
+21. The made-up GitHub answered ZERO for a repository it does not hold; the real one refuses such a search. And it
+    refused a project number it does not have, which the real one may not: the record presented that as fact.
+22. Untested: the order asked for (the made-up GitHub gave oldest-first unasked); a total that FALLS; status 429;
+    a Retry-After header; a connection that breaks; an answer cut off in the middle; the start of a query's name
+    being enough to run it; what state is saved; an empty first page with a total that is not zero.
+23. The saved query `needs-an-owner` was misnamed: it is a check that zero is an answer, not a working query.
+24. A run that fails never said the word "failed", and the record ends with a RESULT line of its own.
+25. "127 of 127 planted bugs caught" is not a measure of the tests' strength.
+
+LOW
+26. Comments in the saved queries stricter or looser than the code; number checks that were prefix matches;
+    planted bugs run under a Python with no YAML library, so one test was skipped throughout.
+
+WHAT THE SAVED RECORDS OF THE REAL RUN CANNOT SHOW, in reader 2's words and mine: a page failing, a shortfall, a
+mismatch, incomplete results, the 1000 limit, a rate limit, a changing total: none can be produced on demand on the
+real GitHub, so none is in the real records. That pagination ended is shown there only by the tool's own words; the
+raw Link header is not saved. The one independent check is a number a person typed, and it covers every-issue only.
+Milestone and project are tried, not expected.
+
+
+WHAT WAS CHANGED
+
+ 1       The clock runs from the FIRST page. The time it was read is kept with the pages, carried through every
+         resume, and recorded in the result.
+ 2       A joined result says, in capitals, THIS RESULT WAS JOINED FROM TWO OR MORE RUNS, when its first page was
+         read, and what that cannot rule out. The case itself is not fixable: see below.
+ 3, 4    The owner's name is no longer searched for and replaced afterwards. It is put into the request and into
+         nothing that is shown or saved: the search and the repository are built a second time with [owner] in its
+         place, also inside the repository's own name. The real-run script looks for the name only where an owner
+         stands (before the repository's name, after repo: or project:).
+ 5       Every kept issue is checked whole (number, id, state, times). The source, real or made-up, is part of
+         what must be the same. The tool's first lines say plainly that the kept file is not protected.
+ 6, 13   --out, --log and the kept-pages file are compared without regard to capitals; neither --out nor --log
+         may be inside --work, or be the configuration or the repository file. A refusal for that reason is not
+         saved to the log it refused. (Found while testing this fix: a refused run still wrote its log, and so
+         could have overwritten the configuration.)
+ 7       The message names the repository first.
+ 8, 9    The real-run script waits four seconds between steps, stops on a repository of more than 150 issues, and
+         removes an earlier run's step records before it starts.
+ 10, 21  The comment and the tool's first lines now say that zero for a project query means "nothing this token
+         can see on a project of that number". The record's contrast case is a login that does not exist, which
+         GitHub is believed to refuse. The made-up GitHub now refuses a repository that is not its own.
+ 11      An issue in another state than the one the query asks for is a failure. Label, milestone, project and
+         assignee cannot be checked that way, because they are not kept: stated in the tool's first lines.
+ 12      A link to a further page is read generously: any capitals, either kind of quote or none, several values,
+         a header sent twice.
+ 14      A line with an unseen character is refused. A plain value must be a plain word or a whole number.
+ 15      A page that would reach past the first 1000 results is not asked for; the run fails and says what page
+         size would do.
+ 16      A test resumes a run nine ways that must each fail, and a record part shows one of them.
+ 17      A test runs the command itself and reads its exit code, for complete, incomplete and refused.
+ 18      Checks about the fixture or the script are marked `fact` and not counted. The tautology is gone.
+ 19      Guarded.
+ 20      The fixture has open and closed issues with that label, and the record states both counts. The record
+         prints every line that differs between the configuration and its changed copy, purpose included.
+ 22      Each has a test now. The made-up GitHub gives no useful order when none is asked for.
+ 23      Renamed `label-nobody-uses`, with a purpose that says it is a check. A query by date alone was added.
+ 24      A failed run says THIS RUN FAILED. The records end with THIS RECORD, not RESULT.
+ 26      Corrected. The planted bugs are run under the project's Python, with the YAML library.
+ Tests went from 69 to 92. Planted bugs went from 127 to 182, which include the readers' survivors.
+
+
+WHAT WAS NOT CHANGED, AND WHY
+
+ 2   One issue leaving the query while another joins it, with the total unchanged, still passes every check: on a
+     resumed run and, in a narrower window, on a single one. GitHub gives no marker a run could hold a search to.
+     The tool says so on the screen and in its first lines. It is the answer to this quest's reflection question.
+ 5   Whoever can write in the --work folder can still change the kept pages in ways that keep their shape.
+ 25  Stands. 182 planted bugs is a longer list, and still a list somebody chose.
+ A consistent wrong answer from GitHub is COMPLETE: if GitHub gives no link to a further page AND states a total
+     that matches what it sent, the tool has nothing else to go by. Both are GitHub's word.
+ What the real records cannot show is not fixable on a small sandbox. It is stated in PROOF.md.
+
+Not verified by anyone: both readers' statements about how the real GitHub behaves were from memory, with their own
+confidence given.

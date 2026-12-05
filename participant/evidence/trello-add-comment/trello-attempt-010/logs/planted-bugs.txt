@@ -1,0 +1,612 @@
+Planted bugs in a copy of participant/skills/trello-add-comment/comment.py. trello-add-comment, attempt trello-attempt-010
+Recorded by scripts/planted_bugs.py. One bug at a time is planted in a fresh copy of the tool's folder, in a temporary folder, and the tests are run
+against the copy. CAUGHT means at least one test failed. The real tool is not changed.
+
+First, with no bug planted, the tests against the copy: OK
+
+ 1. CAUGHT  a request need not say where its text came from
+            FAILED (failures=1): test_a_source_that_is_not_one_and_a_file_that_is_not_beside_the_request
+ 2. CAUGHT  text said to be carried from a file is not looked for in the file
+            FAILED (failures=4): test_a_file_changed_after_the_preview_stops_the_confirmation, test_text_that_is_not_in_the_file_word_for_word_is_refused ...
+ 3. CAUGHT  carried text is looked for without regard to capitals
+            FAILED (failures=1): test_text_that_is_not_in_the_file_word_for_word_is_refused
+ 4. CAUGHT  a link may be named as the file
+            FAILED (failures=1): test_a_source_that_is_not_one_and_a_file_that_is_not_beside_the_request
+ 5. CAUGHT  a file of any size is read
+            FAILED (failures=1): test_a_source_that_is_not_one_and_a_file_that_is_not_beside_the_request
+ 6. CAUGHT  carried text is not said to be carried
+            FAILED (failures=1): test_text_carried_from_a_file_is_checked_against_it_and_said_in_capitals
+ 7. CAUGHT  a file changed since the preview is not noticed
+            FAILED (failures=2): test_a_file_changed_after_the_preview_stops_the_confirmation, test_each_way_the_request_can_differ_from_the_preview_is_found
+ 8. CAUGHT  the checksum recorded for the file is not the file's
+            FAILED (failures=2): test_a_file_changed_after_the_preview_stops_the_confirmation, test_text_carried_from_a_file_is_checked_against_it_and_said_in_capitals
+ 9. CAUGHT  a mention the request does not declare is posted
+            FAILED (failures=5): test_a_mention_hidden_in_carried_text_is_refused, test_a_mention_the_request_does_not_declare_is_refused_before_trello_is_asked ...
+10. CAUGHT  a name declared and not mentioned is accepted
+            FAILED (failures=1): test_a_mention_the_request_does_not_declare_is_refused_before_trello_is_asked
+11. CAUGHT  a mention of the whole board or card is posted
+            FAILED (failures=3): test_a_mention_of_a_whole_group_is_refused, test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it ...
+12. CAUGHT  only @board is treated as a group, not @card
+            FAILED (failures=2): test_a_mention_of_a_whole_group_is_refused, test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it
+13. CAUGHT  a mention in capitals is not seen as the same person
+            FAILED (failures=4): test_a_mention_of_a_whole_group_is_refused, test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it ...
+14. CAUGHT  an @ after a full stop, a dash, a slash or another @ is not counted as a mention
+            FAILED (failures=2): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it, test_what_counts_as_a_mention
+15. CAUGHT  only a mention at the start of the text is seen
+            FAILED (failures=8, errors=1): test_a_mention_hidden_in_carried_text_is_refused, test_a_mention_of_a_whole_group_is_refused ...
+16. CAUGHT  a mention of someone who is not on the board is posted
+            FAILED (failures=1): test_a_mention_of_someone_who_is_not_on_the_board_is_refused
+17. CAUGHT  a mention of a deactivated member is posted
+            FAILED (failures=1): test_a_mention_of_someone_who_is_not_on_the_board_is_refused
+18. CAUGHT  who is notified is not shown
+            FAILED (failures=6): test_a_comment_that_mentions_no_one_says_nobody_is_notified, test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it ...
+19. CAUGHT  a guest who is mentioned is called a full member
+            FAILED (failures=3): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it, test_an_observer_who_is_not_in_the_workspace_is_a_guest_too_and_someone_switched_off_there_is_outside_it ...
+20. CAUGHT  who is notified is shown after where the text came from, not next to the text
+            FAILED (failures=2): test_each_person_mentioned_is_named_with_what_they_are_on_the_board, test_the_preview_counts_the_cards_members_and_says_watchers_cannot_be_read
+21. CAUGHT  a public board is posted on
+            FAILED (failures=2): test_a_board_visible_to_its_workspace_says_so_and_a_public_board_is_refused, test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+22. CAUGHT  a visibility this tool does not know is taken as private
+            FAILED (failures=1): test_a_board_visible_to_its_workspace_says_so_and_a_public_board_is_refused
+23. CAUGHT  an observer is counted as a full member
+            FAILED (failures=6): test_an_observer_who_is_not_in_the_workspace_is_a_guest_too_and_someone_switched_off_there_is_outside_it, test_each_kind_of_card_member_is_counted ...
+24. CAUGHT  a guest is counted as a full member
+            FAILED (failures=2): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it, test_each_person_mentioned_is_named_with_what_they_are_on_the_board
+25. CAUGHT  guests that could not be told apart are reported as none
+            FAILED (failures=1): test_if_the_workspaces_members_cannot_be_read_guests_are_said_to_be_unknown_and_not_none
+26. CAUGHT  an empty list of the workspace's members is believed
+            FAILED (failures=1): test_if_the_workspaces_members_cannot_be_read_guests_are_said_to_be_unknown_and_not_none
+27. CAUGHT  the board being shared with people who are not full members is not said
+            FAILED (failures=4): test_an_observer_who_is_not_in_the_workspace_is_a_guest_too_and_someone_switched_off_there_is_outside_it, test_if_the_workspaces_members_cannot_be_read_guests_are_said_to_be_unknown_and_not_none ...
+28. CAUGHT  someone joining the board after the preview is not noticed
+            FAILED (failures=4): test_each_way_the_request_can_differ_from_the_preview_is_found, test_one_guest_leaving_and_another_joining_is_a_change_though_the_numbers_are_the_same ...
+29. CAUGHT  who is on the board is known only by how many
+            FAILED (failures=1): test_each_way_the_request_can_differ_from_the_preview_is_found
+30. CAUGHT  a member with no username is accepted
+            FAILED (failures=1): test_members_that_cannot_be_read_are_not_guessed_at
+31. CAUGHT  the token's member need not be on the board
+            FAILED (failures=1): test_a_member_or_a_token_that_may_not_write
+32. CAUGHT  text that looks like a secret is posted
+            FAILED (failures=2): test_a_secret_in_a_file_the_text_is_carried_from_does_not_matter_unless_it_is_in_the_text, test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+33. CAUGHT  the refusal repeats the secret
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+34. CAUGHT  only the first line of the text is searched for a secret
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+35. CAUGHT  a payment card number is not looked for
+            FAILED (failures=2): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated, test_it_is_a_short_list_and_says_so
+36. CAUGHT  any long number counts as a card number
+            FAILED (failures=1): test_ordinary_text_is_not_refused
+37. CAUGHT  a password after an equals sign is not looked for
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+38. CAUGHT  a long run of letters alone counts as random-looking
+            FAILED (failures=1): test_ordinary_text_is_not_refused
+39. CAUGHT  the line the secret is on is wrong
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+40. CAUGHT  a comment the member has already posted is posted again
+            FAILED (failures=6): test_a_comment_that_came_with_a_copied_card_is_one_of_the_cards_comments, test_a_second_open_preview_confirmed_after_the_first_posts_nothing ...
+41. CAUGHT  someone else's comment of the same words stops the post
+            FAILED (failures=2): test_the_same_words_by_someone_else_are_counted_apart_from_the_members_own, test_the_same_words_by_someone_else_do_not_stop_the_post_and_are_said
+42. CAUGHT  comments are compared exactly
+            FAILED (failures=4): test_it_is_compared_with_what_trello_returns_now, test_the_same_comment_posted_by_another_run_since_the_preview_is_not_posted_again ...
+43. CAUGHT  a comment counts as posted if it is part of another
+            FAILED (failures=1): test_words_that_are_only_part_of_a_comment_or_on_another_card_are_not_already_posted
+44. CAUGHT  the same words by someone else are not said
+            FAILED (failures=1): test_the_same_words_by_someone_else_do_not_stop_the_post_and_are_said
+45. CAUGHT  a comment already posted is given a fingerprint
+            FAILED (failures=4): test_a_comment_that_came_with_a_copied_card_is_one_of_the_cards_comments, test_a_used_fingerprint_is_refused_and_a_new_preview_finds_nothing_to_post ...
+46. CAUGHT  line breaks count when comments are compared
+            FAILED (failures=3): test_the_same_words_by_someone_else_are_counted_apart_from_the_members_own, test_the_same_words_by_the_tokens_member_are_found_however_typed_and_nothing_is_offered ...
+47. CAUGHT  every kind of action on the card is taken for a comment
+            FAILED (failures=1): test_comments_and_answers_that_cannot_be_read_are_not_guessed_at
+48. CAUGHT  the card's other actions are asked for too
+            FAILED (failures=74, errors=2): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_a_board_visible_to_its_workspace_says_so_and_a_public_board_is_refused ...
+49. CAUGHT  a comment of another card is accepted
+            FAILED (failures=1): test_comments_and_answers_that_cannot_be_read_are_not_guessed_at
+50. CAUGHT  the comments are kept in the order Trello sends them
+            FAILED (failures=22): test_a_comment_of_several_lines_is_sent_and_read_back_exactly, test_a_comment_trello_accepted_that_does_not_show_at_once_is_read_again_and_never_sent_again ...
+51. CAUGHT  a card with as many comments as are read, or more, is not refused
+            FAILED (failures=1): test_only_the_latest_five_comments_are_shown_and_a_card_with_more_than_are_read_says_so
+52. CAUGHT  only the latest fifty comments are read
+            FAILED (failures=1): test_the_tool_asks_trello_for_what_it_needs_and_the_made_up_trello_gives_only_that
+53. CAUGHT  the state of the comments leaves out who wrote them
+            FAILED (failures=2): test_any_other_change_to_the_cards_comments_since_the_preview_is_refused_too, test_the_state_of_the_comments_covers_ids_texts_writers_and_order
+54. CAUGHT  the state of the comments leaves out their texts
+            FAILED (failures=2): test_any_other_change_to_the_cards_comments_since_the_preview_is_refused_too, test_the_state_of_the_comments_covers_ids_texts_writers_and_order
+55. CAUGHT  the state of the comments leaves out their ids
+            FAILED (failures=1): test_the_state_of_the_comments_covers_ids_texts_writers_and_order
+56. CAUGHT  a board that is not on the allowlist is written to
+            FAILED (failures=1): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation
+57. CAUGHT  an archived card is written to
+            FAILED (failures=1): test_a_card_that_is_not_there_is_archived_or_is_on_a_closed_board_or_list
+58. CAUGHT  comments that changed since the preview are not noticed
+            FAILED (failures=4): test_a_second_open_preview_confirmed_after_the_first_posts_nothing, test_any_other_change_to_the_cards_comments_since_the_preview_is_refused_too ...
+59. CAUGHT  the comments are not read again just before the write
+            FAILED (failures=1): test_a_change_between_the_last_checks_and_the_write_is_caught_by_the_read_just_before_it
+60. CAUGHT  the card is not looked at again before the write
+            FAILED (failures=2): test_a_card_that_leaves_the_sandbox_board_or_is_archived_after_the_checks_is_not_written_to, test_a_change_while_the_confirmation_is_making_its_checks_is_seen_by_the_last_look
+61. CAUGHT  a card that moved since the preview is not looked for
+            FAILED (failures=1): test_each_way_the_request_can_differ_from_the_preview_is_found
+62. CAUGHT  a change of token or role since the preview is not looked for
+            FAILED (failures=2): test_each_way_the_request_can_differ_from_the_preview_is_found, test_who_may_comment_on_the_board_is_read_and_a_board_with_commenting_off_is_refused
+63. CAUGHT  a saved preview that names things in another shape is used
+            FAILED (failures=1): test_a_saved_preview_that_was_altered_renamed_or_made_up_is_refused
+64. CAUGHT  a saved write that names things in another shape is used by the check
+            FAILED (failures=1): test_the_check_command_reads_the_comment_back_and_says_what_changed_since
+65. CAUGHT  more than the text is sent
+            FAILED (failures=6): test_a_comment_of_several_lines_is_sent_and_read_back_exactly, test_a_live_confirm_sends_one_post_with_the_text_and_nothing_else_and_needs_a_terminal ...
+66. CAUGHT  the text read back is not compared with the text previewed
+            FAILED (failures=1): test_what_is_read_back_is_trellos_and_each_way_it_can_be_wrong_is_said
+67. CAUGHT  the writer read back is not compared with the expected author
+            FAILED (failures=1): test_what_is_read_back_is_trellos_and_each_way_it_can_be_wrong_is_said
+68. CAUGHT  the read back does not look for anything else having changed
+            FAILED (failures=1): test_what_is_read_back_is_trellos_and_each_way_it_can_be_wrong_is_said
+69. CAUGHT  the card is not looked at after the write
+            FAILED (failures=1): test_what_is_read_back_is_trellos_and_each_way_it_can_be_wrong_is_said
+70. CAUGHT  the card is not read back: the tool believes Trello's answer
+            FAILED (failures=4): test_a_comment_trello_accepted_that_does_not_show_at_once_is_read_again_and_never_sent_again, test_a_failure_after_the_write_is_never_reported_as_nothing_written_and_keeps_what_is_known ...
+71. CAUGHT  a write Trello accepted that does not show yet is sent again
+            FAILED (failures=1): test_a_comment_trello_accepted_that_does_not_show_at_once_is_read_again_and_never_sent_again
+72. CAUGHT  the card is read only once after the write
+            FAILED (failures=1): test_a_comment_trello_accepted_that_does_not_show_at_once_is_read_again_and_never_sent_again
+73. CAUGHT  the card is read again though the write was not accepted
+            FAILED (failures=1): test_trello_refuses_the_write_and_the_card_is_read_to_be_sure
+74. CAUGHT  a server error is taken as a refusal
+            FAILED (failures=1): test_answers_that_do_not_say_and_a_refusal_that_is_not_true
+75. CAUGHT  too many requests (429) is taken as a refusal
+            FAILED (failures=1): test_answers_that_do_not_say_and_a_refusal_that_is_not_true
+76. CAUGHT  a refusal is believed without looking at the card
+            FAILED (failures=1): test_answers_that_do_not_say_and_a_refusal_that_is_not_true
+77. CAUGHT  any 2xx answer counts as accepted
+            FAILED (failures=1): test_answers_that_do_not_say_and_a_refusal_that_is_not_true
+78. CAUGHT  two new comments after one write are called one
+            FAILED (failures=1): test_two_new_comments_or_one_that_is_not_the_one_trello_answered_with
+79. CAUGHT  a new comment that is not the one Trello answered with is taken as this run's
+            FAILED (failures=1): test_two_new_comments_or_one_that_is_not_the_one_trello_answered_with
+80. CAUGHT  after Trello refuses, the record of the write still says sending
+            FAILED (failures=1): test_trello_refuses_the_write_and_the_card_is_read_to_be_sure
+81. CAUGHT  the id Trello gave is lost if the read back fails
+            FAILED (failures=1): test_a_failure_after_the_write_is_never_reported_as_nothing_written_and_keeps_what_is_known
+82. CAUGHT  a run that stopped after its write leaves no result record
+            FAILED (failures=2, errors=2): test_a_comment_trello_accepted_that_does_not_show_at_once_is_read_again_and_never_sent_again, test_a_failure_after_the_write_is_never_reported_as_nothing_written_and_keeps_what_is_known ...
+83. CAUGHT  a refusal by Trello writes a result record
+            FAILED (failures=2): test_missing_variables_and_rejected_credentials_and_a_refusals_words_are_not_read, test_trello_refuses_the_write_and_the_card_is_read_to_be_sure
+84. CAUGHT  a failed read back still ends with ALL DONE
+            FAILED (failures=1): test_what_is_read_back_is_trellos_and_each_way_it_can_be_wrong_is_said
+85. CAUGHT  a write that fails in the network, other than by timing out, is a crash
+            FAILED (failures=1): test_no_answer_and_the_comment_was_posted_or_was_not
+86. CAUGHT  the write is not written down before it is sent
+            FAILED (failures=1): test_the_write_is_written_down_before_it_is_sent
+87. CAUGHT  other people's comments are saved
+            FAILED (failures=2): test_other_peoples_text_and_ids_are_shown_and_not_saved, test_the_preview_counts_the_cards_members_and_says_watchers_cannot_be_read
+88. CAUGHT  the usernames of people who commented are saved
+            FAILED (failures=2): test_other_peoples_text_and_ids_are_shown_and_not_saved, test_the_preview_counts_the_cards_members_and_says_watchers_cannot_be_read
+89. CAUGHT  every comment on the card is shown, not the latest five
+            FAILED (failures=1): test_only_the_latest_five_comments_are_shown_and_a_card_with_more_than_are_read_says_so
+90. CAUGHT  a request may carry more than its four things
+            FAILED (failures=1): test_a_request_that_is_not_one_is_refused_before_trello_is_asked
+91. CAUGHT  a text may end in spaces or an empty line
+            FAILED (failures=3): test_a_file_with_a_second_name_and_a_record_this_tool_saved_are_not_sources, test_a_request_that_is_not_one_is_refused_before_trello_is_asked ...
+92. CAUGHT  a line of the text may end in a space
+            FAILED (failures=1): test_a_request_that_is_not_one_is_refused_before_trello_is_asked
+93. CAUGHT  a text may hold a character that cannot be seen
+            FAILED (failures=2): test_a_request_that_is_not_one_is_refused_before_trello_is_asked, test_the_live_connection_will_post_nothing_but_one_comments_text
+94. CAUGHT  a text may be of any length
+            FAILED (failures=1): test_a_request_that_is_not_one_is_refused_before_trello_is_asked
+95. CAUGHT  the list of mentions may hold anything
+            FAILED (failures=1): test_the_list_of_mentions_must_be_usernames
+96. CAUGHT  the check command does not compare the text
+            FAILED (failures=2): test_the_check_command_counts_only_the_members_own_and_compares_the_text_exactly, test_the_check_command_reads_the_comment_back_and_says_what_changed_since
+97. CAUGHT  the check command does not look at the writer
+            FAILED (failures=1): test_the_check_command_reads_the_comment_back_and_says_what_changed_since
+98. CAUGHT  the check command does not count comments of the same text
+            FAILED (failures=2): test_the_check_command_counts_only_the_members_own_and_compares_the_text_exactly, test_the_check_command_reads_the_comment_back_and_says_what_changed_since
+99. CAUGHT  the check says found though no comment id is recorded
+            FAILED (failures=1): test_the_check_command_reads_the_comment_back_and_says_what_changed_since
+100. CAUGHT  the result record leaves out the list
+            FAILED (failures=1): test_the_record_holds_the_identifiers_the_time_and_who_confirmed_and_no_one_elses_text
+101. CAUGHT  the result record leaves out the new comment's id
+            FAILED (failures=4): test_a_comment_trello_accepted_that_does_not_show_at_once_is_read_again_and_never_sent_again, test_a_failure_after_the_write_is_never_reported_as_nothing_written_and_keeps_what_is_known ...
+102. CAUGHT  the result record leaves out where the text came from
+            FAILED (failures=2): test_text_carried_from_a_file_is_checked_against_it_and_said_in_capitals, test_the_record_holds_the_identifiers_the_time_and_who_confirmed_and_no_one_elses_text
+103. CAUGHT  the result record leaves out who was mentioned
+            FAILED (failures=1): test_each_person_mentioned_is_named_with_what_they_are_on_the_board
+104. CAUGHT  the result record holds the comment's text
+            FAILED (failures=1): test_the_record_holds_the_identifiers_the_time_and_who_confirmed_and_no_one_elses_text
+105. CAUGHT  the time written is the preview's
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real
+106. CAUGHT  the live connection will post anything
+            FAILED (failures=1): test_the_live_connection_will_post_nothing_but_one_comments_text
+107. CAUGHT  the live connection will post more than the text
+            FAILED (failures=1): test_the_live_connection_will_post_nothing_but_one_comments_text
+108. CAUGHT  the live connection will post to any path under a card
+            FAILED (failures=1): test_the_live_connection_will_post_nothing_but_one_comments_text
+109. CAUGHT  the board's members are asked for without their usernames
+            FAILED (failures=76, errors=1): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_a_board_visible_to_its_workspace_says_so_and_a_public_board_is_refused ...
+110. CAUGHT  people's full names are asked for
+            FAILED (failures=1): test_the_tool_asks_trello_for_what_it_needs_and_the_made_up_trello_gives_only_that
+111. CAUGHT  the board is asked for without its visibility
+            FAILED (failures=78, errors=1): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_a_board_visible_to_its_workspace_says_so_and_a_public_board_is_refused ...
+112. CAUGHT  an allowlist entry that is not a board id is accepted
+            FAILED (failures=1): test_an_allowlist_that_is_not_one
+113. CAUGHT  a card on a closed board is written to
+            FAILED (failures=1): test_a_card_that_is_not_there_is_archived_or_is_on_a_closed_board_or_list
+114. CAUGHT  a card in an archived list is written to
+            FAILED (failures=1): test_a_card_that_is_not_there_is_archived_or_is_on_a_closed_board_or_list
+115. CAUGHT  Trello's answer for another card is taken as this card's
+            FAILED (failures=1): test_a_card_may_be_named_by_its_id_or_its_short_link_and_trellos_answer_must_be_for_that_card
+116. CAUGHT  the permission check is not acted on
+            FAILED (failures=2): test_a_member_or_a_token_that_may_not_write, test_what_trello_does_not_say_about_the_token_is_not_assumed
+117. CAUGHT  an observer may write
+            FAILED (failures=1): test_a_member_or_a_token_that_may_not_write
+118. CAUGHT  a token with no write scope is used
+            FAILED (failures=2): test_a_member_or_a_token_that_may_not_write, test_what_trello_does_not_say_about_the_token_is_not_assumed
+119. CAUGHT  a token of another member is accepted
+            FAILED (failures=1): test_what_trello_does_not_say_about_the_token_is_not_assumed
+120. CAUGHT  write scope for another board counts for this one
+            FAILED (failures=1): test_what_trello_does_not_say_about_the_token_is_not_assumed
+121. CAUGHT  write scope for members counts for boards
+            FAILED (failures=1): test_what_trello_does_not_say_about_the_token_is_not_assumed
+122. CAUGHT  a write scope that is not exactly true counts
+            FAILED (failures=1): test_what_trello_does_not_say_about_the_token_is_not_assumed
+123. CAUGHT  an expiry that cannot be read is passed over
+            FAILED (failures=1): test_a_member_or_a_token_that_may_not_write
+124. CAUGHT  the address that holds the token is shown
+            FAILED (failures=5): test_a_credential_in_the_output_stops_the_output_and_says_if_a_write_was_sent, test_a_live_confirm_sends_one_post_with_the_text_and_nothing_else_and_needs_a_terminal ...
+125. CAUGHT  the card's title is saved
+            FAILED (failures=1): test_other_peoples_text_and_ids_are_shown_and_not_saved
+126. CAUGHT  the board's name is saved
+            FAILED (failures=1): test_other_peoples_text_and_ids_are_shown_and_not_saved
+127. CAUGHT  a character that cannot be encoded in someone's comment stops the preview
+            FAILED (failures=1): test_text_in_someones_comment_or_title_cannot_forge_a_line_and_is_not_acted_on
+128. CAUGHT  the key and token are put in the address
+            FAILED (failures=2): test_a_live_confirm_sends_one_post_with_the_text_and_nothing_else_and_needs_a_terminal, test_the_key_and_token_go_in_a_header_and_never_in_an_address_except_the_tokens_own_which_is_not_shown
+129. CAUGHT  only the token is searched for
+            FAILED (failures=2): test_a_credential_in_the_output_stops_the_output_and_says_if_a_write_was_sent, test_the_live_connection_will_post_nothing_but_one_comments_text
+130. CAUGHT  a missing key is accepted
+            FAILED (failures=1): test_missing_variables_and_rejected_credentials_and_a_refusals_words_are_not_read
+131. CAUGHT  the preview command is given a way to write
+            FAILED (failures=1): test_the_commands_that_only_read_have_no_way_to_write
+132. CAUGHT  the preview is made from one look at Trello
+            FAILED (failures=1): test_a_comment_or_the_people_changing_while_the_preview_is_made_gives_no_preview
+133. CAUGHT  a write with no fingerprint: the newest preview is taken
+            FAILED (failures=1): test_a_missing_confirmation_is_refused
+134. CAUGHT  a confirmation with no name is accepted
+            FAILED (failures=1): test_a_missing_confirmation_is_refused
+135. CAUGHT  a used preview can be confirmed again
+            FAILED (failures=2): test_a_used_fingerprint_is_refused_and_a_new_preview_finds_nothing_to_post, test_trello_refuses_the_write_and_the_card_is_read_to_be_sure
+136. CAUGHT  a preview never expires
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real
+137. CAUGHT  a preview exactly at the limit is too old
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real
+138. CAUGHT  the limit is 60 minutes
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real
+139. CAUGHT  the test clock is not used
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real
+140. CAUGHT  a preview dated in the future is accepted
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real
+141. CAUGHT  an altered saved preview is confirmed
+            FAILED (failures=1): test_a_saved_preview_that_was_altered_renamed_or_made_up_is_refused
+142. CAUGHT  the fingerprint does not cover the time the preview was made
+            FAILED (failures=2): test_a_saved_preview_that_was_altered_renamed_or_made_up_is_refused, test_a_second_open_preview_confirmed_after_the_first_posts_nothing
+143. CAUGHT  a preview made for another request file is confirmed
+            FAILED (failures=1): test_a_change_that_differs_from_the_preview_is_refused
+144. CAUGHT  a request file changed since the preview is confirmed
+            FAILED (failures=1): test_a_change_that_differs_from_the_preview_is_refused
+145. CAUGHT  what Trello holds differing from the preview is not looked for
+            FAILED (failures=9): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_a_file_changed_after_the_preview_stops_the_confirmation ...
+146. CAUGHT  another allowlist than the preview used is accepted
+            FAILED (failures=2): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_each_way_the_request_can_differ_from_the_preview_is_found
+147. CAUGHT  two runs may confirm one request at once
+            FAILED (failures=1): test_two_runs_cannot_confirm_one_request_at_once_and_claims_are_looked_after
+148. CAUGHT  a run releases another run's claim
+            FAILED (failures=1): test_two_runs_cannot_confirm_one_request_at_once_and_claims_are_looked_after
+149. CAUGHT  the preview is not marked as used before the write
+            FAILED (failures=1): test_the_write_is_written_down_before_it_is_sent
+150. CAUGHT  a read that fails after the write is called a refusal
+            FAILED (failures=1): test_a_failure_after_the_write_is_never_reported_as_nothing_written_and_keeps_what_is_known
+151. CAUGHT  a failure after the write says nothing was written
+            FAILED (failures=1): test_a_failure_after_the_write_is_never_reported_as_nothing_written_and_keeps_what_is_known
+152. CAUGHT  the result record leaves out who confirmed
+            FAILED (failures=1, errors=1): test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real, test_the_record_holds_the_identifiers_the_time_and_who_confirmed_and_no_one_elses_text
+153. CAUGHT  a result record is written for a refused run
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real
+154. CAUGHT  a name given twice in a file is accepted
+            FAILED (failures=2): test_a_request_that_is_not_one_is_refused_before_trello_is_asked, test_an_allowlist_that_is_not_one
+155. CAUGHT  a real write does not need a terminal
+            FAILED (failures=1): test_a_live_confirm_sends_one_post_with_the_text_and_nothing_else_and_needs_a_terminal
+156. CAUGHT  the output is not searched for the credentials
+            FAILED (failures=1): test_a_credential_in_the_output_stops_the_output_and_says_if_a_write_was_sent
+157. CAUGHT  redirects are followed
+            FAILED (failures=1): test_the_key_and_token_go_in_a_header_and_never_in_an_address_except_the_tokens_own_which_is_not_shown
+158. CAUGHT  a request may wait for ever
+            FAILED (failures=1): test_the_key_and_token_go_in_a_header_and_never_in_an_address_except_the_tokens_own_which_is_not_shown
+159. CAUGHT  something unforeseen is a crash
+            FAILED (errors=1): test_a_failure_after_the_write_is_never_reported_as_nothing_written_and_keeps_what_is_known
+160. CAUGHT  the last comparison with the preview, of everything, is not made
+            FAILED (failures=1): test_each_way_the_request_can_differ_from_the_preview_is_found
+161. CAUGHT  a saved preview is not tied to its file's name
+            FAILED (failures=1): test_a_saved_preview_that_was_altered_renamed_or_made_up_is_refused
+162. CAUGHT  a killed run's claim is never cleared
+            FAILED (failures=1): test_two_runs_cannot_confirm_one_request_at_once_and_claims_are_looked_after
+163. CAUGHT  the time of the confirmation is the test clock's
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real
+164. CAUGHT  the places files are saved to are not looked at
+            FAILED (failures=2): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked, test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real
+165. CAUGHT  a stranger's file is written over
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+166. CAUGHT  a file is written through a link or a second name
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+167. CAUGHT  a refusal for the place of the log is saved in that place
+            FAILED (failures=24): test_a_board_visible_to_its_workspace_says_so_and_a_public_board_is_refused, test_a_card_whose_members_trello_does_not_give_is_not_guessed_at ...
+168. CAUGHT  output the terminal cannot show is a crash
+            FAILED (failures=1): test_output_the_terminal_cannot_show_or_a_terminal_that_is_gone_does_not_lose_the_run
+169. CAUGHT  a terminal that has gone away is a crash
+            FAILED (errors=1): test_output_the_terminal_cannot_show_or_a_terminal_that_is_gone_does_not_lose_the_run
+170. CAUGHT  an interruption is a crash with no output
+            FAILED (failures=1): test_a_failure_after_the_write_is_never_reported_as_nothing_written_and_keeps_what_is_known
+171. CAUGHT  a claim dated in the future blocks the request for ever
+            FAILED (failures=1): test_two_runs_cannot_confirm_one_request_at_once_and_claims_are_looked_after
+172. CAUGHT  names keep the characters that mean something to a page
+            FAILED (failures=1): test_names_from_the_request_cannot_break_a_page
+173. CAUGHT  comments are compared exactly, tidied not at all, so a capital or a space makes a duplicate look new
+            FAILED (failures=8): test_it_is_compared_with_what_trello_returns_now, test_the_check_command_counts_only_the_members_own_and_compares_the_text_exactly ...
+174. CAUGHT  capitals count when comments are compared
+            FAILED (failures=8): test_it_is_compared_with_what_trello_returns_now, test_the_check_command_counts_only_the_members_own_and_compares_the_text_exactly ...
+175. CAUGHT  look-alike characters count when comments are compared
+            FAILED (failures=1): test_the_tidying
+176. CAUGHT  capitals are not ignored for letters whose capital is two letters
+            FAILED (failures=1): test_the_tidying
+177. CAUGHT  characters that cannot be seen count when comments are compared
+            FAILED (failures=1): test_the_tidying
+178. CAUGHT  curly quotes and dashes count when comments are compared
+            FAILED (failures=1): test_the_tidying
+179. CAUGHT  variation selectors and fillers are not counted as unseen
+            FAILED (failures=2): test_a_request_that_is_not_one_is_refused_before_trello_is_asked, test_the_tidying
+180. CAUGHT  unseen characters in other people's text are shown as they are
+            FAILED (failures=1): test_text_in_someones_comment_or_title_cannot_forge_a_line_and_is_not_acted_on
+181. CAUGHT  the preview compares its two snapshots and not the two requests worked out
+            FAILED (failures=1): test_a_comment_or_the_people_changing_while_the_preview_is_made_gives_no_preview
+182. CAUGHT  the preview compares the two requests worked out and not its two snapshots
+            FAILED (failures=1): test_a_comment_or_the_people_changing_while_the_preview_is_made_gives_no_preview
+183. CAUGHT  a change of member since the preview is not looked for by its own check
+            FAILED (failures=1): test_each_way_the_request_can_differ_from_the_preview_is_found
+184. CAUGHT  the time confirmed is the preview's
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real
+185. CAUGHT  the test clock does not say it is in use
+            FAILED (failures=1): test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real
+186. CAUGHT  a write is not written down as sent
+            FAILED (failures=5, errors=1): test_a_comment_trello_accepted_that_does_not_show_at_once_is_read_again_and_never_sent_again, test_a_credential_in_the_output_stops_the_output_and_says_if_a_write_was_sent ...
+187. CAUGHT  a list of another board is taken as the card's list
+            FAILED (failures=1): test_comments_and_answers_that_cannot_be_read_are_not_guessed_at
+188. CAUGHT  an answer for another list is taken as the card's list
+            FAILED (failures=1): test_comments_and_answers_that_cannot_be_read_are_not_guessed_at
+189. CAUGHT  a token granted for this board alone does not count
+            FAILED (failures=1): test_what_trello_does_not_say_about_the_token_is_not_assumed
+190. CAUGHT  read scope is taken from the write flag
+            FAILED (failures=1): test_what_trello_does_not_say_about_the_token_is_not_assumed
+191. CAUGHT  a card that does not say plainly whether it is archived is taken as open
+            FAILED (failures=1): test_comments_and_answers_that_cannot_be_read_are_not_guessed_at
+192. CAUGHT  an expiry is anything that ends in Z
+            FAILED (failures=1): test_a_member_or_a_token_that_may_not_write
+193. CAUGHT  a token that has expired is used
+            FAILED (failures=1): test_a_member_or_a_token_that_may_not_write
+194. CAUGHT  a second preview with the same fingerprint writes over the first
+            FAILED (failures=1): test_a_saved_preview_that_was_altered_renamed_or_made_up_is_refused
+195. CAUGHT  the header is not the form Trello documents
+            FAILED (failures=1): test_the_key_and_token_go_in_a_header_and_never_in_an_address_except_the_tokens_own_which_is_not_shown
+196. CAUGHT  the write does not say it is JSON
+            FAILED (failures=1): test_a_live_confirm_sends_one_post_with_the_text_and_nothing_else_and_needs_a_terminal
+197. CAUGHT  the card is asked for without its board
+            FAILED (failures=78, errors=1): test_a_board_that_is_not_listed_is_refused_at_the_preview_and_at_the_confirmation, test_a_board_visible_to_its_workspace_says_so_and_a_public_board_is_refused ...
+198. CAUGHT  the board's members are asked for without the filter that gives all of them
+            FAILED (failures=9): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it, test_an_observer_who_is_not_in_the_workspace_is_a_guest_too_and_someone_switched_off_there_is_outside_it ...
+199. CAUGHT  the account's id is saved
+            FAILED (failures=1): test_other_peoples_text_and_ids_are_shown_and_not_saved
+200. CAUGHT  a new comment with another id than Trello answered with is taken as this run's
+            FAILED (failures=1): test_two_new_comments_or_one_that_is_not_the_one_trello_answered_with
+201. CAUGHT  a path that is not a path is taken
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+202. CAUGHT  the confirming name may hold the characters of a link
+            FAILED (failures=1): test_a_missing_confirmation_is_refused
+203. CAUGHT  a fingerprint typed in capitals is refused
+            FAILED (failures=1): test_a_missing_confirmation_is_refused
+204. CAUGHT  the confirming name may be long or hold unseen characters
+            FAILED (failures=1): test_a_missing_confirmation_is_refused
+205. CAUGHT  a file may be saved inside the state folder
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+206. CAUGHT  only the last mention found is checked for being declared
+            FAILED (failures=1): test_every_mention_is_checked_whichever_comes_first
+207. CAUGHT  only the first mention found is checked for being declared
+            FAILED (failures=2): test_a_mention_the_request_does_not_declare_is_refused_before_trello_is_asked, test_every_mention_is_checked_whichever_comes_first
+208. CAUGHT  a mention's name may not hold a digit
+            FAILED (failures=1): test_every_mention_is_checked_whichever_comes_first
+209. CAUGHT  a mention after a dash is not counted
+            FAILED (failures=1): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it
+210. CAUGHT  a mention after another @ is not counted
+            FAILED (failures=2): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it, test_what_counts_as_a_mention
+211. CAUGHT  a mention after a colon is not counted
+            FAILED (failures=1): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it
+212. CAUGHT  a mention after an underscore or a letter is not counted
+            FAILED (failures=2): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it, test_what_counts_as_a_mention
+213. CAUGHT  one person mentioned is said to be '1 people'
+            FAILED (failures=1): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it
+214. CAUGHT  text carried from a file is not searched for a secret
+            FAILED (failures=1): test_a_secret_in_a_file_the_text_is_carried_from_does_not_matter_unless_it_is_in_the_text
+215. CAUGHT  only the first 200 characters are searched for a secret
+            FAILED (errors=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+216. CAUGHT  full-width letters hide a secret's shape
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+217. CAUGHT  only one cloud provider's prefix is known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+218. CAUGHT  only one kind of code-host token is known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+219. CAUGHT  the code host's long token is not known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+220. CAUGHT  a second code host's token is not known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+221. CAUGHT  only one kind of chat token is known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+222. CAUGHT  the board service's longer token is not known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+223. CAUGHT  only one kind of private key is known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+224. CAUGHT  a private key block with words after KEY is not known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+225. CAUGHT  the word pwd is not known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+226. CAUGHT  the word passwd is not known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+227. CAUGHT  the words access key are not known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+228. CAUGHT  the word auth is not known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+229. CAUGHT  the word inside a longer name is not seen
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+230. CAUGHT  a value in quotes with spaces is not seen
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+231. CAUGHT  a secret written after 'is' is not seen
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+232. CAUGHT  a sign-in header is not seen
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+233. CAUGHT  a short word with a value is not seen
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+234. CAUGHT  a short word needs no digit after it
+            FAILED (failures=1): test_ordinary_text_is_not_refused
+235. CAUGHT  a payment service's key is not known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+236. CAUGHT  a mail service's key is not known
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+237. CAUGHT  a run of letters and digits must be 36 long
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+238. CAUGHT  a run of letters alone is never refused
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+239. CAUGHT  one letter over and over is refused as random-looking
+            FAILED (failures=1): test_ordinary_text_is_not_refused
+240. CAUGHT  a run with slashes in it must be 60 long
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+241. CAUGHT  a card number of 15 digits is not seen
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+242. CAUGHT  a card number of 16 digits is not seen
+            FAILED (failures=2): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated, test_it_is_a_short_list_and_says_so
+243. CAUGHT  a card number written with dots or wide gaps is not seen
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+244. CAUGHT  a bank account number is not looked for
+            FAILED (failures=1): test_each_shape_is_refused_before_trello_is_asked_and_is_not_repeated
+245. CAUGHT  any letters and digits in that shape are taken for a bank account number
+            FAILED (failures=1): test_ordinary_text_is_not_refused
+246. CAUGHT  the card's members are not counted
+            FAILED (failures=2): test_each_kind_of_card_member_is_counted, test_the_preview_counts_the_cards_members_and_says_watchers_cannot_be_read
+247. CAUGHT  the token's own member is counted among the card's members
+            FAILED (failures=2): test_each_kind_of_card_member_is_counted, test_the_preview_counts_the_cards_members_and_says_watchers_cannot_be_read
+248. CAUGHT  who is on the card is known only by how many
+            FAILED (failures=1): test_each_way_the_request_can_differ_from_the_preview_is_found
+249. CAUGHT  someone joining the card after the preview is not noticed
+            FAILED (failures=2): test_each_way_the_request_can_differ_from_the_preview_is_found, test_someone_joining_or_leaving_the_card_after_the_preview_stops_the_confirmation
+250. CAUGHT  who else is told is not shown
+            FAILED (failures=2): test_each_kind_of_card_member_is_counted, test_the_preview_counts_the_cards_members_and_says_watchers_cannot_be_read
+251. CAUGHT  the usernames of the card's members are saved
+            FAILED (failures=2): test_other_peoples_text_and_ids_are_shown_and_not_saved, test_the_preview_counts_the_cards_members_and_says_watchers_cannot_be_read
+252. CAUGHT  a card member who is not on the board is not said
+            FAILED (failures=1): test_each_kind_of_card_member_is_counted
+253. CAUGHT  an observer on the card is not said
+            FAILED (failures=1): test_each_kind_of_card_member_is_counted
+254. CAUGHT  a guest on the card is not said
+            FAILED (failures=2): test_each_kind_of_card_member_is_counted, test_the_preview_counts_the_cards_members_and_says_watchers_cannot_be_read
+255. CAUGHT  the last look before the write does not read who can read the comment
+            FAILED (failures=1): test_a_change_while_the_confirmation_is_making_its_checks_is_seen_by_the_last_look
+256. CAUGHT  the last look does not see the board being closed
+            FAILED (failures=1): test_a_change_while_the_confirmation_is_making_its_checks_is_seen_by_the_last_look
+257. CAUGHT  the last look does not see who may comment changing
+            FAILED (failures=1): test_a_change_while_the_confirmation_is_making_its_checks_is_seen_by_the_last_look
+258. CAUGHT  the last look does not see someone joining the card
+            FAILED (failures=1): test_a_change_while_the_confirmation_is_making_its_checks_is_seen_by_the_last_look
+259. CAUGHT  the last look does not see someone joining the board
+            FAILED (failures=1): test_a_change_while_the_confirmation_is_making_its_checks_is_seen_by_the_last_look
+260. CAUGHT  a card that names one member twice is accepted
+            FAILED (failures=2): test_a_card_whose_members_trello_does_not_give_is_not_guessed_at, test_a_preview_older_than_the_limit_is_refused_and_the_times_recorded_are_real
+261. CAUGHT  a board with commenting turned off is not refused
+            FAILED (failures=1): test_who_may_comment_on_the_board_is_read_and_a_board_with_commenting_off_is_refused
+262. CAUGHT  a setting for who may comment that this tool does not know is accepted
+            FAILED (failures=1): test_who_may_comment_on_the_board_is_read_and_a_board_with_commenting_off_is_refused
+263. CAUGHT  who may comment is not part of what the confirmation compares
+            FAILED (failures=1): test_who_may_comment_on_the_board_is_read_and_a_board_with_commenting_off_is_refused
+264. CAUGHT  the request may be named as the file its text came from
+            FAILED (failures=1): test_the_request_does_not_vouch_for_itself
+265. CAUGHT  a file with a second name may be the source
+            FAILED (failures=1): test_a_file_with_a_second_name_and_a_record_this_tool_saved_are_not_sources
+266. CAUGHT  a record this tool saved may be the source
+            FAILED (failures=1): test_a_file_with_a_second_name_and_a_record_this_tool_saved_are_not_sources
+267. CAUGHT  a log this tool saved may be the source
+            FAILED (failures=1): test_a_file_with_a_second_name_and_a_record_this_tool_saved_are_not_sources
+268. CAUGHT  carried text may be part of a line
+            FAILED (failures=1): test_the_text_must_be_whole_lines_of_the_file
+269. CAUGHT  a file source may have more in it than a path
+            FAILED (failures=1): test_a_source_that_is_not_one_and_a_file_that_is_not_beside_the_request
+270. CAUGHT  with no id from Trello, any one new comment is taken for this run's
+            FAILED (failures=1): test_no_answer_nothing_posted_and_someone_else_comments_at_that_moment_is_not_taken_for_this_runs_comment
+271. CAUGHT  with no id from Trello, a new comment by the member with another text is taken for this run's
+            FAILED (failures=1): test_no_answer_nothing_posted_and_someone_else_comments_at_that_moment_is_not_taken_for_this_runs_comment
+272. CAUGHT  with no id from Trello, a new comment with the text by someone else is taken for this run's
+            FAILED (failures=1): test_no_answer_nothing_posted_and_someone_else_comments_at_that_moment_is_not_taken_for_this_runs_comment
+273. CAUGHT  a long line of the comment is shown on one row
+            FAILED (failures=1): test_leading_spaces_are_shown_and_a_long_line_cannot_pass_for_a_line_of_the_preview
+274. CAUGHT  the rows that continue a long line have no mark
+            FAILED (failures=1): test_leading_spaces_are_shown_and_a_long_line_cannot_pass_for_a_line_of_the_preview
+275. CAUGHT  spaces at the start of a line of the comment are not shown
+            FAILED (failures=1): test_leading_spaces_are_shown_and_a_long_line_cannot_pass_for_a_line_of_the_preview
+276. CAUGHT  part of a long line is left out
+            FAILED (failures=1): test_leading_spaces_are_shown_and_a_long_line_cannot_pass_for_a_line_of_the_preview
+277. CAUGHT  a log may have any name
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+278. CAUGHT  a log may be saved inside the tool's own folder
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+279. CAUGHT  a log is saved for everyone on the computer to read
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+280. CAUGHT  a request of any size is read
+            FAILED (failures=1): test_a_request_or_an_allowlist_too_large_to_be_one_is_not_read
+281. CAUGHT  someone switched off in the workspace is counted as inside it
+            FAILED (failures=1): test_an_observer_who_is_not_in_the_workspace_is_a_guest_too_and_someone_switched_off_there_is_outside_it
+282. CAUGHT  an observer who is a guest is not said to be one
+            FAILED (failures=1): test_an_observer_who_is_not_in_the_workspace_is_a_guest_too_and_someone_switched_off_there_is_outside_it
+283. CAUGHT  a guest is not counted among those who are not full members
+            FAILED (failures=3): test_an_observer_who_is_not_in_the_workspace_is_a_guest_too_and_someone_switched_off_there_is_outside_it, test_someone_switched_off_on_the_board_is_not_counted_among_its_people ...
+284. CAUGHT  an admin of the board outside its workspace is never a guest
+            FAILED (failures=1): test_an_observer_who_is_not_in_the_workspace_is_a_guest_too_and_someone_switched_off_there_is_outside_it
+285. CAUGHT  a board in no workspace is said to have a list that could not be read
+            FAILED (failures=1): test_if_the_workspaces_members_cannot_be_read_guests_are_said_to_be_unknown_and_not_none
+286. CAUGHT  a board in no workspace has its guests counted as none
+            FAILED (failures=1): test_if_the_workspaces_members_cannot_be_read_guests_are_said_to_be_unknown_and_not_none
+287. CAUGHT  someone switched off on the board is counted among its people
+            FAILED (failures=1): test_someone_switched_off_on_the_board_is_not_counted_among_its_people
+288. CAUGHT  a comment that came with a copied card is not read
+            FAILED (failures=2): test_a_comment_that_came_with_a_copied_card_is_one_of_the_cards_comments, test_the_tool_asks_trello_for_what_it_needs_and_the_made_up_trello_gives_only_that
+289. CAUGHT  the member's own comments are counted among other people's
+            FAILED (failures=1): test_the_same_words_by_someone_else_are_counted_apart_from_the_members_own
+290. CAUGHT  the check counts anyone's comment with the text
+            FAILED (failures=1): test_the_check_command_counts_only_the_members_own_and_compares_the_text_exactly
+291. CAUGHT  the check counts only the text exactly
+            FAILED (failures=1): test_the_check_command_counts_only_the_members_own_and_compares_the_text_exactly
+292. CAUGHT  the check compares the text without regard to capitals
+            FAILED (failures=1): test_the_check_command_counts_only_the_members_own_and_compares_the_text_exactly
+293. CAUGHT  the statement that written text cannot be checked loses its warning
+            FAILED (failures=1): test_text_written_for_the_comment_says_so_and_that_it_cannot_be_checked
+294. CAUGHT  a private board is said to be readable only by the people on it
+            FAILED (failures=1): test_the_preview_counts_the_people_who_are_not_full_members
+
+Last, with the copy put back as it was: OK
+The real tool is byte for byte what it was before: yes
+Git reports the same state of the whole repository as before the run: yes
+
+NOT PLANTED, AND WHY
+  A path that climbs out with '..' let through its first check: the next check, of where the path really leads, refuses it too.
+  The count of the member's comments with the same text after the write, taken away: two would already have been reported as two new comments, or kept out by the preview.
+  The search for credentials not covering the result record: it is made from the same text as the output.
+  The claim not checked just before the write (`holds`): a second run is already refused when it tries to make its own claim.
+  The gap between the last read and the write: it is a stated limit, not a check that could be removed.
+  What Trello says in refusing a write, read after all: it would be parsed and still never used, because only the status of a refusal is looked at.
+  The test clock taking a negative number: the command line already refuses one before the tool sees it.
+  The second snapshot line printing the first snapshot's value: the two are printed only when they are equal, so the output would be the same.
+  --log and --result naming one file, or naming the request or the allowlist: a log's name must end in .txt and a result record's in .md, and that check on the name comes first and refuses them.
+  The state folder compared without regard to capitals: it matters only on a disk that does not tell capitals apart, so the test for it runs only there.
+
+RESULT: 294 OF 294 PLANTED BUGS CAUGHT.

@@ -1,0 +1,167 @@
+TRACE RUN: the matrix is built from the made-up data, each gap is named, two builds are identical, and a thread is traced backward and forward
+
+trace.py sha256 97447c9c3fec22c86e8a406832de238d1ab1a8772f9b3bc2997a666a7d369b52
+data.md  sha256 d81c25fcc5440f4657c8d155473a386e3cda1ccd9e6f1ba76b724fa7eb84531f
+In this log "by hand" means "without the tool". A checksum (sha256) is a fingerprint of a file's bytes:
+two files with the same one are, for every practical purpose, the same bytes.
+
+   1. ok      [inputs file] data.md holds 24 records: 4 intents, 3 decisions, 4 work items, 5 implementations, 5 tests, 3 outcomes, and every "from" is a list of identifiers
+   2. ok      [this script] the by-hand matrix written in this script has 10 empty cells out of 20, and no row is the same as another: there are gaps to find
+
+STEP 1. Build the matrix. What the tool printed, in full:
+    $ python3 -B trace.py build --data data.md --out out/matrix.md
+    | Read 24 records: 4 intents, 3 decisions, 4 work items, 5 implementations, 5 tests, 3 outcomes.
+    | Gaps: a stage with no link: 10
+    |   INT-02: no decision
+    |   INT-02: no outcome
+    |   INT-03: no work item
+    |   INT-03: no implementation
+    |   INT-03: no test
+    |   INT-04: no decision
+    |   INT-04: no work item
+    |   INT-04: no implementation
+    |   INT-04: no test
+    |   INT-04: no outcome
+    | Intents with no test: 2
+    |   INT-03: no test is linked to it, directly or through anything built for it
+    |   INT-04: no test is linked to it, directly or through anything built for it
+    | Tests with no intent: 2
+    |   TST-08: no intent is behind it
+    |   TST-09: no intent is behind it
+    | Orphans: records no intent reaches: 6
+    |   DEC-07 (decision)
+    |   WRK-07 (work item)
+    |   IMP-08 (implementation)
+    |   TST-08 (test)
+    |   TST-09 (test)
+    |   OUT-07 (outcome)
+    | Broken links: 1
+    |   IMP-08 names WRK-08, which is not in the data
+    | Dead ends: where a thread stops before a test: 3
+    |   DEC-03 (under INT-03): no work item or implementation or test after it
+    |   WRK-07 (orphan: no intent reaches it): no implementation or test after it
+    |   IMP-02 (under INT-01): no test after it
+    | Links that skip a stage: 3
+    |   WRK-03 comes straight from INT-02: no decision between them
+    |   OUT-03 comes straight from INT-03: no decision or work item or implementation between them
+    |   OUT-07 comes straight from WRK-07: no implementation between them
+    | Outcomes that rest on untested work, or on nothing built: 3
+    |   OUT-01 (under INT-01): rests on IMP-02, which has no test
+    |   OUT-03 (under INT-03): no implementation is behind it
+    |   OUT-07 (orphan: no intent reaches it): no implementation is behind it
+    | Tests with nothing built behind them: 1
+    |   TST-09 (orphan: no intent reaches it): no implementation is behind it
+    | Matrix written: matrix.md, sha256 4563013dcc418b214b70b81e784ab4685fefadf7cd7108bbc3d9d5a83be57f8a
+
+The matrix table of the page it wrote:
+    | | Intent | Decisions | Work items | Implementations | Tests | Outcomes |
+    | |---|---|---|---|---|---|
+    | | INT-01 | DEC-01 | WRK-01, WRK-02 | IMP-01, IMP-02, IMP-04 | TST-01, TST-04 | OUT-01 |
+    | | INT-02 | **GAP** | WRK-03 | IMP-03, IMP-04 | TST-03, TST-04 | **GAP** |
+    | | INT-03 | DEC-03 | **GAP** | **GAP** | **GAP** | OUT-03 |
+    | | INT-04 | **GAP** | **GAP** | **GAP** | **GAP** | **GAP** |
+
+   3. ok      [by hand] the build ended with exit code 0 and the page has one row per intent, whose 20 cells hold the identifiers agreed by hand (criterion 2)
+   4. ok      [by hand] each of the 10 gaps is named, as an intent and a stage: the 10 empty cells of the by-hand matrix and no other (criterion 3)
+   5. ok      [the folder] no cell of the matrix is blank: each of the 4 rows has 5 cells, 10 of them say **GAP** and the other 10 hold identifiers (criterion 3)
+   6. ok      [the folder] every cell holds identifiers only, each one a record of data.md and of that column's stage; WRK-08, which is named in the data but is no record, is in no cell (criterion 1, and the safety rule that no link is shown without an identifier behind it)
+   7. ok      [by hand] the orphans section lists the six records no intent reaches, one line per stage, and the broken link is reported as IMP-08 naming WRK-08
+   8. ok      [by hand] a test with no intent behind it and an intent with no test are both reported: TST-08 and TST-09; INT-03 and INT-04 (criterion 4)
+   9. ok      [by hand] the untested implementation hidden in INT-01's full row is found: IMP-02 is listed as a dead end, and OUT-01 is said to rest on IMP-02 and on no other implementation
+  10. ok      [by hand, later] the dead ends are DEC-03, WRK-07 and IMP-02; the links that skip a stage are WRK-03 from INT-02, OUT-03 from INT-03 and OUT-07 from WRK-07; the outcomes at risk are OUT-01, OUT-03 and OUT-07; the one test with nothing built behind it is TST-09 (TST-08 has IMP-08 behind it)
+  11. ok      [second way] walking forward from each intent, this script gets the same 20 cells and the same six orphans as the page
+  12. ok      [tool's words] what the build printed and what the page says name the same findings: eight of the nine lists are the same line for line, and the printed orphans are the page's six. Both come from one part of the tool, so this shows that they agree, not that either is right
+  13. ok      [the folder] the page lists all 24 records once each, with what each comes from as data.md has it
+
+STEP 2. Build again, to a second file, and once more over the first. Checksums by /usr/bin/shasum:
+    $ python3 -B trace.py build --data data.md --out out/again.md
+    $ python3 -B trace.py build --data data.md --out out/matrix.md
+    $ (in out/) /usr/bin/shasum -a 256 matrix.md again.md
+    | 4563013dcc418b214b70b81e784ab4685fefadf7cd7108bbc3d9d5a83be57f8a  matrix.md
+    | 4563013dcc418b214b70b81e784ab4685fefadf7cd7108bbc3d9d5a83be57f8a  again.md
+  14. ok      [second sum] the matrix is identical across the runs: the two files have one checksum, and the page built first, read before it was built over, had the same bytes (criterion 7)
+  15. ok      [tool's words] the checksum each of the three builds printed is the one shasum gives
+  16. ok      [second sum] the builds left data.md as it was, and the page names its checksum
+  17. ok      [the folder] the three builds wrote out/matrix.md and out/again.md and nothing else
+
+STEP 3. A backward trace, from the outcome OUT-01 to its intent:
+    $ python3 -B trace.py back --data data.md --id OUT-01
+    | Backward from OUT-01: each line comes from the lines indented under it.
+    | OUT-01  outcome  `Returning customers pay in under ten seconds`
+    |   IMP-01  implementation  `Card-saving form and the call that fetches a token`
+    |     WRK-01  work item  `Save a card at checkout`
+    |       DEC-01  decision  `Keep card tokens with the payment provider, not in our database`
+    |         INT-01  intent  `Customers can pay with a card they saved earlier`
+    |   IMP-02  implementation  `One-click pay with a saved card`
+    |     WRK-02  work item  `Pay with a card saved earlier`
+    |       DEC-01  decision  `Keep card tokens with the payment provider, not in our database`  (shown above)
+    | 
+    | Intent reached: INT-01
+  18. ok      [by hand] the backward trace from OUT-01 reaches its intent, INT-01, and no other: in the by-hand matrix OUT-01 is in INT-01's row alone (criterion 5)
+  19. ok      [by hand, later] on the way the trace shows IMP-01, IMP-02, WRK-01, WRK-02 and DEC-01 and no other record
+    $ python3 -B trace.py back --data data.md --id TST-09
+    | Backward from TST-09: each line comes from the lines indented under it.
+    | TST-09  test  `Prices are shown with two decimal places`
+    |   (comes from no record in the data)
+    | 
+    | Intent reached: NONE. No intent is behind this record.
+  20. ok      [by hand] the backward trace from the orphan test TST-09 names no intent, and says so in a line of its own
+
+STEP 4. A forward trace, from the intent INT-01 to its tests and outcomes:
+    $ python3 -B trace.py forward --data data.md --id INT-01
+    | Forward from INT-01: each line leads to the lines indented under it.
+    | INT-01  intent  `Customers can pay with a card they saved earlier`
+    |   DEC-01  decision  `Keep card tokens with the payment provider, not in our database`
+    |     WRK-01  work item  `Save a card at checkout`
+    |       IMP-01  implementation  `Card-saving form and the call that fetches a token`
+    |         TST-01  test  `Saving a card stores a token and no card number`
+    |         OUT-01  outcome  `Returning customers pay in under ten seconds`
+    |       IMP-04  implementation  `Audit log of every payment and refund`
+    |         TST-04  test  `Every payment and refund writes one audit line`
+    |     WRK-02  work item  `Pay with a card saved earlier`
+    |       IMP-02  implementation  `One-click pay with a saved card`
+    |         (no test after it)
+    |         OUT-01  outcome  `Returning customers pay in under ten seconds`  (shown above)
+    | 
+    | Tests reached: TST-01, TST-04
+    | Outcomes reached: OUT-01
+    | Reached by more than one intent: IMP-04 (INT-01, INT-02); TST-04 (INT-01, INT-02)
+  21. ok      [by hand] the forward trace from INT-01 reaches its tests, TST-01 and TST-04, and its outcome, OUT-01, and no other test or outcome (criterion 6)
+  22. ok      [by hand] the records the forward trace shows are those of INT-01's row in the by-hand matrix, with INT-01 itself, and no other
+    $ python3 -B trace.py forward --data data.md --id INT-04
+    | Forward from INT-04: each line leads to the lines indented under it.
+    | INT-04  intent  `The checkout can be used with a keyboard alone`
+    | 
+    | Tests reached: NONE.
+    | Outcomes reached: NONE.
+  23. ok      [by hand] the forward trace from INT-04, which nothing was ever done for, reaches no test and no outcome and says so
+  24. ok      [the folder] the four traces wrote nothing: the folder holds the files it held before them, each with the checksum it had
+
+STEP 5. Titles link nothing. A copy of the data in which every title is the same three words is built:
+    $ python3 -B trace.py build --data same-titles.md --out out/same-titles.md
+    | Read 24 records: 4 intents, 3 decisions, 4 work items, 5 implementations, 5 tests, 3 outcomes.
+    | Matrix written: same-titles.md, sha256 0f36996a6d2cf6b1782a2b1e08d8f8452439add1691037e54e7e4a6c81c30d83
+  25. ok      [another run] with every title the same, the matrix table and all nine lists of findings are the same, character for character, as with the real titles: records are joined by identifier alone (criterion 1)
+
+STEP 6. A link written as a title. In a copy of the data, IMP-08's "from" names a work item by its title:
+    $ python3 -B trace.py build --data title-link.md --out out/title-link.md
+    | REFUSED: a "from" of IMP-08 is not an identifier like INT-01 (`Set up the new queue`). Nothing was written.
+  26. ok      [another run] the changed copy differs from the data in that one place, and the tool refuses it: exit code 1, one line that starts with REFUSED, and no file written (criterion 1)
+
+AFTERWARDS.
+  27. ok      [handed in] the matrix handed in, context/trace/matrix.md, is byte for byte the page built in step 1
+  28. ok      [kept files] the tool and the data in the repository have the checksums they had when this script started, and the copies used here were read-only
+  29. ok      [this log] nothing above names a folder outside the copy: no home folder and no temporary folder
+
+29 checks, 0 failed. 4 of the 29 test only the inputs, this log or this script, not the tool.
+
+What this does not show:
+- Anything about a real project. The 24 records are invented. No tracker, repository or other system was read.
+- That a link in the data is TRUE. The tool follows the identifiers it is given. If a record names the wrong
+  source, the matrix shows the wrong link and reports no gap.
+- That every way of hiding untested work is found. The tool finds an implementation with no test linked after
+  it. It cannot tell whether a test that is linked really checks that implementation.
+- That the facts tagged [by hand, later] were predicted. They were worked out without the tool, but after the
+  first by-hand list was agreed, by the same author who was writing the rules.
+- The age of any link. The records carry no dates, and the tool reads no clock.
+- That the same page comes out on another machine or another version of Python. The runs here were on one.

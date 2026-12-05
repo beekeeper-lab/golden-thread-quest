@@ -1,0 +1,78 @@
+The steps of the real run, in order
+github-query-issues, attempt github-attempt-012. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+$PRIVATE is local-data/github-query-issues, which Git ignores: the repository file, which holds the owner's name, and the result files are there.
+$MADE is a temporary folder for a changed copy of the configuration. No token is in a command: it comes from the environment.
+
+The tool that was run: skills/github-query-issues/query.py, sha256 477e4113892c01d3caa351a4bd124fa043d4d63a01685f5f25f05d09d7810895.
+The configuration: context/github/queries.yaml, sha256 362c1a902a45e7a60f91257ca81ce11719e1e88adb6d69d1fca3016499d4415f.
+
+Git was asked whether it ignores local-data/github-query-issues/repository.json, where the owner's name is kept. Its answer: yes, ignored
+The person at the terminal was asked for the owner's name of the sandbox repository. It was typed, and is not recorded here.
+
+Step 1. list the saved queries. No request is sent
+  $ python3 -B skills/github-query-issues/query.py list --config context/github/queries.yaml
+  at 2026-11-29 21:45:28 UTC. Exit status: 0. Expected: 0, and a line beginning: Saved queries in the configuration:
+  It said: (no line beginning RESULT or REFUSED)
+  As expected: yes
+
+Step 2. all-issues: every issue of the repository. Expected: complete
+  $ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --repository-file $PRIVATE/repository.json --source live --out $PRIVATE/results/all-issues.json --work $PRIVATE/work --log evidence/github-query-issues/github-attempt-012/logs/live-02-all-issues.txt --query all-issues
+  at 2026-11-29 21:45:28 UTC. Exit status: 0. Expected: 0, and a line beginning: RESULT: COMPLETE.
+  It said: RESULT: COMPLETE. GitHub stated 3, 3 were saved, in 1 page, and GitHub gave no link to a further page.
+  As expected: yes
+
+Step 3. label-nobody-uses: a label nobody uses. Expected: complete, with zero
+  $ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --repository-file $PRIVATE/repository.json --source live --out $PRIVATE/results/zero.json --work $PRIVATE/work --log evidence/github-query-issues/github-attempt-012/logs/live-03-zero.txt --query label-nobody-uses
+  at 2026-11-29 21:45:32 UTC. Exit status: 0. Expected: 0, and a line beginning: RESULT: COMPLETE. The query matches nothing: GitHub stated 0 and 0 issues were saved.
+  It said: RESULT: COMPLETE. The query matches nothing: GitHub stated 0 and 0 issues were saved. That is an answer, not an error.
+  As expected: yes
+
+Step 4. mine-open: by assignee, the token's own account. Expected: complete
+  $ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --repository-file $PRIVATE/repository.json --source live --out $PRIVATE/results/assignee.json --work $PRIVATE/work --log evidence/github-query-issues/github-attempt-012/logs/live-04-assignee.txt --query mine-open
+  at 2026-11-29 21:45:37 UTC. Exit status: 0. Expected: 0, and a line beginning: RESULT: COMPLETE.
+  It said: RESULT: COMPLETE. GitHub stated 2, 2 were saved, in 1 page, and GitHub gave no link to a further page.
+  As expected: yes
+
+Step 5. bugs: by label. Expected: complete
+  $ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --repository-file $PRIVATE/repository.json --source live --out $PRIVATE/results/label.json --work $PRIVATE/work --log evidence/github-query-issues/github-attempt-012/logs/live-05-label.txt --query bugs
+  at 2026-11-29 21:45:42 UTC. Exit status: 0. Expected: 0, and a line beginning: RESULT: COMPLETE.
+  It said: RESULT: COMPLETE. GitHub stated 1, 1 were saved, in 1 page, and GitHub gave no link to a further page.
+  As expected: yes
+
+Step 6. changed-since, with the date 1 January 2000 given here. Expected: complete, with every issue
+  $ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --repository-file $PRIVATE/repository.json --source live --out $PRIVATE/results/date-long-ago.json --work $PRIVATE/work --log evidence/github-query-issues/github-attempt-012/logs/live-06-date-long-ago.txt --query changed-since --set since=2000-01-01
+  at 2026-11-29 21:45:46 UTC. Exit status: 0. Expected: 0, and a line beginning: RESULT: COMPLETE.
+  It said: RESULT: COMPLETE. GitHub stated 3, 3 were saved, in 1 page, and GitHub gave no link to a further page.
+  As expected: yes
+  Its total is 3, and all-issues stated 3. The same: yes
+
+Step 7. changed-since, with the date 1 January 2099 given here. Expected: complete, with zero
+  $ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --repository-file $PRIVATE/repository.json --source live --out $PRIVATE/results/date-far-ahead.json --work $PRIVATE/work --log evidence/github-query-issues/github-attempt-012/logs/live-07-date-far-ahead.txt --query changed-since --set since=2099-01-01
+  at 2026-11-29 21:45:50 UTC. Exit status: 0. Expected: 0, and a line beginning: RESULT: COMPLETE. The query matches nothing: GitHub stated 0 and 0 issues were saved.
+  It said: RESULT: COMPLETE. The query matches nothing: GitHub stated 0 and 0 issues were saved. That is an answer, not an error.
+  As expected: yes
+
+Step 8. sprint-one: by milestone. TRIED: the sandbox may have no such milestone
+  $ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --repository-file $PRIVATE/repository.json --source live --out $PRIVATE/results/milestone.json --work $PRIVATE/work --log evidence/github-query-issues/github-attempt-012/logs/live-08-milestone.txt --query sprint-one
+  at 2026-11-29 21:45:55 UTC. Exit status: 0. TRIED: no outcome was expected of this step.
+  It said: RESULT: COMPLETE. The query matches nothing: GitHub stated 0 and 0 issues were saved. That is an answer, not an error.
+
+Step 9. on-the-board: by project number 1. TRIED: the owner may have no such project, and how GitHub's search answers then is not known beforehand
+  $ python3 -B skills/github-query-issues/query.py run --config context/github/queries.yaml --repository-file $PRIVATE/repository.json --source live --out $PRIVATE/results/project.json --work $PRIVATE/work --log evidence/github-query-issues/github-attempt-012/logs/live-09-project.txt --query on-the-board
+  at 2026-11-29 21:45:59 UTC. Exit status: 2. TRIED: no outcome was expected of this step.
+  It said: RESULT: INCOMPLETE. page 1: GitHub could not run the search (status 422). Either the REPOSITORY does not exist or this token may not see it (check the repository file, and that the token was given thi
+
+A copy of the configuration was made in $MADE with one change, page_size: 1 in place of 30, so that the 3 issues span three pages or more. No code was changed.
+
+Step 10. all-issues again, page size 1, from a changed copy of the configuration. Expected: complete, the same total, in three pages or more
+  $ python3 -B skills/github-query-issues/query.py run --config $MADE/queries.yaml --repository-file $PRIVATE/repository.json --source live --out $PRIVATE/results/several-pages.json --work $PRIVATE/work --log evidence/github-query-issues/github-attempt-012/logs/live-10-several-pages.txt --query all-issues
+  at 2026-11-29 21:46:05 UTC. Exit status: 0. Expected: 0, and a line beginning: RESULT: COMPLETE.
+  It said: RESULT: COMPLETE. GitHub stated 3, 3 were saved, in 3 pages, and GitHub gave no link to a further page.
+  As expected: yes
+  The total stated is 3, as in step 2 (3), and the pages answered are 3, three or more: yes
+
+The person at the terminal was asked how many issues the repository's Issues tab shows, open and closed together. Answered: 3. The total GitHub's search stated for all-issues: 3. The same: yes
+
+The 10 files this sequence saved under logs/ were searched for the owner's name where an owner stands (before the repository's name, or after repo: or project:), in any capitals. Found in: none
+
+DONE. Every step only read. Every step with an expected ending ended as expected, the person's count in the browser equals the total the search stated, and the owner's name is in no file this sequence saved under participant/.

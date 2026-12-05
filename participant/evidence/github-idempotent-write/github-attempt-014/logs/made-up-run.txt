@@ -1,0 +1,677 @@
+A run against the MADE-UP GitHub: every interruption, and what happens when the tool cannot tell
+github-idempotent-write, attempt github-attempt-014. Recorded by scripts/record_evidence.py. Every repository, issue and account here is made up.
+No real GitHub was contacted. The made-up GitHub is a model, and can be wrong about the real one. $TEMP is a temporary folder.
+
+==============================================================================
+1. THE WHOLE WRITE, with no interruption. Preview, then confirm.
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-1
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+  1. THE ISSUE      TO DO. A NEW ISSUE would be made, which anyone who can see the repository can read. Its title, exactly:
+  2. THE LABELS     TO DO: "documentation", "enhancement" would be put on the issue. Each is a label the repository already has.
+  3. THE COMMENT    TO DO. ONE COMMENT would be posted on the issue. Its text, exactly, with its mark as the last line:
+  Issues that carry this key: none.
+  What this state folder remembers of the key: nothing.
+Requests sent to GitHub: 8. Every one was a GET, which reads and cannot change anything.
+(51 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] THE PREVIEW WROTE NOTHING: the made-up GitHub received 8 requests, every one a GET, and still has its three issues
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-1 --fingerprint db516af272d9 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview db516af272d9, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): GitHub answered 201. It made issue #4 (issue id 700101).
+     Read back: issue #4 carries the key, and its title and text are what was sent.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 15. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(66 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] [typed] THE MADE-UP GITHUB RECEIVED EXACTLY THREE WRITES, in order, with exactly these bodies: the issue with its mark as the last line, the two labels in one request, the comment with its mark. It holds one issue with the key, its two labels and one comment
+$ python3 -B skills/github-idempotent-write/fake_github.py show --state $TEMP/state-1
+------------------------------------------------------------------------------
+The made-up GitHub holds, at this moment. Writes it has received: 3. Reads (GETs): 20.
+  POST /repos/made-up-org/sandbox/issues {"body": "A made-up request.\nIt has two lines.\n\n<!-- gtq-write-key: pdf-export-test-1 -->", "title": "Export the made-up report as PDF"}
+  POST /repos/made-up-org/sandbox/issues/4/labels {"labels": ["documentation", "enhancement"]}
+  POST /repos/made-up-org/sandbox/issues/4/comments {"body": "A made-up first note on this issue.\n\n<!-- gtq-write-key: pdf-export-test-1 comment -->"}
+  issue 1: open, by alice-made-up, labels [], title "Made-up issue 1"
+      text: "Made-up text of number 1."
+      comment 800001 by alice-made-up: "Made-up first comment."
+  issue 2: closed, by maker-made-up, labels [], title "Made-up issue 2"
+      text: "Made-up text of number 2."
+  pull request 3: open, by alice-made-up, labels [], title "Made-up pull request 3"
+      text: "Made-up text of number 3."
+  issue 4: open, by maker-made-up, labels ["documentation", "enhancement"], title "Export the made-up report as PDF"
+      text: "A made-up request.\nIt has two lines.\n\n<!-- gtq-write-key: pdf-export-test-1 -->"
+      comment 800102 by maker-made-up: "A made-up first note on this issue.\n\n<!-- gtq-write-key: pdf-export-test-1 comment -->"
+------------------------------------------------------------------------------
+exit code: 0
+
+==============================================================================
+2. INTERRUPTED AT EVERY STEP (the stretch goal). Each way a run can stop, and the same request run again. After each: is there one issue, with its labels and one comment, and was the issue asked for once?
+--stop-after is a stop made on purpose. The others are made by telling the made-up GitHub to fail one write: with a refusal, with no answer and nothing done ("timeout"),
+or with the write DONE and no answer ("applied-timeout").
+
+==============================================================================
+2. STOPPED ON PURPOSE AFTER THE ISSUE
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-3 --fingerprint db516af272d9 --confirmed-by "the participant" --stop-after issue
+------------------------------------------------------------------------------
+CONFIRMATION for preview db516af272d9, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): GitHub answered 201. It made issue #4 (issue id 700101).
+     Read back: issue #4 carries the key, and its title and text are what was sent.
+STOPPED ON PURPOSE after step 1 of 3 (the issue), by --stop-after. THIS IS AN INTERRUPTION MADE FOR THE RECORD, NOT A FAILURE.
+  Done and read back: the issue. NOT DONE: the labels, the comment.
+Requests sent to GitHub: 6. Kinds: GET, POST.
+(30 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 4
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-3 --fingerprint a3f6044b7c3f --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview a3f6044b7c3f, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): NOT SENT. Issue #4 already carries the key.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 14. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(64 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] the first run ended with exit code 4, having sent 1 write, with one issue carrying the key. The same request, run again, finished it. The made-up GitHub holds the whole write once, and was asked to make the issue once
+
+==============================================================================
+2. STOPPED ON PURPOSE AFTER THE LABELS
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-4 --fingerprint db516af272d9 --confirmed-by "the participant" --stop-after labels
+------------------------------------------------------------------------------
+CONFIRMATION for preview db516af272d9, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): GitHub answered 201. It made issue #4 (issue id 700101).
+     Read back: issue #4 carries the key, and its title and text are what was sent.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+STOPPED ON PURPOSE after step 2 of 3 (the labels), by --stop-after. THIS IS AN INTERRUPTION MADE FOR THE RECORD, NOT A FAILURE.
+  Done and read back: the issue, the labels. NOT DONE: the comment.
+Requests sent to GitHub: 9. Kinds: GET, POST.
+(35 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 4
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-4 --fingerprint be200c9742cf --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview be200c9742cf, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): NOT SENT. Issue #4 already carries the key.
+Step 2 of 3 (the labels): NOT SENT. Read just before it, the issue already has "documentation", "enhancement".
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 12. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(61 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] the first run ended with exit code 4, having sent 2 writes, with one issue carrying the key. The same request, run again, finished it. The made-up GitHub holds the whole write once, and was asked to make the issue once
+
+==============================================================================
+2. THE LABELS ARE REFUSED (403)
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-5 --fingerprint db516af272d9 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview db516af272d9, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): GitHub answered 201. It made issue #4 (issue id 700101).
+     Read back: issue #4 carries the key, and its title and text are what was sent.
+Step 2 of 3 (the labels): GitHub answered 403. It is not sent again.
+     Read 4 times over 6 seconds afterwards: every label asked for is not there.
+A PERSON NEEDS TO LOOK: ISSUE #4 IS MADE, AND ITS LABELS ARE NOT ALL ON IT (GitHub answered 403 to the request that adds them). The comment was not sent. THE ISSUE IS NOT MADE AGAIN: preview the same request, and it offers the labels and the comment alone.
+Requests sent to GitHub: 13. Kinds: GET, POST.
+(38 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 2
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-5 --fingerprint b2e8a4124fe5 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview b2e8a4124fe5, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): NOT SENT. Issue #4 already carries the key.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 14. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(64 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] the first run ended with exit code 2, having sent 2 writes, with one issue carrying the key. The same request, run again, finished it. The made-up GitHub holds the whole write once, and was asked to make the issue once
+
+==============================================================================
+2. NO ANSWER TO THE LABELS, AND THEY WERE NOT PUT ON
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-6 --fingerprint 646a7efb3629 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 646a7efb3629, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): GitHub answered 201. It made issue #4 (issue id 700101).
+     Read back: issue #4 carries the key, and its title and text are what was sent.
+Step 2 of 3 (the labels): sent, and NO ANSWER came back. It is not sent again.
+     Read 4 times over 6 seconds afterwards: every label asked for is not there.
+IT IS NOT KNOWN WHETHER A WRITE HAPPENED: ISSUE #4 IS MADE, AND ITS LABELS ARE NOT ALL ON IT (no answer came to the request that adds them). The comment was not sent. THE ISSUE IS NOT MADE AGAIN: preview the same request, and it offers the labels and the comment alone.
+Requests sent to GitHub: 13. Kinds: GET, POST.
+(37 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 3
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-6 --fingerprint 51db88a1417a --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 51db88a1417a, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): NOT SENT. Issue #4 already carries the key.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 14. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(64 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] the first run ended with exit code 3, having sent 2 writes, with one issue carrying the key. The same request, run again, finished it. The made-up GitHub holds the whole write once, and was asked to make the issue once
+
+==============================================================================
+2. NO ANSWER TO THE LABELS, AND THEY WERE PUT ON
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-7 --fingerprint 1a79b00f3213 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 1a79b00f3213, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): GitHub answered 201. It made issue #4 (issue id 700101).
+     Read back: issue #4 carries the key, and its title and text are what was sent.
+Step 2 of 3 (the labels): sent, and NO ANSWER came back. It is not sent again.
+     Read 1 time afterwards: every label asked for IS THERE. The write went through, and is not sent again.
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 15. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(67 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] the first run ended with exit code 0, having sent 3 writes, with one issue carrying the key. It read GitHub, found the step done, did not send it again, and went on. The made-up GitHub holds the whole write once, and was asked to make the issue once
+
+==============================================================================
+2. THE COMMENT IS REFUSED (403)
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-8 --fingerprint 1a79b00f3213 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 1a79b00f3213, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): GitHub answered 201. It made issue #4 (issue id 700101).
+     Read back: issue #4 carries the key, and its title and text are what was sent.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): GitHub answered 403. It is not sent again.
+     Read 4 times over 6 seconds afterwards: a comment with the key is not there.
+A PERSON NEEDS TO LOOK: ISSUE #4 IS MADE AND HAS ITS LABELS, AND ITS COMMENT IS NOT ON IT (GitHub answered 403 to the request that posts it). NOTHING IS MADE AGAIN: preview the same request, and it offers the comment alone. If no answer came, the comment may still appear: the preview looks for it first.
+Requests sent to GitHub: 15. Kinds: GET, POST.
+(42 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 2
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-8 --fingerprint 63cc2b78efd5 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 63cc2b78efd5, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): NOT SENT. Issue #4 already carries the key.
+Step 2 of 3 (the labels): NOT SENT. Read just before it, the issue already has "documentation", "enhancement".
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 12. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(61 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] the first run ended with exit code 2, having sent 3 writes, with one issue carrying the key. The same request, run again, finished it. The made-up GitHub holds the whole write once, and was asked to make the issue once
+
+==============================================================================
+2. NO ANSWER TO THE COMMENT, AND IT WAS NOT POSTED
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-9 --fingerprint 7e84ee89d57d --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 7e84ee89d57d, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): GitHub answered 201. It made issue #4 (issue id 700101).
+     Read back: issue #4 carries the key, and its title and text are what was sent.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): sent, and NO ANSWER came back. It is not sent again.
+     Read 4 times over 6 seconds afterwards: a comment with the key is not there.
+IT IS NOT KNOWN WHETHER A WRITE HAPPENED: ISSUE #4 IS MADE AND HAS ITS LABELS, AND ITS COMMENT IS NOT ON IT (no answer came to the request that posts it). NOTHING IS MADE AGAIN: preview the same request, and it offers the comment alone. If no answer came, the comment may still appear: the preview looks for it first.
+Requests sent to GitHub: 15. Kinds: GET, POST.
+(41 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 3
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-9 --fingerprint c7b0ef9709e3 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview c7b0ef9709e3, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): NOT SENT. Issue #4 already carries the key.
+Step 2 of 3 (the labels): NOT SENT. Read just before it, the issue already has "documentation", "enhancement".
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 12. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(61 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] the first run ended with exit code 3, having sent 3 writes, with one issue carrying the key. The same request, run again, finished it. The made-up GitHub holds the whole write once, and was asked to make the issue once
+
+==============================================================================
+2. NO ANSWER TO THE COMMENT, AND IT WAS POSTED
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-10 --fingerprint 946dcc1373fc --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 946dcc1373fc, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): GitHub answered 201. It made issue #4 (issue id 700101).
+     Read back: issue #4 carries the key, and its title and text are what was sent.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): sent, and NO ANSWER came back. It is not sent again.
+     Read 1 time afterwards: a comment with the key IS THERE. The write went through, and is not sent again.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 15. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(67 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] the first run ended with exit code 0, having sent 3 writes, with one issue carrying the key. It read GitHub, found the step done, did not send it again, and went on. The made-up GitHub holds the whole write once, and was asked to make the issue once
+
+==============================================================================
+2. NO ANSWER TO THE REQUEST TO MAKE THE ISSUE, AND IT WAS MADE
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-11 --fingerprint 946dcc1373fc --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 946dcc1373fc, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): sent, and NO ANSWER came back. It is not sent again.
+     Read 1 time afterwards: an issue with the key IS THERE. The write went through, and is not sent again.
+     Read back: issue #4 carries the key, and its title and text are what was sent.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 16. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(68 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] the first run ended with exit code 0, having sent 3 writes, with one issue carrying the key. It read GitHub, found the step done, did not send it again, and went on. The made-up GitHub holds the whole write once, and was asked to make the issue once
+
+==============================================================================
+3. IT CANNOT TELL: the request to make the issue is sent, NO ANSWER comes, and no issue appears
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-12 --fingerprint 946dcc1373fc --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 946dcc1373fc, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): sent, and NO ANSWER came back. It is not sent again.
+     Read 4 times over 6 seconds afterwards: an issue with the key is not there.
+IT IS NOT KNOWN WHETHER A WRITE HAPPENED: THE REQUEST TO MAKE THE ISSUE WAS SENT, AND NO ANSWER CAME. Read 4 times over 6 seconds afterwards, no issue carries the key. It may still appear. DO NOT RUN THIS AGAIN YET. Look at the repository's issues in a browser for the title. Then preview: it reads the whole list again, and says what it finds.
+Requests sent to GitHub: 9. Kinds: GET, POST.
+(31 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 3
+  ok   [tool's words] [fake's file] exit code 3. The request was sent ONCE and not again. The tool does not say the issue was made, and does not say it was not: it says it does not know
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-12 --fingerprint 946dcc1373fc --confirmed-by "the participant"
+------------------------------------------------------------------------------
+REFUSED: the preview 946dcc1373fc has been used (recorded as 'stopped part way'). A fingerprint is used once. Preview again: it reads the repository and shows what is left to do.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] the same fingerprint again: refused, the preview has been used. Nothing more was sent
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-12
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+AN EARLIER RUN SENT THE REQUEST TO MAKE THIS ISSUE, AND IT IS NOT KNOWN WHAT BECAME OF IT: no answer came, or the run was stopped at that moment.
+  1. THE ISSUE      TO DO. A NEW ISSUE would be made, which anyone who can see the repository can read. Its title, exactly:
+  2. THE LABELS     TO DO: "documentation", "enhancement" would be put on the issue. Each is a label the repository already has.
+  3. THE COMMENT    TO DO. ONE COMMENT would be posted on the issue. Its text, exactly, with its mark as the last line:
+  Issues that carry this key: none.
+  What this state folder remembers of the key: THE REQUEST TO MAKE THE ISSUE WAS SENT, AND IT IS NOT KNOWN WHAT BECAME OF IT.
+Requests sent to GitHub: 8. Every one was a GET, which reads and cannot change anything.
+(56 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] a new preview reads the whole list again, finds no issue with the key, and offers the issue again WITH A WARNING IN CAPITALS. A person decides. Nothing was sent
+
+==============================================================================
+3. IT CANNOT TELL, AND THE ISSUE IS THERE: the issue is made, no answer comes, and GitHub's list is behind for longer than the tool waits
+$ python3 -B skills/github-idempotent-write/fake_github.py set --state $TEMP/state-13 --fail-write 1:applied-timeout --list-lag 9
+------------------------------------------------------------------------------
+The made-up GitHub was told: fail_writes=[[1, "applied-timeout"]] list_lag=9 rights=pull,triage,push, an edit waiting for the next write: no
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-13 --fingerprint 74d464d5f068 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 74d464d5f068, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): sent, and NO ANSWER came back. It is not sent again.
+     Read 4 times over 6 seconds afterwards: an issue with the key is not there.
+IT IS NOT KNOWN WHETHER A WRITE HAPPENED: THE REQUEST TO MAKE THE ISSUE WAS SENT, AND NO ANSWER CAME. Read 4 times over 6 seconds afterwards, no issue carries the key. It may still appear. DO NOT RUN THIS AGAIN YET. Look at the repository's issues in a browser for the title. Then preview: it reads the whole list again, and says what it finds.
+Requests sent to GitHub: 9. Kinds: GET, POST.
+(31 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 3
+  ok   [tool's words] [fake's file] exit code 3: NOT KNOWN. The made-up GitHub's own file shows the issue IS there. The tool could not see it in the list, said so, and sent nothing more. Had it retried, there would be two
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-13 --fingerprint 97a06d2fc4ef --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 97a06d2fc4ef, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): NOT SENT. Issue #4 already carries the key.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 14. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(64 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] later, when the list has caught up, the same request finds the issue by its key and finishes it. One issue carries the key, and the repository has four issues, not five
+
+==============================================================================
+3. THE RUN IS KILLED AS ITS REQUEST TO MAKE THE ISSUE LEAVES. (An independent reader showed that an earlier version left no word of this, and the next run made a second issue with no warning.)
+(two previews of the same request were made. The first is confirmed below; the second is kept, unused.)
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-14 --fingerprint 91a83f14cda8 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 91a83f14cda8, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): sent, and NO ANSWER came back. It is not sent again.
+     Read 4 times over 6 seconds afterwards: an issue with the key is not there.
+IT IS NOT KNOWN WHETHER A WRITE HAPPENED: THE REQUEST TO MAKE THE ISSUE WAS SENT, AND NO ANSWER CAME. Read 4 times over 6 seconds afterwards, no issue carries the key. It may still appear. DO NOT RUN THIS AGAIN YET. Look at the repository's issues in a browser for the title. Then preview: it reads the whole list again, and says what it finds.
+Requests sent to GitHub: 9. Kinds: GET, POST.
+(31 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 3
+  ok   [tool's words] [fake's file] the issue IS made and the tool cannot see it. THE STATE FOLDER'S RECORD OF THE KEY SAYS: a request to make the issue was sent, and it is not known what became of it. That record is written before the request leaves, so a run stopped at any moment after leaves it
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-14 --fingerprint 77fa2cc83656 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+REFUSED: the change is not the one that was previewed: THIS STATE FOLDER'S RECORD OF THE KEY HAS CHANGED SINCE THE PREVIEW: another run wrote for this key, or sent a write whose outcome is not known. This preview did not show that. NOTHING WAS SENT. Make a new preview and read it.
+Requests sent to GitHub: 4. Every one was a GET, which reads and cannot change anything.
+(9 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] THE UNUSED PREVIEW, made before that, IS REFUSED: it did not show that a write had since been sent. Nothing more was sent, and there is one issue
+
+==============================================================================
+3. A COMMENT WHOSE ANSWER NEVER CAME. (The same reader showed that an earlier version offered the comment again with no warning.)
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-15
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+AN EARLIER RUN SENT THE COMMENT, AND IT IS NOT KNOWN WHAT BECAME OF IT: no answer came, or the run was stopped at that moment.
+  IF THAT EARLIER COMMENT DID GO THROUGH AND IS ONLY SLOW TO APPEAR, CONFIRMING THIS WOULD POST A SECOND COMMENT.
+  1. THE ISSUE      ALREADY THERE: issue #4 (issue id 700101) carries the key, this account opened it, and its title and text are what the request asks. It is not made again.
+  2. THE LABELS     ALREADY THERE: "documentation", "enhancement". Nothing would be sent.
+  3. THE COMMENT    TO DO. ONE COMMENT would be posted on the issue. Its text, exactly, with its mark as the last line:
+  Issues that carry this key: one, #4.
+  What this state folder remembers of the key: the issue was made; and THE COMMENT WAS SENT, AND IT IS NOT KNOWN WHAT BECAME OF IT.
+Requests sent to GitHub: 10. Every one was a GET, which reads and cannot change anything.
+(52 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] the next preview offers the comment again WITH A WARNING IN CAPITALS that a second comment could result
+
+==============================================================================
+3. EVERY STEP IS DONE, AND THE RUN IS STOPPED BEFORE ITS LAST READ-BACK. (The same reader showed that such a write could then never get its result record.)
+(the run was stopped on purpose after the labels. This script then put the comment into the made-up GitHub's file directly, as if a run had posted it and been killed before reading anything back.)
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-16
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+  1. THE ISSUE      ALREADY THERE: issue #4 (issue id 700101) carries the key, this account opened it, and its title and text are what the request asks. It is not made again.
+  2. THE LABELS     ALREADY THERE: "documentation", "enhancement". Nothing would be sent.
+  3. THE COMMENT    ALREADY THERE: comment id 800555 carries the key, and this account posted it. It is not posted again.
+EVERY STEP IS ALREADY THERE, AND THIS STATE FOLDER HAS NO RECORD THAT THE WHOLE WRITE WAS READ BACK: an earlier run stopped before its last read, or its last read did not agree.
+  CONFIRMING THIS PREVIEW SENDS NOTHING. It reads everything back, and if it is all as asked it writes the result record.
+  Issues that carry this key: one, #4.
+  What this state folder remembers of the key: the issue was made.
+Requests sent to GitHub: 10. Every one was a GET, which reads and cannot change anything.
+(47 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-16 --fingerprint c76b31825d50 --confirmed-by "the participant" --result $TEMP/result.md
+------------------------------------------------------------------------------
+CONFIRMATION for preview c76b31825d50, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): NOT SENT. Issue #4 already carries the key.
+Step 2 of 3 (the labels): NOT SENT. Read just before it, the issue already has "documentation", "enhancement".
+Step 3 of 3 (the comment): NOT SENT. Read just before it, comment id 800555 already carries the key.
+Requests sent to GitHub: 10. Every one was a GET, which reads and cannot change anything.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(60 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] the preview offers a confirmation that SENDS NOTHING. Confirmed, it reads everything back and writes the result record. The made-up GitHub received no write from it
+
+==============================================================================
+4. THE KEY SURVIVES A MANUAL EDIT OF THE ISSUE (the stretch goal). After the issue is made, someone adds a line to its text and changes its title by hand.
+$ python3 -B skills/github-idempotent-write/fake_github.py edit --state $TEMP/state-17 add-text 4 "A line somebody added by hand."
+------------------------------------------------------------------------------
+Someone else, or a person by hand, changed the made-up repository: add-text 4 "A line somebody added by hand.".
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-idempotent-write/fake_github.py edit --state $TEMP/state-17 retitle 4 "Export the made-up report as PDF, please"
+------------------------------------------------------------------------------
+Someone else, or a person by hand, changed the made-up repository: retitle 4 "Export the made-up report as PDF, please".
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-17
+------------------------------------------------------------------------------
+REFUSED: THE KEY pdf-export-test-1 IS ON ISSUE #4, AND ITS TITLE AND ITS TEXT ARE NOT WHAT THE REQUEST ASKS. The issue was edited after it was made, or the request was changed. The key was found, so no second issue is made. The issue is not written over either. A person makes the two agree, and previews again. In the text, they differ first at line 1 (the issue has 4 lines there, the request 3). Spaces at the ends of lines, and blank lines, are not counted.
+Requests sent to GitHub: 4. Every one was a GET, which reads and cannot change anything.
+(9 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] THE KEY WAS FOUND on the edited issue, so no second issue is made. The tool stops: the issue is not what the request asks, and it does not write over a person's edit
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request $TEMP/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-17 --fingerprint d0a91c39bfd7 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview d0a91c39bfd7, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): NOT SENT. Issue #4 already carries the key.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 14. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(64 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] with the request made to agree with the edited issue, the labels and the comment are put on THAT issue. Its edited text is as the person left it
+
+==============================================================================
+4. AN EDIT THAT CHANGES NOTHING A READER SEES: spaces at the ends of lines, a blank line more, another kind of line end. (An independent reader showed that an earlier version stopped for ever on these.)
+(this script rewrote the issue's text in the made-up GitHub's file with Windows line ends, three spaces at the end of a line, and blank lines after the mark)
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-18 --fingerprint dcefa976c9a2 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview dcefa976c9a2, given by: the participant (the name given with the confirmation).
+Step 1 of 3 (the issue): NOT SENT. Issue #4 already carries the key.
+Step 2 of 3 (the labels): GitHub answered 200. Sent: "documentation", "enhancement".
+     Read back: the issue has every label asked for.
+Step 3 of 3 (the comment): GitHub answered 201.
+     Read back: one comment on the issue carries the key: comment id 800102.
+Requests sent to GitHub: 14. Kinds: GET, POST.
+ALL DONE: issue #4 carries the key pdf-export-test-1, has its labels and its one comment, and the repository reads back as asked.
+(64 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] the issue is taken as the same issue, and the write is finished on it
+
+==============================================================================
+4. THE MARK ITSELF IS TAKEN OFF BY HAND. Then only this state folder remembers the issue.
+$ python3 -B skills/github-idempotent-write/fake_github.py edit --state $TEMP/state-19 unmark 4
+------------------------------------------------------------------------------
+Someone else, or a person by hand, changed the made-up repository: unmark 4.
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-19
+------------------------------------------------------------------------------
+REFUSED: THIS STATE FOLDER REMEMBERS THAT THE KEY pdf-export-test-1 BECAME ISSUE #4, AND THAT ISSUE NO LONGER CARRIES THE MARK. No second issue is made. Its text was edited and the mark was taken off. Put the last line back by hand (<!-- gtq-write-key: pdf-export-test-1 -->), or use another key for a new issue.
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+(10 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] refused: the local record names issue 4, and it has no mark now. No second issue is made
+(this script then deleted the state folder's record of the key, as if the write were resumed from another machine)
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-19
+------------------------------------------------------------------------------
+REFUSED: AN OPEN ISSUE WITH THIS TITLE AND NO KEY IS ALREADY THERE: #4. It may be an earlier attempt at this write, or someone else's issue. This workflow cannot tell, so it makes no other. If it is this write, put the mark on it by hand as its last line (<!-- gtq-write-key: pdf-export-test-1 -->). If it is not, change the title or close that one.
+Requests sent to GitHub: 4. Every one was a GET, which reads and cannot change anything.
+(9 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] WITH NO MARK AND NO LOCAL RECORD, WHAT STOPS A SECOND ISSUE IS THE TITLE: an open issue with the same title and no key is there, and the tool will not make another. If the title had been changed too, nothing would stop it: that is the limit
+
+==============================================================================
+5. OTHER CASES WHERE IT CANNOT TELL: each is refused, and nothing is written
+
+==============================================================================
+5. TWO ISSUES CARRY THE KEY (A RETRY BY SOMETHING ELSE MADE A COPY)
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-21
+------------------------------------------------------------------------------
+REFUSED: 2 ISSUES CARRY THE KEY pdf-export-test-1: numbers #4, #5. A key means one write, so something made it twice. This workflow does not choose between them, and makes no other. A person takes the mark off all but one, by hand.
+Requests sent to GitHub: 4. Every one was a GET, which reads and cannot change anything.
+(9 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] refused (2 ISSUES CARRY THE KEY). No fingerprint is issued, and the made-up GitHub received nothing more
+
+==============================================================================
+5. THE ISSUE THAT CARRIES THE KEY WAS CLOSED
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-22
+------------------------------------------------------------------------------
+REFUSED: THE KEY pdf-export-test-1 IS ON ISSUE #4, WHICH IS CLOSED. Somebody closed it since it was made. This workflow does not write to a closed issue, and makes no other.
+Requests sent to GitHub: 4. Every one was a GET, which reads and cannot change anything.
+(9 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] refused (WHICH IS CLOSED). No fingerprint is issued, and the made-up GitHub received nothing more
+
+==============================================================================
+5. THE ISSUE THAT CARRIES THE KEY WAS DELETED
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-23
+------------------------------------------------------------------------------
+REFUSED: THIS STATE FOLDER REMEMBERS THAT THE KEY pdf-export-test-1 BECAME ISSUE #4, AND THAT ISSUE IS NOT THERE NOW. No second issue is made. It was deleted, or moved to another repository. If a new issue is wanted, use another key.
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+(10 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] refused (THAT ISSUE IS NOT THERE NOW). No fingerprint is issued, and the made-up GitHub received nothing more
+
+==============================================================================
+5. AN OPEN ISSUE WITH THE SAME TITLE AND NO KEY, OPENED BY SOMEONE ELSE
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-24
+------------------------------------------------------------------------------
+REFUSED: AN OPEN ISSUE WITH THIS TITLE AND NO KEY IS ALREADY THERE: #4. It may be an earlier attempt at this write, or someone else's issue. This workflow cannot tell, so it makes no other. If it is this write, put the mark on it by hand as its last line (<!-- gtq-write-key: pdf-export-test-1 -->). If it is not, change the title or close that one.
+Requests sent to GitHub: 4. Every one was a GET, which reads and cannot change anything.
+(9 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] refused (AN OPEN ISSUE WITH THIS TITLE AND NO KEY IS ALREADY THERE). Nothing was written
+
+==============================================================================
+5. THE KEY TYPED INTO AN ISSUE THAT SOMEONE ELSE OPENED
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-25
+------------------------------------------------------------------------------
+REFUSED: THE KEY pdf-export-test-1 IS ON ISSUE #1, WHICH THIS ACCOUNT DID NOT OPEN. Anyone can type a mark into an issue. This workflow adds to an issue only if this account made it.
+Requests sent to GitHub: 4. Every one was a GET, which reads and cannot change anything.
+(9 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] refused (WHICH THIS ACCOUNT DID NOT OPEN). Nothing was written
+
+==============================================================================
+6. RUN AGAIN after it is complete: the same fingerprint, the same request, and a state folder that remembers nothing
+$ python3 -B skills/github-idempotent-write/write.py confirm --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-26 --fingerprint fb30d021e13e --confirmed-by "the participant"
+------------------------------------------------------------------------------
+ALREADY WRITTEN. Nothing is sent by this run.
+
+The preview fb30d021e13e was confirmed by "the participant" and finished at 2026-12-01 16:43:46 UTC. A fingerprint is written once.
+Read from GitHub now: issue #4 carries the key pdf-export-test-1. Steps still to do: none.
+
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+  GET /user
+  GET /repos/made-up-org/sandbox
+  GET /repos/made-up-org/sandbox/issues
+  GET /repos/made-up-org/sandbox/labels
+  GET /repos/made-up-org/sandbox/issues/4/comments
+
+NOTHING WAS SENT: no duplicate, repeated or conflicting change was made. The write is still complete.
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-26
+------------------------------------------------------------------------------
+NOTHING TO DO. Nothing has been written.
+  1. THE ISSUE      ALREADY THERE: issue #4 (issue id 700101) carries the key, this account opened it, and its title and text are what the request asks. It is not made again.
+  2. THE LABELS     ALREADY THERE: "documentation", "enhancement". Nothing would be sent.
+  3. THE COMMENT    ALREADY THERE: comment id 800102 carries the key, and this account posted it. It is not posted again.
+  Issues that carry this key: one, #4.
+  What this state folder remembers of the key: the write was completed.
+Requests sent to GitHub: 10. Every one was a GET, which reads and cannot change anything.
+(39 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] after the second confirmation and the second preview, the made-up GitHub has received the same three writes as before
+(this script then deleted every local record in the state folder: only the made-up GitHub's own file is left)
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/request.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-26
+------------------------------------------------------------------------------
+NOTHING TO DO. Nothing has been written.
+  1. THE ISSUE      ALREADY THERE: issue #4 (issue id 700101) carries the key, this account opened it, and its title and text are what the request asks. It is not made again.
+  2. THE LABELS     ALREADY THERE: "documentation", "enhancement". Nothing would be sent.
+  3. THE COMMENT    ALREADY THERE: comment id 800102 carries the key, and this account posted it. It is not posted again.
+  Issues that carry this key: one, #4.
+  What this state folder remembers of the key: nothing.
+Requests sent to GitHub: 10. Every one was a GET, which reads and cannot change anything.
+(39 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] WITH NO LOCAL RECORD AT ALL, the write is still found complete, by the key on the issue and on the comment. Nothing is sent
+
+==============================================================================
+7. REFUSED BEFORE ANYTHING IS WRITTEN: a repository off the allowlist, a list of issues, a label the repository lacks
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/other-repository.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-27
+------------------------------------------------------------------------------
+REFUSED: the repository [owner]/team is not on the sandbox allowlist (fake-allowlist.json). This workflow writes only to a repository listed there.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] other-repository.json: refused (is not on the sandbox allowlist), and the made-up GitHub received no write. It was asked nothing about that repository
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/bulk.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-27
+------------------------------------------------------------------------------
+REFUSED: ONE REQUEST MAKES ONE ISSUE. This request gives a list. Making many issues is a decision for a person, not a loop.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] bulk.json: refused (ONE REQUEST MAKES ONE ISSUE), and the made-up GitHub received no write. It was asked nothing about that repository
+$ python3 -B skills/github-idempotent-write/write.py preview --source fake --request skills/github-idempotent-write/fixtures/no-such-label.json --allowlist skills/github-idempotent-write/fixtures/fake-allowlist.json --state $TEMP/state-27
+------------------------------------------------------------------------------
+REFUSED: THE LABEL "urgent" IS NOT IN THE REPOSITORY. This workflow never makes a label: make it by hand, or take it out of the request.
+Requests sent to GitHub: 4. Every one was a GET, which reads and cannot change anything.
+(9 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] no-such-label.json: refused (THE LABEL "urgent" IS NOT IN THE REPOSITORY), and the made-up GitHub received no write
+
+==============================================================================
+8. THE SEQUENCE OF THE REAL RUN, REHEARSED against the made-up GitHub, and its records put together and checked
+$ python3 -B evidence/github-idempotent-write/github-attempt-014/scripts/live_run.py --rehearse --keep-logs=$TEMP/rehearsal
+------------------------------------------------------------------------------
+--- step 1: preview with an allowlist that lists no repository. Expected: refused, before GitHub is asked anything
+--- step 2: preview a request that gives a list. Expected: refused
+--- step 3: preview a request with a label the repository does not have. Expected: refused: this tool never makes a label
+--- step 4: THE PREVIEW OF THE WHOLE WRITE. READ IT: the repository, the title, the text, the two labels and the comment
+--- step 5: confirm with no fingerprint. Expected: refused
+--- step 6: confirm a changed copy of the request, with another comment. Expected: refused
+--- step 7: confirm with the test clock 16 minutes on. Expected: refused
+--- step 8: confirm with an allowlist that lists no repository. Expected: refused
+--- step 9: preview again, after the four refused confirmations. Expected: GitHub is as the first preview saw it
+--- step 10: THE REAL WRITE, STOPPED ON PURPOSE AFTER THE ISSUE IS MADE. Expected: one issue, no labels, no comment
+STOPPED ON PURPOSE after step 1 of 3 (the issue), by --stop-after. THIS IS AN INTERRUPTION MADE FOR THE RECORD, NOT A FAILURE.
+--- step 11: confirm the unused preview that was made BEFORE the issue. Expected: refused: the steps are not as that preview showed
+--- step 12: THE PREVIEW AGAIN: THE RESUME. READ IT. It must show the issue as ALREADY THERE, and the labels and the comment as TO DO
+--- step 13: THE REAL WRITE: THE RESUME. Expected: only the labels and the comment are sent, and everything reads back
+--- step 14: confirm again with the same fingerprint. Expected: already written, nothing is sent
+--- step 15: preview the same request again. Expected: nothing to do, and no fingerprint
+--- step 16: confirm the FIRST fingerprint again, the one of the interrupted run. Expected: refused: it has been used
+DONE. One issue was made, in two runs with an interruption between them. Every step ended as expected.
+(290 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B evidence/github-idempotent-write/github-attempt-014/scripts/assemble_records.py --from $TEMP/rehearsal --to $TEMP/assembled
+------------------------------------------------------------------------------
+RESULT: ALL CHECKS PASSED. 42 checks.
+(70 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [the scripts' words] the rehearsal ran its 16 steps, each as expected, and the records put together from it pass their checks
+
+WHAT THIS DOES NOT SHOW. That the real GitHub answers as the made-up one does: how long its list can be behind after a create, or what it does when a request is
+cut off. Only the real one can show that, and the real run made no such failure. No person other than the participant is shown here to have read any of it.
+
+RESULT: ALL CHECKS PASSED. 36 checks.
