@@ -18,8 +18,9 @@ at a time from a checkout of the repository on Forge.
 - `systemctl --user enable --now gtq-reviewer.timer`
 - `loginctl enable-linger $USER` (so the timer runs with nobody logged in; skip if already set)
 
-`forge_review.py` is the only file copied to the server; everything else it runs comes from a
-fresh clone of `main` on each run. After the runner itself changes, copy it again.
+`forge_review.py` is the only file copied to the server; everything else it runs, including
+`tools/forge_precheck.py`, comes from a fresh clone of `main` on each run. After the runner itself
+changes, copy it again.
 
 It pushes to a participant's branch because their pull request allows edits by maintainers,
 which `gtq hand-in` leaves on.
@@ -52,14 +53,15 @@ goes to you anyway), `PILOT_AI_SAMPLE_SALT` and `PILOT_AI_MODEL` (default `claud
 - `journalctl --user -u gtq-reviewer -n 50` lists, for each pull request, what was decided and why.
 - To review one now: `python3 ~/.local/share/gtq-reviewer/forge_review.py --pr 27`, or `systemctl --user start gtq-reviewer.service` to sweep.
 
-## A pre-check that never started
+## The pre-check
 
-GitHub sometimes fails to start the pre-check (`startup_failure`), and nothing labels the hand-in
-ready, so the reviewer never sees it. Each run of the timer also looks for open `pilot/*` pull
-requests whose current commit has no finished pre-check (`tools/precheck_watchdog.py`). It closes
-and reopens such a pull request once, which starts the pre-check again, and sends a phone
-notification. If that does not help it labels the pull request `gtq:needs-human` and notifies once
-more. Anything pushed in the last 10 minutes is left alone.
+Each run starts with the pre-check (`tools/forge_precheck.py`, ADR-050): for every open `pilot/*`
+pull request whose newest commit has not been checked it reads the participant's files as data,
+sets the `gtq:` label the review step looks for, keeps one sticky status comment and announces each
+review decision once. What it has checked is remembered in `~/.local/state/gtq-reviewer/precheck.json`
+(pull request number to commit), so the reviewer's own commit is checked on the next run and a
+pull request whose check failed is tried again. It posts as the `gh` login. Nothing here runs on
+GitHub Actions, so a GitHub Actions outage or billing problem cannot stall a hand-in.
 
 ## Overruling it
 

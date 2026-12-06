@@ -921,11 +921,37 @@ runs `make check` locally, and the automatic reviewer reads the diff (ADR-048).
 **Why not a self-hosted runner:** the repository is public and takes pull requests from forks, so a
 runner on Forge would run an outsider's code on the owner's server. The timer runs only merged code.
 
-**What stays on GitHub Actions, and why:** `pilot-precheck.yml` (about a minute per push to a `pilot/`
-branch; free on a public repository; it posts as the `github-actions` bot, and the reviewer's idempotency
-checks look for that author, so moving it changes the pilot's live flow) and `pilot-ai-review.yml` (manual
-fallback; never runs unless dispatched). Both are listed in `docs/PARKING-LOT.md` for the next gate.
+**What stays on GitHub Actions, and why:** at the time of this decision, `pilot-precheck.yml` and the
+manual `pilot-ai-review.yml`. ADR-050 moves the first to the same timer and deletes both.
 
 **Consequence:** nothing now stops a pull request that breaks the suite from being merged except the
 author's local run; a break is found the next night, not on the pull request.
 
+## ADR-050 — The pilot pre-check runs from the reviewer's timer on the owner's server; no GitHub Actions remain
+
+**Status:** accepted 2026-12-06. Completes ADR-049.
+
+**Context:** From 2026-12-03 every run of `pilot-precheck.yml` ended in `startup_failure` (the workflow file
+had not changed since 2026-10-29, and the last good run was 2026-12-02). The pre-check is the only thing
+that sets `gtq:ready-for-review`, so no hand-in after that was reviewed: two participants had 8 and 3
+hand-ins waiting for days. The cause was on GitHub's side, probably the account's billing, and not
+something the repository could fix. The Forge timer's `precheck_watchdog.py` was meant to cover exactly
+this, but the installed `forge_review.py` was an older copy that did not call it.
+
+**Decision:** `tools/forge_precheck.py` does what the workflow did, as the first step of every reviewer
+run: for each open `pilot/*` pull request whose newest commit is not yet recorded in
+`~/.local/state/gtq-reviewer/precheck.json`, it fetches the participant's files as data, runs
+`tools/precheck.py`, sets the labels, keeps one sticky comment, announces each review decision once, and
+pings the owner when a hand-in first becomes ready. The review sweep then runs. The pull-request list no
+longer goes through GitHub search either (PR #65). `pilot-precheck.yml`, `pilot-ai-review.yml`,
+`precheck_watchdog.py` and the workflow tests are deleted; `.github/workflows/` no longer exists.
+
+**Trade-offs:** comments now come from the owner's login, not the `github-actions` bot, so the idempotency
+checks look for the hidden markers whatever the author, and the bot's older sticky comment is replaced
+once. A participant waits up to ten minutes for the check instead of about a minute (the reviewer's own
+commit is checked on the next run, so "Your review is ready" can follow a review by up to ten minutes).
+The pre-check now runs as the owner's user on Forge, so the data-only rule in
+`docs/SECURITY-AND-PRIVACY.md` is a test (`tests/unit/test_forge_precheck.py`), not just a workflow's
+permissions.
+
+**Consequence:** nothing in the pilot depends on GitHub Actions or its billing.

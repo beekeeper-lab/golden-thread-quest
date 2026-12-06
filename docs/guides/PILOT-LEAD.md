@@ -52,8 +52,8 @@ You also need the GitHub CLI signed in: `gh auth status`.
 
 Most hand-ins are reviewed automatically (`docs/guides/AI-REVIEWER-SETUP.md`); no hand-in waits
 for you (ADR-048). Participants no longer message you. When a hand-in passes the automatic check
-(`.github/workflows/pilot-precheck.yml`), its pull request gets the label `gtq:ready-for-review`,
-and you are pinged if the repository secret `PILOT_NTFY_URL` is set. A hand-in with a problem gets
+(`tools/forge_precheck.py`, from the Forge timer), its pull request gets the label
+`gtq:ready-for-review`, and you are pinged if `NTFY_URL` is set in `~/.config/gtq-reviewer.env`. A hand-in with a problem gets
 `gtq:needs-fixes` and a plain comment telling the participant what to fix; it does not need you.
 Each participant has one pull request, titled `Pilot: <name>`, which their `gtq hand-in` opened.
 

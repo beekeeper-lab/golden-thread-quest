@@ -42,7 +42,7 @@ ADR-045 already added.
 ```
 participant: gtq hand-in  ->  PR  fork:pilot/<name> -> upstream main
                                   |
-        pilot-precheck.yml  (pull_request_target; reads files as data)
+        forge_precheck.py   (first step of the same timer run, ADR-050; reads files as data)
           labels, plain comment, gtq:ready-for-review
                                   |
         forge_review.py       (systemd timer on Forge every 10 min; ADR-047)
@@ -53,15 +53,14 @@ participant: gtq hand-in  ->  PR  fork:pilot/<name> -> upstream main
                        shadow  : labels + job summary + notification, writes nothing
                        escalate: label gtq:needs-human, notification
                                   |
-        push to fork branch -> pilot-precheck.yml runs again -> new PR comment (emails the
+        push to fork branch -> next timer run re-checks it -> new PR comment (emails the
         participant) -> participant: app "Check for my review" -> verified state and XP
 ```
 
 Trigger: a systemd timer on the owner's server (ADR-047) runs `tools/forge_review.py` every ten
 minutes. It selects each open pilot PR labelled `gtq:ready-for-review` with a submitted attempt
 and no verdict, so a missed run is recovered by the next. `forge_review.py --pr N` reviews one by
-hand. The `pilot-ai-review.yml` workflow is a manual fallback with the same three commands, using
-repository secrets; nothing triggers it.
+hand. No GitHub Action is involved (ADR-049, ADR-050).
 
 ## 4. Modes
 
