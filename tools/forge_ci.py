@@ -215,7 +215,11 @@ def main(argv: list[str]) -> int:
     logs.mkdir()
     steps = plan(WEEKLY if args.weekly else NIGHTLY)
     outcomes: list[Outcome] = []
-    with tempfile.TemporaryDirectory(prefix="gtq-ci-") as work:
+    # On disk, not in /tmp: /tmp is RAM-backed on Fedora, and a weekly run (three Pythons, 24
+    # shards, a clean-export check) filled it ("No space left on device", 2026-12-06).
+    work_root = state / "work"
+    work_root.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="run-", dir=work_root) as work:
         clone = Path(work) / "program"
         scratch = Path(work) / "tmp"
         scratch.mkdir()
