@@ -46,8 +46,8 @@ which is the checkbox the browser form shows for the same purpose.
 
 ## What the automatic check has already done
 
-Every pilot pull request is checked by `.github/workflows/pilot-precheck.yml` when it opens and
-on every push. It reads the participant's files as data and runs nothing they wrote. It looks
+Every pilot pull request is checked by `tools/forge_precheck.py` (run from the reviewer's timer on
+Forge, ADR-050) within ten minutes of opening and of every push. It reads the participant's files as data and runs nothing they wrote. It looks
 that nothing is changed outside `participant/`, that every required proof file is present and not
 empty, that the secret scan is clean, and that nothing changed after submission. It labels the
 pull request `gtq:needs-fixes`, `gtq:ready-for-review` or `gtq:reviewed`, and comments in plain

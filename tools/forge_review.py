@@ -32,9 +32,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import precheck_watchdog
-
 REPO = "beekeeper-lab/golden-thread-quest"
 PLAIN = ("PATH", "HOME", "LANG", "USER", "XDG_CONFIG_HOME", "XDG_STATE_HOME")
 # Lets `git fetch` in the clone use the machine's GitHub login, so a private repository works.
@@ -248,6 +245,26 @@ def main(argv: list[str]) -> int:
             if cloned.returncode != 0:
                 _show(cloned)
                 return 1
+            failed = []
+            if not args.pr:
+                # The pre-check sets the label the sweep looks for, so it runs first (ADR-050).
+                try:
+                    # Loaded from the fresh clone, so the installed file stays the only one copied.
+                    sys.path.insert(0, str(base / "tools"))
+                    import forge_precheck
+
+                    stuck = forge_precheck.sweep(
+                        args.repo,
+                        base,
+                        work,
+                        state,
+                        _env(add={**GIT_AUTH, "REPO": args.repo}),
+                        lambda text: _notify(state, text),
+                    )
+                    failed += stuck
+                except Exception as exc:  # a pre-check failure must not stop the review sweep
+                    print(f"  pre-check: {type(exc).__name__}: {exc}")
+                    failed.append(0)
             if args.pr:
                 numbers = [args.pr]
             else:
@@ -262,7 +279,6 @@ def main(argv: list[str]) -> int:
                     return 1
                 numbers = json.loads(chosen.stdout.strip().splitlines()[-1])
             print(f"mode {mode}; reviewing {numbers}")
-            failed = []
             for number in numbers:
                 print(f"  #{number}")
                 try:
@@ -282,17 +298,6 @@ def main(argv: list[str]) -> int:
                 _show(swept)
                 if swept.returncode != 0:
                     failed.append(0)
-            if not args.pr:
-                # A pre-check that GitHub failed to start leaves a hand-in waiting with no
-                # label for this reviewer to find. Look for those and start them again.
-                try:
-                    restarted = precheck_watchdog.sweep(
-                        args.repo, state, lambda text: _notify(state, text)
-                    )
-                    if restarted:
-                        print(f"pre-check restarted or escalated for {restarted}")
-                except Exception as exc:  # the watchdog must never stop the review sweep
-                    print(f"pre-check watchdog: {type(exc).__name__}: {exc}")
             if failed:
                 print(f"did not complete: {failed}")
                 _alert_once(state, failed)
