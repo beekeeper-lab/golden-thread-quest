@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from test_cli_actions import ROOT
@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import precheck_watchdog as dog
 
-NOW = datetime(2026, 11, 9, 20, 0, tzinfo=UTC)
+NOW = datetime(2026, 11, 9, 20, 0, tzinfo=timezone.utc)
 OLD = (NOW - timedelta(hours=2)).isoformat()
 
 
