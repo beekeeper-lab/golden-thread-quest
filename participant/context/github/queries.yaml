@@ -1,0 +1,72 @@
+# Saved GitHub issue queries. Read by participant/skills/github-query-issues/query.py.
+#
+# To change a query, add one, or change the page size: edit this file. No code changes.
+#
+# THE REPOSITORY IS NOT IN THIS FILE. It is given when a query is run, from a small file of its own, so that the
+# same queries can be run against the made-up repository of the tests and against a sandbox repository, and so that
+# no owner's name is in this file.
+#
+# A QUERY IS A NAME, A PURPOSE IN WORDS, AND ANY OF THESE FILTERS. The tool builds GitHub's search text from them.
+#   label:          a label's name, exactly as GitHub shows it
+#   milestone:      a milestone's title
+#   project:        a project's NUMBER. The owner is taken from the repository
+#   assignee:       a login, or '@me' for the account whose token is used
+#   state:          open or closed. Left out, both are asked for
+#   updated_since:  a date such as '2026-11-01', or a blank such as '{since}' declared under `parameters`.
+#                   The blank's value is given when the query is run:  --set since=2026-11-01
+# A query with no filter asks for every issue of the repository. A query cannot hold raw search text.
+#
+# HOW TO WRITE THIS FILE. The tool reads a small, strict part of YAML and refuses anything else, naming the line.
+#   - Keep the layout below: two spaces before `- name:`, four before a setting, six before a parameter. No tabs.
+#   - A name starts with a lower-case letter and goes on with lower-case letters, digits and dashes. A purpose is
+#     meant to be a sentence; the tool refuses one shorter than ten characters, and cannot judge more than that.
+#   - Put a value in single quotes. A comment goes on a line of its own, not after a value.
+#
+# The made-up repository of the tests has the labels, the milestone, the project and the logins used below. On a
+# real repository a label or a milestone nobody uses matches nothing, which is reported as zero. A login GitHub
+# does not know makes GitHub refuse the search, which is reported as a failure and not as zero. A PROJECT NUMBER
+# that does not exist, or a project the token may not see, may simply be answered with zero: for a project query
+# "zero" means "nothing this token can see on a project of that number".
+
+format: github-saved-queries/1
+
+# How many issues to ask GitHub for in each page, from 1 to 100.
+page_size: 30
+
+queries:
+  - name: all-issues
+    purpose: 'Every issue of the repository, open and closed, to check the count of the whole against what the Issues tab shows.'
+
+  - name: bugs
+    purpose: 'Every issue labelled bug, open or closed, for a look at how much of the work is defects. (A query by LABEL.)'
+    label: 'bug'
+
+  - name: sprint-one
+    purpose: 'Every issue in the milestone Sprint 1, to see what the sprint was made of. (A query by MILESTONE.)'
+    milestone: 'Sprint 1'
+
+  - name: on-the-board
+    purpose: 'Every issue on project number 1 of the repository''s owner, to check the board against the tracker. (A query by PROJECT.)'
+    project: '1'
+
+  - name: mine-open
+    purpose: 'The open issues assigned to the account whose token is used, for a start-of-day list. (A query by ASSIGNEE.)'
+    assignee: '@me'
+    state: open
+
+  - name: bugs-updated-since
+    purpose: 'Issues labelled bug that were updated on or after a date given at run time, for a catch-up after time away.'
+    label: 'bug'
+    updated_since: '{since}'
+    parameters:
+      since: date
+
+  - name: changed-since
+    purpose: 'Every issue, of any label, updated on or after a date given at run time, to see what moved since a meeting.'
+    updated_since: '{since}'
+    parameters:
+      since: date
+
+  - name: label-nobody-uses
+    purpose: 'A CHECK, not a working query: issues with a label nobody uses. It is here so that a run can show zero as an answer.'
+    label: 'gtq-no-such-label'

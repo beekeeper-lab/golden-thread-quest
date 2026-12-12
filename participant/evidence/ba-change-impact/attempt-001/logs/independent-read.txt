@@ -1,0 +1,140 @@
+Independent reading of the work
+ba-change-impact, attempt ba-attempt-010. Written by hand by the AI assistant (Claude) that built the tool, on
+2026-12-04. It is the assistant's account of what the readers found. The readers' own reports are not copied
+here, and what a reader did cannot be checked from the files handed in.
+
+The numbers moved while the readers worked, so here they are in one place:
+
+                              tests   planted bugs   checks in trace-run.txt
+    what the first reader saw   101        78                 35
+    what the second reader saw  130       111                 38
+    what is handed in           133       114                 38
+
+THE FIRST READING: to break the tool
+
+WHO READ IT. One further AI session, not a person. It had seen nothing of how the work was made. It was given
+its own copy, in two folders: first the quest's text, the how-to page (SKILL.md) and the made-up repository;
+second the tool, its tests, the report, and the evidence folder with its scripts and three logs.
+
+WHAT IT WAS ASKED. First, from the first folder only and without running anything that sorts files: to work out
+by hand which requirements the change reaches and how far away, the pile of each of the 19 files with the file
+and line that is the reason, any mark that names something the repository does not have, whether a release file
+names the change, what is marked for each reached requirement, every line that holds the old words, and where
+the rules give an answer a careful analyst would question. Then to open the second folder and compare that
+answer with the report; to try to make the tool write inside the repository, call a file "not affected" with
+nothing to go on, drop a file from all four piles, show evidence that is not a real line, print a Python error,
+or give two answers for one input; to test SKILL.md's sentences; to find tests that would pass with the
+behaviour broken; to read the evidence log's checks sceptically; and to judge the seven criteria by number.
+Nothing could enforce the order: its copy held both folders from the start. It said it wrote its by-hand answer
+before opening the second folder.
+
+WHAT IT GOT BY HAND. The report's answer on every item: the same three reached requirements and distances, the
+same four piles (10, 2, 6 and 1 files), the same line numbers, the mark REQ-8 on line 2 of
+tests/test_seating.py, no release file naming CHG-1, the same table of what is marked, and the same five lines
+with the old words. It reported one slip of its own, a count of 9 where its own table listed 10.
+
+ITS HEADLINE. No blocking finding. The report is right for the sample repository, and in every attempt it made
+the tool wrote nothing into a repository. But three things the tool promised in general were false in cases it
+built: "silence is never read as not affected", "one line REFUSED", and "every file in exactly one pile".
+
+WHAT HELD UP, as it reported. Writing into the repository by --out inside it, by "..", from a folder inside it,
+by another spelling in capitals, through a linked folder, as a link, as a hard link, or by a working file left
+in the way: refused, checksums and listings unchanged. File names and lines with backticks, bars, HTML and
+fences: no line of the report forged. Odd files (other line ends, a byte-order mark, a zero byte, bytes that are
+not text, empty, very long lines, over the size limit, a pipe, a link): sorted cautiously, no crash. Odd marks:
+never "not affected". Odd change files and arguments: one line REFUSED each. The same input several times: the
+same output.
+
+WHAT IT FOUND, most serious first, and what was done. The assistant ran each of the first eight itself before
+changing anything, and each was real.
+
+ 1. HIGH. Inside the five areas, a file whose name begins with a dot, everything under a linked folder and
+    everything under a folder that cannot be opened were in no pile and were not mentioned. Files outside the
+    five areas were mentioned only by `marks`. FIXED: inside an area each of the three is now one entry that
+    "was not read" and lands under "could not be traced"; the trace and the report say how many files lie
+    outside the areas. Seven tests.
+ 2. MEDIUM. A release note that names the change in plain words was "checked and not affected". FIXED: every
+    line is also searched for the change's own name; a hit outside a mark is text, filed with the old words, and
+    the release finding names such a file. The sentence now says "carries an @includes mark that names".
+ 3. MEDIUM. With no old words in the change, the report still said every line was searched for them and that
+    none was found. This is the "weak search" of the quest's hint. FIXED: the tool says, at the top, in each
+    area and on each cleared file, that the search for old words did not run.
+ 4. MEDIUM. Three ways to a Python error instead of one line: a trace back to a requirement whose file cannot be
+    read; a trace back along a chain of 1,300 requirements; a reader of the output that stops reading. FIXED,
+    all three, and a last net was added: anything unforeseen ends in one line that says it is a fault in the
+    tool. Three tests now start the tool as a real program; before, none did.
+ 5. MEDIUM. A requirement the change names was filed "could not be traced" when its own file could not be read,
+    against the tool's own line "Reached requirements". FIXED: it is affected, found by identifier, with a
+    warning in capitals that its file was not read.
+ 6. LOW to MEDIUM. A mark the tool could not use, in a file that was affected for another reason, showed only in
+    `marks`. FIXED: the first problem is shown beside the file, with how many more there are.
+ 7. LOW. A repository given as a link was accepted with a slash after its name. No write followed from it.
+    FIXED.
+ 8. LOW. An area folder that is a link or cannot be opened was reported as holding no files. FIXED by 1.
+ 9. LOW. Characters that move a terminal's cursor or turn text around went from a file's line to the screen and
+    the report as they were. FIXED: shown as "?"; tabs are kept.
+10. LOW, six small things. FIXED: the same old words with other spacing are now "there twice"; a comma with no
+    name beside it is called that. NOT FIXED, and now listed as limits in SKILL.md: a mark REQ-03 where the
+    repository has REQ-3 is a dead mark with no hint; a carriage return alone ends a line, so line numbers may
+    differ from another program's; the fingerprint leaves out the change file; marks such as
+    `/* @implements REQ-3 */` or `@implements: REQ-3` are not usable, and `@Implements` is not seen.
+11. TESTS. Eight of its 18 broken copies of the tool passed all 101 tests: no test for the 2000-file limit, the
+    size limit, a path that cannot be shown, the title's length, a report name that is a folder, a bar in a
+    file name in a table, a change name in a trace back, or the order of listing. FIXED: a test for each, and
+    each is now also a planted bug.
+12. THE EVIDENCE LOG. The check the quest asks for is really made, for the sample. But: two checks tagged as
+    worked out by hand compared the tool's second run with its first; the check on dates claimed more than it
+    tested; one comparison held only because no evidence line began or ended with a space; and "untraced" was
+    shown only as one file. FIXED: the two checks compare with lists written in the script; the sentences say
+    what is tested; a step was added with a hidden file and an emptied area.
+13. SKILL.md. Eleven sentences false or misleading in the cases above. FIXED with the tool, or reworded.
+
+WHERE IT DISAGREED WITH THE RULES, not with the tool. A person would not call src/kitchen.py and REQ-9 affected:
+the table number has nothing to do with the guest limit. release/notes-2.3.md is a note already published that
+nobody should edit. The clash the story is built on (REQ-7 says a table seats at most 6) is reached by the link,
+but the line cited is the mark, not the line that clashes. NOT CHANGED in the tool: these are what "affected
+means look here" costs. They are in SKILL.md's limits and in PROOF.md.
+
+THE SECOND READING: a strict review of the finished work
+
+WHO READ IT. Another AI session, not a person, with its own copy of everything as it stood after the fixes above
+(130 tests, 111 planted bugs, 38 checks). It had not seen the first reader's report or how the work was made.
+PROOF.md, the README and the secret scan did not exist yet, and it was told so.
+
+WHAT IT WAS ASKED. To open every file of the sample repository and judge each line of the report against it; to
+judge the seven criteria by number from its own runs, not from the logs; to rerun the evidence script and read
+each check's sentence against its code; to search the logs for names, paths, dates and times; to rerun the
+tests, plant some of the listed bugs itself and invent bugs that are not on the list; to test at least twelve
+sentences of SKILL.md; to judge the safety rules, the hint and the stretch goals; and to say what PROOF.md must
+be honest about.
+
+ITS HEADLINE. All seven criteria met; no blocking and no high finding. It reported that it made the report
+again byte for byte from SKILL.md and the report's last section alone, that ten attempts to write into the
+repository were refused, that all 15 pieces of evidence match their file and line, that the summary table adds
+up, that the planted-bugs record reproduced in full (111 of 111), that about 40 sentences of SKILL.md held, and
+that the three logs hold no name, path, date or time.
+
+WHAT IT FOUND, and what was done.
+
+ 1. MEDIUM. The report never shows the clash itself or the lines that would have to change:
+    requirements/REQ-7.md line 5, src/seating.py line 4, src/booking.py line 4. Disclosed in the report's
+    section 9, so not a failed criterion. NOT CHANGED in the tool. PROOF.md gives this reading, with the lines.
+ 2. MEDIUM. release/notes-2.4.md, the draft of the next release, is "checked and not affected", though that is
+    where the change would be announced. NOT CHANGED: no mark and no old word leads there. In PROOF.md.
+ 3. MEDIUM. "Agreed before the tool was written" cannot be checked from the files. TRUE. PROOF.md gives it as
+    the participant's word and lists it under what cannot be checked.
+ 4. LOW. Three broken copies of its own passed all 130 tests: a carriage return alone as a line end, an
+    identifier of seven digits, old words of exactly 80 characters. FIXED: three tests, three planted bugs.
+ 5. LOW. Four check sentences in the evidence script claimed slightly more than their code tested (checks 1, 7,
+    13 and 22). It found no check untrue, none unable to fail, no tag too strong. FIXED: the code or the
+    sentence, check by check.
+ 6. LOW. REQ-9, src/kitchen.py and docs/history.md: a person would clear all three. NOT CHANGED. In PROOF.md.
+ 7. LOW. tests.txt is saved by hand, with the run time replaced. TRUE. The README says so.
+ 8. LOW. A mark is seen anywhere on a line, not only in a comment. Now said in SKILL.md.
+
+WHAT NO READER HAS SEEN. The fixes made after each reading were not read again by that reader. The second
+reader saw the first reader's fixes; nobody but the assistant has seen the second reader's: three tests, three
+planted bugs, four check sentences, one line of SKILL.md. Neither reader saw PROOF.md, the README or this file.
+
+WHAT THIS RECORD IS WORTH. Both readers are sessions of the same AI model as the assistant that wrote the tool.
+They share its blind spots more than a person would. What each reported is given here in the assistant's words.

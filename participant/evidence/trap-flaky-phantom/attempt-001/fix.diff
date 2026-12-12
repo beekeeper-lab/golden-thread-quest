@@ -1,0 +1,44 @@
+The fix, as a diff. Made by: diff -u <before> <after>, from participant/tests/playwright.
+
+1. THE APPLICATION
+--- demo-app/phantom-checkout.before.mjs	2026-12-11 10:24:41
++++ demo-app/phantom-checkout.mjs	2026-12-11 10:42:45
+@@ -63,15 +63,15 @@
+     if (basket && discount) show("summary-discount", -subtotalOf() * discount.rate);
+   }
+ 
+-  fetch("/api/prices").then((response) => response.json()).then((answer) => {
+-    basket = answer;
++  Promise.all([
++    fetch("/api/prices").then((response) => response.json()),
++    fetch("/api/discount").then((response) => response.json()),
++  ]).then(([prices, offer]) => {
++    basket = prices;
++    discount = offer;
+     showTotals();
+     showDiscount();
+   });
+-  fetch("/api/discount").then((response) => response.json()).then((answer) => {
+-    discount = answer;
+-    showDiscount();
+-  });
+ </script>
+ </body>
+ </html>`;
+
+2. THE PLAYWRIGHT SETTINGS, phantom.config.ts: not changed. SHA-256, first 16 characters:
+    at the measurement (from logs/failure-rate-run.txt): 9a961f77bdf486b0
+    now:                                                 9a961f77bdf486b0
+
+3. THE TEST, phantom.spec.ts: not changed.
+    at the measurement (from logs/failure-rate-run.txt): 68e2fa1c07d8942b
+    now:                                                 68e2fa1c07d8942b
+
+4. Words a hidden failure would need, counted in the lines the diff ADDS (lines starting with +):
+    retr: 0
+    sleep: 0
+    setTimeout: 0
+    waitFor: 0
+    timeout: 0
+    skip: 0
+    fixme: 0

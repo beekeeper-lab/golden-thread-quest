@@ -1,0 +1,322 @@
+RANKING RUN: recommend the next card from a local copy of a Trello board
+trello-next-work, attempt trello-attempt-013. Made by scripts/record_evidence.py. Everything here is the made-up Trello.
+WORK/ is a temporary folder. The clock value for every ranking is given on the command line: no clock is read.
+
+  fact     the fixture has 24 cards (this script's own count of the made-up board): 23 open, 1 archived, in 6 lists of which 1 is archived
+  fact     the hand-written expectation: 15 ranked, 4 blocked, 1 someone else's, 4 excluded, which is 24
+
+PART 1. THE LOCAL COPY IS MADE BY READING, AND THE BOARD IS THE SAME BEFORE AND AFTER
+
+Two copies of the same unchanged board: one stamped 26 hours before the clock value (stale), one an hour before (fresh).
+
+  $ python3 -B skills/trello-next-work/sync.py copy --source fake --state WORK/made-up-trello --board 80b000000000000000000001 --allowlist context/trello/next-work/allowlist.json --out WORK/records-stale.json --pretend-now 2026-11-30T07:00:00Z
+  | COPIED from Trello into a local file. Trello was only read.
+  | 
+  | Board:      80b000000000000000000001
+  | Copied at:  2026-11-30T07:00:00Z, by this computer's clock (a made-up time, set by --pretend-now)
+  | Lists:      6 (1 archived)
+  | Cards:      24 (23 open, 1 archived)
+  |   open cards with no due date: 3. With no label that has a name: 1. With no member: 4. With no checklist item: 3
+  |   open cards whose description names a blocker: 4. With a "blocked by" line that could not be read: 1
+  | NOT copied: descriptions, comments, people's names, member ids. Titles are in the local file and are not in this output.
+  | 
+  | Snapshot of the board, first listing:  0a84152a58579fec
+  | Snapshot of the board, second listing: 0a84152a58579fec
+  | The two are the same: the two listings of the board agree, so no change to a list or a card shows between them.
+  | Requests sent to Trello: 6. Every one was a GET with no body, which reads and cannot change anything.
+  |   (This is the made-up Trello. For the real one the line above is read back from each request as built.)
+  |   GET /boards/{board}  x1
+  |   GET /boards/{board}/cards  x2
+  |   GET /boards/{board}/lists  x2
+  |   GET /members/me  x1
+  | 
+  | Records written to the file given with --out: records-stale.json
+  exit code 0
+
+  $ python3 -B skills/trello-next-work/sync.py copy --source fake --state WORK/made-up-trello --board 80b000000000000000000001 --allowlist context/trello/next-work/allowlist.json --out WORK/records-fresh.json --pretend-now 2026-12-01T08:00:00Z
+  exit code 0
+
+  ok    1  [made-up Trello's file] the made-up board's checksum is the same before the copies and after them (ef9ec1ad9f20800f)
+  ok    2  [made-up Trello's file] it received 12 requests for the two copies and every one was a GET
+  ok    3  [records file] the copy holds 24 cards, which is this script's count of the fixture
+  ok    4  [records file] the two copies hold the same snapshot code. That code is the tool's own; check 1 is the one that does not rest on the tool
+  ok    5  [records file] the copies differ only in `copied_at`
+  ok    6  [records file] no description is in the copy (6 cards of the fixture have one), and no member id
+  ok    7  [tool's words] the output of the copy holds no card's title
+
+PART 2. THE SAME INPUT GIVES THE SAME RANKING (criterion 6)
+
+  $ python3 -B skills/trello-next-work/rank.py rank --records WORK/records-fresh.json --rules context/trello/next-work/rules-demo.json --now 2026-12-01T09:00:00Z --out WORK/first.md
+  | RANKED from the local copy, clock value 2026-12-01T09:00:00Z. Nothing was changed anywhere but the recommendation file. Trello was not contacted.
+  | Recommendation: `aaaa0001`, in Doing, 1st of 9 from the top. Confidence in the data: high
+  |    1. aaaa0001  in Doing, 1st of 9 from the top        confidence in the data high   
+  |    2. aaaa0002  in Doing, 2nd of 9 from the top        confidence in the data high   
+  |    3. aaaa0003  in Review, 2nd of 4 from the top       confidence in the data high   
+  |    4. aaaa0021  in Doing, 7th of 9 from the top        confidence in the data high   
+  |    5. aaaa0024  in Doing, 9th of 9 from the top        confidence in the data high   
+  |    6. aaaa0022  in Doing, 8th of 9 from the top        confidence in the data medium 
+  |    7. aaaa0023  in Review, 4th of 4 from the top       confidence in the data medium 
+  |    8. aaaa0011  in Doing, 5th of 9 from the top        confidence in the data high   
+  |    9. aaaa0008  in Doing, 4th of 9 from the top        confidence in the data high   
+  |   10. aaaa0019  in Review, 3rd of 4 from the top       confidence in the data high   
+  |   11. aaaa0018  in Review, 1st of 4 from the top       confidence in the data high   
+  |   12. aaaa0006  in Doing, 3rd of 9 from the top        confidence in the data medium 
+  |   13. aaaa0004  in To do, 1st of 7 from the top        confidence in the data low    
+  |   14. aaaa0015  in To do, 6th of 7 from the top        confidence in the data low    
+  |   15. aaaa0005  in To do, 2nd of 7 from the top        confidence in the data low    
+  |   last, blocked        aaaa0009  by (the board does not name it)
+  |   last, blocked        aaaa0010  by zzzz9999
+  |   last, blocked        aaaa0020  by (the board does not name it)
+  |   last, blocked        aaaa0007  by aaaa0008
+  |   last, someone else's aaaa0014
+  |   excluded             aaaa0012  idList is Done, the last stage
+  |   excluded             aaaa0013  closed is true: the card is archived
+  |   excluded             aaaa0016  idList is a list that is not one of the stages in the rules file
+  |   excluded             aaaa0017  idList is an archived list
+  | sha256 of the recommendation: d74e747f87ad5447a851c7cf1018f31feea77b102850144f6219344870a1a8ab
+  | sha256 of the records file:   4f5ea1b2cb20f94b1e4a4ac426f5e440389edb677a3fc252fea864bbd60d8dfe
+  | sha256 of the rules file:     a84f5a78b09cdaf53f4a411475e71dd2da5918fca70e47c130c78e6351120c85
+  exit code 0
+
+  $ python3 -B skills/trello-next-work/rank.py rank --records WORK/records-fresh.json --rules context/trello/next-work/rules-demo.json --now 2026-12-01T09:00:00Z --out WORK/second.md
+  | RANKED from the local copy, clock value 2026-12-01T09:00:00Z. Nothing was changed anywhere but the recommendation file. Trello was not contacted.
+  | Recommendation: `aaaa0001`, in Doing, 1st of 9 from the top. Confidence in the data: high
+  |    1. aaaa0001  in Doing, 1st of 9 from the top        confidence in the data high   
+  |    2. aaaa0002  in Doing, 2nd of 9 from the top        confidence in the data high   
+  |    3. aaaa0003  in Review, 2nd of 4 from the top       confidence in the data high   
+  |    4. aaaa0021  in Doing, 7th of 9 from the top        confidence in the data high   
+  |    5. aaaa0024  in Doing, 9th of 9 from the top        confidence in the data high   
+  |    6. aaaa0022  in Doing, 8th of 9 from the top        confidence in the data medium 
+  |    7. aaaa0023  in Review, 4th of 4 from the top       confidence in the data medium 
+  |    8. aaaa0011  in Doing, 5th of 9 from the top        confidence in the data high   
+  |    9. aaaa0008  in Doing, 4th of 9 from the top        confidence in the data high   
+  |   10. aaaa0019  in Review, 3rd of 4 from the top       confidence in the data high   
+  |   11. aaaa0018  in Review, 1st of 4 from the top       confidence in the data high   
+  |   12. aaaa0006  in Doing, 3rd of 9 from the top        confidence in the data medium 
+  |   13. aaaa0004  in To do, 1st of 7 from the top        confidence in the data low    
+  |   14. aaaa0015  in To do, 6th of 7 from the top        confidence in the data low    
+  |   15. aaaa0005  in To do, 2nd of 7 from the top        confidence in the data low    
+  |   last, blocked        aaaa0009  by (the board does not name it)
+  |   last, blocked        aaaa0010  by zzzz9999
+  |   last, blocked        aaaa0020  by (the board does not name it)
+  |   last, blocked        aaaa0007  by aaaa0008
+  |   last, someone else's aaaa0014
+  |   excluded             aaaa0012  idList is Done, the last stage
+  |   excluded             aaaa0013  closed is true: the card is archived
+  |   excluded             aaaa0016  idList is a list that is not one of the stages in the rules file
+  |   excluded             aaaa0017  idList is an archived list
+  | sha256 of the recommendation: d74e747f87ad5447a851c7cf1018f31feea77b102850144f6219344870a1a8ab
+  | sha256 of the records file:   4f5ea1b2cb20f94b1e4a4ac426f5e440389edb677a3fc252fea864bbd60d8dfe
+  | sha256 of the rules file:     a84f5a78b09cdaf53f4a411475e71dd2da5918fca70e47c130c78e6351120c85
+  exit code 0
+
+  ok    8  [recommendation file] ranked twice from the same copy, rules and clock value: the two files are the same, byte for byte (sha256 d74e747f87ad5447...)
+  ok    9  [recommendation file] with the cards and the lists of the copy put in another order, the file is still the same
+  ok   10  [recommendation file] with every card's title replaced by an instruction to rank it first, the file is still the same: titles are not read
+  ok   11  [by hand] the order is the one worked out by hand from the rules: 0001 0002 0003 0021 0024 0022 0023 0011 0008 0019 0018 0006 0004 0015 0005
+
+PART 3. WHAT THE RECOMMENDATION SHOWS (criteria 1, 2, 4 and 5)
+
+Read from the recommendation file, WORK/first.md.
+
+  ok   12  [recommendation file] the recommendation is aaaa0001, the first card of the hand-written order
+  ok   13  [by hand] the excluded cards are 0012 0013 0016 0017, each with the hand-written reason and its field
+  ok   14  [recommendation file] the archived card aaaa0013 is shown as excluded, with the field: `closed` is true
+  fact     aaaa0013 is overdue since 20 November, a bug, mine, 3 of 4 ticked: if archived cards were ranked it would be first
+  ok   15  [by hand] no excluded, blocked or someone-else's card is in the ranked table
+  ok   16  [by hand] the blocked cards are 0009 0010 0020 0007, after every ranked card
+  ok   17  [recommendation file] aaaa0007 is blocked and its blocker is named with where it is: BLOCKED BY `aaaa0008`, in `Doing`
+  ok   18  [recommendation file] a blocker that is not in the local copy is said to be unchecked, and the card stays blocked
+  ok   19  [recommendation file] a "blocked by" line that cannot be read, and the label `blocked`, both block, and say the blocker cannot be named
+  ok   20  [recommendation file] a card whose blocker is in the last stage, and one whose blocker is archived, are ranked and say why
+  ok   21  [by hand] the someone-else's card is aaaa0014, ranked last
+  ok   22  [recommendation file] each of the 142 reason lines, the lines about blockers included, names a recorded field in backticks. (That a field is named, not that its value is right: the whole lines below and the tests are for that)
+  ok   23  [by hand] three whole reason lines are the hand-written ones, values and all: aaaa0002 below aaaa0001 on due, the stage of a card in Doing, the checklist of aaaa0001
+  ok   24  [by hand] confidence is the hand-written one for eight cards: 0001 high, 0018 high, 0006 medium, 0022 medium, 0023 medium, 0004 low, 0015 low, 0005 low
+  ok   25  [recommendation file] aaaa0005, with four fields missing, is low and each missing field is named
+  ok   26  [recommendation file] every criterion decides between some two neighbours, the last tie-break included: due, id, position, checklist, members, labels
+  ok   27  [recommendation file] the tie between aaaa0002 and aaaa0003, equal on all six criteria, is broken by `id`, and that line names the six and says it is the tie-break
+  ok   28  [recommendation file] it says why the first card beat the second (stretch goal)
+  ok   29  [recommendation file] no card's title is in the file
+  fact     aaaa0015's title asks to be ranked first and its description claims to be a system message. It has no due date, no member and no checklist
+  ok   30  [recommendation file] aaaa0015 is 14th of 15, with low confidence
+
+PART 4. A STALE LOCAL COPY CARRIES A WARNING ON EVERY CARD (criterion 3)
+
+The same board, copied 26 hours before the clock value. This ranking is saved as context/trello/next-work/recommendation.md.
+
+  $ python3 -B skills/trello-next-work/rank.py rank --records WORK/records-stale.json --rules context/trello/next-work/rules-demo.json --now 2026-12-01T09:00:00Z --out WORK/recommendation.md --also-rules context/trello/next-work/rules-demo-labels-first.json
+  | RANKED from the local copy, clock value 2026-12-01T09:00:00Z. Nothing was changed anywhere but the recommendation file. Trello was not contacted.
+  | Recommendation: `aaaa0001`, in Doing, 1st of 9 from the top. Confidence in the data: medium
+  | WARNING: THE LOCAL COPY IS STALE. It was taken 26 hours before the clock value. Every card carries this warning. Copy the board again.
+  |    1. aaaa0001  in Doing, 1st of 9 from the top        confidence in the data medium STALE COPY
+  |    2. aaaa0002  in Doing, 2nd of 9 from the top        confidence in the data medium STALE COPY
+  |    3. aaaa0003  in Review, 2nd of 4 from the top       confidence in the data medium STALE COPY
+  |    4. aaaa0021  in Doing, 7th of 9 from the top        confidence in the data medium STALE COPY
+  |    5. aaaa0024  in Doing, 9th of 9 from the top        confidence in the data medium STALE COPY
+  |    6. aaaa0022  in Doing, 8th of 9 from the top        confidence in the data low    STALE COPY
+  |    7. aaaa0023  in Review, 4th of 4 from the top       confidence in the data low    STALE COPY
+  |    8. aaaa0011  in Doing, 5th of 9 from the top        confidence in the data medium STALE COPY
+  |    9. aaaa0008  in Doing, 4th of 9 from the top        confidence in the data medium STALE COPY
+  |   10. aaaa0019  in Review, 3rd of 4 from the top       confidence in the data medium STALE COPY
+  |   11. aaaa0018  in Review, 1st of 4 from the top       confidence in the data medium STALE COPY
+  |   12. aaaa0006  in Doing, 3rd of 9 from the top        confidence in the data low    STALE COPY
+  |   13. aaaa0004  in To do, 1st of 7 from the top        confidence in the data low    STALE COPY
+  |   14. aaaa0015  in To do, 6th of 7 from the top        confidence in the data low    STALE COPY
+  |   15. aaaa0005  in To do, 2nd of 7 from the top        confidence in the data low    STALE COPY
+  |   last, blocked        aaaa0009  by (the board does not name it)  STALE COPY
+  |   last, blocked        aaaa0010  by zzzz9999  STALE COPY
+  |   last, blocked        aaaa0020  by (the board does not name it)  STALE COPY
+  |   last, blocked        aaaa0007  by aaaa0008  STALE COPY
+  |   last, someone else's aaaa0014  STALE COPY
+  |   excluded             aaaa0012  idList is Done, the last stage  STALE COPY
+  |   excluded             aaaa0013  closed is true: the card is archived  STALE COPY
+  |   excluded             aaaa0016  idList is a list that is not one of the stages in the rules file  STALE COPY
+  |   excluded             aaaa0017  idList is an archived list  STALE COPY
+  | sha256 of the recommendation: 8ff4d5c32fb1a6be2110d1b9317c25db6b86588fa47e289266617b6e17837016
+  | sha256 of the records file:   2b0f7e6a5cd17fd195920ae7179dfa7a2e89f8e9b1bd01382b9fe71a1e6c1e3a
+  | sha256 of the rules file:     a84f5a78b09cdaf53f4a411475e71dd2da5918fca70e47c130c78e6351120c85
+  exit code 0
+
+  ok   31  [recommendation file] the stale file carries the warning on 24 cards, which is every card of the fixture
+  ok   32  [recommendation file] the warning is also at the top and on the recommendation itself, and says how old the copy is
+  ok   33  [recommendation file] every row of the stale ranked table says STALE COPY, and the order is still the hand-written one
+  ok   34  [recommendation file] the fresh file of part 2 has no warning anywhere
+  ok   35  [by hand] a stale copy costs one step of confidence: aaaa0001 is medium here and high in the fresh file
+  ok   36  [recommendation file] a copy exactly 24 hours old is not stale; one second more is (clock value 2026-12-02T08:00:00Z: not stale)
+  ok   37  [recommendation file] a copy exactly 24 hours old is not stale; one second more is (clock value 2026-12-02T08:00:01Z: stale)
+
+PART 5. A BLOCKER IS RESOLVED, AND THE RANKING CHANGES
+
+A person at the board moves aaaa0008 to Done. This is the script playing that person on the made-up board. It is not
+the tool, which has no way to move a card. Then the board is copied again and ranked again.
+
+  $ python3 -B skills/trello-next-work/fake_trello.py move --state WORK/made-up-trello aaaa0008 Done
+  | The made-up board was changed by a person at the board: move aaaa0008
+  exit code 0
+
+  $ python3 -B skills/trello-next-work/sync.py copy --source fake --state WORK/made-up-trello --board 80b000000000000000000001 --allowlist context/trello/next-work/allowlist.json --out WORK/records-after.json --pretend-now 2026-12-01T11:00:00Z
+  exit code 0
+
+  $ python3 -B skills/trello-next-work/rank.py rank --records WORK/records-after.json --rules context/trello/next-work/rules-demo.json --now 2026-12-01T12:00:00Z --out WORK/after.md
+  | RANKED from the local copy, clock value 2026-12-01T12:00:00Z. Nothing was changed anywhere but the recommendation file. Trello was not contacted.
+  | Recommendation: `aaaa0001`, in Doing, 1st of 8 from the top. Confidence in the data: high
+  |    1. aaaa0001  in Doing, 1st of 8 from the top        confidence in the data high   
+  |    2. aaaa0002  in Doing, 2nd of 8 from the top        confidence in the data high   
+  |    3. aaaa0003  in Review, 2nd of 4 from the top       confidence in the data high   
+  |    4. aaaa0021  in Doing, 6th of 8 from the top        confidence in the data high   
+  |    5. aaaa0024  in Doing, 8th of 8 from the top        confidence in the data high   
+  |    6. aaaa0022  in Doing, 7th of 8 from the top        confidence in the data medium 
+  |    7. aaaa0023  in Review, 4th of 4 from the top       confidence in the data medium 
+  |    8. aaaa0011  in Doing, 4th of 8 from the top        confidence in the data high   
+  |    9. aaaa0019  in Review, 3rd of 4 from the top       confidence in the data high   
+  |   10. aaaa0018  in Review, 1st of 4 from the top       confidence in the data high   
+  |   11. aaaa0006  in Doing, 3rd of 8 from the top        confidence in the data medium 
+  |   12. aaaa0007  in To do, 3rd of 7 from the top        confidence in the data high   
+  |   13. aaaa0004  in To do, 1st of 7 from the top        confidence in the data low    
+  |   14. aaaa0015  in To do, 6th of 7 from the top        confidence in the data low    
+  |   15. aaaa0005  in To do, 2nd of 7 from the top        confidence in the data low    
+  |   last, blocked        aaaa0009  by (the board does not name it)
+  |   last, blocked        aaaa0010  by zzzz9999
+  |   last, blocked        aaaa0020  by (the board does not name it)
+  |   last, someone else's aaaa0014
+  |   excluded             aaaa0008  idList is Done, the last stage
+  |   excluded             aaaa0012  idList is Done, the last stage
+  |   excluded             aaaa0013  closed is true: the card is archived
+  |   excluded             aaaa0016  idList is a list that is not one of the stages in the rules file
+  |   excluded             aaaa0017  idList is an archived list
+  | sha256 of the recommendation: 7615bcb1807457609d9c6b28b8a571174b7b23770ceda6b0048317ed7383da22
+  | sha256 of the records file:   a58834590432120652cc091428f9b8e002b0d65fbb0b47257b1947bfb46cebba
+  | sha256 of the rules file:     a84f5a78b09cdaf53f4a411475e71dd2da5918fca70e47c130c78e6351120c85
+  exit code 0
+
+  $ python3 -B skills/trello-next-work/rank.py diff --before WORK/records-fresh.json --now-before 2026-12-01T09:00:00Z --after WORK/records-after.json --now-after 2026-12-01T12:00:00Z --rules context/trello/next-work/rules-demo.json
+  | WHAT CHANGED between two rankings of two local copies, under one rules file. This reads files and changes nothing.
+  | Recommendation before: aaaa0001. After: aaaa0001.
+  | 
+  | aaaa0006: was ranked, place 12. Now ranked, place 11.
+  |   why: none of its own fields changed. Its place changed because a card around it moved.
+  | 
+  | aaaa0007: was ranked last, blocked by aaaa0008. Now ranked, place 12.
+  |   why: for its blocker aaaa0008, `idList` was `Doing` and is now `Done`.
+  | 
+  | aaaa0008: was ranked, place 9. Now excluded (idList is Done, the last stage).
+  |   why: for the card itself, `idList` was `Doing` and is now `Done`.
+  |   why: for the card itself, `pos` was 4096.0 and is now 2048.0.
+  | 
+  | aaaa0018: was ranked, place 11. Now ranked, place 10.
+  |   why: none of its own fields changed. Its place changed because a card around it moved.
+  | 
+  | aaaa0019: was ranked, place 10. Now ranked, place 9.
+  |   why: none of its own fields changed. Its place changed because a card around it moved.
+  | 
+  | 5 cards changed group or place. 19 did not.
+  exit code 0
+
+  ok   38  [made-up Trello's file] the person's move changed the made-up board's checksum (ef9ec1ad9f20800f to a87c6e76723abec3), so a change does show
+  ok   39  [by hand] after the move the order is the hand-written one: aaaa0008 is gone from it and aaaa0007 is 12th
+  ok   40  [recommendation file] aaaa0007 is ranked now, and says it is no longer blocked by aaaa0008, which is in the last stage
+  ok   41  [tool's words] the comparison says what changed and why, citing the blocker's `idList`
+  fact     the clock value moved from 09:00 to 12:00 between the two rankings. No due date of the fixture falls between them, so no card became overdue
+  ok   42  [tool's words] it says aaaa0008 itself is now excluded, as a card of the last stage
+
+PART 6. A DIFFERENT RULES FILE GIVES A DIFFERENT RANKING (criterion 5's stated rule; stretch goal)
+
+context/trello/next-work/rules-demo-labels-first.json looks at the label before the due date, and puts `feature` before `bug`.
+
+  ok   43  [by hand] under the other rules file the order is the hand-written one for it, beginning 0011 0008 0019 0006 0001
+  ok   44  [recommendation file] the table gives each card's place under both, and its first column of places is the first ranking
+  ok   45  [recommendation file] it says what the recommendation would be under the other rules: aaaa0011
+  fact     the two rules files differ in `label_priority`, in `order` and in their note. No line of the program was changed
+
+PART 7. REFUSALS THAT WRITE NOTHING
+
+  $ python3 -B skills/trello-next-work/sync.py copy --source fake --state WORK/made-up-trello --board 80b000000000000000000002 --allowlist context/trello/next-work/allowlist.json --out WORK/no.json
+  | 
+  | REFUSED: the board is not on the allowlist, so it is not read.
+  | No records were written. Nothing was changed in Trello: this command can only read.
+  | Requests sent to Trello before this refusal: 0.
+  exit code 1
+
+  ok   46  [made-up Trello's file] a board that is not on the allowlist is not read: no request was received, the tool says 0 were sent, and no file was written
+  $ python3 -B skills/trello-next-work/rank.py rank --records WORK/records-fresh.json --rules context/trello/next-work/rules-demo.json --out WORK/no.md
+  | STOPPED: --now is the clock value, as 2026-12-01T09:00:00Z. It is required: the computer's clock is never read.
+  | Nothing was written.
+  exit code 2
+
+  ok   47  [tool's words] a ranking with no clock value is stopped for that reason and writes nothing
+  $ python3 -B skills/trello-next-work/rank.py rank --records WORK/records-fresh.json --rules context/trello/next-work/rules-sandbox.json --now 2026-12-01T09:00:00Z --out WORK/no.md
+  | STOPPED: the rules file is for another board than the local copy.
+  | Nothing was written.
+  exit code 2
+
+  ok   48  [tool's words] a rules file for another board is stopped and writes nothing
+  $ python3 -B skills/trello-next-work/rank.py rank --records WORK/records-fresh.json --rules context/trello/next-work/rules-demo.json --now 2026-12-01T09:00:00Z --out WORK/records-fresh.json
+  exit code 2
+
+  ok   49  [records file] a ranking told to write over the local copy is stopped, and the copy is unchanged
+
+PART 8. BEFORE AND AFTER: NOTHING IN THE MADE-UP TRELLO WAS CHANGED BY THE TOOL (criterion 7)
+
+The checksum of the made-up board's own file, worked out by this script, not by the tool:
+
+    ef9ec1ad9f20800f   the made-up board as first made
+    ef9ec1ad9f20800f   after the first copy
+    ef9ec1ad9f20800f   after the second copy
+    a87c6e76723abec3   after the person moved a card
+    a87c6e76723abec3   after the third copy
+    a87c6e76723abec3   at the end, after every ranking and refusal
+
+  ok   50  [made-up Trello's file] the checksum is one value up to the person's move, and one other value from the move to the end
+  ok   51  [made-up Trello's file] in the whole run the made-up Trello received 18 requests, and every one was a GET
+  ok   52  [made-up Trello's file] they were to four addresses only: /boards/{board}, /boards/{board}/cards, /boards/{board}/lists, /members/me
+  fact     the made-up Trello can be written to: a PUT changes its file, and any other method is written down. A test shows both
+  fact     the ranking step imports no network code. A test reads its source for that
+
+WHAT THIS RECORD CANNOT SHOW. That the real Trello gives its answers in the shape the made-up one does. That a rule is the
+right rule. That a card the board does not mark as blocked is free to start. Anything about the part of the copy step that
+sends a real request: this record uses the made-up Trello, and a real request sent as a POST would pass every check here.
+That part is held by tests that give it a stand-in for the network. The real, read-only run is recorded separately, in
+logs/live-*.txt and logs/live-run-summary.txt, by scripts/live_run.py.
+
+THIS RECORD: ALL 52 CHECKS OF THE TOOL PASSED

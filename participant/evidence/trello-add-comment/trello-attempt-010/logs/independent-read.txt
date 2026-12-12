@@ -1,0 +1,129 @@
+Two independent readings of the comment workflow, made BEFORE the real comment was posted
+trello-add-comment, attempt trello-attempt-010. Written by hand by the AI assistant from the two readers' reports.
+
+WHO READ IT. Two fresh AI sessions that had not seen the work being made. Each was given a copy of the tool, the
+made-up Trello, the tests, the fixtures, the scripts and the records, in a temporary folder, with no network and no
+credentials. Neither could change the real files. Reader 1 was asked to break the tool. Reader 2 was asked whether
+the evidence shows what it says it shows. They are AI readers, not people, and not the reviewer.
+
+NEITHER READER SAW THE CORRECTED VERSION. What follows is what they found in the version before, and what was then
+changed. Nobody independent has read the tool as it is now.
+
+WHEN. Both read the tool after a read-only preview had been run once against the real Trello (kept as
+logs/before-readers/live-00-preview.txt, made by the tool as it was then) and before anything was written to it.
+The real comment was posted afterwards, with the corrected tool.
+
+
+WHAT READER 1 FOUND (asked to break it)
+
+HIGH
+ 1. A mention the tool did not count. An @name directly after a full stop, a dash, a slash, a plus or another @
+    ("Thanks.@name") was not counted. The preview said "nobody" is notified, and the comment was posted. Shown with
+    seven texts against the made-up Trello. Whether the real Trello notifies in those cases the reader could not test.
+ 2. The same hole let "@board" and "@card" through after a full stop or a dash.
+ 3. "Who is notified" covered mentions only. Trello also tells the members of a card, and anyone watching it, about
+    every new comment. The tool never read the card's members.
+
+MEDIUM
+ 4. The check that carried text is in its file was met by any part of any line: "ship" in "relationship"; the
+    request file named as its own source; an earlier log of the same text; a second name for a file outside.
+ 5. The list of secret shapes missed common forms: db_<word>=..., a sign-in header, "the <word> is ...", a
+    full-width colon, a quoted phrase with spaces, a letters-only run, a card number written with dots.
+ 6. A wrong comment recorded as written. If the write got no answer and was not applied, and someone else commented
+    at that moment, the tool printed WRITTEN, recorded the other person's comment id, and advised deleting it. The
+    exit code was 2 and the read-back said NO, but the record was false.
+ 7. "That role may comment: yes" was printed without being checked. The board's own setting was fetched and ignored.
+ 8. Harmless text refused as a secret: a web address with a long path, a file path with a date, a commit id.
+ 9. The comment's own text could put words at the start of a row of the preview, by a long run of spaces that a
+    terminal wraps, so that a forged "Fingerprint of this preview:" line could appear.
+10. "The board is private: only the people on it can read it" said too much.
+
+LOW
+11. A card with 1000 comments or more could never be confirmed cleanly (a false alarm after the write).
+12. A saved log was made readable by everyone on the computer.
+13. --log could make a new file of any name anywhere, the tool's own folder included.
+14. Ordinary text refused: some emoji, a no-break space, a tab.
+15. Two comments counted as the same or different in surprising ways (a small raised 2 and a 2; a dash and two
+    hyphens).
+16. A very large request file took seconds to refuse.
+17. The last look before the write re-read the card and its comments, not the people on the board.
+18. An observer who is also a guest was shown only as an observer. Someone switched off in the workspace was
+    counted as inside it. A board in no workspace was said to have a list that "Trello did not give".
+19. Comments that came with a card when it was copied are another kind of action, and were not read.
+
+The reader also listed what it looked for and did not find: no write from preview or check; a used or old
+fingerprint refused; other people's text not saved; other people's text unable to forge a line; no crash on
+malformed answers.
+
+
+WHAT READER 2 FOUND (asked about the evidence)
+
+20. Record checks that said more than they tested. One read the made-up Trello's source text and called it "what
+    the made-up Trello holds". One said "directly after" and tested only order. One said "the same session" and
+    tested a count taken earlier. One claimed the observer refusal while the token was also read-only.
+21. What rests on trust, said too softly. Any program that can run the preview can read the fingerprint and confirm.
+    "written" and "mentions" are the requester's own statements. A guest only changes a line of text.
+    The reader showed it on the made-up Trello: a comment with two uncounted mentions and an assistant's reasoning
+    was previewed as notifying nobody and confirmed with no person present.
+22. The tool's own description said a mention "cannot slip in unnoticed". It could (finding 1).
+23. The real-run script: its stop message said "no write was sent" for steps that run the writing command; it
+    printed DONE when the person answered "no" at the end; its description said "so nobody is notified".
+24. Tests. The reader planted 105 further bugs of its own; 60 were not caught. Among them: the secret check skipped
+    for carried text; only the first 200 characters searched; most single secret shapes; the preview dropping
+    leading spaces; the author not compared when Trello gave no id; the check command's counts.
+25. The made-up Trello has no notifications, so no test can show whom a real Trello tells. The guest check compares
+    the tool with a made-up Trello that shares its definition.
+26. The saved real records will not hold the account's id, so "expected author" rests on the tool's own read-back
+    and a typed yes.
+
+
+WHAT WAS CHANGED
+
+ 1, 2, 22  EVERY @ followed by a name now counts as a mention, whatever stands before it. The cost is stated: an
+           email address in a comment is refused. The description no longer says "cannot slip in".
+ 3         The card's members are read. The preview has a WHO ELSE IS TOLD block: how many, what they are, their
+           usernames on screen only, and that WATCHERS CANNOT BE READ. A change of the card's members stops the
+           confirmation.
+ 4         Carried text must be WHOLE LINES of the file. The request itself, a file with a second name, and a record
+           this tool saved are refused as sources.
+ 5         The shapes named were added, with a bank account number. The text is searched after look-alike characters
+           are made one.
+ 6         With no id from Trello, a new comment is taken for this run's only if it has this text and this writer.
+           Otherwise nothing is recorded as written and no id is recorded.
+ 7         The board's setting for who may comment is read, shown, compared at the confirmation, and a board with
+           commenting off is refused.
+ 8         The long-run rule no longer takes a path or an address with dashes and slashes for a secret. A commit id
+           and a checksum are still refused, and the tool says so.
+ 9         Every row of the comment begins with a mark. A long line is continued on rows that begin with ">".
+10         Reworded, with a line saying what is not read (an invite link, Power-Ups).
+11         A card with 1000 comments or more is refused at the preview.
+12, 13     A log is saved for the person running the tool only, must end in .txt (a result record in .md), and
+           cannot be inside the tool's folder.
+16         A request or allowlist over 256 KB is not read, and the slow check was made fast.
+17         The last look before the write re-reads the board, its people and the card's members too.
+18         All three corrected.
+19         Comments that came with a copied card are read.
+20         Each record check named was corrected or relabelled.
+21         A "What is not enforced" section in the tool's description and in SKILL.md. The preview itself now says
+           the fingerprint is a checksum and that a person reading it is not something the tool checks.
+23         All three corrected. A mention after a full stop was added to the real sequence as a refused step.
+24         Tests went from 83 to 102, and planted bugs from 206 to 294, covering each item named.
+
+
+WHAT WAS NOT CHANGED, AND WHY
+
+14  Characters that cannot be seen are still refused, emoji made with a joiner among them. Letting some through
+    means deciding which are harmless, and a hidden character in a comment is how text is disguised. Stated as a
+    limit.
+15  What counts as "the same comment" is unchanged. Stated as a limit.
+21  The fingerprint is still passed on the command line, and a guest on the board still does not stop the post or
+    need a second acknowledgement. These would be changes of design, not corrections. What the tool cannot enforce
+    is now said plainly instead.
+24  Not every one of the reader's 60 survivors has a test now. Left without one: the order comments are sorted in;
+    whether ids must have Trello's shape; a token that expires in this very second; a member listed twice or an empty
+    list of members being refused for the reason given and not another.
+25  Not fixable here. The made-up Trello still has no notifications. Stated in the records and in PROOF.
+26  Unchanged. The account's id is deliberately not saved.
+
+Not verified by anyone: reader 1's statements about how the real Trello behaves were from memory, with its own
+estimates of 15% to 90%. They were treated as reasons to count more and promise less, not as facts.

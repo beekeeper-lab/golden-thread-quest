@@ -1,0 +1,125 @@
+Two independent readings of the refinement agenda
+scrum-refinement-agenda, attempt scrum-attempt-004. Written by hand by the AI assistant that built the work, from the
+two readers' reports. It is that assistant's account.
+
+WHO READ IT. Two fresh AI sessions that had not seen the work being made. Each was given ITS OWN copy of the backlog,
+the agendas, the program, the tests, the scripts and the logs, in a temporary folder, with no network. Neither could
+change the real files. Reader 1 was asked to break the program. Reader 2 was asked whether the evidence shows what it
+says it shows. They are AI readers of the same make as the assistant. They are not people and not the reviewer.
+
+NEITHER READER SAW THE CORRECTED VERSION. What follows is what they found in the version before, and what was then
+changed. Nobody independent has read the work as it is now.
+
+At that time there were 32 tests, 29 checks in the record, and 94 of 94 planted bugs caught. PROOF.md was not yet
+written, and both said so.
+
+
+WHAT BOTH DID FIRST
+
+Each worked out by hand, from backlog.md and the four decisions, without running the program: the seven ready items,
+the order of the other thirteen, each item's minutes, and which four fit in 60 minutes. BOTH GOT THE AGENDA AS SAVED,
+on every item, reason, value and minute. Reader 1 also checked the arithmetic of the pinned agenda.
+
+
+WHAT READER 1 FOUND (asked to break it)
+
+It could not overrun the time box, get two outputs from one input, get Markdown into the agenda through a title, write
+the agenda over a file the run reads (by path, hard link, link or changed capitals), or get exit code 0 on a refusal.
+
+HIGH
+ 1. ITEMS UNDER ANY OTHER SECTION HEADING WERE DROPPED IN SILENCE. One line "## Later items" put before RB-11 gave an
+    agenda of ten items with no warning. The item that blocks the sprint was in none of the three lists.
+
+MEDIUM
+ 2. A ROW THAT WAS NEARLY A FIELD WAS PASSED OVER. "-risk_level: high" with no space, followed by "- risk_level: low",
+    made a high-risk item ready. "Open_questions: 3" with a capital was printed as "not recorded".
+ 3. ANY TEN CHARACTERS COUNTED AS A MITIGATION. "none so far" made a high-risk item ready, reported as "written down".
+ 4. PINS WERE LOST IN SILENCE. An indented pin, a pin with a star, and an empty pins file all gave the unpinned agenda
+    with no mention that a pins file had been given.
+
+LOW
+ 5. The name of the backlog file is printed in the agenda, and a file name with line breaks in it forged a second
+    "The agenda" heading and a table row.
+ 6. A title or a pin's reason can carry a misleading sentence inside the characters allowed.
+ 7. The guard on writing over a file looks only at how the file begins, so any earlier agenda can be written over.
+ 8. With an ASCII-only terminal and an accented file name, a traceback in place of a refusal.
+ 9. Items inside an HTML comment were still read. An estimate of 0 counts as an estimate.
+10. Wording: "0 minutes of the time box are not used, because the next item needs 7"; "minutes come from a fixed rule,
+    not from the item", when they depend on its open questions; that the number of reasons counts failed conditions
+    was not said; "the same files in give the same file out" holds only under the same file names.
+
+
+WHAT READER 2 FOUND (asked about the evidence)
+
+It reproduced the tests, the record and the planted bugs, and found the saved agendas byte for byte what the program
+gives. Then it planted 41 bugs of its own. THE TESTS MISSED 19, of which it judged 12 real gaps. The record script
+alone noticed 15 of the 41, all by comparing bytes with the saved files, and none of the 19.
+
+MEDIUM
+11. CRITERION 7 WAS CHECKED LOOSELY. The check said the worst reason was checked against the backlog and accepted
+    any word. The line of every signal was checked only for being there.
+12. THE SCRIPT'S "OWN READING" OF THE FIVE CONDITIONS DISAGREED WITH THE PROGRAM in one case the backlog does not
+    hold: no risk level recorded, with a mitigation written. Its own reading called that ready.
+13. Reasons were compared with the script's own reading for the four items on the agenda only. Every special case
+    (missing fields, waiting on another item, no estimate) is among the nine left out, which were only counted.
+14. NOTHING TOLD "THE NUMBER OF REASONS" FROM "THE NUMBER OF KINDS OF REASON". With one swapped for the other every
+    test and every check still passed, so the third comparison of the stated order was not shown.
+15. The check labelled [git] could not show what it said: had the record rewritten agenda.md, it would have passed.
+
+LOW
+16. What the tool prints on screen (the counts, the numbered order) was never compared with the file.
+17. The value of `waits_on` was checked as a part of a word, and not for being complete.
+18. Checks that used a typed expectation without the label [typed]; the standard checked for its heading only.
+19. In the agenda: RB-19 has "worst reason risk", defined as a risk with no mitigation, when its risk is simply not
+    recorded; "a field that is not recorded fails its condition" is not true of the mitigation; "chosen by the people
+    who set this up".
+20. Six tests that assert less than their names say. None unable to fail.
+
+It found no real name, email address, home-folder path or credential, and the backlog plainly made up.
+
+
+WHAT WAS CHANGED
+
+ 1      After the two sections begin, any other "## " section is refused, and so is a section given twice and an
+        item's heading before them. The message says the items would have been left out.
+ 2      In the two sections, any row that begins like a list entry (-, *, +, with or without spaces or > before it),
+        or with a field's name and a colon, must be exactly "- name: value". Otherwise the backlog is refused.
+ 3      A mitigation that begins with none, no, not, n/a, tbd, to be, unknown, nothing or nil is refused, with the
+        instruction to write exactly "none". The agenda says the program sees that words are there and does not
+        judge them.
+ 4      A row that is nearly a pin is refused. A pins file that pins nothing is refused.
+ 5      A backlog or pins file must have a plain name ending in .md. This also removes finding 8.
+ 9      A comment mark in the backlog is refused.
+ 10, 19 Each of those sentences now says what the code does. The standard says that a field not recorded counts
+        under its condition's kind, and that a mitigation left out counts as none.
+ 11     The record builds each item's "what put it in this position" line and its line of every signal from the
+        backlog, with its own code, and looks for each whole line in the agenda.
+ 12     The script's own reading fails an item with no risk level. A test covers the case. The backlog still has
+        no such item: see below.
+ 13     Each of the nine left-out lines is compared with the script's own reading: place, worst reason, when it is
+        planned for, and every reason with its value.
+ 14     A test has two items of one kind, one failing two conditions and one failing one. And the record now sorts
+        the thirteen items itself, by the four stated comparisons, from its own reading, and compares the result
+        with the agenda's order.
+ 15     Replaced by checksums of the four files taken when the record begins and when it ends.
+ 16-18  The tool's printed order and counts are compared with the file. `waits_on` is compared whole. Labels put
+        right. The five conditions and the whole order of kinds are looked for word for word.
+ 20     The tests named were tightened.
+ Tests went from 32 to 40. Planted bugs went from 94 to 116, which include reader 2's twelve. ON THE FIRST RUN OF THE
+ LONGER LIST THE TESTS MISSED 1 OF 116: a mitigation shorter than ten characters. It has a test now.
+
+
+WHAT WAS NOT CHANGED, AND WHY
+
+ 6      A title or a pin's reason can still carry a misleading sentence. It cannot carry Markdown. A pin's reason is
+        printed in quotation marks. Stated in SKILL.md and PROOF.md.
+ 7      An earlier agenda this program wrote can be written over by naming it. That is how an agenda is refreshed.
+        Writing through a linked folder is not stopped. Stated.
+ 9      An estimate of 0 is an estimate.
+ 12     The backlog was not given an item with a mitigation and no risk level. Adding one would have changed the
+        backlog after both readers worked the order out by hand. The case is covered by a test only.
+ The script's own reading of the standard shares no code with the program, and was written by the same assistant from
+        the same decisions. It can catch the two drifting apart. It cannot catch both being wrong in the same way.
+        The two readers' hand working is the check on that, for this one backlog.
+ Whether this order is the right one for a team, and whether any item needs the minutes it is given, nobody checked.
+        Both were chosen.

@@ -1,0 +1,106 @@
+Independent read of the label check
+
+1. What this file is
+
+This file was written by the assistant, by hand. No script wrote it, so nothing in it is a tool's output.
+Three AI readers that had not seen the conversation each worked on a scratch copy of the tool, its
+instructions, its tests and the two made-up data files. None of them touched the real files.
+A reader's report is a claim, not a fact. Every finding below was run again by the assistant on a fresh
+copy before anything was done about it. Each change to what the tool does was put to the participant
+first, with an example, and made only after the participant chose.
+
+2. What was read
+
+A fingerprint (sha256) is a short code worked out from a file: change one letter and the code changes.
+The first 16 characters are given.
+
+  File                    As the readers saw it    As it stands now
+  labels.py               ef90e939ad121a78         4287a75ef5dfe18d
+  SKILL.md                d97b844a3fade746         5fde565a5dba1db1
+  tests/test_labels.py    ab9f44994fab3ed6         a4d350bca7fddf80
+  sources.md              8e2723b21679d75a         8e2723b21679d75a   (not changed)
+  summary.md              ce2523fe910c0bbe         ce2523fe910c0bbe   (not changed)
+
+When the readers saw it, the tool had 60 tests and 156 planted bugs, all noticed.
+
+3. What each reader was asked
+
+Reader A: get a bad summary or bad sources past the check with exit code 0, make the tool stop with an
+  error of its own, or make it print text from the files that it says it never prints.
+Reader B: read the instructions without reading the code, follow them as a newcomer, then hold every
+  checkable sentence on the page against what the tool does.
+Reader C: read the code and the tests for faults, then make small changes to the tool one at a time and
+  report each change that no test noticed.
+
+4. What they found, and what was done
+
+Found by   Finding, confirmed by the assistant                          What was done
+A, B, C    The tool stopped with a Python error, showing the full       Repaired. It now ends with
+           path, when a file could not be opened.                       REFUSED: summary.md cannot be read
+C          The same when run from a folder that had been deleted.       Repaired: REFUSED, no error.
+A, B, C    A report heading used twice was printed back in the          The participant chose line numbers
+           refusal, up to 200 characters of the file's own words.       only. The heading is not printed.
+A, C       The name of a detail line the tool does not know was         The same choice. The name is not
+           printed back, and could be most of a line long.              printed.
+A, C       A fact saying 400 passed against a source saying 1,400,      The participant chose that a number
+           and 4th, -4, 4% and 4/4 all passed as 4.                     must stand alone to be read. A number
+                                                                        glued to anything else is a problem.
+A, B, C    One value passed as a range: 15 items to 15, 15 to 15.0,     The participant chose two exact
+           15 to 015. Two real ranges were wrongly called a problem.    shapes, two whole numbers or two
+                                                                        dates, compared as values.
+A, C       A fact of no words passed when its source name had two       Repaired: a fact says something
+           letters.                                                     before its sources.
+A, B, C    The same option written with other marks counted as two,     Repaired: options are compared by
+           and the count printed was not the count checked.             letters and digits; the count
+                                                                        printed is of different options.
+A, B, C    29 February 2027 and 9 March 0000 passed as deadlines.       Repaired: a written year is 2000 to
+                                                                        2099, and 29 February needs a leap
+                                                                        year.
+A, B, C    A summary with nothing under Decisions requested passed.     The participant chose to allow it.
+                                                                        The tool now says so in its output.
+A          A detail line that says nothing was dropped in silence.      Repaired: it is reported.
+C          An empty folder name meant the folder the tool was run in.   Repaired: refused as wrong use.
+C          Plain words beginning 10.5 were refused as a list line.      Repaired: read as plain words.
+A          on-track, on  track and guaranteeing were not found.         Repaired: all three are found.
+B          The instructions were silent or loose in 19 places.          The page was changed in 18 places,
+                                                                        each shown to the participant first.
+C          54 small changes to the tool that no test noticed.           See below.
+
+The untested changes. The assistant made each of the reader's changes that still applied to the repaired
+tool into a planted bug, 79 in all. 74 of them got past the 71 tests there were at that point, as the
+reader had said. Tests were then written for them. Every new test passed against the tool as it stood, so
+the tool was right in each of those places and was only untested there. The tool was not changed in that
+step. All 79 are noticed now.
+
+While writing tests after the first planted-bugs run, before the readers, the assistant found one more
+fault itself: the word committee was taken for the promise word commit. That was repaired then.
+
+5. What the readers confirmed as right
+
+Reader B wrote its own two files from the instructions alone, and the tool accepted them first time.
+Reader B found that every example in the Limits section of the instructions behaved as the page says.
+Reader A listed over 80 things it tried that the tool handled correctly: citation shapes, line shapes,
+  characters such as tabs and zero-width spaces, odd files, impossible days of the month, and odd ways of
+  writing the command.
+Reader C checked seven places where it expected a fault and found the code sound.
+All three confirmed that the tool wrote nothing.
+
+6. What was not done, and why
+
+A report heading written once plain and once in bold counts as two reports. Left alone: it harms nothing,
+  because source names must still differ.
+A web address with no www. and no :// passes, such as example.com/path. Left alone and put in the Limits:
+  telling a bare address from an ordinary word with a dot in it would be guesswork.
+A claim written into the title on line 1 passes. Left alone and put in the Limits: the title is the one
+  line of free words.
+A folder reached through a link higher up the path is read. Left alone and put in the Limits.
+A file swapped for another between the tool's two looks at it. Not run by the reader, and not tested here.
+The second of the tool's two size checks has no test, because only such a swap could reach it.
+A range written backwards, 18 to 15 items, passes. Left alone and put in the Limits.
+
+7. Limits of this read
+
+The readers are the same kind of AI as the assistant, so they may share its blind spots.
+No person other than the participant has read the tool.
+The readers saw the tool before the repairs. Nobody independent has read it since. What stands behind
+the repaired tool is its tests, the planted bugs and the changed copies, all in the other logs.

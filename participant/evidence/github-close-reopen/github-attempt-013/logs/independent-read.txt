@@ -1,0 +1,182 @@
+Two independent readings of the close-reopen workflow, made BEFORE the real repository was touched
+github-close-reopen, attempt github-attempt-013. Written by hand by the AI assistant that built the work, from the two
+readers' reports. It is that assistant's account.
+
+WHO READ IT. Two fresh AI sessions that had not seen the work being made. Each was given ITS OWN copy of the tool, the
+made-up GitHub, the tests, the scripts and the records, in a temporary folder, with no network and no credentials.
+Neither could change the real files, and neither ran anything against the real GitHub. Reader 1 was asked to break
+the tool. Reader 2 was asked whether the evidence shows what it says it shows. They are AI readers of the same make
+as the assistant. They are not people and not the reviewer.
+
+NEITHER READER SAW THE CORRECTED VERSION. What follows is what they found in the version before, and what was then
+changed. Nobody independent has read the tool, or the checks, as they are now.
+
+WHEN. Both read it before anything was asked of the real GitHub. The real run was made afterwards, with the corrected
+tool. The tool was not changed after the real run: the run's summary records its checksum, and it is the checksum of
+the tool handed in. TWO CHECKS OF THE RECORDS WERE CHANGED AFTER THE REAL RUN: see the end of this file.
+
+At the time they read it there were 47 tests, 46 checks in the made-up record, 39 checks of the run's records, and
+95 of 95 planted bugs caught. There are now 61, 49, 43, and 113 of 113.
+
+
+WHAT READER 1 FOUND (asked to break it)
+
+It found no way to get a write sent that the rules say must be refused: no reason, a reason not on the list, a
+missing, wrong or expired fingerprint, a repository off the allowlist, a pull request, a conflicting reason, a
+linked pull request, a list of issues, the duplicate rules, the limit of three changes in ten minutes. It tried 37
+odd requests and about 25 tampered files and places. It found no owner's name, account or title in a saved file.
+Nothing it found was blocking. Its findings:
+
+HIGH
+ 1. THE SAME REOPEN PREVIEWED AGAIN WAS REFUSED, WITH AN UNTRUE SENTENCE. After a reopen that worked, a second
+    preview said "ISSUE 3 IS ALREADY OPEN ... no comment of this request is on it", exit code 1. The comment was on
+    it. The tool posts its comment before it changes the state, and it only counted a comment posted after the last
+    change of state, so it never counted its own. Whether it showed depended on which second each was stamped with.
+MEDIUM TO HIGH
+ 2. A COMMENT COULD BE POSTED TWICE. If GitHub went on showing the issue as open after a close while its history
+    showed the close, the tool said to preview again, and that preview offered a new comment and a new close. Same
+    cause as 1. It needs about ten stale reads in a row, and it is the very path the tool tells a person to take.
+MEDIUM
+ 3. ALL DONE WAS SAID WHEN A RULE NO LONGER HELD. A link to a pull request made at the moment of the write, or the
+    duplicated issue closed at that moment, was in what the tool read back, and it did not look.
+ 4. A PULL REQUEST THAT SAYS "Fixes" FOLLOWED BY THE ISSUE'S ADDRESS, or "GH-2", was not seen as linked.
+ 5. AN UNTRUE SENTENCE: after GitHub refused the comment, the tool said it had read the issue back "4 times over 6
+    seconds". It had read it once.
+ 6. AN AUDIT ENTRY COULD BE MISSING AFTER A WRITE: when the log's folder could not be written in, which was found
+    out only after the writes; and when two confirmations added to the log at the same moment, where one entry was
+    lost and the tool's own check of the log found nothing wrong.
+LOW TO MEDIUM
+ 7. Saved files held the repository's id, which for a public repository leads to its owner's name, and a short
+    code worked out from the issue's title, which would let someone test a guess of the title.
+ 8. A request file or an allowlist file NAMED after the owner had its name saved as it was. So did a note.
+LOW
+ 9. The check of an audit log that is not there said "each entry is as it was written", exit code 0.
+10. Smaller things: an empty note with "duplicate" was refused as needing a note; a wrong type for 'action' ended
+    in a program error (refused, nothing sent); an unlink before a link cancelled it; a repository named ".." was
+    a shape the write check allowed; a note of ten dots, or with a full-width @, was accepted.
+
+WHAT READER 2 FOUND (asked whether the evidence shows what it says)
+
+It ran every script and found nothing private in the rehearsal's files. It found no check in the made-up record
+that could not fail. Its findings are mostly about the checks of the run's records:
+
+HIGH
+ 1. AN HONEST REAL RUN WOULD HAVE FAILED A CHECK. The check of the expired confirmation needed the words "16
+    minutes ago". A person who took a minute to read the preview first would get "17", and the real run cannot be
+    made twice. The rehearsal answers in no time and never showed it.
+ 2. THE CHECKS COULD NOT TELL A REHEARSAL FROM THE REAL RUN. A rehearsal's files, with four phrases taken out,
+    passed as "the real run against the sandbox repository".
+ 3. THE ACTOR AND THE CONFIRMER ARE FIXED WORDS, and the checks of them could not fail. The tests only ever used
+    one confirmer's name, so a tool that ignored the name given would have passed.
+MEDIUM
+ 4. IT CHANGED A COPY OF THE REHEARSAL'S FILES SOME FIFTY WAYS, AND ABOUT THIRTY WENT UNNOTICED. Among them: a
+    refusal saying it had sent a POST; exit statuses changed together with what was expected; both writes sent to
+    another issue; a result record saying NOT READ BACK AS ASKED; an audit note replaced with its checksums made to
+    fit; "ALL DONE" replaced by "A PERSON NEEDS TO LOOK"; the comment's text missing from the preview.
+ 5. THE "NO NAMES" CHECK SAID MORE THAN IT TESTED. It did not look for a path in a temporary folder, read only the
+    files the script itself reads, and called the search for the literal word "login" a search for a login.
+ 6. A FALSE LINE IN THE RERUN RECORD: after the close, "Is the comment of this request already on it: no." It is
+    reader 1's finding 1, seen from the records.
+ 7. THE NOTES SAID MORE THAN THE CODE DID about what is read again before each write: the comments were not. And
+    a comment arriving at the first write was called something the tool "cannot stop", when it read the issue again
+    afterwards and could have.
+ 8. CTRL-C IN THE RUN'S SCRIPT ended in a program error, with no record saved and no word that the issue was
+    closed.
+ 9. AFTER THE CLOSE, A STOP DID NOT SAY THAT THE ISSUE WAS CLOSED.
+10. A repository whose name holds its owner's name would have failed nine checks on an honest run.
+11. The comment's mark, saved in the preview, is worked out from the owner's name among other things, and would let
+    someone test a guess of it.
+12. The script that puts the records together, given --from without --to, would write a rehearsal's records over
+    the real ones.
+LOW TO MEDIUM
+13. Three of the four refusals are made with the fingerprint the person typed and the command that can write. One
+    asked for a change the person never saw (another reason). If its guard had failed, that would have been
+    published.
+14. The planted-bugs script's "no bug was left in a real file" asked Git, which does not see a change inside a
+    file it does not yet track. The skill's files were not yet tracked.
+It planted 55 bugs of its own and the tests missed 14.
+
+
+WHAT WAS CHANGED
+
+In the tool:
+ - Which comment counts as this request's. When the last change of state is this account's own and of the kind
+   asked for, the comment is looked for from the change before it. The same reopen previewed again is now NOTHING
+   TO CHANGE, and after a close the preview says the comment is there. (Reader 1: 1. Reader 2: 6.)
+ - GitHub's answers that do not agree are refused: an issue that reads open whose history ends with a close, or
+   the other way round. Nothing is offered. (Reader 1: 2.)
+ - Between the two writes the comments are read again, and the state is not sent if a comment has appeared.
+   (Reader 2: 7.)
+ - The read-back has a sixth line for a close: no pull request has been linked meanwhile and, for a duplicate, the
+   other issue is still open. If not, the run ends with exit code 2. (Reader 1: 3.)
+ - A closing word followed by GH-N or by the issue's address is seen. (Reader 1: 4.)
+ - The untrue "4 times over 6 seconds" is gone: it says "once". The audit log's first lines now say that a write
+   GitHub plainly refused has no entry. (Reader 1: 5.)
+ - The audit log's folder is tested for writing before anything is sent, and is held while an entry is added, so
+   two runs cannot lose one. (Reader 1: 6.)
+ - Not saved any more: the repository's id, the code of the title, the comment's mark. The owner's name is taken
+   out of everything saved wherever it stands as a word, a file's name and a note included. (Reader 1: 7, 8.
+   Reader 2: 11.)
+ - An audit log that is not there fails its check, and a confirmation that starts a new one says so. (Reader 1: 9.)
+ - The smaller things of reader 1's finding 10, except the last below.
+
+In the script of the real run:
+ - Ctrl-C saves the record and says what is known, and whether the issue is closed. Every stop after the close
+   says the issue is closed. (Reader 2: 8, 9.)
+ - The changed copy that must be refused now differs only in its note, and keeps the reason that was previewed.
+   (Reader 2: 13.)
+
+In the checks of the records:
+ - Any age over the limit is accepted for the expired confirmation. (Reader 2: 1.)
+ - The run's record must be headed as the real run, with every command run with --source live. (Reader 2: 2.)
+ - The exit status of each step is typed in the checking script, not read from the run's record. The writes must
+   go to the issue whose number was typed, in the repository the preview names. The result records and the audit
+   entries are compared line by line with the run. A refusal's own line must begin with the words, and be the only
+   such line. A list of requests must be as long as the number given. (Reader 2: 4.)
+ - The check of the actor and confirmer now says in its own words that they are fixed words. (Reader 2: 3.)
+ - The names check says what it searches for and what it does not, and reads every text file of the three
+   folders for the owner's name. (Reader 2: 5.)
+ - A repository named after its owner is allowed for. --from needs --to. (Reader 2: 10, 12.)
+ - A new script, altered_records.py, makes 45 false changes to a rehearsal's files, one at a time, and one honest
+   one. All 45 are noticed and the honest one passes: logs/altered-records.txt.
+
+In the tests: 14 new ones for these, among them the confirmer's name, the ids recorded, and the owner's name in a
+file's name. The planted bugs went from 95 to 113, and their script now takes a checksum of the skill's files
+instead of asking Git. (Reader 2: 3, 14, and its own planted bugs.)
+
+
+WHAT WAS NOT CHANGED
+
+ - The actor is still the fixed words "[the token's account]", and the confirmer the words "the participant".
+   That is the price of handing in no account's name. The records show that something was written there, and not
+   who it was.
+ - A change made in the instant between the tool's last read and its write is not stopped. GitHub offers no way.
+   Reader 1 saw someone else's reason for a close overwritten in that instant, with exit code 2.
+ - The expired confirmation is shown with a test clock, not by waiting sixteen minutes.
+ - The other four reasons, and a close as a duplicate above all, were not sent to the real GitHub.
+ - Of the fourteen bugs reader 2 planted that the tests missed, eight have no test still: a time taken from the
+   wrong moment, in the audit log and in the result record (in a test all fall in one second); only the first page
+   being read; a disabled repository; a half-done change not counted toward the limit of three; a claim taken by
+   another run; someone else's change of state counted as this run's; and a read-back that ignores the reason
+   while it waits.
+ - A note of real words that says nothing is accepted. So is a note that names a person, though not with an @.
+ - A reader's other small points: an error from the network whose cause is only text is reported clumsily, and
+   the fourth refusal says "worked out again against GitHub" though it stops before GitHub is asked.
+ - A stop after the close cannot be picked up where it stopped. The issue would be reopened by hand.
+
+
+TWO CHECKS CHANGED AFTER THE REAL RUN
+
+The real run was made once, and went through. Put together, its records failed 4 of 43 checks. Each was looked into
+by a search that printed no private value. None was a fault of the run:
+
+ - Two failures: the check that the approved run "ends ALL DONE". After a real run the tool adds a last line, "The
+   output above was searched for the token: not found." A rehearsal has no token and no such line. The check now
+   allows for that one line.
+ - Two failures: the names checks. They had been widened, on reader 2's advice, to read every text file of the
+   three folders, and so read the made-up record (which names a made-up owner, and shows made-up checksums) and
+   the result record of an earlier quest. They now search those other files for the owner's name only, and the
+   files of this run for everything.
+
+The saved output of the run's 18 steps was not changed. The assistant that wrote the checks changed them, after
+seeing them fail. Nobody independent has read them since.

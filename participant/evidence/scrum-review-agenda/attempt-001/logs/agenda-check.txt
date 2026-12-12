@@ -1,0 +1,130 @@
+What agenda.py did, written by scripts/record_evidence.py
+
+All data is made up. Runs on a copy are in a temporary folder, shown as [the copy].
+'By hand' means worked out without the tool, before the tool was run.
+A fingerprint (sha256) is a short code worked out from a file: change one letter and the code changes.
+
+1. The check on the real files
+
+Run on participant/context/scrum/review itself. The check only reads.
+
+$ python3 -B agenda.py check --folder participant/context/scrum/review   (exit code 0)
+    WRK-401: finished (done, 3 of 3 criteria met). Evidence evidence/wrk-401-demo.md is there and names it.
+    WRK-402: finished (done, 2 of 2 criteria met). Evidence evidence/wrk-402-demo.md is there and names it.
+    No unfinished item is on the agenda: WRK-408, WRK-409 and WRK-410 are not on it.
+    No problem found: 2 agenda items, each finished and each with evidence that is there, in 18 of 30 minutes, and agenda.md is what the list and the evidence give.
+
+Every file in the folder has the same fingerprint after the check as before it: yes
+
+The same two questions, read by this script from the two files with none of the tool's code:
+
+  WRK-401: its evidence link evidence/wrk-401-demo.md leads to a file that exists: yes. The file names WRK-401: yes. Finished in the list: yes
+  WRK-402: its evidence link evidence/wrk-402-demo.md leads to a file that exists: yes. The file names WRK-402: yes. Finished in the list: yes
+  Unfinished or partly finished in the list: WRK-408, WRK-409, WRK-410. On the agenda: none
+
+Agenda items in the file: 2. Each with one evidence link: yes
+
+2. Built twice from the same list
+
+A fresh copy of the list and the evidence, with no agenda in it.
+
+$ python3 -B agenda.py build --folder [the copy]   (exit code 0)
+    Read 10 work items of "the shop team", sprint 15.
+    On the agenda: 2, in 18 of 30 minutes. Left out for time: 2. Done with no evidence to show: 3. Not finished: 3.
+    agenda.md: written for the first time
+    agenda.md: sha256 2995d48691ce768af240660c54b1f12a76060d15cf7f3408380bb77e87db4ae0
+
+$ python3 -B agenda.py build --folder [the copy]   (exit code 0)
+    Read 10 work items of "the shop team", sprint 15.
+    On the agenda: 2, in 18 of 30 minutes. Left out for time: 2. Done with no evidence to show: 3. Not finished: 3.
+    agenda.md: unchanged
+    agenda.md: sha256 2995d48691ce768af240660c54b1f12a76060d15cf7f3408380bb77e87db4ae0
+
+By hand:  agenda WRK-401, WRK-402, 18 of 30 minutes, left out for time 2, done with no evidence 3, not finished 3
+The tool: agenda WRK-401, WRK-402, 18 of 30 minutes, left out for time 2, done with no evidence 3, not finished 3   AS AGREED BY HAND
+The second build changed nothing, byte for byte: yes
+The agenda built in the copy is the one kept in context/scrum/review, byte for byte: yes
+
+3. Seven copies with one thing changed in each, and the answer agreed by hand before the tool was run
+
+Each copy starts as the real folder, with the agenda in it.
+
+Copy 1: WRK-408, which is partly finished, is typed onto the agenda as item 3.
+  By hand: the check finds a problem: WRK-408 is not finished, criterion 3 is not met.
+  The check (exit code 2):
+    WRK-401: finished (done, 3 of 3 criteria met). Evidence evidence/wrk-401-demo.md is there and names it.
+    WRK-402: finished (done, 2 of 2 criteria met). Evidence evidence/wrk-402-demo.md is there and names it.
+    PROBLEM: WRK-408 is on the agenda and is not finished: marked done, and criterion 3 is not met
+    PROBLEM: agenda.md is not what completed.md and the evidence give. First difference at line 21. Run build, or undo the change made by hand
+  AS AGREED BY HAND
+
+Copy 2: WRK-404, which needs 5 minutes, is typed onto the agenda as item 3.
+  By hand: the check finds a problem: WRK-404 jumped ahead of WRK-403, which was left out.
+  The check (exit code 2):
+    WRK-401: finished (done, 3 of 3 criteria met). Evidence evidence/wrk-401-demo.md is there and names it.
+    WRK-402: finished (done, 2 of 2 criteria met). Evidence evidence/wrk-402-demo.md is there and names it.
+    WRK-404: finished (done, 2 of 2 criteria met). Evidence evidence/wrk-404-demo.md is there and names it.
+    PROBLEM: WRK-404 (rank 4) is on the agenda, and WRK-403 (rank 3) is finished with evidence and is not. The agenda stops at the first item that does not fit
+    PROBLEM: agenda.md is not what completed.md and the evidence give. First difference at line 21. Run build, or undo the change made by hand
+  AS AGREED BY HAND
+
+Copy 3: the evidence file for WRK-402 is deleted.
+  By hand: the check finds a problem: WRK-402's evidence is not there. Built again, the agenda is the one below.
+  The check (exit code 2):
+    WRK-401: finished (done, 3 of 3 criteria met). Evidence evidence/wrk-401-demo.md is there and names it.
+    PROBLEM: WRK-402 links evidence evidence/wrk-402-demo.md that is not there
+    PROBLEM: agenda.md is not what completed.md and the evidence give. First difference at line 5. Run build, or undo the change made by hand
+  The build (exit code 0):
+    Read 10 work items of "the shop team", sprint 15.
+    On the agenda: 3, in 30 of 30 minutes. Left out for time: 0. Done with no evidence to show: 4. Not finished: 3.
+    agenda.md: changed
+    agenda.md: sha256 b96bb5133cc06a4a9330d3f60bd7f5f009037094ee4d703ce4a23c308fc5e8ea
+  By hand:  agenda WRK-401, WRK-403, WRK-404, 30 of 30 minutes, left out for time 0, done with no evidence 4, not finished 3
+  The tool: agenda WRK-401, WRK-403, WRK-404, 30 of 30 minutes, left out for time 0, done with no evidence 4, not finished 3
+  AS AGREED BY HAND
+
+Copy 4: WRK-401's criterion 3 becomes 'not met'.
+  By hand: built, with the agenda below.
+  The build (exit code 0):
+    Read 10 work items of "the shop team", sprint 15.
+    On the agenda: 3, in 28 of 30 minutes. Left out for time: 0. Done with no evidence to show: 3. Not finished: 4.
+    agenda.md: changed
+    agenda.md: sha256 a33d004a25b4cac49166557384192dfdc0e7f3644497ea38bcd45017eb286001
+  By hand:  agenda WRK-402, WRK-403, WRK-404, 28 of 30 minutes, left out for time 0, done with no evidence 3, not finished 4
+  The tool: agenda WRK-402, WRK-403, WRK-404, 28 of 30 minutes, left out for time 0, done with no evidence 3, not finished 4
+  AS AGREED BY HAND
+
+Copy 5: WRK-405 gets an evidence file that names it and says what can be shown.
+  By hand: built, with the agenda below.
+  The build (exit code 0):
+    Read 10 work items of "the shop team", sprint 15.
+    On the agenda: 2, in 18 of 30 minutes. Left out for time: 3. Done with no evidence to show: 2. Not finished: 3.
+    agenda.md: changed
+    agenda.md: sha256 269bb5d24fc4cadb1ce14acc06b64fd024eb538bc54f67c948c45c351fdf53ae
+  By hand:  agenda WRK-401, WRK-402, 18 of 30 minutes, left out for time 3, done with no evidence 2, not finished 3
+  The tool: agenda WRK-401, WRK-402, 18 of 30 minutes, left out for time 3, done with no evidence 2, not finished 3
+  AS AGREED BY HAND
+
+Copy 6: the time box becomes 45 minutes.
+  By hand: built, with the agenda below.
+  The build (exit code 0):
+    Read 10 work items of "the shop team", sprint 15.
+    On the agenda: 4, in 38 of 45 minutes. Left out for time: 0. Done with no evidence to show: 3. Not finished: 3.
+    agenda.md: changed
+    agenda.md: sha256 0fbbff0cf86ee31a9fc64abdc45b655e1c9eaa6dc319f98a72f1114679249471
+  By hand:  agenda WRK-401, WRK-402, WRK-403, WRK-404, 38 of 45 minutes, left out for time 0, done with no evidence 3, not finished 3
+  The tool: agenda WRK-401, WRK-402, WRK-403, WRK-404, 38 of 45 minutes, left out for time 0, done with no evidence 3, not finished 3
+  AS AGREED BY HAND
+
+Copy 7: WRK-403 loses its 'Stakeholder rank' line.
+  By hand: refused, nothing written.
+  The build (exit code 1):
+    REFUSED: completed.md: WRK-403 is marked done and has no '- Stakeholder rank: ' line
+  Every file left as it was: yes
+  AS AGREED BY HAND
+
+Summary
+
+1. Every agenda item links evidence that exists and names it, and no unfinished item is on the agenda: yes
+2. Built twice from the same list, the same agenda byte for byte, as agreed by hand: yes
+3. All seven changed copies came out as agreed by hand: yes

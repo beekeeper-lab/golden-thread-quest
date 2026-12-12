@@ -1,0 +1,103 @@
+Planted bugs: one at a time, in a copy of verify.py, with the tests run against the copy
+trello-verify-connection, attempt trello-attempt-017. Made by scripts/planted_bugs.py.
+
+FIRST, THE COPY WITH NO BUG IN IT: the tests pass  (Ran 28 tests in 0.088s)
+  A bug counts as caught only if every test ran against the copy and one failed.
+
+  caught      a token that expires in six days is no warning
+  caught      the warning comes only in the last week
+  caught      a token that expires in exactly fourteen days is warned of
+  caught      an expired token is used
+  caught      the days left are one too many
+  caught      the test clock is not used
+  caught      a token that never expires is no warning
+  caught      an expiry that cannot be read is taken as never
+  caught      a rejected token goes on to the next read
+  caught      a member that could not be read is accepted
+  caught      a token that may not read boards is usable
+  caught      write scope is no warning for a connection that only reads
+  caught      write scope is a warning for a connection meant to write
+  caught      write on the account is not listed
+  caught      scope broader than needed is listed and is no warning
+  caught      the board scope is read from the member's permission
+  caught      write is reported as no
+  caught      closed boards are not asked for
+  caught      board names are asked for
+  caught      boards that could not be listed are taken as no boards
+  caught      boards beyond the expected ones are no warning
+  caught      an expected board the member does not see is passed over
+  caught      an expected board that cannot be read is reported with 0 lists
+  caught      an error answer for a board's lists is counted as no lists
+  caught      a 500 for an expected board is called inaccessible
+  caught      not usable ends as a pass
+  caught      warnings are counted and not named
+  caught      the member's id is saved
+  caught      the requests are not listed
+  caught      the address that holds the token is listed as it is
+  caught      the token's address is kept among those searched
+  caught      the key is put in the address
+  caught      the token is left out of the header
+  caught      a missing key is not noticed
+  caught      a board that cannot be read is reported as reachable and empty
+  caught      a 404 is not counted as inaccessible
+  caught      a 500 is counted as inaccessible
+  caught      inaccessible ends as a pass
+  caught      the words that it is not an empty board are left out
+  caught      a board with lists and no cards is called empty
+  caught      a board whose cards could not be read is called empty
+  caught      an empty board is not marked as empty
+  caught      a closed board is called open
+  caught      no answer to a probe is called inaccessible
+  caught      could not be checked ends as a pass
+  caught      any text is taken as a board id
+  caught      a program failure ends as a pass
+  caught      the log may be written over another file
+  caught      the log may be written inside the tool's own folder
+  caught      the note of the search is left out of the saved log
+  caught      an expiry soon has no exit code of its own
+  caught      every warning ends with the code for an expiry soon
+  caught      an expiry soon is not marked as soon
+  caught      a record with no expiry in it is read as never
+  caught      a record with no member in it is accepted
+  caught      a permission that says write in another form is read as no
+  caught      a record with no permissions is accepted
+  caught      write on a kind of thing the tool does not know is passed over
+  caught      write on an organisation is not listed
+  caught      a date that does not exist stops the program
+  caught      no answer for the token's record is called a record that cannot be read
+  caught      --warn-days 0 is accepted
+  caught      an expected file that lists no board is read on
+  caught      only a secret found whole stops the output
+  caught      the connection that is used follows redirects
+  caught      a request has no time limit
+  caught      a refusal from Trello is turned into an empty answer
+  caught      an answer that cannot be read is taken as an empty list
+  caught      an answer of any length is read
+  caught      a board's answer about another board is accepted
+  caught      an answer for lists that is not a list is counted
+  caught      the days are counted from the local clock
+  caught      the days left are rounded and not cut
+  caught      a token that expires at this very second is not expired
+  caught      an empty token is accepted
+  caught      a refusal has the code of a result
+  caught      the log may be written through a link
+  caught      --warn-days is not used
+  caught      a token that names another member is accepted
+  caught      a token record that could not be read is accepted
+  caught      warnings end as a pass
+  caught      the addresses built are not searched
+  caught      the output is not searched
+  caught      a refusal ends as a pass
+
+PLANTED: 84. CAUGHT BY THE TESTS: 84. MISSED: 0. COULD NOT BE PLANTED: 0.
+
+THOUGHT OF AND NOT PLANTED:
+  the tool is given a way to send a write: it would take new code, not one piece replaced. The test test_the_tool_has_no_way_to_send_anything_but_a_get reads the source for one
+  an empty key or token is searched for, and so found everywhere: a key or token that is empty is refused before a connection is made, so the search never gets one. Planted, it changed nothing a test could see
+  what Trello says in refusing a request is read: nothing the tool prints or decides comes from the text of a refusal, so reading it changes nothing that can be seen. Planted, no test noticed, and none could
+  no answer from Trello is taken for a rejected token: the piece of code it would replace is no longer found once only
+
+Git was asked for the state of the repository before and after, and answered both times: the same state, so no bug was left in a real file.
+
+This is a list somebody chose. It says these bugs are caught. It does not say the tests are complete.
+Every bug here is caught against the made-up Trello. None is a way the real Trello differs from the made-up one: no test here can catch that.

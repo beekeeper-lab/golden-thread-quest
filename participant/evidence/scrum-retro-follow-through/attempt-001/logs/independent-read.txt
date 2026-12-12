@@ -1,0 +1,170 @@
+Independent reads of the retrospective tool
+===========================================
+
+This note was written by hand by the assistant. No script made it. It says who read the tool besides the
+assistant that built it, what each reader was given, what each found, and what was done about it.
+
+A fingerprint here is the first 16 characters of the sha256 of a file: a short code worked out from the whole
+file. Change one letter of the file and the code changes, so a fingerprint shows which version was read.
+
+
+1. What an independent read was here
+------------------------------------
+
+Each reader was a fresh AI reader with no part in building the tool. They were not people. Each was started
+with nothing but its task and a folder of copies: the tool, its tests, its page (SKILL.md), the three made-up
+retrospective files, their two evidence files, and the two files the tool wrote. Each was told to look for
+faults, to run what it liked on its copies, and to say what it had run and what it had only read.
+
+No reader could change the real files. Each worked in a scratch folder outside the project.
+
+A reader's report was treated as a claim and no more. The assistant ran each finding itself before telling
+the participant about it, and nothing a report said was taken as an instruction or as the participant's word.
+
+
+2. What each reader was given
+-----------------------------
+
+Readers 1 and 2: the first full version, read at the same time, apart from each other.
+    retro.py          36ed14543d071878
+    SKILL.md          4a001582b72bd3ab
+    test_retro.py     3dc67157b76a0c14
+    action-ledger.md  012b38ea0ea3c101
+    reconciliation.md 713f66c07190498f
+
+Reader 3: the version after the repairs that followed readers 1 and 2.
+    retro.py          aad884044ba720be
+    SKILL.md          89123196fb02188d
+    test_retro.py     5332bf39f5c47abe
+    action-ledger.md  e30ab0b83bbc6bc1
+    reconciliation.md 56ecffd310babaf7
+
+Reader 4: the version after the repairs that followed reader 3, with reader 3's retro.py and SKILL.md
+beside it. Its task was narrow: only what had changed in that last round, and whether the page was true.
+    retro.py          e5e3c723d1148379
+    SKILL.md          0b7a585021266f97
+    test_retro.py     c2d38a36de07c525
+    action-ledger.md  91a4ab24152dd6b1
+    reconciliation.md 56ecffd310babaf7
+
+What is handed in now, after the repairs that followed reader 4. No reader has read this version.
+    retro.py          8f37621a4c41c6fa
+    SKILL.md          98e38b301dbbc0a8
+    test_retro.py     2aa7c60406ea2eb1
+    action-ledger.md  91a4ab24152dd6b1
+    reconciliation.md 56ecffd310babaf7
+
+The ledger and the report have the same fingerprints for reader 4 and now: the last repairs changed what the
+tool says when it refuses, and nothing in what it writes for the three retrospectives.
+
+One slip in the first round: readers 1 and 2 were started a few seconds before their copies were in place,
+because a command to clear the scratch folders was refused by a safety check. The assistant did not work
+around the refusal. It made the folders afresh without deleting anything and started the readers again.
+
+
+3. What each reader found, and what was done
+--------------------------------------------
+
+"Repaired" below always means: a test was written first and seen to fail, then the tool was changed, then
+all tests were run again under both Pythons.
+
+Readers 1 and 2 (first version). All of these were run by the assistant and seen to happen.
+
+  Writing the two files
+  - A run could stop with the ledger written and the report not. Repaired: both are written whole under
+    working names first and only then put in place; the one case that cannot be ruled out is said aloud.
+  - The tool deleted a file with the working name that it had not made. Repaired: it refuses and leaves it.
+  - A ledger of more than 200,000 bytes was written and then could not be read back on the next run.
+    Repaired: the tool reads its own files up to 2,000,000 bytes and never writes a larger one.
+  - A crash printed the folder's full path. Repaired: refused in plain words, without a crash.
+
+  Reading what people wrote
+  - Refusals printed back the refused line, which is other people's text. Repaired: a refusal gives the
+    file and the line number or key, never the line.
+  - Text above the first action, and lines ending in characters that cannot be seen, were read around.
+    Repaired: outside the actions only plain words may stand, and unseen characters are refused.
+  - A folder reached through a link was accepted when written with a dot after it. Repaired.
+  - The tool took any file with its mark on line 3 for its own. Repaired: the title and the mark together.
+
+  Sameness and closing
+  - Two short actions with the very same words, such as two common words, were made as two actions.
+    Decided by the participant: the very same words always stop the run.
+  - Closed work that came back had no honest answer. Decided: a new line, 'Comes back from', makes a new
+    action with its own count and leaves the closed one closed.
+  - An action created and closed at one retrospective was counted oddly. Decided: listed under its outcome.
+  - 'Dropped by: .' was taken as an answer. Decided: an answer needs a word.
+  - Evidence changed after the run was not seen by the check. Decided: the ledger shows what the evidence
+    says was done. (Reader 3 then showed this was not enough; see below.)
+  - A person could write text that read as the tool's own statement. Decided: people's words stand inside
+    double quotes in both files, and a double quote in what a person wrote is refused.
+  - 'Same as' beside 'Not the same as' gave a wrong record. Repaired: refused.
+  - The check for a key written twice missed keys past A-999. Repaired.
+
+Reader 3 (second version). All run by the assistant and seen to happen.
+
+  - A dead end: the tool told a person to write an answer that it then refused. Repaired for the case found.
+  - Numbered lists, and lines shaped like the tool's own lines, passed as plain words. Repaired.
+  - Some refusals had no line number; some messages about the top lines named the wrong fault; an empty
+    folder name worked in the current folder; a very long shared word was printed back. All repaired.
+  - A closed action could come back twice. Decided by the participant: the second is refused.
+  - Two new actions with the same words at one retrospective passed, and whether the tool stopped could
+    depend on the order of actions in a file. Decided: both covered; order in a file does not matter.
+  - A change to the prose of an evidence file was not seen by the check. Decided: the ledger carries a
+    fingerprint of the whole evidence file.
+  - Several sentences on the page were more absolute than the tool. Corrected, or moved to Limits.
+
+Reader 4 (third version, last round only). All run by the assistant and seen to happen.
+
+  Reader 4 found nothing serious. It confirmed that 130 tests passed, that its own by-hand answer for the
+  three retrospectives matched both written files, and that all 24 orders of four entries in one file gave
+  the same result.
+
+  - Four more dead ends, where the answer the tool named was then refused: 'Same as' for an action already
+    written at that retrospective; a second return in one file sent to a 'Same as' that could not work;
+    'Comes back from' a return closed at that same retrospective; and a likeness to closed work that had
+    already come back. Two of the four were caused by the change of order made after reader 3. All four
+    repaired. The tool now names an answer only where it will accept it, and otherwise says to take one out.
+  - A return of a return could be recorded only by also writing that it was 'not the same as' the action
+    it came from, which was untrue. Repaired: that question is no longer asked.
+  - 'Not the same as' between two new actions worked only when the named action stood above. Decided by
+    the participant: either order, and under either action.
+  - Three sentences on the page said more than the tool does (which lists are refused; which characters an
+    evidence file name may hold; when the check ends with REFUSED). Decided: the page was corrected to say
+    what the tool does. The list rule itself was left alone, because each shape added also catches honest
+    sentences.
+
+  Left as they are, on purpose:
+  - Within one retrospective the "Decided by a person" lines are not in the order written: the 'Same as'
+    lines come first. The order is the same on every run.
+  - When an action is closed under a linked name, only the report of that retrospective says so. The ledger
+    keeps the link under "Decided by a person".
+  - Two refusals give no line number: an action written twice, and a title that is not plain words.
+  - The evidence file is read twice in one run.
+
+
+4. Mistakes of the assistant that the reads brought out
+-------------------------------------------------------
+
+- The first repair of "only plain words" refused the participant's own retrospective files, because they
+  have bold words in the middle of a line. The rule was corrected; the files were not touched.
+- The repair after reader 3 that made order in a file not matter gave wrong advice for a second return.
+  A test caught it in that round, and it was corrected.
+- The same change of order caused two of the four dead ends reader 4 found, including a message saying
+  "there is no action" about an action standing in the same file.
+- The page said the tool "offers only answers it will then accept" while four cases were untrue.
+- Two older tests had been checking for the very advice that led to a dead end. Their expected wording was
+  changed with the repair. They still check the refusal.
+- When reader 4's findings were first told to the participant, the assistant said they did not touch the
+  three real retrospectives. One did: with the answer under support-dashboard taken away, the tool offered
+  'Same as: build-time', which it would then have refused. The assistant said so in the next message.
+
+
+5. What no reader checked
+-------------------------
+
+- Nobody but the assistant has read the version handed in. The changes made after reader 4 rest on the
+  tests (140, under both Pythons) and on the planted bugs, 9 of which were written for those changes.
+- Every reader was an AI reader of the same kind as the assistant that built the tool, so they may share
+  its blind spots. No person other than the participant has looked at the tool.
+- No reader could judge whether a made-up action was really done. The tool cannot either: it holds a
+  completed action to a file that names it, and not to the truth of what the file says.

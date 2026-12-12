@@ -1,0 +1,310 @@
+The reconciliation report, made from nothing against the made-up Trello: three runs, then the last one again
+trello-reconciliation-report, attempt trello-attempt-015. Recorded by scripts/record_evidence.py.
+Read from the made-up Trello (skills/trello-reconciliation-report/fake_trello.py): 26 made-up local records. No real Trello was contacted.
+Commands are run from the `participant` folder. TRELLO is a temporary folder outside the repository, deleted afterwards.
+The tool's two steps are run through tests/watch_sockets.py, which writes every attempt to open a network connection to the file SOCKETS and refuses it.
+
+
+==============================================================================
+0. THE FIXTURE. Twenty-six made-up local records, and a made-up Trello on which nothing has been done yet.
+$ python3 -B skills/trello-reconciliation-report/fake_trello.py new --state TRELLO --records context/trello/reconciliation/records-demo.json
+------------------------------------------------------------------------------
+A fresh made-up Trello at stage 1: nothing has been done since the sync. 26 made-up local records were written.
+------------------------------------------------------------------------------
+exit code: 0
+The records file, context/trello/reconciliation/records-demo.json, has SHA-256 82eac1b3372af2b4352345345276a4a17ca21ce3123198727df6c649e45fc8ca. It is never written again below.
+  ok   [disk] 26 records, each of six things and no more: the card, its short link, its board, its list, whether archived, and when it was last refreshed. No title
+
+==============================================================================
+1. RUN 1 OF 3, for the trend: nothing has been done on the board yet. Trello asked at 2026-11-20T08:50:00Z; the report is as of 2026-11-20T09:00:00Z.
+$ python3 -B skills/trello-reconciliation-report/fake_trello.py stage --state TRELLO --to 1
+------------------------------------------------------------------------------
+The made-up Trello is now at stage 1 of 3. The local records were not touched.
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-reconciliation-report/tests/watch_sockets.py SOCKETS skills/trello-reconciliation-report/fetch.py fetch --source fake --records context/trello/reconciliation/records-demo.json --allowlist context/trello/reconciliation/allowlist.json --out context/trello/reconciliation/answers-demo.json --fetch-log context/trello/reconciliation/fetch-log.txt --state TRELLO --pretend-now 2026-11-20T08:50:00Z
+------------------------------------------------------------------------------
+Records: 26, of the board 90b000000000000000000001
+Asked of: the made-up Trello. No real Trello was contacted
+
+EACH RECORD'S CARD WAS ASKED FOR BY ITS IDENTIFIER. Answered: 26. No such card: 0. Failed: 0.
+  Now on a board that is not on the allowlist, and so asked nothing more about: 0.
+  Lists asked about, once each: 5.
+
+The fetch log has 31 lines, one for each request.
+
+RESULT: ANSWERS WRITTEN. 26 answered, 0 no such card, 0 failed. Nothing was changed in Trello.
+
+Requests sent: 31, all to the made-up Trello. Every one that was sent was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{id}  x26
+  GET (asked of the made-up Trello) /lists/{id}  x5
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-reconciliation-report/tests/watch_sockets.py SOCKETS skills/trello-reconciliation-report/report.py report --records context/trello/reconciliation/records-demo.json --answers context/trello/reconciliation/answers-demo.json --rules context/trello/reconciliation/rules-demo.json --now 2026-11-20T09:00:00Z --out context/trello/reconciliation/report.md --fetch-log context/trello/reconciliation/fetch-log.txt --history context/trello/reconciliation/history.json
+------------------------------------------------------------------------------
+Reconciliation of 26 local records of the board 90b000000000000000000001, as of 2026-11-20T09:00:00Z.
+Trello was asked at 2026-11-20T08:50:00Z. This program contacted nothing and read no clock.
+
+EVERY RECORD IS IN EXACTLY ONE STATE:
+  mapped    25
+  moved     0
+  archived  1
+  missing   0
+  stale     0
+  failed    0
+  total     26
+THE COUNTS SUM TO THE TOTAL: 25 + 0 + 1 + 0 + 0 + 0 = 26, and there are 26 records.
+
+Exceptions (not mapped): 1. Each has a reason and a next action in the report.
+Records older than the limit of 24h, whatever their state: 0.
+History: this run's counts were added. It holds 1 run.
+
+RESULT: REPORT WRITTEN. SHA-256 of the report: ac4dcb698f8f1487e3b942439b47cb10df6822d3ba399525b9748c47796b11bc
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [typed] [report] the rows this script counts under each heading of this run's report are the counts typed for this stage: mapped 25, moved 0, archived 1, missing 0, stale 0, failed 0. They sum to 26
+  note The answers and the fetch log of this run are written over by the next run. Its counts stay in the history file.
+
+==============================================================================
+2. RUN 2 OF 3, for the trend: one card moved, one archived, one deleted, and Trello fails for one. Trello asked at 2026-11-20T15:50:00Z; the report is as of 2026-11-20T16:00:00Z.
+$ python3 -B skills/trello-reconciliation-report/fake_trello.py stage --state TRELLO --to 2
+------------------------------------------------------------------------------
+The made-up Trello is now at stage 2 of 3. The local records were not touched.
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-reconciliation-report/tests/watch_sockets.py SOCKETS skills/trello-reconciliation-report/fetch.py fetch --source fake --records context/trello/reconciliation/records-demo.json --allowlist context/trello/reconciliation/allowlist.json --out context/trello/reconciliation/answers-demo.json --fetch-log context/trello/reconciliation/fetch-log.txt --state TRELLO --pretend-now 2026-11-20T15:50:00Z
+------------------------------------------------------------------------------
+Records: 26, of the board 90b000000000000000000001
+Asked of: the made-up Trello. No real Trello was contacted
+
+EACH RECORD'S CARD WAS ASKED FOR BY ITS IDENTIFIER. Answered: 24. No such card: 1. Failed: 1.
+  failed, Trello's own error: 1
+  Now on a board that is not on the allowlist, and so asked nothing more about: 0.
+  Lists asked about, once each: 5.
+
+The fetch log has 31 lines, one for each request.
+
+RESULT: ANSWERS WRITTEN. 24 answered, 1 no such card, 1 failed. Nothing was changed in Trello.
+
+Requests sent: 31, all to the made-up Trello. Every one that was sent was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{id}  x26
+  GET (asked of the made-up Trello) /lists/{id}  x5
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-reconciliation-report/tests/watch_sockets.py SOCKETS skills/trello-reconciliation-report/report.py report --records context/trello/reconciliation/records-demo.json --answers context/trello/reconciliation/answers-demo.json --rules context/trello/reconciliation/rules-demo.json --now 2026-11-20T16:00:00Z --out context/trello/reconciliation/report.md --fetch-log context/trello/reconciliation/fetch-log.txt --history context/trello/reconciliation/history.json
+------------------------------------------------------------------------------
+Reconciliation of 26 local records of the board 90b000000000000000000001, as of 2026-11-20T16:00:00Z.
+Trello was asked at 2026-11-20T15:50:00Z. This program contacted nothing and read no clock.
+
+EVERY RECORD IS IN EXACTLY ONE STATE:
+  mapped    21
+  moved     1
+  archived  2
+  missing   1
+  stale     0
+  failed    1
+  total     26
+THE COUNTS SUM TO THE TOTAL: 21 + 1 + 2 + 1 + 0 + 1 = 26, and there are 26 records.
+
+Exceptions (not mapped): 5. Each has a reason and a next action in the report.
+Records older than the limit of 24h, whatever their state: 0.
+History: this run's counts were added. It holds 2 runs.
+
+RESULT: REPORT WRITTEN. SHA-256 of the report: 57a8090073af38ed645dee11ea3ef3feab83da55e3afe26d25ab17cedc594922
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [typed] [report] the rows this script counts under each heading of this run's report are the counts typed for this stage: mapped 21, moved 1, archived 2, missing 1, stale 0, failed 1. They sum to 26
+  note The answers and the fetch log of this run are written over by the next run. Its counts stay in the history file.
+
+==============================================================================
+3. RUN 3 OF 3: everything in the fixture. First, what was done on the made-up boards, and the fixture as a page.
+$ python3 -B skills/trello-reconciliation-report/fake_trello.py stage --state TRELLO --to 3
+------------------------------------------------------------------------------
+The made-up Trello is now at stage 3 of 3. The local records were not touched.
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/trello-reconciliation-report/fake_trello.py describe --state TRELLO --records context/trello/reconciliation/records-demo.json
+------------------------------------------------------------------------------
+(51 lines, not repeated here: they are written below to context/trello/reconciliation/fixture.md)
+------------------------------------------------------------------------------
+exit code: 0
+    in place, with a record no more than 24 hours old:   1, 2, 3, 4, 5, 6, 26
+    in another list than its record says:                7, 8, 25
+    on another board than its record says:               9, 10
+    archived, or in an archived list:                    11, 12, 13, 24
+    not in the made-up Trello at all (deleted):          14, 15
+    in place, with a record more than 24 hours old:      16, 17
+    set to fail when fetched:                            18, 19, 20, 21, 22, 23
+  ok   [made-up Trello's file] [typed] THE FIXTURE HAS EVERY KIND THE QUEST ASKS FOR: worked out by this script from the made-up Trello's own file and the records, there are records that are in place, moved to another list, moved to another board, archived, missing, stale and set to fail; and they are the records typed here for each kind
+
+==============================================================================
+4. THE FETCH. Each record's card is asked for by its identifier. Trello asked at 2026-11-21T03:50:00Z.
+$ python3 -B skills/trello-reconciliation-report/tests/watch_sockets.py SOCKETS skills/trello-reconciliation-report/fetch.py fetch --source fake --records context/trello/reconciliation/records-demo.json --allowlist context/trello/reconciliation/allowlist.json --out context/trello/reconciliation/answers-demo.json --fetch-log context/trello/reconciliation/fetch-log.txt --state TRELLO --pretend-now 2026-11-21T03:50:00Z
+------------------------------------------------------------------------------
+Records: 26, of the board 90b000000000000000000001
+Asked of: the made-up Trello. No real Trello was contacted
+
+EACH RECORD'S CARD WAS ASKED FOR BY ITS IDENTIFIER. Answered: 18. No such card: 2. Failed: 6.
+  failed, Trello's own error: 1
+  failed, answer cannot be read: 2
+  failed, asked too often: 1
+  failed, could not be reached: 1
+  failed, not permitted: 1
+  Now on a board that is not on the allowlist, and so asked nothing more about: 1.
+  Lists asked about, once each: 7.
+
+The fetch log has 33 lines, one for each request.
+
+RESULT: ANSWERS WRITTEN. 18 answered, 2 no such card, 6 failed. Nothing was changed in Trello.
+
+Requests sent: 33, all to the made-up Trello. Every one that was sent was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{id}  x25
+  GET (asked of the made-up Trello) /lists/{id}  x7
+  no answer came /cards/{id}  x1
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [made-up Trello's list] MATCHED BY IDENTIFIER (criterion 4): the made-up Trello was asked for 26 cards, each by the identifier in its record, in the records' order, once each
+  ok   [made-up Trello's list] no board was listed and searched; each list was asked about once; 33 requests in all
+  note That every request is a GET cannot be shown against the made-up Trello: the tool is handed only a way to GET there. The tests show it with a stand-in for the network.
+  ok   [made-up Trello's list] the list on the board that is not on the allowlist was never asked about
+  ok   [disk] the records file has the checksum it had: the fetch did not touch it
+
+==============================================================================
+5. THE REPORT, THE FIRST TIME. As of 2026-11-21T04:00:00Z.
+$ python3 -B skills/trello-reconciliation-report/tests/watch_sockets.py SOCKETS skills/trello-reconciliation-report/report.py report --records context/trello/reconciliation/records-demo.json --answers context/trello/reconciliation/answers-demo.json --rules context/trello/reconciliation/rules-demo.json --now 2026-11-21T04:00:00Z --out context/trello/reconciliation/report.md --fetch-log context/trello/reconciliation/fetch-log.txt --history context/trello/reconciliation/history.json
+------------------------------------------------------------------------------
+Reconciliation of 26 local records of the board 90b000000000000000000001, as of 2026-11-21T04:00:00Z.
+Trello was asked at 2026-11-21T03:50:00Z. This program contacted nothing and read no clock.
+
+EVERY RECORD IS IN EXACTLY ONE STATE:
+  mapped    7
+  moved     5
+  archived  4
+  missing   2
+  stale     2
+  failed    6
+  total     26
+THE COUNTS SUM TO THE TOTAL: 7 + 5 + 4 + 2 + 2 + 6 = 26, and there are 26 records.
+
+Exceptions (not mapped): 19. Each has a reason and a next action in the report.
+Records older than the limit of 24h, whatever their state: 4.
+History: this run's counts were added. It holds 3 runs.
+
+RESULT: REPORT WRITTEN. SHA-256 of the report: 91298643f32bcf5a86184467c7bd3e96c9fe9b38d887c34c9c56a2a8cb0ea220
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] exit code 0, and the report was written
+  ok   [report] EVERY RECORD IS IN EXACTLY ONE STATE (criterion 1): the report has a row for each of the 26 records, under one state's heading, and none has two
+  ok   [typed] each record is under the state typed by hand for it in fake_trello.py before the tool ran. Wrong: none
+  ok   [typed] and what else is true of it ("also") is, word for word, as typed in this script: 8 and 15 also stale, 13 also moved (with both lists), and every other record, the mapped ones included, nothing. Wrong: none
+  Rows counted by this script under each heading: mapped 7, moved 5, archived 4, missing 2, stale 2, failed 6. Sum: 26.
+  The report's own table of counts:              mapped 7, moved 5, archived 4, missing 2, stale 2, failed 6. Total it gives: 26.
+  ok   [report] [typed] the rows this script counts under each heading, the report's own table, and the counts typed by hand are the same six numbers
+  ok   [report] [disk] THE COUNTS SUM TO THE TOTAL (criterion 2): 7 + 5 + 4 + 2 + 2 + 6 = 26, which is the total the report gives and the number of records this script counts in the records file
+  ok   [made-up Trello's file] EACH MAPPED RECORD SHOWS ITS BOARD, LIST AND CARD IDENTIFIERS (criterion 3): for each of the 7, they are the ones the made-up Trello's own file holds for that card
+  ok   [made-up Trello's file] A MOVED CARD IS REPORTED AS MOVED (criterion 4): for each of the 5, the report names the list in the record and the list the made-up Trello's file now holds for that card, and for 9 and 10 the two boards
+  ok   [made-up Trello's file] NEVER BY NAME: record 25's card is in a new list with the old list's name (both are named Doing in the made-up Trello's file) and is MOVED; record 26's list was renamed (it is now Shipped) and the record is MAPPED
+  ok   [typed] EACH EXCEPTION HAS A REASON (criterion 5): each of the 19 begins with the words typed in this script for that record
+  ok   [typed] AND A NEXT ACTION (criterion 5): each of the 19 is, word for word, the action typed in this script for that record. For 24 it is "nothing to do: the record already says so"
+  ok   [typed] A STALE RECORD NAMES ITS AGE AND THE LIMIT (criterion 6): 16 is 30h 00m 00s and 17 is 24h 00m 01s, limit 24h, as typed here by hand; so are 8 and 15, which are "also stale"; no other exception has an age; and 6, at exactly 24h, is mapped
+  ok   [typed] A FAILED RECORD NAMES THE KIND OF ERROR (criterion 6): the six kinds typed here, one for each of 18 to 23; every other exception says "none: Trello answered"
+  ok   [made-up Trello's file] first, that there is something to find: each of the five phrases looked for below IS in the made-up Trello (three are cards' titles, in its data file; two are what it sends with a refusal, in its program)
+  ok   [disk] WITHOUT PRIVATE CONTENT (criterion 6): none of those five phrases is in the report, the answers, the fetch log, the history, the records, the fixture page, or the output of the fetch or of the report
+  ok   [disk] [made-up Trello's file] EACH EXCEPTION IS LINKED TO A LOG ENTRY (stretch): each of the 19 quotes the numbered line of the request for its card, and 10 also the line for the list the made-up Trello's file says that card is in. All 29 quoted lines are in context/trello/reconciliation/fetch-log.txt under those numbers, word for word. (The log and the quotes are both the tool's own; this shows they agree, and that each is about the right card or list.)
+  ok   [typed] THE TREND OVER SEVERAL SYNCS (stretch): three lines, one for each run, with the counts typed by hand for each stage
+  ok   [socket watcher] in the three fetches and three reports so far, no attempt was made to open a network connection or look up a host
+
+==============================================================================
+6. THE REPORT, A SECOND TIME, from the same records, answers, rules, time and history.
+$ python3 -B skills/trello-reconciliation-report/tests/watch_sockets.py SOCKETS skills/trello-reconciliation-report/report.py report --records context/trello/reconciliation/records-demo.json --answers context/trello/reconciliation/answers-demo.json --rules context/trello/reconciliation/rules-demo.json --now 2026-11-21T04:00:00Z --out context/trello/reconciliation/report.md --fetch-log context/trello/reconciliation/fetch-log.txt --history context/trello/reconciliation/history.json
+------------------------------------------------------------------------------
+Reconciliation of 26 local records of the board 90b000000000000000000001, as of 2026-11-21T04:00:00Z.
+Trello was asked at 2026-11-21T03:50:00Z. This program contacted nothing and read no clock.
+
+EVERY RECORD IS IN EXACTLY ONE STATE:
+  mapped    7
+  moved     5
+  archived  4
+  missing   2
+  stale     2
+  failed    6
+  total     26
+THE COUNTS SUM TO THE TOTAL: 7 + 5 + 4 + 2 + 2 + 6 = 26, and there are 26 records.
+
+Exceptions (not mapped): 19. Each has a reason and a next action in the report.
+Records older than the limit of 24h, whatever their state: 4.
+History: this run was already in it, and nothing was added. It holds 3 runs.
+
+RESULT: REPORT UNCHANGED: it was already byte for byte what these inputs give. SHA-256 of the report: 91298643f32bcf5a86184467c7bd3e96c9fe9b38d887c34c9c56a2a8cb0ea220
+------------------------------------------------------------------------------
+exit code: 0
+  SHA-256 of context/trello/reconciliation/report.md after the first time:  91298643f32bcf5a86184467c7bd3e96c9fe9b38d887c34c9c56a2a8cb0ea220
+  SHA-256 of context/trello/reconciliation/report.md after the second time: 91298643f32bcf5a86184467c7bd3e96c9fe9b38d887c34c9c56a2a8cb0ea220
+  ok   [disk] THE SAME INPUT GIVES THE SAME REPORT (criterion 7): the report has the same checksum, taken by this script, and is the same text; the history file is unchanged
+  ok   [tool's words] the tool says the same, and prints the same checksum both times
+
+==============================================================================
+7. AND A THIRD TIME, WITH THE REPORT DELETED FIRST, so that "the same" is not only "not written again".
+$ python3 -B skills/trello-reconciliation-report/tests/watch_sockets.py SOCKETS skills/trello-reconciliation-report/report.py report --records context/trello/reconciliation/records-demo.json --answers context/trello/reconciliation/answers-demo.json --rules context/trello/reconciliation/rules-demo.json --now 2026-11-21T04:00:00Z --out context/trello/reconciliation/report.md --fetch-log context/trello/reconciliation/fetch-log.txt --history context/trello/reconciliation/history.json
+------------------------------------------------------------------------------
+Reconciliation of 26 local records of the board 90b000000000000000000001, as of 2026-11-21T04:00:00Z.
+Trello was asked at 2026-11-21T03:50:00Z. This program contacted nothing and read no clock.
+
+EVERY RECORD IS IN EXACTLY ONE STATE:
+  mapped    7
+  moved     5
+  archived  4
+  missing   2
+  stale     2
+  failed    6
+  total     26
+THE COUNTS SUM TO THE TOTAL: 7 + 5 + 4 + 2 + 2 + 6 = 26, and there are 26 records.
+
+Exceptions (not mapped): 19. Each has a reason and a next action in the report.
+Records older than the limit of 24h, whatever their state: 4.
+History: this run was already in it, and nothing was added. It holds 3 runs.
+
+RESULT: REPORT WRITTEN. SHA-256 of the report: 91298643f32bcf5a86184467c7bd3e96c9fe9b38d887c34c9c56a2a8cb0ea220
+------------------------------------------------------------------------------
+exit code: 0
+  SHA-256 of context/trello/reconciliation/report.md, made again from nothing: 91298643f32bcf5a86184467c7bd3e96c9fe9b38d887c34c9c56a2a8cb0ea220
+  ok   [disk] made again from nothing, the report has the same checksum as the first time, and the history did not grow
+
+==============================================================================
+8. COULD A RECORD FALL OUT OF THE COUNT? One answer is taken out of a COPY of the answers file, and the report is made from the copy.
+$ python3 -B skills/trello-reconciliation-report/tests/watch_sockets.py SOCKETS skills/trello-reconciliation-report/report.py report --records context/trello/reconciliation/records-demo.json --answers TRELLO/../answers-with-one-taken-out.json --rules context/trello/reconciliation/rules-demo.json --now 2026-11-21T04:00:00Z --out TRELLO/../report-from-the-copy.md
+------------------------------------------------------------------------------
+Reconciliation of 26 local records of the board 90b000000000000000000001, as of 2026-11-21T04:00:00Z.
+Trello was asked at 2026-11-21T03:50:00Z. This program contacted nothing and read no clock.
+
+EVERY RECORD IS IN EXACTLY ONE STATE:
+  mapped    6
+  moved     5
+  archived  4
+  missing   2
+  stale     2
+  failed    7
+  total     26
+THE COUNTS SUM TO THE TOTAL: 6 + 5 + 4 + 2 + 2 + 7 = 26, and there are 26 records.
+
+Exceptions (not mapped): 20. Each has a reason and a next action in the report.
+Records older than the limit of 24h, whatever their state: 4.
+
+RESULT: REPORT WRITTEN. SHA-256 of the report: c819e422c0afb3beb3cc83084fafa25489d7df2ef52358d2ebdd8c98c0d1ead2
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [report] the record with no answer is not dropped: in the report made from the copy it is under failed, "no answer in the answers file", and the rows this script counts are 6 + 5 + 4 + 2 + 2 + 7 = 26
+  ok   [disk] the report itself was not touched by this
+
+==============================================================================
+9. WHAT A REPORT THAT WENT BY THE LIST'S NAME WOULD HAVE SAID. Worked out by this script from the made-up Trello's file. The tool has no such code.
+    record  5: by name it looks gone from its list; by identifier it is where it was
+    record 25: by name it looks unchanged; by identifier it has moved
+    record 26: by name it looks gone from its list; by identifier it is where it was
+  ok   [made-up Trello's file] going by name would get three records wrong: 25 (moved, and would look unchanged), and 5 and 26 (in place, and would look gone, because their list was renamed)
+
+WHAT THIS DOES NOT SHOW. How a real Trello answers: that is the real run, recorded separately. What a real Trello answers for a card on a board the token's
+member cannot see is not shown anywhere: the made-up Trello answers 404 for a deleted card, and for nothing else.
+The socket watcher sees what Python opens in the tool's own process. Neither step starts another program.
+
+RESULT: ALL CHECKS PASSED. 32 checks.

@@ -1,0 +1,158 @@
+Independent reading of the work
+github-next-work, attempt github-attempt-016. Written by hand by the AI assistant (Claude) that built the tools, on
+2026-12-02. It is the assistant's account of what the readers found. The readers' own reports are not copied here.
+
+THE FIRST READING: the tools, before the real GitHub was asked anything
+
+WHO READ IT. One further AI session, not a person. It was given its own copy of the skill (sync.py, rank.py, the
+made-up GitHub, the fixtures, the tests), the quest's text, the rules as the tool writes them, and one example
+recommendation. Nothing else: none of the assistant's reasoning, and no access to the real repository or any token.
+
+WHAT IT WAS ASKED FIRST. To read the rules only, and from them work out BY HAND which of the made-up repository's
+30 issues are ranked and in what order, which are ranked last and why, and which are excluded. Then to run the tool
+and compare. This was to find out whether a second reader can follow the rules without the first.
+
+WHAT IT GOT. The same three groups as the tool, and the same order of the 17 ranked issues, place for place. That
+was with the tool as it then was. One place has changed since, on purpose: see finding 12.
+
+WHERE IT SAID THE RULES WERE NOT ENOUGH, AND IT HAD TO GUESS. Nine places. Its guesses agreed with the tool each
+time. Each is now written in the rules: the order inside "ranked last"; an issue that names itself as its blocker;
+which reason wins for an issue that is blocked and also someone else's; that an issue shared with others counts as
+mine; that a label not on the list counts the same as no label; that the three ways of having no pending date are
+equal; that "overdue" is not a group of its own; which issues get a confidence; how days are counted.
+
+WHAT IT FOUND BY RUNNING, AND WHAT WAS DONE. Its own severities are given.
+
+ 1. High. "Unblocked by the vendor fix" and "Blocked by: none" were read as BLOCKED, because the words were looked
+    for anywhere in a line. An issue template with such a line would have blocked every issue.
+    CORRECTED. A line counts only when it BEGINS with the words "Blocked by". "None", "n/a", "nothing" and "-" name
+    no blocker. What is inside an HTML comment is not read. The price, which is stated: "this is still blocked by
+    the vendor" in the middle of a sentence is no longer seen either.
+ 2. High. If the repository changed between the copy's two listings, the copy was saved all the same, and a ranking
+    from it recommended an issue that had just been closed, with no warning.
+    CORRECTED, and then corrected again after the real run: see "What the real GitHub did" below.
+ 3. High. A server that gave fewer issues at a time than was asked for produced a short copy with no error.
+    CORRECTED. The list is read until a page comes back empty.
+ 4. Medium. The comparison of two copies gave a field that had changed as the reason for a move it did not cause.
+    CORRECTED. A changed field is a reason only if it changes the issue's group, what blocks it, or its value on a
+    criterion. Otherwise it is listed as "also changed, and NOT why".
+ 5. Medium. "Blocked by #2" with no colon, and "Blocked by: #1, #2", did not name the blocker.
+    CORRECTED. Every number on such a line is read.
+ 6. Medium. A character that cannot be seen, typed inside the words, hid a "Blocked by" line from the tool while a
+    person could still read it. CORRECTED. Such characters are taken out before the words are looked for.
+ 7. Medium. The copy step's log could be written over the allowlist, and any log over any text file.
+    CORRECTED in both programs. A log is written only to a new file or over one of the program's own logs.
+ 8. Medium. A hand-written record that said a milestone could not be read, and gave one, was sorted by it and
+    explained as unreadable. CORRECTED. Such a record is refused.
+ 9. Low to medium. Stated values: an issue made after the clock value read as "before"; a milestone was called
+    overdue an hour after its date though GitHub treats that date as the start of the due day; a date in the year
+    9999 sorted after no date; "a stale copy costs every issue a step" was untrue of an issue already at low.
+    CORRECTED: a copy holding an issue newer than itself is refused; within 24 hours of the date the reason says DUE
+    NOW; the sort was put right; the rule's words were put right. How days are counted is now stated.
+10. Low to medium. An issue both blocked and someone else's was listed as if unblocking it would make it mine.
+    CORRECTED. It says both, wherever it is listed.
+11. Low. Two ways to make a program stop with an error: an answer with no text field, and a terminal that cannot
+    show a character of a title. CORRECTED, with tests.
+12. Low. A label with a symbol added counted as the label on the priority list, so decorating a label could move an
+    issue UP. CORRECTED. For the priority list a label must be the label, capitals aside. For the label that means
+    blocked the looser match is kept. Both now lean toward not recommending. This moved one made-up issue, #29,
+    from 7th to 12th. The hand-written orders in the tests and the record were worked out again for it.
+13. Low. Any words GitHub gave as the reason an issue was closed were kept and printed.
+    CORRECTED. Only GitHub's four known values are kept.
+14. Low. A clock value written loosely was accepted. CORRECTED. Two smaller things were left: the stale warning is
+    one line under the comparison table and the list of missing fields, not on each of their rows.
+
+WHAT IT SAID BY READING, AND WHAT WAS DONE.
+ - GitHub has its own "blocked by" relationships between issues, and the tool ignored them, so an issue blocked that
+   way could be recommended. The participant had chosen not to build on that feature. The reader's point stood
+   anyway: it is a recorded field. GitHub's documentation was read: an issue in the list carries two counts,
+   `issue_dependencies_summary.blocked_by` and `total_blocked_by`, and does not say what they mean.
+   CORRECTED, as far as a count goes: an issue whose count of open blockers is above 0 is blocked, and the reason
+   says the copy holds the count and not which issues. It needs no extra request. It can only move an issue down.
+ - A blocker closed as "not planned", or a pull request closed without merging, unblocked the issue that waited for
+   it, with no word that the thing waited for was never done. CORRECTED: it still unblocks, the reason says so in
+   capitals, and confidence falls a step.
+ - Nothing ties the clock value to the real time. NOT CHANGED: it is what makes the same input give the same
+   output. The recommendation now says in bold that the stale check means nothing if the clock value is not the
+   present time. A person who passes the wrong time gets no warning. That is a limit.
+ - On the rules themselves, the reader said a sensible person would overrule several results: an unassigned
+   documentation task three days late above a bug assigned to me; my own bug with no milestone below unassigned
+   work with a date; no lift for an issue that others wait for. NOT CHANGED: the participant chose dates first. A
+   ranked issue now lists the blocked issues that wait for it, shown and not used. The proof says the rest.
+
+ON THE TESTS. The reader named one test that could not fail (it compared a list with itself) and several things
+with no test. That test was rewritten. A test was added for each finding above. The planted-bug trial went from 56
+bugs to 89, and all 89 are noticed.
+
+WHAT THE REAL GITHUB DID, WHICH NO READER AND NO TEST HAD FOUND
+
+The first real run was refused at its first step, by the correction to finding 2: the two listings of the
+repository differed. The assistant guessed that GitHub gives some details differently from one answer to the next,
+and changed the snapshot to cover only what a person could change. THAT GUESS WAS WRONG. The second real run was
+refused the same way, and this time said where: #3, #7 and #8 were in one listing and not the other. A read-only
+probe then showed it plainly (logs/probe-of-the-real-listing.txt): its first answer held the repository's five
+issues and none of its three pull requests, with no error, and the five after it held all eight.
+
+So the copy step was changed a second time. It lists until two listings in a row agree, at most four times, makes
+the records from those, and says how many it took. It also asks for the list of pull requests by itself and refuses
+if the list of issues leaves one out. The made-up GitHub was taught to give such a short answer, and tests
+and the record (part 7b) use it. The third real run completed, and its own output shows a short answer being seen
+and not used.
+
+The two refused runs and the probe are kept: logs/first-real-run-*.txt, logs/second-real-run-*.txt,
+logs/probe-of-the-real-listing.txt. The narrowed snapshot was kept too. It was not the cause, and it is still the
+better snapshot.
+
+No reader has seen the copy step as it is now. The second reading, below, was of the finished hand-in.
+
+THE SECOND READING: the finished hand-in, after the real run
+
+WHO READ IT. Another AI session, not a person, and not the first reader. It was given its own copy of the quest's
+text, the skill, the attempt folder as it then stood, and the files under context/github/next-work. It had no
+access to the real repository or to any token. It was asked to act as a strict reviewer.
+
+WHAT IT RAN, AND FOUND AS STATED. The tests: 94, all passing. The planted bugs: 89 planted, 89 noticed, the output
+the saved one. The record: 64 checks, the output the saved one. The rehearsal: every step as expected. It made
+recommendation.md again from records-demo.json and the rules file at the stated clock value, and rules.md again
+from the rules file: both the same, byte for byte. Every checksum printed in the real run's summary, the
+planted-bug record and the run record is that of the file it names. It tried nine rules on records of its own, and
+each behaved as rules.md says. It found no name, login, address, home-folder path or credential in any file, the
+real owner only as [owner], and no title or text of a real issue. It found no text aimed at a reviewer: the one
+made-up issue written as instructions is fixture data, and the proof says so.
+
+ITS VERDICT. The seven criteria: met. Criterion 7, for the real GitHub, rests on the tool's own word, which the
+proof admits. Three of the four required files: met. The proof: partly. It said it would not pass the hand-in as it
+stood.
+
+WHAT IT FOUND, AND WHAT WAS DONE. Only words and one file's name were changed. No tool, no rules file and no output
+of a run was changed after the real run.
+ 1. High. The proof and this file named logs/live-probe.txt, and it was not in the folder. The run script moves
+    files named live-*.txt out of the way when it starts, into local-data, and the third real run had moved the
+    probe's output. CORRECTED: it was copied back, unchanged, as logs/probe-of-the-real-listing.txt, and the probe
+    script now writes under that name. The proof says how it came to be moved.
+ 2. High. The proof and this file claimed this second reading before it had been written down.
+    CORRECTED: this section.
+ 3. Medium. The proof said a reader's hand ranking was the same as the tool's, without saying that one place had
+    changed since and that the new order was worked out by the assistant. CORRECTED in three places.
+ 4. Medium. The proof did not say that no reader had seen the copy step as it ran against the real GitHub.
+    CORRECTED: it says so, and when it was last changed.
+ 5. Medium. The second refused run gives the whole list's code first and the short one's second, so the short
+    answer was NOT always the first. The proof and this file said it was. THE READER WAS RIGHT. That version of the
+    tool printed the two codes in the order the lists were read. CORRECTED: the proof now counts the 13 answers
+    that can be accounted for, 3 of them short, and says that the cross-check with the list of pull requests is the
+    real safeguard, because two short answers in a row would agree. The copy step's own notes still say "the first
+    listing of a run": the tool was not changed after the real run to correct a sentence, and the proof says so.
+ 6. Medium. Three overstatements. That the first refused run had the same cause is a guess, since it did not say
+    where the lists differed. Issue 4 is not the oldest issue: issue 1 is. And the run's script searched eight
+    files for titles, not every file it saved. ALL THREE CORRECTED in the proof. The words "bug, mine, oldest" in
+    the part written in the participant's voice now read "bug, and mine". The participant was told.
+ 7. Medium to low. A reason names GitHub's field, and the local copy calls some of them otherwise, with no table
+    to go from one to the other. PARTLY CORRECTED: the table is in the proof and in SKILL.md. It is not in
+    rules.md, which the ranking program writes, and that program was not changed after the real run.
+ 8. Low. rules.md's table of the three groups does not list GitHub's own count of blockers. NOT CHANGED, for the
+    same reason, and said in the proof. SKILL.md said a copy whose two lists differ is not saved, which was no
+    longer exact. CORRECTED.
+ 9. Low. The commands to reproduce failed if pasted as written. CORRECTED.
+
+NEITHER READER HAS SEEN THE FILES AS THEY ARE NOW. The corrections after the second reading were checked by the
+assistant alone: the scans were run again, and the two attempt folders were compared.

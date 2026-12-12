@@ -1,0 +1,75 @@
+The steps of the real run, in order
+trello-add-checklist-item, attempt trello-attempt-009. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+$STATE is local-data/trello-add-checklist-item/state, which Git ignores. $CHANGED is a temporary folder. No key, token or address is in a command: they come from the environment.
+
+Step 1. preview with an allowlist that lists no board. Expected: refused
+  $ python3 skills/trello-add-checklist-item/checklist.py preview --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-01-refused-allowlist.txt --request context/trello/checklist/add-request.json --allowlist context/trello/checklist/empty-allowlist.json
+  at 2026-11-28 14:10:46 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the card 
+  As expected: yes
+
+Step 2. preview naming a checklist the card does not have. Expected: refused
+  $ python3 skills/trello-add-checklist-item/checklist.py preview --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-02-refused-no-such-checklist.txt --request context/trello/checklist/no-such-checklist.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-28 14:10:47 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE CARD HAS NO CHECKLIST NAMED
+  As expected: yes
+
+Step 3. the preview. READ IT: the card, the checklist, its present items, the text to add and where
+  $ python3 skills/trello-add-checklist-item/checklist.py preview --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-03-preview.txt --request context/trello/checklist/add-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-28 14:10:49 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+
+The person at the terminal was shown the preview of step 3 and asked for its fingerprint. Typed: the fingerprint of that preview, d44f2bf1926b
+
+Step 4. confirm with no fingerprint. Expected: refused
+  $ python3 skills/trello-add-checklist-item/checklist.py confirm --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-04-refused-missing.txt --request context/trello/checklist/add-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --confirmed-by "the participant"
+  at 2026-11-28 14:10:56 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: no confirmation was given
+  As expected: yes
+
+Step 5. confirm a changed copy of the request. Expected: refused
+  $ python3 skills/trello-add-checklist-item/checklist.py confirm --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-05-refused-differs.txt --request $CHANGED/add-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint d44f2bf1926b --confirmed-by "the participant"
+  at 2026-11-28 14:10:56 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed
+  As expected: yes
+
+Step 6. confirm with the test clock 16 minutes on. Expected: refused
+  $ python3 skills/trello-add-checklist-item/checklist.py confirm --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-06-refused-stale.txt --request context/trello/checklist/add-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint d44f2bf1926b --confirmed-by "the participant" --pretend-minutes-later 16
+  at 2026-11-28 14:10:56 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: this preview is too old
+  As expected: yes
+
+Step 7. a second preview of the same request, made before the add. Expected: Trello is as the first preview saw it
+  $ python3 skills/trello-add-checklist-item/checklist.py preview --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-07-second-preview.txt --request context/trello/checklist/add-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-28 14:10:59 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+  The snapshot of the card's checklists in this preview is 7a10f796ea4ccf9e. In the first preview it was 7a10f796ea4ccf9e. The same, so Trello is as it was after the three refused confirmations: yes
+
+Step 8. THE REAL WRITE. Expected: the item is added and the card is read back
+  $ python3 skills/trello-add-checklist-item/checklist.py confirm --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-08-confirmation.txt --request context/trello/checklist/add-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint d44f2bf1926b --confirmed-by "the participant" --result context/trello/results/add-checklist-item.md
+  at 2026-11-28 14:11:01 UTC. Exit status: 0. Expected: 0, and a line beginning: ALL DONE: 1 item added, 0 already there.
+  As expected: yes
+
+Step 9. check: read the card back again. Expected: found
+  $ python3 skills/trello-add-checklist-item/checklist.py check --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-09-check.txt --fingerprint d44f2bf1926b
+  at 2026-11-28 14:11:01 UTC. Exit status: 0. Expected: 0, and a line beginning: FOUND: every item this run added is there
+  As expected: yes
+
+Step 10. preview again. Expected: nothing to add
+  $ python3 skills/trello-add-checklist-item/checklist.py preview --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-10-rerun-preview.txt --request context/trello/checklist/add-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-28 14:11:03 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING TO ADD. Nothing has been written.
+  As expected: yes
+
+Step 11. confirm again with the used fingerprint. Expected: refused
+  $ python3 skills/trello-add-checklist-item/checklist.py confirm --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-11-rerun-confirm.txt --request context/trello/checklist/add-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint d44f2bf1926b --confirmed-by "the participant"
+  at 2026-11-28 14:11:03 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the preview d44f2bf1926b has been used
+  As expected: yes
+
+Step 12. confirm the SECOND preview, which was made before the add. Expected: refused, the checklist has changed and the item is there now
+  $ python3 skills/trello-add-checklist-item/checklist.py confirm --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-12-stale-confirm.txt --request context/trello/checklist/add-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint a8b3a72e4be0 --confirmed-by "the participant"
+  at 2026-11-28 14:11:04 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: THE CHECKLIST HAS CHANGED SINCE THE PREVIEW
+  As expected: yes
+
+Step 13. preview the same item typed with other capitals. Expected: found in the live checklist, nothing to add
+  $ python3 skills/trello-add-checklist-item/checklist.py preview --source live --state $STATE --log evidence/trello-add-checklist-item/trello-attempt-009/logs/live-13-same-item-typed-another-way.txt --request context/trello/checklist/same-item-typed-another-way.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-28 14:11:07 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING TO ADD. Nothing has been written.
+  As expected: yes
+
+The person at the terminal was asked to look at the card in their browser: is the new item there once, at the bottom, and not ticked? Answered: yes
+
+DONE. One write was sent: the approved item, once. Every step ended as expected.

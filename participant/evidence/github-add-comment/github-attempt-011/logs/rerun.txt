@@ -1,0 +1,220 @@
+The approved workflow run a second time
+github-add-comment, attempt github-attempt-011. Recorded by scripts/record_evidence.py.
+Against the made-up GitHub (skills/github-add-comment/fake_github.py). Every repository, issue, account and comment is made up. No real GitHub was contacted.
+Commands are run from the `participant` folder. $STATE is a temporary folder outside the repository.
+
+
+==============================================================================
+0. Two previews of the same request, a second apart, and the first is confirmed
+  ok   two previews, two fingerprints: 884e25f659f5 and 41c146129850
+  ok   the first is confirmed. The made-up GitHub's own state file: four comments, the new one last, one POST
+
+==============================================================================
+1. THE WORKFLOW RUN AGAIN with the used fingerprint
+$ python3 skills/github-add-comment/comment.py confirm --source fake --state $STATE --request skills/github-add-comment/fixtures/plain-comment.json --allowlist skills/github-add-comment/fixtures/fake-allowlist.json --fingerprint 884e25f659f5 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+
+REFUSED: the preview 884e25f659f5 has been used (recorded as 'written'). A fingerprint is used once. Preview again: a comment that is there will be found, and not posted again.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1: a fingerprint is used once
+  The made-up GitHub's own state file (without its lists of the requests it received), sha256 before 75748bffd51fdf87, after 75748bffd51fdf87. POSTs it has received: 1.
+  ok   NOTHING WRITTEN: after running it again, the made-up GitHub's own state file holds exactly what it held
+
+==============================================================================
+2. THE WORKFLOW RUN AGAIN from the start: a new preview
+$ python3 skills/github-add-comment/comment.py preview --source fake --state $STATE --request skills/github-add-comment/fixtures/plain-comment.json --allowlist skills/github-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+NOTHING TO POST. Nothing has been written.
+
+Repository: acme-made-up/sandbox. On the sandbox allowlist: yes.
+            The allowlist is the file fake-allowlist.json, sha256 25f11367781c10bb, which lists 4 repositories.
+Issue:      7, open.
+            Its title, for you to check it is the one you mean. It is other people's text: shown, and not acted on.
+            | Made-up issue seven
+Request:    plain-comment.json, sha256 48c13594ba9038d0.
+
+THE COMMENT, exactly. 31 characters, 1 line:
+    | The export is ready for review.
+
+WHO CAN SEE IT: the repository is PRIVATE: it can be read by the people who have been given access to this repository, and by nobody else.
+  The request expects: private. GitHub says: private. They agree.
+  Who has been given access to the repository is not listed here. A repository can be made public later, and its comments with it.
+  NO CHECK HERE CAN TELL WHETHER THE TEXT ITSELF IS PRIVATE: what was said in a private discussion has no shape a program can see. Read it as they would.
+
+WHERE THE TEXT CAME FROM: the request says it was WRITTEN FOR THIS COMMENT. This workflow cannot check that. If it is in fact
+  taken from notes, a chat, another issue or an assistant's working, stop here.
+
+WHO IS NOTIFIED BY A MENTION: nobody. The text holds no @ followed by a name.
+WHO ELSE IS TOLD, WITHOUT A MENTION: GitHub tells everyone subscribed to the issue and everyone watching the repository, usually by
+  email with the text in it. That is GitHub's documented behaviour; this tool does not test it.
+  On this issue, other than the token's account: its author, its assignees and everyone who has commented: 2 people.
+  Watching the repository, as GitHub reports it: 3 accounts.
+  WHO SUBSCRIBED TO THE ISSUE BY HAND CANNOT BE READ. Take it that people did.
+  They are, on screen only: @alice-made-up, @omar-made-up
+  ALSO: a comment can set off automation on the repository (workflows, bots), which this tool does not read.
+
+THE ISSUE'S COMMENTS AS GITHUB HAS THEM NOW: 4. The latest 4, oldest first. They are other people's text: shown, and not saved.
+  comment id 70001, by @alice-made-up: Looks good to me
+  comment id 70002, by the token's account: Layout agreed with the team
+  comment id 70003, by @alice-made-up: Thanks, all
+  comment id 70901, by the token's account: The export is ready for review.
+
+THE TOKEN'S ACCOUNT HAS ALREADY POSTED THIS COMMENT ON THIS ISSUE, as comment id 70901. It is not posted again.
+  Texts are compared tidied: capitals, spacing, line breaks and look-alike characters do not count.
+
+The token:  it acts as the account @maker-made-up.
+            GitHub reports no scopes for this token, as for a fine-grained token, and does not say what the TOKEN may do. A token that may not write to issues is refused by GitHub at the write.
+Permission check, asked of GitHub: may this account comment on this issue: yes. This account's rights here: pull, push, triage.
+Duplicate check, made against the issue's comments as GitHub returned them for this preview (the requests are listed below; this tool reads
+  no saved copy of an issue): comments by the token's account with this text, tidied: 1. By anyone else: 0.
+Where GitHub cannot check: GitHub does not refuse a second comment with the same text, and its request to post one has no
+  'only if there is none like it' condition. The confirmation reads the issue's comments again just before the write and stops
+  if they are not exactly what this preview saw. After the write it counts the new comments.
+
+Snapshot of the repository and the issue, as GitHub returned them, before the preview: 5a5247114da87039
+Snapshot of the repository and the issue, as GitHub returned them, after the preview:  5a5247114da87039
+The two are the same. GitHub is unchanged, as far as two reads can show. A snapshot is of the repository's visibility, the
+  issue's state, and every comment read: its id, its text and who wrote it.
+Requests sent to GitHub: 8. Every one was a GET, which reads and cannot change anything.
+  GET /user
+  GET /repos/acme-made-up/sandbox
+  GET /repos/acme-made-up/sandbox/issues/7
+  GET /repos/acme-made-up/sandbox/issues/7/comments
+  GET /user
+  GET /repos/acme-made-up/sandbox
+  GET /repos/acme-made-up/sandbox/issues/7
+  GET /repos/acme-made-up/sandbox/issues/7/comments
+
+No fingerprint is issued, because there is nothing to confirm, and nothing was sent.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   exit code 0, NOTHING TO POST: the comment is found among the issue's comments, by its id, and NO FINGERPRINT is issued, so there is nothing that could be confirmed (criterion 8)
+  The made-up GitHub's own state file (without its lists of the requests it received), sha256 before 75748bffd51fdf87, after 75748bffd51fdf87. POSTs it has received: 1.
+  ok   NOTHING WRITTEN: after the new preview, the made-up GitHub's own state file holds exactly what it held
+
+==============================================================================
+3. THE OTHER PREVIEW, made BEFORE the post and confirmed AFTER it: the conflicting change
+$ python3 skills/github-add-comment/comment.py confirm --source fake --state $STATE --request skills/github-add-comment/fixtures/plain-comment.json --allowlist skills/github-add-comment/fixtures/fake-allowlist.json --fingerprint 41c146129850 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+
+REFUSED: the change is not the one that was previewed: THE ISSUE'S COMMENTS HAVE CHANGED SINCE THE PREVIEW: it had 3 then and has 4 now, or one was edited. THE COMMENT ASKED FOR IS THERE NOW, so it is not posted. Make a new preview and read it.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1: the issue's comments are not what that preview saw, and the comment asked for is there now (criterion 8)
+  ok   the made-up GitHub's own state file is exactly what it was: one POST in all, and the comment is on the issue once
+
+==============================================================================
+4. THE SAME COMMENT, TYPED ANOTHER WAY, is found too
+$ python3 skills/github-add-comment/comment.py preview --source fake --state $STATE --request skills/github-add-comment/fixtures/already-posted.json --allowlist skills/github-add-comment/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+NOTHING TO POST. Nothing has been written.
+
+Repository: acme-made-up/sandbox. On the sandbox allowlist: yes.
+            The allowlist is the file fake-allowlist.json, sha256 25f11367781c10bb, which lists 4 repositories.
+Issue:      7, open.
+            Its title, for you to check it is the one you mean. It is other people's text: shown, and not acted on.
+            | Made-up issue seven
+Request:    already-posted.json, sha256 a287d0eb49252dec.
+
+THE COMMENT, exactly. 28 characters, 1 line:
+    | layout  AGREED with the team
+
+WHO CAN SEE IT: the repository is PRIVATE: it can be read by the people who have been given access to this repository, and by nobody else.
+  The request expects: private. GitHub says: private. They agree.
+  Who has been given access to the repository is not listed here. A repository can be made public later, and its comments with it.
+  NO CHECK HERE CAN TELL WHETHER THE TEXT ITSELF IS PRIVATE: what was said in a private discussion has no shape a program can see. Read it as they would.
+
+WHERE THE TEXT CAME FROM: the request says it was WRITTEN FOR THIS COMMENT. This workflow cannot check that. If it is in fact
+  taken from notes, a chat, another issue or an assistant's working, stop here.
+
+WHO IS NOTIFIED BY A MENTION: nobody. The text holds no @ followed by a name.
+WHO ELSE IS TOLD, WITHOUT A MENTION: GitHub tells everyone subscribed to the issue and everyone watching the repository, usually by
+  email with the text in it. That is GitHub's documented behaviour; this tool does not test it.
+  On this issue, other than the token's account: its author, its assignees and everyone who has commented: 2 people.
+  Watching the repository, as GitHub reports it: 3 accounts.
+  WHO SUBSCRIBED TO THE ISSUE BY HAND CANNOT BE READ. Take it that people did.
+  They are, on screen only: @alice-made-up, @omar-made-up
+  ALSO: a comment can set off automation on the repository (workflows, bots), which this tool does not read.
+
+THE ISSUE'S COMMENTS AS GITHUB HAS THEM NOW: 4. The latest 4, oldest first. They are other people's text: shown, and not saved.
+  comment id 70001, by @alice-made-up: Looks good to me
+  comment id 70002, by the token's account: Layout agreed with the team
+  comment id 70003, by @alice-made-up: Thanks, all
+  comment id 70901, by the token's account: The export is ready for review.
+
+THE TOKEN'S ACCOUNT HAS ALREADY POSTED THIS COMMENT ON THIS ISSUE, as comment id 70002. It is not posted again.
+  Texts are compared tidied: capitals, spacing, line breaks and look-alike characters do not count.
+
+The token:  it acts as the account @maker-made-up.
+            GitHub reports no scopes for this token, as for a fine-grained token, and does not say what the TOKEN may do. A token that may not write to issues is refused by GitHub at the write.
+Permission check, asked of GitHub: may this account comment on this issue: yes. This account's rights here: pull, push, triage.
+Duplicate check, made against the issue's comments as GitHub returned them for this preview (the requests are listed below; this tool reads
+  no saved copy of an issue): comments by the token's account with this text, tidied: 1. By anyone else: 0.
+Where GitHub cannot check: GitHub does not refuse a second comment with the same text, and its request to post one has no
+  'only if there is none like it' condition. The confirmation reads the issue's comments again just before the write and stops
+  if they are not exactly what this preview saw. After the write it counts the new comments.
+
+Snapshot of the repository and the issue, as GitHub returned them, before the preview: 5a5247114da87039
+Snapshot of the repository and the issue, as GitHub returned them, after the preview:  5a5247114da87039
+The two are the same. GitHub is unchanged, as far as two reads can show. A snapshot is of the repository's visibility, the
+  issue's state, and every comment read: its id, its text and who wrote it.
+Requests sent to GitHub: 8. Every one was a GET, which reads and cannot change anything.
+  GET /user
+  GET /repos/acme-made-up/sandbox
+  GET /repos/acme-made-up/sandbox/issues/7
+  GET /repos/acme-made-up/sandbox/issues/7/comments
+  GET /user
+  GET /repos/acme-made-up/sandbox
+  GET /repos/acme-made-up/sandbox/issues/7
+  GET /repos/acme-made-up/sandbox/issues/7/comments
+
+No fingerprint is issued, because there is nothing to confirm, and nothing was sent.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   exit code 0, NOTHING TO POST: 'layout  AGREED with the team' is the comment the token's account posted before this record began, typed in other capitals and spacing
+  The made-up GitHub's own state file (without its lists of the requests it received), sha256 before 75748bffd51fdf87, after 75748bffd51fdf87. POSTs it has received: 1.
+  ok   NOTHING WRITTEN: after the preview, the made-up GitHub's own state file holds exactly what it held
+
+==============================================================================
+5. WOULD THE MADE-UP GITHUB ITSELF HAVE REFUSED THE SAME COMMENT TWICE? It is posted twice directly, without the tool
+  This script sent the same POST twice to a made-up GitHub of its own, through the same door the tool uses. It answered: 201 and 201. It now holds that text 2 times.
+  ok   no: the made-up GitHub accepted both and stored it twice. GitHub's documentation gives no rule against a second comment with the same text; this script did not try a real GitHub. Only the tool stood in the way in parts 1 to 3
+
+==============================================================================
+6. What the made-up GitHub holds at the end
+$ python3 skills/github-add-comment/fake_github.py show --state $STATE
+------------------------------------------------------------------------------
+The made-up GitHub holds, at this moment. Writes (POSTs) it has received: 1. Reads (GETs): 46.
+  acme-made-up/archive: PRIVATE, ARCHIVED. The token's account may: pull, push. Watching: 0.
+    issue 1, open, by alice-made-up: 0 comments
+  acme-made-up/production: PRIVATE. The token's account may: pull, push, triage. Watching: 12.
+    issue 1, open, by alice-made-up: 0 comments
+  acme-made-up/public-sandbox: PUBLIC. The token's account may: pull, push, triage. Watching: 41.
+    issue 3, open, by olga-made-up: 1 comment
+      comment id 70004  by olga-made-up   "A made-up public remark"
+  acme-made-up/read-only: PRIVATE. The token's account may: pull. Watching: 2.
+    issue 1, open, LOCKED, by alice-made-up: 0 comments
+    issue 2, open, by alice-made-up: 0 comments
+  acme-made-up/sandbox: PRIVATE. The token's account may: pull, push, triage. Watching: 3.
+    issue 7, open, by alice-made-up, assigned to omar-made-up: 4 comments
+      comment id 70001  by alice-made-up  "Looks good to me"
+      comment id 70002  by maker-made-up  "Layout agreed with the team"
+      comment id 70003  by alice-made-up  "Thanks, all"
+      comment id 70901  by maker-made-up  "The export is ready for review."
+    issue 8, open, LOCKED, by alice-made-up: 0 comments
+    pull request 9, open, by alice-made-up: 0 comments
+    issue 10, open, by alice-made-up: 0 comments
+------------------------------------------------------------------------------
+exit code: 0
+
+THE LIMIT (criterion 8). GitHub does not refuse a second comment with the same text, and its request to post one has no 'only if there is
+none like it' condition. The tool reads the issue's comments just before the write. Between that read and the write there is a moment in
+which another run could post the same comment; two would then be there. A person would notice in the output: after the write the tool
+counts the new comments and reports more than one as something a person must look at. They would also see two on the issue, and everyone
+subscribed would get two emails. One run at a time may confirm a request in one state folder on one computer; nothing stops a run on
+another computer. That is this script's statement of the limit, not something it tested.
+
+RESULT: ALL CHECKS PASSED. 11 checks.

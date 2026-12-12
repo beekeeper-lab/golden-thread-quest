@@ -1,0 +1,63 @@
+The search of the simulated tracker: once finding an existing report, once finding none
+Written by participant/tests/playwright/tools/defect-evidence.mjs
+
+The tracker is SIMULATED: a file of made-up reports on this computer, connected to nothing. The order desk is made up.
+'By hand' means worked out without the tool, before it was run. 'Expected' marks what could not be worked out by hand.
+'AS AGREED' means the exit code was the one expected and the lines looked for were in the output. A fingerprint is the first 16 characters of a sha256.
+No time or date is in this record.
+
+1. The tracker is put back to its three starting reports
+
+  $ node tools/defect-reset.mjs
+  RESET of the SIMULATED tracker: participant/tests/playwright/demo-tracker/tracker.json is now a copy of participant/tests/playwright/demo-tracker/tracker.start.json
+  Fingerprint 643688f40024d8e2   reports 3: DEF-0001 (open), DEF-0002 (open), DEF-0003 (closed)
+  exit code 0
+
+  By hand: three reports: DEF-0001 and DEF-0002 open, DEF-0003 closed.
+  AS AGREED BY HAND
+
+2. A search that finds an existing report: the short draft about order ord-2005
+
+  $ node tools/defect-preview.mjs --draft defect-draft-ord-2005-demo.md
+  PREVIEW of filing a defect in the SIMULATED tracker. Every report in it is made up.
+  Draft:   participant/context/playwright/defect-draft-ord-2005-demo.md   fingerprint 30c01aa5206aacdd
+  Tracker: participant/tests/playwright/demo-tracker/tracker.json   fingerprint before 643688f40024d8e2
+
+  Scan of the draft for the shapes of a credential or of personal data, and for characters that do not show: nothing found
+  Searched the tracker's 3 report(s) for the key 2b7a1a09678fc507
+    made from   test: "order ord-2005 shows its total"   expected: "Order total: 119.00"   actual: "Order total: 0.00"
+  Found: DEF-0002 (open)
+    DEF-0002  open  "ord-2005 shows zero total sometimes"
+  ALREADY FILED. Nothing has been written, and there is nothing to approve. The existing report: DEF-0002
+
+  Tracker fingerprint after 643688f40024d8e2. Changed by this command: no
+  exit code 0
+
+  By hand: it finds DEF-0002, whose title is worded differently from the draft's. It points to it. There is no code and nothing to approve. The tracker is unchanged.
+  AS AGREED BY HAND
+
+3. A search that finds none, and the preview: the draft about order ord-2001
+
+  $ node tools/defect-preview.mjs
+  PREVIEW of filing a defect in the SIMULATED tracker. Every report in it is made up.
+  Draft:   participant/context/playwright/defect-draft.md   fingerprint 951c3933b05d3c31
+  Tracker: participant/tests/playwright/demo-tracker/tracker.json   fingerprint before 643688f40024d8e2
+
+  Scan of the draft for the shapes of a credential or of personal data, and for characters that do not show: nothing found
+  Searched the tracker's 3 report(s) for the key 0f7c48dd45a16834
+    made from   test: "order ord-2001 shows its total"   expected: "Order total: 120.00"   actual: "Order total: 100.00"
+  Found: none
+  PREVIEW. Nothing has been written.
+    Would create: DEF-0004  open  "The order desk leaves a line out of an order's total"
+    with the key 0f7c48dd45a16834, and this body (161 lines, the draft as it is):
+  To approve this preview, give the code: b21e-eada-4d4c-a5d7
+
+  Tracker fingerprint after 643688f40024d8e2. Changed by this command: no
+  exit code 0
+
+  By hand: it finds none. It shows the report it would create, DEF-0004, with the whole draft as its body, and a code. It stops there. The tracker is unchanged.
+  AS AGREED BY HAND
+
+  (161 lines of step 3 are left out here: the body of the report that would be created. They are in preview.txt in full.)
+
+RESULT: everything came out as agreed by hand

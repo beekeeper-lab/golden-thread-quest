@@ -1,0 +1,165 @@
+The check of the execution report
+Made by participant/tests/playwright/tools/html-report-check.ts. It runs no test and opens no port.
+
+1. The checks of the report's logic
+  46 of 46 checks passed (tools/html-report-logic-check.ts).
+
+2. The sources this check works from, none of them the builder
+  Tests written in reported.spec.ts: 10.
+  Tests Playwright lists with no selection: 10.
+  Tests changed on purpose, going by the notes written inside them in reported.spec.ts: 2.
+    - upgrading one customer changes that customer and no other
+    - removing a customer that is not there is answered with not found
+  reported.spec.ts against tagged.spec.ts, below its opening comment: 4 lines are not in tagged.spec.ts, and 4 of them are a note of an arranged change or the line under one.
+  Lines of code tagged.spec.ts has that reported.spec.ts does not: 1, for 2 arranged changes.
+
+3. The report
+  participant/evidence/playwright-html-report/attempt-001/report/index.html: 90622 characters, one file, fingerprint 8751df0133ea0b1c.
+  Its top line: 8 of 10 tests ran: 7 passed, 1 failed. 1 was skipped on purpose. 1 was not run, because the selection was "only @fast".
+
+  What the page lists under each heading (criteria 1 and 5):
+    failed: 1
+      - upgrading one customer changes that customer and no other  @feature-upgrade @risk-high @write @layer-ui @fast
+    not run: 1
+      - sixty customers added one after another through the form are all listed  @feature-add @risk-high @write @layer-ui @slow
+          Left out by the selection "only @fast".
+    skipped: 1
+      - removing a customer that is not there is answered with not found  @feature-remove @risk-low @write @layer-api @fast
+          Skipped: Skipped on purpose for the sample report, to show how a skipped test is listed.
+    passed: 7
+      - the page lists a customer that was there before, with its plan  @feature-list @risk-medium @read @layer-ui @fast
+      - the list of customers comes back as data, each with an id, a name and a plan  @feature-list @risk-medium @read @layer-api @fast
+      - the form for adding a customer has a labelled name, a choice of two plans and a button  @feature-add @risk-low @read @layer-ui @fast
+      - a customer created by a request is stored with the name and plan that were sent  @feature-add @risk-high @write @layer-api @fast
+      - a second customer with a name already in use is refused and not stored  @feature-add @risk-high @write @layer-api @fast
+      - a customer added through the form is listed  @feature-add @risk-high @write @layer-ui @fast
+      - removing one customer through the page removes that customer and no other  @feature-remove @risk-high @write @layer-ui @fast
+
+  Each failure and its evidence (criterion 2):
+    - upgrading one customer changes that customer and no other
+        says: expected premium, received Grace tagging-934ecf58… | plus | Upgrade | Remove
+        the log of what Playwright tried: folded away under the message, not removed
+        links to: #evidence-reported-spec-ts-167
+        picture inside the page: yes, a PNG of 59653 bytes
+        Trace: trace.zip, 234820 bytes, fingerprint 16dcd5dcb7c015dd. It is kept on the computer that ran the tests and is not handed in with this file.
+
+  The selection, the environment and the commit (criteria 3 and 4):
+    tag selection used: only @fast
+    errors of the run itself, apart from failed tests: none reported on the page
+    operating system: macOS (Darwin 25.6.0)
+    Node: v22.23.5
+    Playwright: 1.63.0
+    browser: chromium 153.0.8010.12
+    address tested: http://127.0.0.1:57840
+    run started: 2026-12-09T21:41:18.406Z
+    retries: 0: a test that failed was not tried again
+    commit the work sat on: 56fc87b. 14 files were new or changed and not committed, the tests among them
+    that commit is in this repository: yes
+
+4. The examination
+  ok       as built: the page is exactly what the report's template makes of the facts on it, with nothing added, hidden, restyled or reworded
+  ok       arranged: the mark is on the tests the tests file changes on purpose and on no other, and the note above says how many
+  ok       one file: every link points inside the page, nothing is fetched, there is no script
+  ok       1: the four counts are stated separately, match what is listed, and add up to the tests Playwright lists
+  ok       2: each failure says what went wrong and links to evidence inside the page, and the picture is the one described beside it
+  ok       3: the selection is shown, and the tests not run are the ones Playwright leaves out with that selection
+  ok       4: the environment is stated, the address is this computer, and the commit exists
+  ok       5: every test Playwright lists is on the page once with Playwright's tags and line, and each skipped or not-run test has its reason, a skip's being the one in the tests file
+  ok       6: the text holds no computer name, login name, home folder, branch name, email address or credential shape, in any mix of capitals
+  ok       top line: it begins with how many ran of how many, and cannot be read as everything passed
+
+5. That this check can fail
+  One thing is spoiled in a copy of the page, in memory, and the copy is examined. Each must be reported.
+  caught   the test that was not run is taken off the page
+             reported as: [5] "sixty customers added one after another through the form are all listed" is on the page 0 times. A test that exists must be listed once, whatever happened to it.
+  caught   the count of tests not run is changed to 0
+             reported as: [1] the page says 0 not-run and lists 1 under that heading.
+  caught   the test that was not run is moved under Passed
+             reported as: [3] with the selection "only @fast" Playwright leaves out 1 test(s), and the page shows 0 as not run, or not the same ones.
+  caught   the top line is changed to say all passed
+             reported as: [top line] it says all passed, and a test failed.
+  caught   the top line stops saying a test was not run
+             reported as: [top line] tests were not run and it does not say so.
+  caught   the failure's link to its evidence is removed
+             reported as: [2] the failure "upgrading one customer changes that customer and no other" has no link to its evidence.
+  caught   the failure's picture and trace are removed
+             reported as: [2] the evidence for "upgrading one customer changes that customer and no other" holds neither a picture nor a trace named by its fingerprint.
+  caught   the failure's message is emptied
+             reported as: [2] the failure "upgrading one customer changes that customer and no other" does not say what went wrong.
+  caught   the tag selection is taken off the page
+             reported as: [3] the page does not show which tag selection was used.
+  caught   the tag selection shown is changed to another
+             reported as: [3] with the selection "only @write" Playwright leaves out 3 test(s), and the page shows 1 as not run, or not the same ones.
+  caught   the commit is taken off the page
+             reported as: [4] the page does not state the commit and whether anything was uncommitted.
+  caught   the commit is changed to one that does not exist
+             reported as: [4] the commit stated, 0000000, is not in this repository.
+  caught   the operating system is taken off the page
+             reported as: [4] the page does not state the operating system.
+  caught   the skipped test's reason is removed
+             reported as: [5] the skipped test "removing a customer that is not there is answered with not found" has no reason beside it.
+  caught   a test is put on the page twice
+             reported as: [5] "the page lists a customer that was there before, with its plan" is on the page 2 times. A test that exists must be listed once, whatever happened to it.
+  caught   this computer's login name is put in the page
+             reported as: [6] the page holds the login name.
+  caught   a home folder is put in the page
+             reported as: [6] the page holds a home folder.
+  caught   an email address is put in the page
+             reported as: [6] the page holds an email address.
+  caught   a line shaped like a session cookie is put in the page
+             reported as: [6] the page holds something shaped like a cookie or session value.
+  caught   a link to another site is put in the page
+             reported as: [one file] a link leaves the file: https://example.com/
+  caught   a script is put in the page
+             reported as: [one file] the page has a script, a linked file or a fetched style.
+  caught   the true top line, the counts and the tests not run are hidden by a style, and a false line is put above
+             reported as: [as built] the page is not what the template makes of the facts on it. They first differ at character 2133. The page has " border: 1px solid #d0d7de; }\n#top-line, #counts, #failed, #not-run, #skipped, #" where the template gives " border: 1px solid #d0d7de; }\n</style>\n</head>\n<body>\n<h1>Execution report: repo".
+  caught   the test that was not run is given the hidden attribute
+             reported as: [as built] the page is not what the template makes of the facts on it. They first differ at character 2429. The page has "al.</p>\n<p id=\"top-line\">8 of 10 tests ran: 7 passed, 1 failed. 1 was skipped on" where the template gives "al.</p>\n<p id=\"top-line\">8 of 9 tests ran: 7 passed, 1 failed. 1 was skipped on ".
+  caught   the number a reader sees beside Not run is changed to 0
+             reported as: [as built] the page is not what the template makes of the facts on it. They first differ at character 3055. The page has "/div><div><dt>Not run</dt><dd>0</dd></div>\n</dl>\n<section id=\"failed\" data-count" where the template gives "/div><div><dt>Not run</dt><dd>1</dd></div>\n</dl>\n<section id=\"failed\" data-count".
+  caught   the heading of the tests not run is changed to say there are none
+             reported as: [as built] the page is not what the template makes of the facts on it. They first differ at character 84713. The page has " data-count=\"1\">\n<h2>Not run (0)</h2>\n<article class=\"test\" data-id=\"reported.sp" where the template gives " data-count=\"1\">\n<h2>Not run (1)</h2>\n<article class=\"test\" data-id=\"reported.sp".
+  caught   the test that was not run is headed Passed where it stands
+             reported as: [as built] the page is not what the template makes of the facts on it. They first differ at character 84787. The page has "ted.spec.ts:211\" data-status=\"passed\">\n<h3>Passed: sixty customers added one aft" where the template gives "ted.spec.ts:211\" data-status=\"not-run\">\n<h3>Not run: sixty customers added one a".
+  caught   the reason beside the test not run is changed to a false one
+             reported as: [as built] the page is not what the template makes of the facts on it. They first differ at character 85141. The page has "</span></p>\n<p class=\"reason\">Not needed, it is covered by other tests (&quot;on" where the template gives "</span></p>\n<p class=\"reason\">Left out by the selection &quot;only @fast&quot;.<".
+  caught   a tag on the test that was not run is changed
+             reported as: [5] "sixty customers added one after another through the form are all listed" is shown with the tags @feature-add @risk-none @write @layer-ui @slow, and Playwright gives it @feature-add @risk-high @write @layer-ui @slow.
+  caught   the top line is reworded to say the failure does not matter
+             reported as: [as built] the page is not what the template makes of the facts on it. They first differ at character 2461. The page has " tests ran: 7 passed, 1 failed (a false alarm, safe to release). 1 was skipped o" where the template gives " tests ran: 7 passed, 1 failed. 1 was skipped on purpose. 1 was not run, because".
+  caught   the note that the run was arranged is taken off
+             reported as: [arranged] the tests file changes tests on purpose, and the page does not say so above everything else in the words it should.
+  caught   the note that the run was arranged is reworded
+             reported as: [arranged] the tests file changes tests on purpose, and the page does not say so above everything else in the words it should.
+  caught   the mark is taken off a test that is arranged
+             reported as: [arranged] "upgrading one customer changes that customer and no other" is arranged on purpose in the tests file, and the page does not mark it.
+  caught   a test that is not arranged is given the mark, as a real failure might be
+             reported as: [arranged] "the page lists a customer that was there before, with its plan" is marked as arranged on purpose, and the tests file does not arrange it.
+  caught   the page is told to remove a part of itself when it opens, with no script tag
+             reported as: [as built] the page is not what the template makes of the facts on it. They first differ at character 2155. The page has "d7de; }\n</style>\n</head>\n<body onload=\"document.getElementById('not-run').remove" where the template gives "d7de; }\n</style>\n</head>\n<body>\n<h1>Execution report: reported.spec.ts</h1>\n<p i".
+  caught   something is fetched from another site through a link written with single quotes
+             reported as: [as built] the page is not what the template makes of the facts on it. They first differ at character 90607. The page has "n full.</dd></dl>\n</section>\n<img src='https://example.com/p.png'></body>\n</html" where the template gives "n full.</dd></dl>\n</section>\n</body>\n</html>\n".
+  caught   the failure's message is replaced by another
+             reported as: [as built] the page is not what the template makes of the facts on it. They first differ at character 89956. The page has "s page</dt><dd id=\"shortened\">6 long random ids in failure messages are shortene" where the template gives "s page</dt><dd id=\"shortened\">4 long random ids in failure messages are shortene".
+  caught   the failure's picture is exchanged for another
+             reported as: [2] the picture for "upgrading one customer changes that customer and no other" is not the one the page describes: its size or fingerprint differs from what is written beside it.
+  caught   the list of uncommitted files is emptied and the count kept
+             reported as: [as built] the page is not what the template makes of the facts on it. They first differ at character 89584. The page has "w or changed and not committed, the tests among them. Named here: the 6 under pa" where the template gives "w or changed and not committed. None is under participant/tests/, where the test".
+  caught   the skipped test's reason is changed to one not written in the tests file
+             reported as: [5] the reason beside the skipped test "removing a customer that is not there is answered with not found" is not one written in the tests file.
+  caught   an uncommitted file outside the tests' folder is named on the page
+             reported as: [6] the page names an uncommitted file outside participant/tests/: a file's name there could hold anything.
+  caught   the login name is put in the page in capitals
+             reported as: [6] the page holds the login name.
+  Planted: 41. Caught: 41.
+
+What this check cannot do:
+  - Look at the page in a browser. It reads the page's code and holds it to the template, character for character.
+  - See into the embedded picture. Its text scan reads text, and a picture's contents are not text.
+  - Say the results, times, versions or failure message on the page are true, or what was uncommitted when the
+    tests ran. It does not run the tests. A believable fact changed to another believable fact gets past it.
+  - Think of every way to spoil a page. Its spoiled copies are the ways someone thought of.
+  - Say the tests were run on the commit stated. It confirms only that the commit exists.
+
+RESULT: the report says what it should, and every spoiled copy was reported.

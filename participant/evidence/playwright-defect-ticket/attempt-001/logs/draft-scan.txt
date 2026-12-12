@@ -1,0 +1,33 @@
+The scan of the draft for a credential or personal data
+Written by participant/tests/playwright/tools/defect-evidence.mjs
+
+The tracker is SIMULATED: a file of made-up reports on this computer, connected to nothing. The order desk is made up.
+'By hand' means worked out without the tool, before it was run. 'Expected' marks what could not be worked out by hand.
+'AS AGREED' means the exit code was the one expected and the lines looked for were in the output. A fingerprint is the first 16 characters of a sha256.
+No time or date is in this record.
+
+Two scanners were run on each draft. They look for different things, and neither sees everything.
+
+A. The workflow's own scan (tools/defect-workflow.mjs). It refuses a preview if it finds anything.
+
+  participant/context/playwright/defect-draft.md   161 lines   findings: 0
+  participant/context/playwright/defect-draft-ord-2005-demo.md   24 lines   findings: 0
+
+  It looks, line by line, for: characters that do not show and spaces at a line's end; the shape of an e-mail
+  address, a home-folder path, a card or phone number; a name such as password, secret, token, key, session or
+  cookie followed by a value; and several well-known token formats.
+
+B. The repository's own secret scanner (tools/secret_scan.py), run from the repository's top folder.
+
+  $ .venv/bin/python -B tools/secret_scan.py -- participant/context/playwright/defect-draft.md participant/context/playwright/defect-draft-ord-2005-demo.md
+  secret-scan: 2 files scanned, 0 finding(s)
+  exit code 0
+
+  By hand: both drafts were read through and hold no credential and no personal data, so each scanner finds nothing.
+  AS AGREED BY HAND
+
+WHAT NEITHER SCAN CAN DO. Both know shapes. Neither can recognise a person's name, a customer's name, an address
+written in words, or a secret written in a form it has no rule for. Finding nothing is not proof that nothing is
+there. The main draft is shown in full in the preview, for a person to read before approving.
+
+RESULT: everything came out as agreed by hand

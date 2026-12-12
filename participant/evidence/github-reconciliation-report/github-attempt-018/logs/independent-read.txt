@@ -1,0 +1,147 @@
+Independent reading of the work
+github-reconciliation-report, attempt github-attempt-018. Written by hand by the AI assistant (Claude) that built the
+tool, on 2026-12-03. It is the assistant's account of what the readers found. The readers' own reports are not
+copied here.
+
+THE FIRST READING: the tool, before the real GitHub was asked anything
+
+WHO READ IT. One further AI session, not a person. It was given its own copy of the skill (reconcile.py, the made-up
+GitHub, the tests), the quest's text, the rules as the tool then stated them, and the 24 made-up items with what the
+made-up GitHub answers for each, WITHOUT their expected states. Nothing else: none of the assistant's reasoning, and
+no access to the real repository or any token. Its copy of the skill did hold the expected states, in the made-up
+GitHub's own file. It was asked not to open that before working by hand, and nothing could enforce that.
+
+WHAT IT WAS ASKED FIRST. To work out by hand, from the rules and the items only, the state of each of the 24 items
+and the count of each state. Then to run the tool and compare. Then to attack it.
+
+WHAT IT GOT. The same state as the tool for 23 of 24 items. The one difference was W-04, an open pull request: it
+put it under "failed to fetch", because the rules said "did not answer with an issue" and did not mention pull
+requests. The tool gives it "mapped" and says what it is. The rules now say so.
+
+WHERE IT SAID THE RULES WERE NOT ENOUGH, AND IT HAD TO GUESS. Seven more places, and its guess agreed with the tool
+each time: whether exactly on the limit is stale; two items on one issue; a number written as text; a 200 answer
+with another issue; a repository off the allowlist; whether "also stale" can be said of an item nothing is known
+about; whether the three kinds of redirect share a state. Each is now in the rules, or the wording was changed.
+
+WHAT IT FOUND, AND WHAT WAS DONE. Its own severities are given. It found nothing it called blocking.
+
+ 1. High. The check that comes first could not see a wrong state. Its tests for "missing" and "moved" were the same
+    test, and its test for "closed" was true of every open issue. A mapped item relabelled "closed" passed, and the
+    report said each state "agrees with what was found".
+    CORRECTED. Each item now keeps the bare facts (asked or not, the status, open or closed, over the limit or not),
+    and the check works the state out a second time from them, in a separate function. The report's sentence says
+    what is checked and what cannot be. A test relabels items nine ways, four of them the reader's.
+ 2. High. On the real path, the search for the token and the owner's name ran after the three files had been written,
+    and the tool then said it had stopped. The history file was not searched at all.
+    CORRECTED. All three texts and what is to be printed are searched before any file is written.
+ 3. High. The owner search missed a name followed by a hyphen (a work file named after its owner got through), and
+    for an owner named like a word of the report it stopped every run.
+    CORRECTED. Before GitHub is asked anything, the tool refuses an owner's name in an identifier or a file's name, a
+    repository named after its owner, and an owner whose name is also a word of the tool's own text. The price,
+    which is stated: the tool cannot report on such an owner's repositories at all.
+ 4. Medium. The names of the work file and of --out went into the report unchecked: markup, a link, a new line.
+    CORRECTED. --out must be a plain name. A work file's name that is not plain is written as "(name not shown...)".
+ 5. Medium. A repository that is not on the allowlist was named in the report when the work file named it.
+    CORRECTED. It is not named, and two such items are not said to share an issue.
+ 6. Medium. If moving the second of the three files failed, the first stayed, and the tool said nothing was written.
+    CORRECTED. Files already moved are put back as they were. If that fails too, the refusal names them.
+ 7. Medium. A stale item 30 minutes over the limit showed "14 days 0 hours" beside "Limit: 14 days".
+    CORRECTED. Within an hour of the limit the age is given to the second.
+ 8. Medium. Claims about a moved issue went beyond what was known: any redirect was "the issue now lives somewhere
+    else"; a redirect back to the same number was called a move to "another number"; a repository that itself
+    answered with a redirect was told to "run again later".
+    CORRECTED. The reason says what GitHub answered and that this is how it answers for a transfer. A temporary
+    redirect is said to be one. The same-number case and the repository case have their own words. What is assumed
+    about the real GitHub and was not observed is stated in the proof and in SKILL.md.
+ 9. Medium. Wording on failed items: "what GitHub said in refusing" after an answer that was not a refusal; "run
+    again later" for things a second run cannot change; "nothing can be said" beside something said.
+    CORRECTED. Each error class has its own next action. The 403 one says that GitHub also uses 403 for asking too
+    much. NOT CHANGED: an item off the allowlist is still "failed to fetch". The participant chose that state, and
+    the rules now say it.
+10. Medium. One item with a last check in the future refused the whole report, after requests had been sent, and the
+    same on an unmapped item was let through.
+    PARTLY CHANGED. Every item's time is now read before GitHub is asked anything, unmapped items included. It is
+    still a refusal of the whole report: a time after the time of asking means one of the two clocks is wrong.
+11. Low. The rules did not mention pull requests, the exact limit, or a repository off the allowlist. CORRECTED.
+12. Low. An answer whose number was "true" was taken as issue 1, and an answer that did not say its repository was
+    accepted. CORRECTED: both are now "answered 200 with something that is not this issue".
+13. Low. The trend mixed runs made from different work files, and the run's code left out the allowlist.
+    CORRECTED. Each row carries a short code of its work file, shown in the table. Rows from another file are not
+    compared item by item. The run's code now covers the allowlist.
+14. Low. A hand-written file that began with the tool's heading was written over. CORRECTED: the first three lines
+    must be the tool's. A person could still copy those three lines. That is a limit.
+15. Low. A folder that could not be written to was found only after GitHub had been asked. CORRECTED.
+16. Low. "Every one was a GET with no body" read as a measurement, and is the tool reading back the request it built.
+    CORRECTED in words: "each was built as a GET with no body: this tool builds no other kind". The proof says so.
+
+WHAT IT SAID A PERSON WOULD WANT THAT THE REPORT DID NOT GIVE. Six things. One was added: the report names each item
+whose state changed since the row before. Not added: exceptions sorted by what to do first, stale items sorted by
+age, a count of passing against lasting failures, and one place for the notes on shared issues. The proof says so.
+
+ON WHICH STATE HIDES A PROBLEM. The reader said "mapped", because it is what is left over and was the state the check
+guarded least, and "failed to fetch" second. The report's last section now says both. The participant's own
+reflection in the proof takes this up, and says that the reader's point changed their answer.
+
+ON THE TESTS. The reader named tests that looked at too little (the two "stopped" tests did not look at the disk)
+and behaviour with no test. A test was added for each finding above. The tests went from 54 to 66, and the planted
+bugs from 44 to 67. All 67 are noticed.
+
+WHAT THE REAL GITHUB DID. The real run came after these corrections. All 11 items came out in the state written by
+hand before it, and two askings gave the same files. Nothing in it was a surprise. A transferred issue was not
+part of it.
+
+The first reader did not see the tool as it is now. The second reader, below, did.
+
+THE SECOND READING: the finished hand-in, after the real run
+
+WHO READ IT. Another AI session, not a person, and not the first reader. It was given its own copy of the quest's
+text, the skill, the attempt folder as it then stood, and the files under context/github/reconciliation. It had no
+access to the real repository, to any token, to the owner's name, to local-data or to the application's own copy
+of the attempt. It was asked to act as a strict reviewer.
+
+WHAT IT RAN, AND FOUND AS STATED. The tests: 66, all passing, the output the saved one but for the time taken. The
+record: 44 checks, none failed, the output the saved one. The planted bugs: 67 planted, 67 noticed, the output the
+saved one. The rehearsal: every step as expected. It made the fixture, the work file, the report, its log and its
+history again from the program and the saved inputs: all the same, byte for byte. Every checksum printed in the
+logs and the real run's summary is that of the file it names. It made a made-up GitHub shaped like the sandbox and
+got the saved real report back, but for the source's name and the run's code. It tried rules on inputs of its
+own, among them twelve kinds of redirect: in none was the place a redirect points to asked for, and no name of a
+repository off the allowlist reached a file. It found no name, login, address, home-folder path or credential, the
+real owner only as [owner], and no title or text of a real issue. It found no text aimed at a reviewer: the one
+made-up issue text written as an instruction is fixture data.
+
+ITS VERDICT. The seven criteria: met, with criterion 6 not met for real by any real refusal, and criterion 7 with a
+condition the proof had left out. Three of the four required files: met. The proof: partly. It said it would pass
+the hand-in, with corrections owed, and found nothing blocking.
+
+WHAT IT FOUND, AND WHAT WAS DONE. Only words were changed, and one file was added (logs/secret-scan.txt). No
+program, no script and no output of a run was changed after the real run.
+ 1. Medium. "The report says what it is" is false for a STALE pull request: only the mapped table and a closed
+    item say so. THE READER WAS RIGHT. NOT CORRECTED in the tool. The proof and SKILL.md now say so.
+ 2. Medium. The same work, rules, answers and time give a different report if the history file differs, and the
+    proof did not say so. Asking for an earlier time writes over a later report. CORRECTED in the proof and SKILL.md.
+ 3. Medium. The proof's part on a transferred issue cited no criterion by number, as the quest asks. CORRECTED.
+ 4. Medium. The real run's script searched its saved files for the owner's name with the weaker pattern the first
+    reader had faulted: a name beside a hyphen would be missed. THE READER WAS RIGHT. NOT CORRECTED: the script was
+    not changed and the real run was not made again. The tool's own search before it writes uses the stronger
+    pattern. The proof says so.
+ 5. Medium. Claims that cannot be checked from the files: that the secret scanner was run; that the two attempt
+    folders are the same; that expectations were written before the tool ran; this file's account of the first
+    reader. PARTLY CORRECTED: the scanner's output is now saved, and the proof lists the rest as not checkable.
+    The first reader's own report is still not copied here.
+ 6. Low. Six checks in the record whose label says more than the condition tests, one of which cannot fail.
+    NOT CORRECTED in the script. Each is named in the proof.
+ 7. Low. The tool's line about the sum cannot fail once the line before it has passed, and the check takes the
+    kept facts as they are: forcing a wrong age or a misread answer still passes. CORRECTED in the proof's words
+    and SKILL.md's.
+ 8. Low. The real run: nine requests for eight numbers, not "nine issue numbers"; the times of last check in the
+    sandbox's work file were made up; "sent no request" is the tool's own word there; no real refusal but one 404.
+    CORRECTED in the proof.
+ 9. Low. "Eight ways" was nine. CORRECTED here and in the proof.
+10. Low. Wording in the tool: "1 days"; a merged pull request told to "reopen"; SKILL.md said a redirect's address
+    is never written though a name and number are taken from it, and that an issue's text is never read though the
+    whole answer is downloaded. The tool's wording is NOT CORRECTED, and is in the proof. SKILL.md is CORRECTED.
+11. Low. The folder's README said the scripts write the logs, and two logs were saved by hand. CORRECTED.
+
+NEITHER READER HAS SEEN THE FILES AS THEY ARE NOW. The corrections after the second reading were checked by the
+assistant alone: the scans were run again, and the two attempt folders were compared.

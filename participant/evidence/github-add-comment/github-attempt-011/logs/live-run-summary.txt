@@ -1,0 +1,94 @@
+The steps of the real run, in order
+github-add-comment, attempt github-attempt-011. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+$PRIVATE is local-data/github-add-comment, which Git ignores: the request files and the allowlist are there, because they hold the owner's name. $STATE is $PRIVATE/state.
+$CHANGED is a temporary folder. No token is in a command: it comes from the environment.
+
+Git was asked whether it ignores local-data/github-add-comment/comment-request.json, where the owner's name is kept. Its answer: yes, ignored
+
+The person at the terminal was asked for the owner's name of the sandbox repository. It was typed, and is not recorded here. The request files and the allowlist were written in $PRIVATE.
+
+Step 1. preview with an allowlist that lists no repository. Expected: refused before GitHub is asked
+  $ python3 skills/github-add-comment/comment.py preview --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-01-refused-allowlist.txt --request $PRIVATE/comment-request.json --allowlist context/github/comment/empty-allowlist.json
+  at 2026-11-29 19:10:43 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the repository [owner]/gtq-sandbox is not on the sandbox allowlist (empty-allowlist.json)
+  As expected: yes
+
+Step 2. preview a request that EXPECTS the repository to be public. Expected: refused, GitHub says it is private
+  $ python3 skills/github-add-comment/comment.py preview --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-02-refused-expects-public.txt --request $PRIVATE/expects-public.json --allowlist $PRIVATE/allowlist.json
+  at 2026-11-29 19:10:44 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE REQUEST EXPECTS THIS REPOSITORY TO BE PUBLIC, AND GITHUB SAYS IT IS PRIVATE
+  As expected: yes
+
+Step 3. preview a comment whose undeclared mention stands directly after a full stop. Expected: refused before GitHub is asked
+  $ python3 skills/github-add-comment/comment.py preview --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-03-refused-undeclared-mention.txt --request $PRIVATE/undeclared-mention.json --allowlist $PRIVATE/allowlist.json
+  at 2026-11-29 19:10:44 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE TEXT HOLDS A MENTION THE REQUEST DOES NOT DECLARE: @gtq-nobody-made-up
+  As expected: yes
+
+Step 4. preview a comment that looks like it holds a secret. Expected: refused before GitHub is asked
+  $ python3 skills/github-add-comment/comment.py preview --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-04-refused-looks-like-a-secret.txt --request $CHANGED/looks-like-a-secret.json --allowlist $PRIVATE/allowlist.json
+  at 2026-11-29 19:10:44 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE TEXT HOLDS SOMETHING THAT LOOKS LIKE A SECRET
+  As expected: yes
+
+Step 5. the preview. READ IT: the repository, the issue, the text, WHO CAN SEE IT, where the text came from, who is told
+  $ python3 skills/github-add-comment/comment.py preview --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-05-preview.txt --request $PRIVATE/comment-request.json --allowlist $PRIVATE/allowlist.json
+  at 2026-11-29 19:10:47 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+
+The person at the terminal was shown the preview of step 5 and asked for its fingerprint. Typed: the fingerprint of that preview, 237ac78a3e78. Time taken: 7 seconds
+
+Step 6. confirm with no fingerprint. Expected: refused
+  $ python3 skills/github-add-comment/comment.py confirm --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-06-refused-missing.txt --request $PRIVATE/comment-request.json --allowlist $PRIVATE/allowlist.json --confirmed-by "the participant"
+  at 2026-11-29 19:10:54 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: no confirmation was given
+  As expected: yes
+
+Step 7. confirm a changed copy of the request. Expected: refused
+  $ python3 skills/github-add-comment/comment.py confirm --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-07-refused-differs.txt --request $CHANGED/comment-request.json --allowlist $PRIVATE/allowlist.json --fingerprint 237ac78a3e78 --confirmed-by "the participant"
+  at 2026-11-29 19:10:54 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: the request is not the file the preview showed
+  As expected: yes
+
+Step 8. confirm with the test clock 16 minutes on. Expected: refused
+  $ python3 skills/github-add-comment/comment.py confirm --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-08-refused-old.txt --request $PRIVATE/comment-request.json --allowlist $PRIVATE/allowlist.json --fingerprint 237ac78a3e78 --confirmed-by "the participant" --pretend-minutes-later 16
+  at 2026-11-29 19:10:54 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: this preview is too old
+  As expected: yes
+
+Step 9. a second preview of the same request, made before the post. Expected: GitHub is as the first preview saw it
+  $ python3 skills/github-add-comment/comment.py preview --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-09-second-preview.txt --request $PRIVATE/comment-request.json --allowlist $PRIVATE/allowlist.json
+  at 2026-11-29 19:10:58 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+  The snapshot of the repository and the issue in this preview is 669ff9d62d789158. In the first preview it was 669ff9d62d789158. The same, so GitHub is as it was after the three refused confirmations: yes
+
+Step 10. CONFIRM, THE REAL WRITE. Expected: the comment is posted and the issue is read back
+  $ python3 skills/github-add-comment/comment.py confirm --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-10-confirmation.txt --request $PRIVATE/comment-request.json --allowlist $PRIVATE/allowlist.json --fingerprint 237ac78a3e78 --confirmed-by "the participant" --result context/github/results/add-comment.md
+  at 2026-11-29 19:11:01 UTC. Exit status: 0. Expected: 0, and a line beginning: ALL DONE: the comment was posted once, and reads back as asked.
+  As expected: yes
+
+Step 11. check: read the issue and the repository's visibility again. Expected: found
+  $ python3 skills/github-add-comment/comment.py check --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-11-check.txt --fingerprint 237ac78a3e78
+  at 2026-11-29 19:11:02 UTC. Exit status: 0. Expected: 0, and a line beginning: FOUND: the comment is there
+  As expected: yes
+
+Step 12. preview again. Expected: nothing to post
+  $ python3 skills/github-add-comment/comment.py preview --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-12-rerun-preview.txt --request $PRIVATE/comment-request.json --allowlist $PRIVATE/allowlist.json
+  at 2026-11-29 19:11:04 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING TO POST. Nothing has been written.
+  As expected: yes
+
+Step 13. confirm again with the used fingerprint. Expected: refused
+  $ python3 skills/github-add-comment/comment.py confirm --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-13-rerun-confirm.txt --request $PRIVATE/comment-request.json --allowlist $PRIVATE/allowlist.json --fingerprint 237ac78a3e78 --confirmed-by "the participant"
+  at 2026-11-29 19:11:04 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the preview 237ac78a3e78 has been used
+  As expected: yes
+
+Step 14. confirm the SECOND preview, which was made before the post. Expected: refused, the comment is there now, or the preview is too old by now
+  $ python3 skills/github-add-comment/comment.py confirm --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-14-refused-preview-made-before-the-post.txt --request $PRIVATE/comment-request.json --allowlist $PRIVATE/allowlist.json --fingerprint ef2687872d61 --confirmed-by "the participant"
+  at 2026-11-29 19:11:06 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: THE ISSUE'S COMMENTS HAVE CHANGED SINCE THE PREVIEW OR REFUSED: this preview is too old
+  As expected: yes
+
+Step 15. preview the same comment typed with other capitals. Expected: found among the issue's comments, nothing to post
+  $ python3 skills/github-add-comment/comment.py preview --source live --state $STATE --log evidence/github-add-comment/github-attempt-011/logs/live-15-same-comment-typed-another-way.txt --request $PRIVATE/same-comment-typed-another-way.json --allowlist $PRIVATE/allowlist.json
+  at 2026-11-29 19:11:08 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING TO POST. Nothing has been written.
+  As expected: yes
+
+The person at the terminal was asked to look in their browser: is the new comment there once, with the text approved, under their name? Answered: yes
+
+The person at the terminal was asked to look in their browser: does GitHub show the repository as Private? Answered: yes
+
+The 16 files this sequence saved under participant/ (the live-NN records and the result record) were searched for the owner's name, in any capitals. Found in: none
+
+DONE. One write was sent: the approved comment, once. Every step ended as expected, the person looking in the browser answered yes to both questions, and the owner's name is in no file this sequence saved under participant/.

@@ -1,0 +1,148 @@
+What each tag selection would pick, listed without running any test
+Made by participant/tests/playwright/tools/tag-selection.ts list. It runs no test and opens no port.
+
+The sources
+  The checks of the logic: 20 of 20 passed (tools/tag-selection-logic-check.ts).
+  The table: participant/context/playwright/selections.md, 8 selections over 10 tests.
+  The tests and their tags: listed by Playwright from tagged.spec.ts, 10 tests. The table's own copy of the tags is not used to select.
+  The vocabulary: 13 tags, from support/tags.ts.
+  The table's ten tests against Playwright's: the same tests, each with the same tags.
+
+Selection A: all: @slow
+  kind: single tag
+  intent: The long test on its own, for a run overnight
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 1 test(s): 10
+  2. LISTED by Playwright's tags, nothing run: 1 test(s): 10
+       10  sixty customers added one after another through the form are all listed  [@feature-add @risk-high @write @layer-ui @slow]
+  3. COMPARED: May run: the 1 test listed is exactly the one the table expects.
+     Named to Playwright as: tagged.spec.ts:195
+     Playwright, given those names and asked only to list, lists 1 test(s): exactly the same ones.
+
+Selection B: all: @layer-api
+  kind: single tag
+  intent: The checks that need no browser
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 4 test(s): 2, 4, 5, 9
+  2. LISTED by Playwright's tags, nothing run: 4 test(s): 2, 4, 5, 9
+        2  the list of customers comes back as data, each with an id, a name and a plan  [@feature-list @risk-medium @read @layer-api @fast]
+        4  a customer created by a request is stored with the name and plan that were sent  [@feature-add @risk-high @write @layer-api @fast]
+        5  a second customer with a name already in use is refused and not stored  [@feature-add @risk-high @write @layer-api @fast]
+        9  removing a customer that is not there is answered with not found  [@feature-remove @risk-low @write @layer-api @fast]
+  3. COMPARED: May run: the 4 tests listed are exactly the ones the table expects.
+     Named to Playwright as: tagged.spec.ts:77 tagged.spec.ts:104 tagged.spec.ts:116 tagged.spec.ts:184
+     Playwright, given those names and asked only to list, lists 4 test(s): exactly the same ones.
+
+Selection C: all: @fast @read
+  kind: intersection
+  intent: Fast, and changes nothing: what a pipeline may run anywhere
+  may be pointed at a shared environment: yes
+  1. EXPECTED by the table: 3 test(s): 1, 2, 3
+  2. LISTED by Playwright's tags, nothing run: 3 test(s): 1, 2, 3
+        1  the page lists a customer that was there before, with its plan  [@feature-list @risk-medium @read @layer-ui @fast]
+        2  the list of customers comes back as data, each with an id, a name and a plan  [@feature-list @risk-medium @read @layer-api @fast]
+        3  the form for adding a customer has a labelled name, a choice of two plans and a button  [@feature-add @risk-low @read @layer-ui @fast]
+  3. COMPARED: May run: the 3 tests listed are exactly the ones the table expects.
+     Named to Playwright as: tagged.spec.ts:66 tagged.spec.ts:77 tagged.spec.ts:90
+     Playwright, given those names and asked only to list, lists 3 test(s): exactly the same ones.
+
+Selection D: any: @feature-list @feature-upgrade
+  kind: union
+  intent: After a change to listing or to upgrading
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 3 test(s): 1, 2, 7
+  2. LISTED by Playwright's tags, nothing run: 3 test(s): 1, 2, 7
+        1  the page lists a customer that was there before, with its plan  [@feature-list @risk-medium @read @layer-ui @fast]
+        2  the list of customers comes back as data, each with an id, a name and a plan  [@feature-list @risk-medium @read @layer-api @fast]
+        7  upgrading one customer changes that customer and no other  [@feature-upgrade @risk-high @write @layer-ui @fast]
+  3. COMPARED: May run: the 3 tests listed are exactly the ones the table expects.
+     Named to Playwright as: tagged.spec.ts:66 tagged.spec.ts:77 tagged.spec.ts:154
+     Playwright, given those names and asked only to list, lists 3 test(s): exactly the same ones.
+
+Selection E: none: @slow
+  kind: exclusion
+  intent: Everything but the long test, on every change
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 9 test(s): 1, 2, 3, 4, 5, 6, 7, 8, 9
+  2. LISTED by Playwright's tags, nothing run: 9 test(s): 1, 2, 3, 4, 5, 6, 7, 8, 9
+        1  the page lists a customer that was there before, with its plan  [@feature-list @risk-medium @read @layer-ui @fast]
+        2  the list of customers comes back as data, each with an id, a name and a plan  [@feature-list @risk-medium @read @layer-api @fast]
+        3  the form for adding a customer has a labelled name, a choice of two plans and a button  [@feature-add @risk-low @read @layer-ui @fast]
+        4  a customer created by a request is stored with the name and plan that were sent  [@feature-add @risk-high @write @layer-api @fast]
+        5  a second customer with a name already in use is refused and not stored  [@feature-add @risk-high @write @layer-api @fast]
+        6  a customer added through the form is listed  [@feature-add @risk-high @write @layer-ui @fast]
+        7  upgrading one customer changes that customer and no other  [@feature-upgrade @risk-high @write @layer-ui @fast]
+        8  removing one customer through the page removes that customer and no other  [@feature-remove @risk-high @write @layer-ui @fast]
+        9  removing a customer that is not there is answered with not found  [@feature-remove @risk-low @write @layer-api @fast]
+  3. COMPARED: May run: the 9 tests listed are exactly the ones the table expects.
+     Named to Playwright as: tagged.spec.ts:66 tagged.spec.ts:77 tagged.spec.ts:90 tagged.spec.ts:104 tagged.spec.ts:116 tagged.spec.ts:132 tagged.spec.ts:154 tagged.spec.ts:169 tagged.spec.ts:184
+     Playwright, given those names and asked only to list, lists 9 test(s): exactly the same ones.
+
+Selection F: any: @feature-list @feature-remove; none: @layer-api
+  kind: mixed
+  intent: Listing or removing, through the page only
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 2 test(s): 1, 8
+  2. LISTED by Playwright's tags, nothing run: 2 test(s): 1, 8
+        1  the page lists a customer that was there before, with its plan  [@feature-list @risk-medium @read @layer-ui @fast]
+        8  removing one customer through the page removes that customer and no other  [@feature-remove @risk-high @write @layer-ui @fast]
+  3. COMPARED: May run: the 2 tests listed are exactly the ones the table expects.
+     Named to Playwright as: tagged.spec.ts:66 tagged.spec.ts:169
+     Playwright, given those names and asked only to list, lists 2 test(s): exactly the same ones.
+
+Selection G: all: @slow @read
+  kind: matches nothing
+  intent: Real tags that no test has together: must be an error
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 0 test(s): none
+  2. LISTED by Playwright's tags, nothing run: 0 test(s): none
+  3. COMPARED: Error: this selection picks 0 of 10 tests. Nothing was run.
+
+Selection H: all: @fats
+  kind: matches nothing
+  intent: A mistyped tag: must be refused
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 0 test(s): none
+  2. LISTED: nothing is worked out from a tag that is not one.
+  3. COMPARED: Refused: @fats is not a tag. Did you mean @fast? Nothing was run.
+
+Why Playwright's own word filter is not used
+  Asked only to list. It reads a test's name and its tags as one text.
+  --grep read  lists 4 test(s): 1, 2, 3, 5
+        1  the page lists a customer that was there before, with its plan  [@feature-list @risk-medium @read @layer-ui @fast]
+        2  the list of customers comes back as data, each with an id, a name and a plan  [@feature-list @risk-medium @read @layer-api @fast]
+        3  the form for adding a customer has a labelled name, a choice of two plans and a button  [@feature-add @risk-low @read @layer-ui @fast]
+        5  a second customer with a name already in use is refused and not stored  [@feature-add @risk-high @write @layer-api @fast]   <-- tagged @write
+  --grep @read  lists 3 test(s): 1, 2, 3
+        1  the page lists a customer that was there before, with its plan  [@feature-list @risk-medium @read @layer-ui @fast]
+        2  the list of customers comes back as data, each with an id, a name and a plan  [@feature-list @risk-medium @read @layer-api @fast]
+        3  the form for adding a customer has a labelled name, a choice of two plans and a button  [@feature-add @risk-low @read @layer-ui @fast]
+  The word "read" lists 1 test(s) tagged @write. "all: @read" lists 0.
+
+That a wrong selection is stopped
+  Each is tried in memory, on Playwright's list. Nothing is run, and no file is changed.
+  stopped  A: a new test appears that the selection picks and the table does not expect
+             Refused: the selection picks 1 test the table does not expect: "a new test nobody has looked at". Nothing was run.
+  stopped  B: a new test appears that the selection picks and the table does not expect
+             Refused: the selection picks 1 test the table does not expect: "a new test nobody has looked at". Nothing was run.
+  stopped  C: a new test appears that the selection picks and the table does not expect
+             Refused: the selection picks 1 test the table does not expect: "a new test nobody has looked at". Nothing was run.
+  stopped  D: a new test appears that the selection picks and the table does not expect
+             Refused: the selection picks 1 test the table does not expect: "a new test nobody has looked at". Nothing was run.
+  stopped  E: a new test appears that the selection picks and the table does not expect
+             Refused: the selection picks 1 test the table does not expect: "a new test nobody has looked at". Nothing was run.
+  stopped  F: a new test appears that the selection picks and the table does not expect
+             Refused: the selection picks 1 test the table does not expect: "a new test nobody has looked at". Nothing was run.
+  stopped  C: one of its tests is retagged @write
+             Refused: the table expects 1 test the selection does not pick: "the page lists a customer that was there before, with its plan". Nothing was run.
+  stopped  C: a write test is added to its expected tests, and its selection widened to pick it
+             Refused: this selection is marked safe for a shared environment, and 3 of its tests are tagged @write: "a customer created by a request is stored with the name and plan that were sent", "a second customer with a name already in use is refused and not stored", "removing a customer that is not there is answered with not found". Nothing was run.
+  stopped  a test is copied under the name of one the table expects
+             Refused: 2 tests share the name "sixty customers added one after another through the form are all listed", and the table tells tests apart by name. Nothing was run.
+  stopped  a tag is mistyped
+             Refused: @slwo is not a tag. Did you mean @slow? Nothing was run.
+  stopped  every test is gone, so the selection picks nothing
+             Error: this selection picks 0 of 0 tests. Nothing was run.
+  Tried: 11. Stopped: 11.
+
+RESULT: every selection lists what the table expects, and every wrong selection tried was stopped.

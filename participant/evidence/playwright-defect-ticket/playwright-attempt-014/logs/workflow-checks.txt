@@ -1,0 +1,107 @@
+The 90 checks: 83 of the workflow's logic, and 7 that the preview command's files hold nothing that writes
+Written by participant/tests/playwright/tools/defect-evidence.mjs
+
+The tracker is SIMULATED: a file of made-up reports on this computer, connected to nothing. The order desk is made up.
+'By hand' means worked out without the tool, before it was run. 'Expected' marks what could not be worked out by hand.
+'AS AGREED' means the exit code was the one expected and the lines looked for were in the output. A fingerprint is the first 16 characters of a sha256.
+No time or date is in this record.
+
+The checks of the workflow's logic
+
+  $ node --test tools/defect-workflow-check.mjs tools/defect-check-no-write.mjs
+  ok 1 - ./defect-preview.mjs imports exactly what is listed for it, and nothing else
+  ok 2 - ./defect-preview.mjs holds no call known to write, run a program or use the network
+  ok 3 - ./defect-paths.mjs imports exactly what is listed for it, and nothing else
+  ok 4 - ./defect-paths.mjs holds no call known to write, run a program or use the network
+  ok 5 - ./defect-workflow.mjs imports exactly what is listed for it, and nothing else
+  ok 6 - ./defect-workflow.mjs holds no call known to write, run a program or use the network
+  ok 7 - the check notices each planted write, including the four ways a reviewer got past an earlier version
+  ok 8 - 01 the same three facts give the same key, however the rest of the draft is worded
+  ok 9 - 02 change any one of the three facts and the key changes
+  ok 10 - 03 a space at the end of a fact does not change the key
+  ok 11 - 04 a draft missing one of the three facts is refused
+  ok 12 - 05 among unrelated reports, one of them worded much like ours, it finds none
+  ok 13 - 06 it finds an open report with the same facts, though it is worded quite differently
+  ok 14 - 07 a closed report with the same facts is pointed to and flagged, and nothing is offered to write
+  ok 15 - 08 two reports in the tracker with the same facts: both are named and nothing is written
+  ok 16 - 09 a preview gives back six named things and no tracker text among them
+  ok 17 - 10 change one character of what would be created and the code changes
+  ok 18 - 11 when an existing report is found there is no code to approve
+  ok 19 - 12 the right code adds exactly one report, with the next number, and leaves the others as they were
+  ok 20 - 13 a wrong code is refused and nothing is written
+  ok 21 - 14 a code from before the draft was edited is refused
+  ok 22 - 15 no code at all is refused
+  ok 23 - 16 the same defect filed between the preview and the approval is not duplicated
+  ok 24 - 17 approving the same thing twice writes once: the second time it points to the first
+  ok 25 - 18 anything else added to the tracker since the preview: refused, ask for a new preview
+  ok 26 - 19 a draft holding an e-mail address is refused, and the address is not repeated back
+  ok 27 - 20 a draft holding something shaped like a password, key or token is refused
+  ok 28 - 21 a draft holding a home-folder path is refused
+  ok 29 - 22 a clean draft passes, and a commit code or a local address is not mistaken for a secret
+  ok 30 - 23 a tracker that cannot be read properly is refused, never treated as empty
+  ok 31 - 24 capital letters and extra spaces inside a fact do not change the key
+  ok 32 - 25 a full stop, a missing label or a different number does change the key
+  ok 33 - 26 a draft whose facts differ only in capitals and spaces finds the existing report, and nothing is written
+  ok 34 - 27 the draft's facts: a name given twice, or a name that is not one of the three, is refused
+  ok 35 - 28 a draft holding a terminal control sequence that erases a line is refused
+  ok 36 - 28 a draft holding a carriage return is refused
+  ok 37 - 28 a draft holding a zero-width space is refused
+  ok 38 - 28 a draft holding a mark that reverses the direction of text is refused
+  ok 39 - 28 a draft holding a tab is refused
+  ok 40 - 28 a draft holding a non-breaking space is refused
+  ok 41 - 28 a draft holding a soft hyphen is refused
+  ok 42 - 29 a draft with spaces at the end of a line is refused
+  ok 43 - 30 the preview shows every line of the draft exactly, and ordinary accents and symbols are allowed
+  ok 44 - 31 a draft with no heading, or an empty one, is refused: no report without a title
+  ok 45 - 32 the scan catches a password after a colon
+  ok 46 - 32 the scan catches a password in the quoted form of a settings file
+  ok 47 - 32 the scan catches a password in a sentence
+  ok 48 - 32 the scan catches a password in a table
+  ok 49 - 32 the scan catches a short name for a password
+  ok 50 - 32 the scan catches a client secret
+  ok 51 - 32 the scan catches an access token
+  ok 52 - 32 the scan catches a cloud secret key
+  ok 53 - 32 the scan catches a session id
+  ok 54 - 32 the scan catches another session id
+  ok 55 - 32 the scan catches the order desk's own cookie
+  ok 56 - 32 the scan catches a cookie as a browser sends it
+  ok 57 - 32 the scan catches a bearer token
+  ok 58 - 32 the scan catches a token beginning sk-
+  ok 59 - 32 the scan catches a token beginning sk-proj
+  ok 60 - 32 the scan catches a token beginning ghp_
+  ok 61 - 32 the scan catches a token beginning github_pat_
+  ok 62 - 32 the scan catches a cloud key id
+  ok 63 - 32 the scan catches a chat token
+  ok 64 - 32 the scan catches a signed web token
+  ok 65 - 32 the scan catches the first line of a private key
+  ok 66 - 32 the scan catches a web address carrying a password
+  ok 67 - 32 the scan catches an API key
+  ok 68 - 32 the scan catches an access key by that name alone
+  ok 69 - 32 the scan catches a cookie by that name
+  ok 70 - 32 the scan catches a credential by that name
+  ok 71 - 32 the scan catches a passphrase
+  ok 72 - 32 the scan catches a sign-in header of the basic kind
+  ok 73 - 33 the scan catches a password whose value is on the next line
+  ok 74 - 34 the scan catches a home-folder path: /Users
+  ok 75 - 34 the scan catches a home-folder path: /users in small letters
+  ok 76 - 34 the scan catches a home-folder path: /home
+  ok 77 - 34 the scan catches a home-folder path: a Windows folder with backslashes
+  ok 78 - 34 the scan catches a home-folder path: a Windows folder with forward slashes
+  ok 79 - 34 the scan catches a home-folder path: the ~ shorthand
+  ok 80 - 34 the scan catches a home-folder path: a computer's own temporary folder
+  ok 81 - 35 the scan catches an address with no dot after the @, a card number and a phone number
+  ok 82 - 36 the scan looks at line 1, and at the last line
+  ok 83 - 37 the scan raises no alarm on the things a defect report does hold
+  ok 84 - 38 a code that is right except for its last character is refused
+  ok 85 - 39 the code depends on the whole tracker, not only on the next number
+  ok 86 - 40 the next number follows the highest number, not the count
+  ok 87 - 41 a tracker that has reached DEF-9999 is refused, not given a number the tracker cannot hold
+  ok 88 - 42 a report whose key does not belong to its facts, or whose state is not open or closed, is refused
+  ok 89 - 43 a tracker file that is not exactly in the form the workflow writes is refused
+  ok 90 - 44 a tracker of another kind is refused, even when it is laid out exactly as the workflow writes
+
+  Checks: 90   passed: 90   failed: 0
+  Expected: 90 checks, all passing. (Not worked out by hand: it is the number the files hold.)
+  AS EXPECTED
+
+RESULT: everything came out as agreed by hand

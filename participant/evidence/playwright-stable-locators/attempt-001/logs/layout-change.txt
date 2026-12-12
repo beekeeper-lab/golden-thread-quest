@@ -1,0 +1,175 @@
+Layout change: the brittle test and the stable test, before and after
+
+The application: this quest's copy of a made-up customer directory, on this computer only.
+Its two layouts do the same things for a user. "after" moves the form above the table, adds a
+line of help to the form, adds an initials column and lists the newest customer first, and
+changes every made-up class name.
+
+PART A. The four promises, looked for in the page's text in both layouts
+  kept    1. The field for a customer's name is labelled "Name"  (STABLE 1)   before: 1 of 1   after: 1 of 1
+  kept    2. The drop-down for a customer's plan is labelled "Plan"  (STABLE 2)   before: 1 of 1   after: 1 of 1
+  kept    3. The button that adds a customer is named "Add customer"  (STABLE 3)   before: 1 of 1   after: 1 of 1
+  kept    4. The cell holding a customer's plan carries the test id `customer-plan`  (STABLE 5)   before: 4 of 4   after: 4 of 4
+
+PART B. Each test run whole against each layout
+
+  $ DEMO_LAYOUT=before npx playwright test -c locators.config.ts brittle.spec.ts
+    Running 1 test using 1 worker
+    
+      ✓  1 brittle.spec.ts:16:5 › a customer added through the form appears in the list on the chosen plan (307ms)
+    
+      1 passed (794ms)
+  exit code: 0
+
+  $ DEMO_LAYOUT=before npx playwright test -c locators.config.ts stable.spec.ts
+    Running 1 test using 1 worker
+    
+      ✓  1 stable.spec.ts:18:5 › a customer added through the form appears in the list on the chosen plan (138ms)
+    
+      1 passed (492ms)
+  exit code: 0
+
+  $ DEMO_LAYOUT=after npx playwright test -c locators.config.ts brittle.spec.ts
+    Running 1 test using 1 worker
+    
+      ✘  1 brittle.spec.ts:16:5 › a customer added through the form appears in the list on the chosen plan (3.1s)
+    
+    
+      1) brittle.spec.ts:16:5 › a customer added through the form appears in the list on the chosen plan 
+    
+        TimeoutError: locator.fill: Timeout 3000ms exceeded.
+        Call log:
+          - waiting for locator('.css-13773f')
+    
+    
+          19 |
+          20 |   // BRITTLE 1, kind: generated class name. A build tool made this name up; the next build makes up another.
+        > 21 |   await page.locator(".css-13773f").fill(name);
+             |                                     ^
+          22 |
+          23 |   // BRITTLE 2, kind: absolute XPath. It names every box from the top of the page down to the drop-down.
+          24 |   await page.locator("xpath=/html/body/div[2]/div/form/div[2]/label/select").selectOption("plus");
+            at <repository>/participant/tests/playwright/brittle.spec.ts:21:37
+    
+        Error Context: ../../../local-data/playwright-stable-locators-results/brittle-a-customer-added-t-dff6e-the-list-on-the-chosen-plan/error-context.md
+    
+      1 failed
+        brittle.spec.ts:16:5 › a customer added through the form appears in the list on the chosen plan
+  exit code: 1
+
+  $ DEMO_LAYOUT=after npx playwright test -c locators.config.ts stable.spec.ts
+    Running 1 test using 1 worker
+    
+      ✓  1 stable.spec.ts:18:5 › a customer added through the form appears in the list on the chosen plan (175ms)
+    
+      1 passed (572ms)
+  exit code: 0
+
+                     before    after
+  brittle.spec.ts    passed    failed
+  stable.spec.ts     passed    passed
+
+PART C. Each way of finding something, tried on its own against each layout
+  A test stops at its first failure, so part B shows only the first brittle way to fail.
+  Here each of the ten is tried alone. First a customer is added, by a request, with a name no
+  other row has. Then the five right elements are marked, by facts that neither test uses:
+    1 and 2  the form's fields that are sent to the application as "name" and "plan"
+    3        the button of the form that adds a customer
+    4        the row with a cell whose whole text is the new customer's name
+    5        in that row, the cell under the column headed "Plan"
+  A way is "right" only if what it finds is the marked element. Way 5 is tried inside the
+  right row, so that it is judged on its own and not by way 4's mistake.
+
+              kind                                          before    after
+  brittle 1   generated class name                          right     nothing found
+  brittle 2   absolute XPath                                right     nothing found
+  brittle 3   nth-child                                     right     WRONG: <div> "Plan basicplus"
+  brittle 4   position by index                             right     WRONG: <tr> "AV Asha Verma plus Upgrade R"
+  brittle 5   column by index                               right     WRONG: <td> "(the new customer's name)"
+
+  stable 1    label                                         right     right
+  stable 2    label                                         right     right
+  stable 3    role and name                                 right     right
+  stable 4    role, narrowed by text the test itself typed  right     right
+  stable 5    dedicated test id                             right     right
+
+  brittle 1   page.locator(".css-13773f")
+  brittle 2   page.locator("xpath=/html/body/div[2]/div/form/div[2]/label/select")
+  brittle 3   page.locator("form > :nth-child(3)")
+  brittle 4   page.locator("tbody tr:last-child")
+  brittle 5   row.locator("td:nth-child(2)")
+  stable 1    page.getByLabel("Name")
+  stable 2    page.getByLabel("Plan")
+  stable 3    page.getByRole("button", { name: "Add customer" })
+  stable 4    page.getByRole("row").filter({ hasText: name })
+  stable 5    row.getByTestId("customer-plan")
+
+  Right element found:   brittle  before 5 of 5, after 0 of 5
+                         stable   before 5 of 5, after 5 of 5
+  Ways that would need rewriting after this layout change: brittle 5, stable 0
+
+PART D. A search of stable.spec.ts for the fragile kinds
+  Every line of the file is searched, comments included. brittle.spec.ts is searched the same
+  way beside it, and so is one made-up line per pattern, to show each pattern can find something.
+
+  pattern                         stable.spec.ts  brittle.spec.ts  made-up line
+  a generated class name          0               1                found
+  nth-child, nth-of-type          0               3                found
+  first-child, last-child         0               1                found
+  .nth( .first( .last(            0               0                found
+  a number in square brackets     0               1                found
+  an XPath                        0               1                found
+  :nth-match, >> nth=             0               0                found
+  .all() .at( $( $$(              0               0                found
+
+  Lines of stable.spec.ts with any fragile kind: 0
+
+  A stricter check. A list of patterns cannot know every style of made-up name, so this asks the
+  opposite: does the test find things only with Playwright's getBy... commands, and never with
+  the general-purpose locator( command, which takes any class name, id or path?
+    Lines using locator( :   stable.spec.ts 0   brittle.spec.ts 5
+    Commands used to find things:   stable.spec.ts: filter, getByLabel, getByRole, getByTestId
+                                    brittle.spec.ts: locator
+
+  How good are the two checks? 26 fragile lines that are in neither test, tried against both:
+    missed  caught  page.locator(".sc-bdVaJa")
+    missed  caught  page.locator(".MuiButton-root-123")
+    missed  caught  page.locator("._3xK9q")
+    missed  caught  page.locator(".jss42")
+    missed  caught  page.locator("[class*='Button_primary__']")
+    missed  caught  page.locator("#input-4821")
+    missed  caught  page.locator("#:r1:")
+    missed  caught  page.locator("div > div > form > button")
+    missed  caught  page.locator("body > div + div form button")
+    caught  caught  page.locator("td:nth-child( 2 )")
+    caught  caught  page.locator("tr").nth(3)
+    caught  caught  page.locator("tr").first()
+    caught  caught  (await page.locator("tr").all())[3]
+    caught  caught  page.locator("tr").all().then(a => a.at(-1))
+    missed  caught  page.locator("td:eq(1)")
+    caught  caught  page.locator("tr:has(td) >> nth=-1")
+    caught  caught  page.locator("//form//select")
+    caught  caught  page.locator("xpath=(//td)[last()]")
+    caught  caught  page.locator("xpath=//td[position()=2]")
+    missed  caught  page.locator("tr > td + td")
+    missed  missed  page.getByText("Customers: 5")
+    missed  caught  page.locator("td:right-of(:text('Name'))")
+    missed  caught  page.locator("button:below(select)")
+    caught  missed  page.$$("tr")
+    caught  missed  page.getByRole("row").nth(2)
+    caught  missed  page.getByRole("cell").last()
+    (first column: the pattern search. second column: the stricter check.)
+  Caught by the pattern search: 12 of 26. Caught by one or the other: 25 of 26.
+
+PART E. Do both tests make the same claim?
+  Title:  same   "a customer added through the form appears in the list on the chosen plan"
+  Steps and checks, with the way of finding each thing left out:
+    same       await page.goto("/");
+    same       (found).fill(name);
+    same       (found).selectOption("plus");
+    same       (found).click();
+    same       const row = ...
+    same       expect(found).toContainText(name);
+    same       expect(found).toHaveText("plus");
+
+RESULT: after the layout change the brittle test fails and the stable test passes, every stable way finds the right element in both layouts, and the search of the stable test finds nothing.

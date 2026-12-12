@@ -1,0 +1,82 @@
+The steps of the real run, in order
+trello-idempotent-write, attempt trello-attempt-011. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+$STATE is local-data/trello-idempotent-write/state, which Git ignores. $CHANGED is a temporary folder. No key, token or address is in a command: they come from the environment.
+
+Step 1. preview with an allowlist that lists no board. Expected: refused
+  $ python3 skills/trello-idempotent-write/write.py preview --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-01-refused-allowlist.txt --request context/trello/idempotent/write-request.json --allowlist context/trello/idempotent/empty-allowlist.json
+  at 2026-11-29 01:18:06 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the list 
+  As expected: yes
+
+Step 2. preview a request that looks like it holds a secret. Expected: refused before Trello is asked
+  $ python3 skills/trello-idempotent-write/write.py preview --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-02-refused-looks-like-a-secret.txt --request $CHANGED/looks-like-a-secret.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-29 01:18:06 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE REQUEST HOLDS SOMETHING THAT LOOKS LIKE A SECRET
+  As expected: yes
+
+Step 3. the preview. READ IT: the board, the list, the card, its checklist and labels, and the six steps
+  $ python3 skills/trello-idempotent-write/write.py preview --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-03-preview.txt --request context/trello/idempotent/write-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-29 01:18:08 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written., and the words: NO CARD CARRIES THE KEY. The search was completed.
+  As expected: yes
+
+The person at the terminal was shown the preview of step 3 and asked for its fingerprint. Typed: the fingerprint of that preview, 4bd9f9672a03. Time taken: 10 seconds
+
+Step 4. confirm with no fingerprint. Expected: refused
+  $ python3 skills/trello-idempotent-write/write.py confirm --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-04-refused-missing.txt --request context/trello/idempotent/write-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --confirmed-by "the participant" --stop-after 1
+  at 2026-11-29 01:18:19 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: no confirmation was given
+  As expected: yes
+
+Step 5. confirm a changed copy of the request. Expected: refused
+  $ python3 skills/trello-idempotent-write/write.py confirm --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-05-refused-differs.txt --request $CHANGED/write-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 4bd9f9672a03 --confirmed-by "the participant" --stop-after 1
+  at 2026-11-29 01:18:19 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: the request is not the file the preview showed
+  As expected: yes
+
+Step 6. confirm with the test clock 16 minutes on. Expected: refused
+  $ python3 skills/trello-idempotent-write/write.py confirm --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-06-refused-old.txt --request context/trello/idempotent/write-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 4bd9f9672a03 --confirmed-by "the participant" --stop-after 1 --pretend-minutes-later 16
+  at 2026-11-29 01:18:19 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: this preview is too old
+  As expected: yes
+
+Step 7. a second preview of the same request, made before any write. Expected: the board is as the first preview saw it
+  $ python3 skills/trello-idempotent-write/write.py preview --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-07-second-preview.txt --request context/trello/idempotent/write-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-29 01:18:22 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written., and the words: NO CARD CARRIES THE KEY. The search was completed.
+  As expected: yes
+  The snapshot of the board's cards in this preview is 96955542fda4f3ea. In the first preview it was 96955542fda4f3ea. The same, so Trello is as it was after the three refused confirmations: yes
+
+Step 8. WRITE 1, THE FIRST REAL WRITE, stopped on purpose after the first call. Expected: the card is created with its key, and nothing else
+  $ python3 skills/trello-idempotent-write/write.py confirm --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-08-write-1-interrupted.txt --request context/trello/idempotent/write-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 4bd9f9672a03 --confirmed-by "the participant" --stop-after 1 --result context/trello/results/idempotent-write-first-run.md
+  at 2026-11-29 01:18:25 UTC. Exit status: 2. Expected: 2, and a line beginning: A PERSON NEEDS TO LOOK: STOPPED ON PURPOSE after 1 call (--stop-after 1), and the words: Step 1 DONE: create the card
+  As expected: yes
+
+The person at the terminal was asked to edit the card's description by hand in their browser, above the key line. Answered: done
+
+Step 9. THE RERUN, its preview. READ IT: it must have found the card by its key, and offer only the missing steps
+  $ python3 skills/trello-idempotent-write/write.py preview --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-09-rerun-preview.txt --request context/trello/idempotent/write-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-29 01:20:25 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written., and the words: IT IS THIS WRITE'S CARD. NO CARD WOULD BE CREATED.
+  As expected: yes
+  The preview says the card's description was edited since it was created: yes. The person had answered: done
+  It lists 1 step ALREADY THERE and 5 TO DO, and says no card would be created
+
+The person at the terminal was shown the preview of step 9 and asked for its fingerprint. Typed: the fingerprint of that preview, 123ffdf01b13. Time taken: 6 seconds
+
+Step 10. confirm the SECOND preview, which was made before the card existed. Expected: refused, because a card carries the key now, or because it is too old by now
+  $ python3 skills/trello-idempotent-write/write.py confirm --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-10-refused-preview-made-before-the-card.txt --request context/trello/idempotent/write-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 43d92e263ad7 --confirmed-by "the participant" --stop-after 1
+  at 2026-11-29 01:20:33 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: THE PREVIEW FOUND NO CARD WITH THE KEY, AND ONE IS THERE NOW, so no card is created OR REFUSED: this preview is too old
+  As expected: yes
+
+Step 11. WRITE 2, THE SECOND REAL WRITE. Expected: the missing steps are done on the same card, and it is read back
+  $ python3 skills/trello-idempotent-write/write.py confirm --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-11-write-2-completed.txt --request context/trello/idempotent/write-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 123ffdf01b13 --confirmed-by "the participant" --result context/trello/results/idempotent-write.md
+  at 2026-11-29 01:20:40 UTC. Exit status: 0. Expected: 0, and a line beginning: ALL DONE: the write of the key gtq-idempotent-test-1 is complete, as one card, and the words: 5 steps were done by this run.
+  As expected: yes
+
+Step 12. preview again. Expected: nothing to do
+  $ python3 skills/trello-idempotent-write/write.py preview --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-12-nothing-to-do.txt --request context/trello/idempotent/write-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-29 01:20:43 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING TO DO. Nothing has been written., and the words: EVERY STEP IS ALREADY THERE.
+  As expected: yes
+  The tool read 8 cards on the board in the first preview and 9 in this one: one more, the one card this sequence made: yes. (These are the tool's own counts.)
+
+Step 13. confirm again with the used fingerprint. Expected: refused
+  $ python3 skills/trello-idempotent-write/write.py confirm --source live --state $STATE --log evidence/trello-idempotent-write/trello-attempt-011/logs/live-13-refused-used.txt --request context/trello/idempotent/write-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 123ffdf01b13 --confirmed-by "the participant" --stop-after 1
+  at 2026-11-29 01:20:44 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the preview 123ffdf01b13 has been used
+  As expected: yes
+
+The person at the terminal was asked to look at the board in their browser: Is there ONE card "GTQ test card (safe to delete)", with the checklist of two items, the two labels, and your sentence still in its description? Answered: yes
+
+DONE. One card was made, in two runs. Every step ended as expected, and the person looking at the board answered yes.

@@ -1,0 +1,90 @@
+Independent reads of ba-nonfunctional-analysis
+
+Written by hand by an AI assistant (Claude) at the participant's direction. It is a summary, not the readers'
+own text. Each reader was a separate AI reader with no knowledge of the session, working on its own copy of
+the files in a temporary folder. Neither was a person. The assistant checked the findings it acted on against
+the files before acting. The participant decided what to do: "fix what is wrong", shown and agreed in small
+groups before each was written.
+
+When the readers read, the analysis had 25 entries and the tool had 85 tests. After their findings it had 31
+and 123; a table added after the first review took the tests to 137.
+
+READER 1. Task: read the analysis as a tester and as a product owner would.
+  Result: 22 findings: 4 high, 12 medium, 6 low.
+  High, all FIXED:
+   - A number had been invented after all. AUD-1 said a record is written "within one minute". Nobody said
+     one minute. The entry was rewritten with no number: the times are bounded by two clock times the
+     verifier notes.
+   - SUP-2 was two requirements in one, and half could not be tested. Split into SUP-2 and SUP-3.
+   - Whole questions of the checklist had no entry: how long the checkout waits for the payment service
+     (now AVAIL-5, a gap), a payment taken with no order (now AVAIL-6), and what a receipt sent to an
+     unchecked address may show (now PRIV-5, a gap).
+   - AUD-3 marked "on whose action" not applicable for the whole area. Half of it applies: staff open guest
+     orders. The reason was narrowed to the guest, and AUD-4 was added for staff.
+  Medium and low that were FIXED:
+   - Gaps that hid a second unknown: SEC-5 (what counts as one visitor, in how long), PRIV-3 (counted from
+     when), AVAIL-1 (measured over what period). Each now marks every unknown.
+   - AVAIL-4 took "the order is still placed" as given. It is now a note and part of the question.
+   - PRIV-1 said a criterion again in half of itself (the phone number is optional) and was tied to it. Now
+     only the privacy half, tied NEW. Its test now says when to search the marketing list.
+   - SUP-1 was tied to the receipt criterion, which it does not bear on. Now NEW, with a note that a support
+     search is an assumption. Who a caller must be is the new gap SEC-6.
+   - SEC-1's See did not cover "everything it sends". A step and a See were added.
+   - story.md said nothing in the analysis rests on a guess. That was false. It now lists five things
+     assumed and the linking offer the meeting decided.
+   - The analysis header named one rule of the meeting; there were two.
+  NOT DONE, and left as the analyst's known weaknesses:
+   - No entry on alerting, or on switching the feature off if it goes wrong. The checklist has no question
+     that would lead to either, and no "source" line to say who stated a requirement.
+   - Performance: only three waits are covered; "how many a day" is not asked; the full story's assumed
+     10 seconds and 5 minutes are not cited.
+   - Accessibility: which screen reader and browser is not marked as a gap; ACC-3 assumes a message is
+     shown; "can still be read" is a judgement.
+   - SEC-2 has no question to the owner about the linking offer. SEC-3 and SEC-4 leave their scope loose.
+   - PRIV-2 tests one moment only.
+   - Owners are all "the product owner", who for several gaps would have to ask someone else. Some entries
+     say "whoever holds" a thing where a role should be named.
+
+READER 2. Task: break the check tool.
+  Result: 17 findings: 7 high, 5 medium, 5 low, and 44 bugs of its own planted one at a time, of which the 85
+  tests caught 20. The assistant tried five of the high findings itself; all five were true.
+  It also reran everything: tests, check, both logs reproduced, apart from one blank line (FIXED).
+  High:
+   1. An entry inside a comment or a code fence counted as an entry.          FIXED: either is a problem.
+   2. A checklist row the tool could not read was dropped in silence, so an
+      area could vanish.                                                      FIXED: REFUSED, for the story too.
+   3. A reason of "." passed. So did a word said eight times.                 FIXED: 8 different words.
+   4. Seven padded NOT APPLICABLE entries pass.                               LIMIT: said in the closing lines.
+   5. A See that says nothing ("It works properly.") passes.                  LIMIT: said in the closing lines,
+      and shown on purpose in nfr-check.txt, copy 8.
+   6. Vague words slipped by: hyphenated (FIXED), on a second line (FIXED:
+      a line must stay on one line), not on the list, or in look-alike
+      letters.                                                                The last two: LIMIT, said.
+   7. A number beside the gap passed (FIXED). "TBD" for a gap, or a number
+      further along the line, passes.                                         LIMIT, said.
+  Medium and low:
+   - Owner: "the QA lead" was refused (FIXED). "the john smith" passes: LIMIT, said, and shown as copy 9.
+   - An entry above the first area heading was never read.                    FIXED.
+   - A criterion said again with one word changed passes.                     LIMIT, said.
+   - A tie to an unrelated criterion, and "no. nobody", pass.                 LIMIT, said.
+   - Output that could not be written gave a Python error and exit code 120.  FIXED: exit code 1, no error.
+   - Loose text under an entry was not read.                                  FIXED: it is a problem.
+   A second, wrong count line with a space after it passed.                   FIXED.
+   NOT DONE: a row that starts "| Entry |" is
+   skipped wherever it stands; a question holding " | " cannot be matched to its table row; a heading with a
+   space after it gives misleading messages; one very long table row takes 22 seconds; a zero byte in a file
+   name is called a fault of the tool; shortened option names are accepted.
+  On the evidence it said: the log showed only changes the check catches (FIXED: STEP 3); the check on owners
+  claimed no
+  owner is a name, which the script cannot tell (FIXED: reworded); the count checks were tagged "by hand"
+  with nothing to show they came before the tool (they are now tagged "counted again", and say they are not
+  predictions); five lines of planted-bugs.txt are noticed for a cruder reason than their title says
+  (NOT CHANGED: the reader's finer versions were caught too).
+  Its 24 planted bugs that the tests missed: the assistant wrote a test for each, removed the code two of them
+  sat in, and planted its own version of 19 of them, all noticed. They were not replayed in the reader's
+  exact form. planted-bugs.txt then had 106 bugs, 106 noticed (117 since the ties table); on the first run of
+  the new ones, 2 were not
+  noticed, and two tests were tightened.
+
+What these reads do not show. Both readers were AI readers given the files by the assistant. Neither is a
+tester or a product owner, and neither could say whether an invented figure would be right for a real shop.

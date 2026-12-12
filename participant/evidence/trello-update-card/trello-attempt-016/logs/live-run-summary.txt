@@ -1,0 +1,100 @@
+The steps of the real run, in order
+trello-update-card, attempt trello-attempt-016. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+$STATE is local-data/trello-update-card/state, which Git ignores. $MADE is a temporary folder for requests this script makes. No key or token is in a command: they come from the environment.
+
+The tool that was run: skills/trello-update-card/update.py, sha256 98635f2e8d38dc9b6ce107fc40d5e320d09b0d7c0d2e900d819d302e9bd03ce2.
+
+Before anything else, Git was asked whether it ignores local-data/trello-update-card/state: yes
+
+Step 1. preview with an allowlist that lists no board. Expected: refused
+  $ python3 skills/trello-update-card/update.py preview --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-01-refused-allowlist.txt --request context/trello/update/update-request.json --allowlist context/trello/move/empty-allowlist.json
+  at 2026-11-30 22:01:05 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the card  and holding: which is not on the sandbox allowlist
+  As expected: yes
+
+Step 2. preview a request that would also move the card to another list. Expected: refused, unsupported
+  $ python3 skills/trello-update-card/update.py preview --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-02-refused-unsupported.txt --request $MADE/also-moves-the-card.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-30 22:01:05 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: UNSUPPORTED: the request has "idList"
+  As expected: yes
+
+Step 3. preview a request that would tick "due complete". Expected: refused, an unsupported field
+  $ python3 skills/trello-update-card/update.py preview --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-03-refused-unsupported-field.txt --request $MADE/ticks-due-complete.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-30 22:01:05 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: UNSUPPORTED FIELD: 'set' names "dueComplete"
+  As expected: yes
+
+Step 4. preview a request that gives a list of cards. Expected: refused before Trello is asked
+  $ python3 skills/trello-update-card/update.py preview --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-04-refused-bulk.txt --request $MADE/bulk.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-30 22:01:05 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: ONE REQUEST CHANGES ONE CARD
+  As expected: yes
+
+Step 5. preview a request that adds a label the board does not have. Expected: refused, this tool never makes a label
+  $ python3 skills/trello-update-card/update.py preview --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-05-refused-no-such-label.txt --request $MADE/no-such-label.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-30 22:01:06 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE LABEL "GTQ no such label" IS NOT ON THE BOARD
+  As expected: yes
+
+Step 6. THE FIRST PREVIEW. It shows the old and the new value of each field. It is NOT the one that will be written
+  $ python3 skills/trello-update-card/update.py preview --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-06-first-preview.txt --request context/trello/update/update-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-30 22:01:09 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+
+Step 7. confirm with no fingerprint. Expected: refused
+  $ python3 skills/trello-update-card/update.py confirm --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-07-refused-missing.txt --request context/trello/update/update-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --confirmed-by "the participant"
+  at 2026-11-30 22:01:09 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: no confirmation was given. A confirmation names the fingerprint of the preview it approves
+  As expected: yes
+
+Step 8. confirm a changed copy of the request, with another due date. Expected: refused
+  $ python3 skills/trello-update-card/update.py confirm --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-08-refused-differs.txt --request $MADE/update-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 2d2be84d6074 --confirmed-by "the participant"
+  at 2026-11-30 22:01:09 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: the request is not the file the preview showed
+  As expected: yes
+
+Step 9. confirm with the test clock 16 minutes on. Expected: refused
+  $ python3 skills/trello-update-card/update.py confirm --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-09-refused-expired.txt --request context/trello/update/update-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 2d2be84d6074 --confirmed-by "the participant" --pretend-minutes-later 16
+  at 2026-11-30 22:01:09 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: this preview is too old
+  As expected: yes
+
+Step 10. confirm the first preview with an allowlist that lists no board. Expected: refused, the board is not on the allowlist
+  $ python3 skills/trello-update-card/update.py confirm --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-10-refused-allowlist-confirm.txt --request context/trello/update/update-request.json --allowlist context/trello/move/empty-allowlist.json --fingerprint 2d2be84d6074 --confirmed-by "the participant"
+  at 2026-11-30 22:01:09 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: worked out again against Trello, the request can no longer be made as previewed: the card  and holding: which is not on the sandbox allowlist
+  As expected: yes
+
+Step 11. preview again, after the four refused confirmations. Expected: Trello is as the first preview saw it
+  $ python3 skills/trello-update-card/update.py preview --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-11-unchanged-preview.txt --request context/trello/update/update-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-30 22:01:13 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+  The snapshot of the board in this preview is 5137ccdf1cfbe512. In the first preview it was 5137ccdf1cfbe512. The same, so Trello is as it was after the four refused confirmations: yes
+
+Step 12. preview again, only to see whether the due date changed. Expected: its OLD due date is not the first preview's
+  $ python3 skills/trello-update-card/update.py preview --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-12-after-the-change-by-hand.txt --request context/trello/update/update-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-30 22:02:10 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+  The person was asked to change the card's due date by hand. The first preview's OLD due date was none. This preview's is 2026-12-05T22:01:00Z. Changed: yes
+
+Step 13. THE STALE RUN: confirm the FIRST preview, made before the due date was changed by hand. Expected: refused, the field changed in Trello after the preview
+  $ python3 skills/trello-update-card/update.py confirm --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-13-stale-run.txt --request context/trello/update/update-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 2d2be84d6074 --confirmed-by "the participant"
+  at 2026-11-30 22:02:11 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: THE DUE DATE HAS CHANGED IN TRELLO SINCE THE PREVIEW
+  As expected: yes
+
+Step 14. THE SECOND PREVIEW. READ IT: the board, the list, the card, and the old and new value of each field. Its OLD due date is the one you set by hand
+  $ python3 skills/trello-update-card/update.py preview --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-14-preview.txt --request context/trello/update/update-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-30 22:02:15 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+
+The person at the terminal was shown the preview of step 14 and asked for its fingerprint. Typed, 4 seconds after it was shown: the fingerprint of that preview, 67f8ac02460a
+
+Step 15. THE REAL WRITE. Expected: the changes are written and the card is read back
+  $ python3 skills/trello-update-card/update.py confirm --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-15-confirmation.txt --request context/trello/update/update-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 67f8ac02460a --confirmed-by "the participant" --result context/trello/results/update-card.md
+  at 2026-11-30 22:02:22 UTC. Exit status: 0. Expected: 0, and a line beginning: ALL DONE: 
+  As expected: yes
+
+Step 16. confirm again with the same fingerprint. Expected: already written, nothing is sent
+  $ python3 skills/trello-update-card/update.py confirm --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-16-rerun-confirm.txt --request context/trello/update/update-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint 67f8ac02460a --confirmed-by "the participant"
+  at 2026-11-30 22:02:22 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING WAS SENT: no duplicate, repeated or conflicting change was made. The card still has every value.
+  As expected: yes
+
+Step 17. preview the same request again. Expected: nothing to change
+  $ python3 skills/trello-update-card/update.py preview --source live --state $STATE --log evidence/trello-update-card/trello-attempt-016/logs/live-17-rerun-preview.txt --request context/trello/update/update-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-30 22:02:25 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING TO CHANGE. Nothing has been written.
+  As expected: yes
+
+The person at the terminal was asked to look at the card in their browser: does it show the new name, due date and label? Answered: yes
+
+DONE. The approved changes were written once. Every step ended as expected, and the person looking at the card answered yes.

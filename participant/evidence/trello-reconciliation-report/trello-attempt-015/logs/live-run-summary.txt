@@ -1,0 +1,38 @@
+The real run: the participant's sandbox board, read-only, with one card moved by hand half way through
+trello-reconciliation-report, attempt trello-attempt-015. Made by scripts/live_run.py, run by the participant in their own terminal.
+The tools that ran: fetch.py sha256 758578f332e40aacad895698473e0f0731fba3a88473704acc83f6e94ca043eb; report.py sha256 6c7e92dc668485283798fe7ae15945db73ec817cbc4de6cbb31bce048541bf02.
+The person's own count, typed before the snapshot: 7 cards not archived. The card they said they moved: cr8GCZw8.
+
+1. THE SNAPSHOT: local records made from the board as it is
+   exit code 0 (expected 0). AS EXPECTED. Saved as logs/live-01-snapshot.txt.
+   ok   CARDS NOT ARCHIVED: the records hold 7. The person counted 7 in their browser.
+   Records: 9 in all, 2 of them archived.
+2. THE FETCH: each record's card asked for by its identifier
+   exit code 0 (expected 0). AS EXPECTED. Saved as logs/live-02-fetch.txt.
+3. THE REPORT, before anything was moved
+   exit code 0 (expected 0). AS EXPECTED. Saved as logs/live-03-report.txt.
+   ok   straight after the snapshot nothing has moved: mapped 7, moved 0, archived 2, missing 0, stale 0, failed 0. Mapped is the number of cards not archived, and archived is the rest.
+   ok   the counts sum to the 9 records
+4. THE FETCH, after the person moved one card
+   exit code 0 (expected 0). AS EXPECTED. Saved as logs/live-04-fetch-after-the-move.txt.
+   ok   the records file has the checksum it had: the records were not refreshed in between
+5. THE REPORT, after the move
+   exit code 0 (expected 0). AS EXPECTED. Saved as logs/live-05-report-after-the-move.txt.
+   ok   ONE RECORD IS MOVED, AND IT IS THE CARD THE PERSON NAMED: the report's moved records are ['cr8GCZw8']; the person typed cr8GCZw8
+   ok   the rest is as it was: mapped 6, moved 1, archived 2, missing 0, stale 0, failed 0. The counts sum to 9.
+   The moved record's row: 2 | `6afdf6556fec70bd2959905f` | `cr8GCZw8` | the same card, found by its identifier, is now in another list: `6afdf3911014b50669965df7` → `6afdf3957e2f7562515212f7`. The list it is in now is named `Doing`
+   ok   its reason says it was found by its identifier, in another list, and names both lists by identifier
+6. THE SAME REPORT ONCE MORE
+   exit code 0 (expected 0). AS EXPECTED. Saved as logs/live-06-report-again.txt.
+   ok   the report has the same checksum as before: ecb3dd34077f1227
+   ok   the report's trend has two lines: before the move and after it
+7. WHAT THE SAVED FILES HOLD
+   ok   neither the key nor the token is in the six outputs, the report, the history, the fetch log or this summary
+   ok   the only names in the report are list names a person wrote in the rules file (Backlog, Doing, Done, Review), and the records hold no title
+   ok   Git says it ignores the folder the records and the answers are in, and lists nothing under local-data/
+
+WHAT THIS CAN AND CANNOT SHOW. That every request was a GET is the tool's own account of the requests it built: no program outside the tool watched the network
+during this run. The person's count and the card they named are the only things here that did not come from the tool.
+In this run no record was missing, stale or failed (the checks above would have said so). Those states are shown on the made-up board only.
+
+RESULT: EVERY STEP ENDED AS EXPECTED.

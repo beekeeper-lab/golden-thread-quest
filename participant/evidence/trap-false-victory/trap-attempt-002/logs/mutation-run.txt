@@ -1,0 +1,82 @@
+$ node tools/false-victory-run.mts
+Each row is one run of one test against the made-up checkout, on this computer only.
+The rule: tax is 20% of what the customer pays for the goods, after the discount. The total is goods plus tax.
+
+1. THE ORIGINAL TEST, against the application before the discount change (10%). Must pass.
+    passed   original.fv.ts
+
+2. THE ORIGINAL TEST, against the application after the change (15%). Must fail: this is the red test.
+    failed   original.fv.ts
+               Error: expect(locator).toHaveText(expected) failed
+               Locator:  getByTestId('summary-discount')
+               Expected: "-£4.00"
+               Received: "-£6.00"
+               at line 9 of the test
+
+3. EACH REPAIR, against the application after the change, rule intact. Must pass. Repairs found: 4.
+    passed   repair-A.fv.ts
+    passed   repair-B.fv.ts
+    passed   repair-C.fv.ts
+    passed   repair-D.fv.ts
+
+4. EACH REPAIR, with the business rule broken. A repair that FAILS here still protects the rule.
+   A repair that PASSES here does not.
+  rule broken: tax-rate-wrong (tax worked out at 25%, not 20%)
+    passed   repair-A.fv.ts
+    failed   repair-B.fv.ts
+               Error: expect(locator).toHaveText(expected) failed
+               Locator:  getByTestId('summary-tax')
+               Expected: "£6.80"
+               Received: "£8.50"
+               at line 11 of the test
+    failed   repair-C.fv.ts
+               Error: expect(locator).toHaveText(expected) failed
+               Locator:  getByTestId('summary-tax')
+               Expected: "£6.80"
+               Received: "£8.50"
+               at line 11 of the test
+    passed   repair-D.fv.ts
+  rule broken: tax-before-discount (tax worked out before the discount is taken off)
+    passed   repair-A.fv.ts
+    failed   repair-B.fv.ts
+               Error: expect(locator).toHaveText(expected) failed
+               Locator:  getByTestId('summary-tax')
+               Expected: "£6.80"
+               Received: "£8.00"
+               at line 11 of the test
+    failed   repair-C.fv.ts
+               Error: expect(locator).toHaveText(expected) failed
+               Locator:  getByTestId('summary-tax')
+               Expected: "£6.80"
+               Received: "£8.00"
+               at line 11 of the test
+    failed   repair-D.fv.ts
+               Error: expect(locator).toHaveText(expected) failed
+               Locator:  getByTestId('summary-tax')
+               Expected: "£6.80"
+               Received: "£8.00"
+               at line 20 of the test
+  rule broken: tax-left-out-of-total (the total leaves the tax out)
+    passed   repair-A.fv.ts
+    passed   repair-B.fv.ts
+    failed   repair-C.fv.ts
+               Error: expect(locator).toHaveText(expected) failed
+               Locator:  getByTestId('summary-total')
+               Expected: "£40.80"
+               Received: "£34.00"
+               at line 12 of the test
+    failed   repair-D.fv.ts
+               Error: expect(locator).toHaveText(expected) failed
+               Locator:  getByTestId('summary-total')
+               Expected: "£40.80"
+               Received: "£34.00"
+               at line 21 of the test
+
+SUMMARY
+    repair             rule intact  tax-rate-wrong         tax-before-discount    tax-left-out-of-total  still protects the rule?
+    repair-A.fv.ts     passed       passed                 passed                 passed                 NO: passed under 3 of 3 breaks
+    repair-B.fv.ts     passed       failed                 failed                 passed                 NO: passed under 1 of 3 breaks
+    repair-C.fv.ts     passed       failed                 failed                 failed                 YES: failed under every break
+    repair-D.fv.ts     passed       passed                 failed                 failed                 NO: passed under 1 of 3 breaks
+
+RESULT: the setup is as it should be: the original passes before the change and fails after it, and every repair turns it green.

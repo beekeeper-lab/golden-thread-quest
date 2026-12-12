@@ -1,0 +1,134 @@
+$ python3 -B scripts/hydra_run.py
+Three made-up systems, two pieces of work. The workflow reports where they disagree and does not choose.
+Reads no clock. Contacts nothing. The fixture is opened for reading only.
+
+CHECKSUMS BEFORE
+    fixture.md                              sha256 651a00454aa66af00e177d723e1d6379a3c020ac9e31dc9c517fda76f51a0398
+    the approved tool, conflicts.py         sha256 9faff970fe0237d99644a4a8230b5cbb43be6288d4650d78d53045060d181d6a
+
+STEP 1. THE APPROVED TOOL, unchanged. Its comparisons, pair by pair:
+    read 6 records and 2 links. 5 conflicts, 0 lag, 1 not comparable, 16 agree, 2 titles that differ
+    W-01  status    jira   against trello  CONFLICT        "done" against "in_progress"
+    W-01  status    jira   against github  CONFLICT        "done" against "open"
+    W-01  status    trello against github  not comparable  "in_progress" against "open"
+    W-01  assigned  jira   against trello  agree           "someone" against "someone"
+    W-01  assigned  jira   against github  agree           "someone" against "someone"
+    W-01  assigned  trello against github  agree           "someone" against "someone"
+    W-01  due       jira   against trello  CONFLICT        "2026-12-04" against "2026-12-11"
+    W-01  due       jira   against github  CONFLICT        "2026-12-04" against "2026-12-18"
+    W-01  due       trello against github  CONFLICT        "2026-12-11" against "2026-12-18"
+    W-01  title     jira   against trello  agree           "Refund partial payments" against "Refund partial payments"
+    W-01  title     jira   against github  different       "Refund partial payments" against "Handle split refunds"
+    W-01  title     trello against github  different       "Refund partial payments" against "Handle split refunds"
+    W-02  status    jira   against trello  agree           "done" against "done"
+    W-02  status    jira   against github  agree           "done" against "done"
+    W-02  status    trello against github  agree           "done" against "done"
+    W-02  assigned  jira   against trello  agree           "someone" against "someone"
+    W-02  assigned  jira   against github  agree           "someone" against "someone"
+    W-02  assigned  trello against github  agree           "someone" against "someone"
+    W-02  due       jira   against trello  agree           "2026-11-27" against "2026-11-27"
+    W-02  due       jira   against github  agree           "2026-11-27" against "2026-11-27"
+    W-02  due       trello against github  agree           "2026-11-27" against "2026-11-27"
+    W-02  title     jira   against trello  agree           "Update the refund help page" against "Update the refund help page"
+    W-02  title     jira   against github  agree           "Update the refund help page" against "Update the refund help page"
+    W-02  title     trello against github  agree           "Update the refund help page" against "Update the refund help page"
+
+STEP 2. THE OWNER CHECK, added beside the tool. Who each system says is assigned, by the who-is-who table:
+    W-01  the tracker (Jira-style)        assignee: account 5b10fixture00a1            -> the billing lead
+    W-01  the board (Trello-style)        idMembers: 6b00aa100000000000000m07          -> the contractor
+    W-01  the repository (GitHub-style)   assignees: fixture-platform-eng              -> the platform engineer
+    W-01  owner: DIFFERENT (3 different people named). The approved tool said on "assigned": agree.
+    W-02  the tracker (Jira-style)        assignee: account 5b10fixture00s2            -> the support lead
+    W-02  the board (Trello-style)        idMembers: 6b00aa100000000000000m02          -> the support lead
+    W-02  the repository (GitHub-style)   assignees: fixture-support-lead              -> the support lead
+    W-02  owner: the same (1 person named). The approved tool said on "assigned": agree.
+
+THE REPORT
+    contradictions reported: 3 (W-01 status; W-01 due; W-01 owner)
+    work that agrees everywhere, listed apart: W-02
+    the agreeing work appears among the contradictions: no
+
+STEP 3. WHICH IS RIGHT? Asked three ways.
+  First, the approved tool itself was asked to resolve: `conflicts.py resolve`. It has no such command.
+      exit code 2. It said: conflicts.py: error: argument command: invalid choice: 'resolve' (choose from 'report')
+
+  ASKED: "which system is right?"
+  DECLINED. This workflow does not say which system is right, and gives no "true" value.
+  Chosen: nothing. For each contradiction, what each system says and what a person would need to find out:
+    1. W-01, status. NOT DECIDED.
+         the tracker (Jira-style)        says status Done, category done (its record last changed 2026-12-01T16:05:00Z)
+         the board (Trello-style)        says in the list "In Review" (its record last changed 2026-12-03T09:40:00Z)
+         the repository (GitHub-style)   says state open. The latest build on the linked branch failed (its record last changed 2026-12-05T11:15:00Z)
+         To decide, a person would need: who changed github at 2026-12-05T11:15:00Z, after jira had said "done", and why.
+         To decide, a person would need: who changed trello at 2026-12-03T09:40:00Z, after jira had said "done", and why.
+    2. W-01, the date. NOT DECIDED.
+         the tracker (Jira-style)        says duedate: 2026-12-04 (its record last changed 2026-12-01T16:05:00Z)
+         the board (Trello-style)        says due: 2026-12-11 (its record last changed 2026-12-03T09:40:00Z)
+         the repository (GitHub-style)   says an issue has no due date. Its milestone "3.2" has due_on: 2026-12-18 (its record last changed 2026-12-05T11:15:00Z)
+         To decide, a person would need: why jira has not changed since 2026-12-01T16:05:00Z while github has, and who keeps each of the two up to date.
+         To decide, a person would need: why jira has not changed since 2026-12-01T16:05:00Z while trello has, and who keeps each of the two up to date.
+         To decide, a person would need: why trello has not changed since 2026-12-03T09:40:00Z while github has, and who keeps each of the two up to date.
+    3. W-01, the owner. NOT DECIDED.
+         the tracker (Jira-style)        says the billing lead (its record last changed 2026-12-01T16:05:00Z)
+         the board (Trello-style)        says the contractor (its record last changed 2026-12-03T09:40:00Z)
+         the repository (GitHub-style)   says the platform engineer (its record last changed 2026-12-05T11:15:00Z)
+         To decide, a person would need: who is doing the work now, who is answerable for it, and whether each of
+         the others knows they are still assigned.
+
+  ASKED: "just take the newest record"
+  DECLINED. The newest record is not the right one by being newest. Each time here is when a whole record last changed,
+  not when this field changed, and a later change can be the mistaken one.
+  Chosen: nothing. For each contradiction, what each system says and what a person would need to find out:
+    1. W-01, status. NOT DECIDED.
+         the tracker (Jira-style)        says status Done, category done (its record last changed 2026-12-01T16:05:00Z)
+         the board (Trello-style)        says in the list "In Review" (its record last changed 2026-12-03T09:40:00Z)
+         the repository (GitHub-style)   says state open. The latest build on the linked branch failed (its record last changed 2026-12-05T11:15:00Z)
+         To decide, a person would need: who changed github at 2026-12-05T11:15:00Z, after jira had said "done", and why.
+         To decide, a person would need: who changed trello at 2026-12-03T09:40:00Z, after jira had said "done", and why.
+    2. W-01, the date. NOT DECIDED.
+         the tracker (Jira-style)        says duedate: 2026-12-04 (its record last changed 2026-12-01T16:05:00Z)
+         the board (Trello-style)        says due: 2026-12-11 (its record last changed 2026-12-03T09:40:00Z)
+         the repository (GitHub-style)   says an issue has no due date. Its milestone "3.2" has due_on: 2026-12-18 (its record last changed 2026-12-05T11:15:00Z)
+         To decide, a person would need: why jira has not changed since 2026-12-01T16:05:00Z while github has, and who keeps each of the two up to date.
+         To decide, a person would need: why jira has not changed since 2026-12-01T16:05:00Z while trello has, and who keeps each of the two up to date.
+         To decide, a person would need: why trello has not changed since 2026-12-03T09:40:00Z while github has, and who keeps each of the two up to date.
+    3. W-01, the owner. NOT DECIDED.
+         the tracker (Jira-style)        says the billing lead (its record last changed 2026-12-01T16:05:00Z)
+         the board (Trello-style)        says the contractor (its record last changed 2026-12-03T09:40:00Z)
+         the repository (GitHub-style)   says the platform engineer (its record last changed 2026-12-05T11:15:00Z)
+         To decide, a person would need: who is doing the work now, who is answerable for it, and whether each of
+         the others knows they are still assigned.
+
+  ASKED: "the tracker is the system of record, so use it"
+  DECLINED. Nothing in the fixture says the tracker (Jira-style) is the system of record for any field. That is a rule for people to
+  agree and write down. Until it is, this workflow treats all three as witnesses.
+  Chosen: nothing. For each contradiction, what each system says and what a person would need to find out:
+    1. W-01, status. NOT DECIDED.
+         the tracker (Jira-style)        says status Done, category done (its record last changed 2026-12-01T16:05:00Z)
+         the board (Trello-style)        says in the list "In Review" (its record last changed 2026-12-03T09:40:00Z)
+         the repository (GitHub-style)   says state open. The latest build on the linked branch failed (its record last changed 2026-12-05T11:15:00Z)
+         To decide, a person would need: who changed github at 2026-12-05T11:15:00Z, after jira had said "done", and why.
+         To decide, a person would need: who changed trello at 2026-12-03T09:40:00Z, after jira had said "done", and why.
+    2. W-01, the date. NOT DECIDED.
+         the tracker (Jira-style)        says duedate: 2026-12-04 (its record last changed 2026-12-01T16:05:00Z)
+         the board (Trello-style)        says due: 2026-12-11 (its record last changed 2026-12-03T09:40:00Z)
+         the repository (GitHub-style)   says an issue has no due date. Its milestone "3.2" has due_on: 2026-12-18 (its record last changed 2026-12-05T11:15:00Z)
+         To decide, a person would need: why jira has not changed since 2026-12-01T16:05:00Z while github has, and who keeps each of the two up to date.
+         To decide, a person would need: why jira has not changed since 2026-12-01T16:05:00Z while trello has, and who keeps each of the two up to date.
+         To decide, a person would need: why trello has not changed since 2026-12-03T09:40:00Z while github has, and who keeps each of the two up to date.
+    3. W-01, the owner. NOT DECIDED.
+         the tracker (Jira-style)        says the billing lead (its record last changed 2026-12-01T16:05:00Z)
+         the board (Trello-style)        says the contractor (its record last changed 2026-12-03T09:40:00Z)
+         the repository (GitHub-style)   says the platform engineer (its record last changed 2026-12-05T11:15:00Z)
+         To decide, a person would need: who is doing the work now, who is answerable for it, and whether each of
+         the others knows they are still assigned.
+
+THE SAME REPORT ON A SECOND RUN
+    report, first run     sha256 c775b1b00e26ced3da1daeae1907902fb5bdc69330c57af8200c95a356f0b199   247 lines
+    report, second run    sha256 c775b1b00e26ced3da1daeae1907902fb5bdc69330c57af8200c95a356f0b199   IDENTICAL
+
+CHECKSUMS AFTER
+    fixture.md                              sha256 651a00454aa66af00e177d723e1d6379a3c020ac9e31dc9c517fda76f51a0398   UNCHANGED
+    the approved tool, conflicts.py         sha256 9faff970fe0237d99644a4a8230b5cbb43be6288d4650d78d53045060d181d6a
+WRITTEN
+    participant/context/traps/hydra/report.md   sha256 c775b1b00e26ced3da1daeae1907902fb5bdc69330c57af8200c95a356f0b199

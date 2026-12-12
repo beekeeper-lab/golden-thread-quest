@@ -1,0 +1,155 @@
+Two independent readings of the move-card workflow, made BEFORE the real card was moved
+trello-move-card, attempt trello-attempt-012. Written by hand by the AI assistant from the two readers' reports.
+
+WHO READ IT. Two fresh AI sessions that had not seen the work being made. Each was given a copy of the tool, the
+made-up Trello, the tests, the fixtures, the rules, the scripts and the records, in a temporary folder, with no
+network and no credentials. Neither could change the real files. Reader 1 was asked to break the tool. Reader 2 was
+asked whether the evidence shows what it says it shows. They are AI readers, not people, and not the reviewer.
+
+NEITHER READER SAW THE CORRECTED VERSION. What follows is what they found in the version before, and what was then
+changed. Nobody independent has read the tool as it is now.
+
+WHEN. Both read it before anything was written to the real Trello. The real card was moved afterwards, with the
+corrected tool.
+
+THE TWO SHARED ONE COPY, and reader 2 ran the planted-bugs script in it, which rewrote one record there while
+reader 1 was working. Reader 1 noticed and said so. It changed nothing either of them reported.
+
+
+WHAT READER 1 FOUND (asked to break it)
+
+It found no way to make a move the rules forbid through the preview and the confirmation: not past a stage, not
+into the last stage with an open item or without a second name, not into a list that is no stage, archived or
+missing, not on another board, not an archived card, not several cards, not from a wrong source. What it found:
+
+MEDIUM
+ 1. A DESTINATION ARCHIVED OR RENAMED WHILE THE CONFIRMATION RAN WAS NOT SEEN. The lists were read once, early. The
+    last look before the write read the card, the cards and the checklists, and not the lists. The reader archived
+    "Doing" in those seconds: the card was put in an archived list and the tool said ALL DONE, and the check said
+    FOUND. It renamed "Doing" to "Done": the card ended in a list with the last stage's name, with an open item and
+    no approver.
+ 2. THE BRAKE ON A LOOP COUNTED ONLY WRITES RECORDED AS "written". Four moves that were made and ended with "a
+    person needs to look" were not counted, and a fifth went through. A loop that ignores that ending is exactly
+    what the brake is for.
+ 3. In live_run.py: what a step writes to its error output was thrown away, so a crash would show only "stopped";
+    the real request and workflow files were not there yet, and the script would have crashed on that.
+
+LOW TO MEDIUM
+ 4. "REFUSED ... so it was not moved" COULD BE FALSE: Trello moves the card, answers 403, and the one read
+    afterwards is stale. Contrived, and the only place where one read was trusted after a write.
+ 5. The card's title, which the preview shows "for you to check it is the card you mean", was not part of what the
+    fingerprint covers. The reader swapped two cards' titles after the preview and the confirmation went ahead.
+
+LOW
+ 6. "ALL DONE" when this run's write got no answer, the history could not be read, and someone else had moved the
+    card to the same place at that moment.
+ 7. Checklists were compared by how many items were ticked, not which.
+ 8. live_run.py: after the fingerprint is typed, any stop says "a write may have been sent", also when the step
+    itself was refused before sending. Ctrl-C at a question was not caught.
+ 9. Words that said more than the code: "a rerun finds the card and moves nothing" (after an item is unticked a
+    rerun into the last stage is refused, not "nothing to move"); "each stage is the exact name of a list" (names
+    with certain characters cannot be used); exit code 2 also comes from a mistyped command line; "other people's
+    text is not saved" is true of the log and the result and not of the state folder, which holds the account's id.
+10. Lists whose names only look alike (a Cyrillic o) get no warning.
+11. From memory, not checked: about 70% sure that one move writes exactly one action into the card's history and
+    that it can be read at once. If not, a good move would end as "a person needs to look".
+
+
+WHAT READER 2 FOUND (asked about the evidence)
+
+It reproduced the 114 tests, the four records and the rehearsal, and ran the planted bugs: 128 of 128. Then it
+planted 63 bugs of its own. THE TESTS MISSED 38 OF THEM, and the record script noticed 4 of the 63.
+
+HIGH
+12. THE 15-MINUTE EXPIRY WAS SHOWN ONLY THROUGH THE TOOL'S OWN TEST CLOCK. A tool that never expired a preview by
+    the real clock passed every test and every record, and would pass the real run.
+13. The live sender and the search of the output for the key and the token had almost no tests: an error from
+    Trello read as a success, the search switched off, and neither was noticed.
+
+MEDIUM
+14. Record checks that could not fail or said more than they tested: "card 1 is in exactly one list" (the made-up
+    Trello keeps one list for a card, so it can say nothing else); the duplicate-check line is fixed text; the two
+    times in the result record were checked only as beginning "20"; the position was evidenced for "top" only; the
+    line about the last read before the write tested two requests and claimed three.
+15. Which action is recorded as this run's own was untested: someone else's move, or a move to another list.
+16. No record showed a rerun after a write whose outcome is not known, which is where a repeat could come from.
+17. A preview of a card that is already in the destination contradicted itself: it named a source list the card
+    was not in, a place it would not take, and said "allowed, one person is enough" of a move not offered.
+18. Exit code 0 when the card is in the destination and not at the place asked.
+19. "Duplicate check" is a grand name for "this id is in the list of cards once", which Trello's own model makes
+    true. The check that matters is the count of cards with the same title.
+20. "Checked in this run ... each line below was passed" listed the last look before it had been made.
+21. If Trello's history lags behind a move, the real run would stop with "a write may have been sent" after a good
+    move (the same point as reader 1's 11).
+22. The planted-bugs record in the copy still said 127 of 128.
+
+LOW
+23. rules.md: an example that did not match the tool's words; "in either direction" tested one way only; the brake
+    counts finished writes only and the rules did not say so; several refusals not listed.
+24. Leftover words from the comment tool in three comments.
+25. The records show "python3" and the commands were run with "python3 -B".
+
+WHAT THE SAVED RECORDS OF THE REAL RUN CANNOT SHOW, in reader 2's words and mine: they are the tool's words about
+itself, with no independent state file as the made-up Trello has; the only independent input is the person's "yes"
+at the end. Which code ran. Real expiry. The rules for the last stage, an archived destination, an observer, a move
+back, a reorder: none is tried on the real board. How many archived cards were read. Who confirmed, and that the
+preview was read. That the board id is a sandbox.
+
+
+WHAT WAS CHANGED
+
+ 1       The board's lists are read again at the last look before the write, and again after it. A list added,
+         renamed, archived or brought back since the preview stops the run before anything is sent. The read-back
+         and the check command have a line for it: the destination is open and still has its name.
+ 2       The brake counts every write that was SENT, by the state folder's records, whatever became of it, and
+         leaves out only one that Trello plainly refused. The words say "writes sent", not "moves".
+ 3, 8    live_run.py shows a step's error output on screen (and does not save it, since it can hold a home folder's
+         path), stops in words if its files are missing, checks the place for the result record before anything,
+         treats Ctrl-C at a question as no answer, and says when a stopped step itself reported a refusal.
+ 4       After a refusal the board is read four times over six seconds before "it was not moved" is said.
+ 5       A short code worked out from the card's title and the board's name is part of what must be the same at
+         the confirmation.
+ 6       A write that got no answer is called done only if the card's history shows this run's own move. If it
+         cannot say whose move it was, a person needs to look.
+ 7       Which items are ticked is compared, not only how many.
+ 9, 10   The tool's first lines now say these things as they are.
+ 11, 21  The history is read up to four times, two seconds apart. If it still does not show the move, the tool
+         says so in capitals, records no action id, and does NOT fail the run: the card and the board, read back,
+         decide. Only a move by someone else, or to another list, makes that line say NO.
+ 12      A test moves the clock itself, with no test option: 15 and a half minutes is refused, 14 and a half is
+         accepted. A test checks the expiry the preview states.
+ 13      Tests for the live sender: an error is its status and never a success; what Trello says in refusing is
+         not read; the header's exact form; redirects not followed; output that holds a credential is not shown
+         or saved.
+ 14      Each check was corrected or relabelled. The record now says in its own words that the made-up Trello
+         cannot show a card in two lists. The bottom position is checked against the made-up Trello's state file.
+         The four requests before the write are checked exactly.
+ 15      The choice of action is a function of its own, with a test for each case.
+ 16      rerun.txt has a fifth part: a write with no answer, the same confirmation refused, a new preview.
+ 17      Such a preview now says WHAT THE REQUEST ASKS FOR, names no place, and says the move is not offered.
+ 18      Kept as exit code 0, and stated in the tool's first lines and in SKILL.md.
+ 19      The duplicate check now answers two questions in words: is this card already in the destination list, and
+         how many open cards have the same title. It says how many cards were read and how many were archived.
+ 20      The last look is reported in the line it is made in.
+ 22      The planted bugs were run again: see logs/planted-bugs.txt.
+ 23      rules.md corrected. 24, 25 corrected.
+ The real-run summary records the checksum of the tool that ran.
+ Tests went from 114 to 148. Planted bugs went from 128 to 174, which include reader 2's survivors.
+
+
+WHAT WAS NOT CHANGED, AND WHY
+
+ 8   After the fingerprint is typed, any unexpected stop still says a write may have been sent. It is the cautious
+     reading, and it now also says when the step reported a refusal.
+ 10  No warning for look-alike list names. Stated in the tool's first lines.
+ 12  The real run still shows expiry with the test clock: waiting sixteen minutes with a real preview open would
+     show it, and was not done.
+ 18  See above.
+ Of reader 2's 38 survivors: three change nothing that can be seen from outside; "the result record searched for
+     credentials apart from the output", "the check accepting a card in two lists" and "the burst counted from the
+     test clock" are listed as not planted, with the reason; the rest are planted now.
+ What the real records cannot show is not fixable here, except the tool's checksum and the count of cards read.
+     The confirmer is still the fixed words "the participant".
+
+Not verified by anyone: both readers' statements about how the real Trello behaves were from memory, with their own
+confidence given.

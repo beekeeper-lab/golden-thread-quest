@@ -1,0 +1,33 @@
+schema_version: 1
+review_id: review-20261211203850-7fd3ac
+quest_id: trap-vanishing-path
+quest_version: 1
+attempt_id: trap-attempt-007
+evidence_hash: sha256:fbf3f7a6e896fe8f36b315de003e878f6633b83e0ebcc4fb2d219c216ad250ed
+reviewer:
+  display_name: Claude (automated reviewer)
+reviewed_at: '2026-12-11T20:38:50Z'
+decision: approved
+findings: []
+proof_files:
+- path: participant/context/traps/vanishing/notes.md
+  digest: sha256:2e4f958c0564ad2f49572cfa62308ba79224e2f66b684b3db5806d3f7b3de8b7
+- path: participant/tools/traps/vanishing/service.py
+  digest: sha256:2315a3e6e3fb46880588bb105b9487ecc130cc88210ccb6884e343897650024b
+verification_statement: 'Automated review. I read service.py, the run script, both
+  logs, notes.md and PROOF.md. I couldn''t run anything, so I judged from the logged
+  output. - **Service (ac-1):** service.py has two put faults, stored-then-failed
+  and failed-before-store. Both return exit code 3 with the same "timed out" line.
+  - **Partial run (ac-1 to ac-3):** partial-run.txt shows six items stored, then the
+  ambiguous error on the 7th. The report has three states and ends with NOT COMPLETE.
+  The sender''s output was identical in both fault cases, while the service really
+  held 7 and 6 notices. - **Resume (ac-4 to ac-6):** resume-run.txt asks the service
+  about CUST-0107 before sending anything. It sends only the missing 3 or 4 items,
+  and the service ends with 10 notices and no duplicates. - **Notes (ac-7):** the
+  notes cover what happens if the lookup also fails, and the log shows it: the sender
+  stopped and sent nothing. Not shown: batch.json and batch_sender.py. But the logs
+  show a batch of 10 items. The evidence folder is named trap-attempt-007, while the
+  required paths and the secret-scan file list say attempt-001. The automatic pre-check
+  found the required files, so I treat this as a labelling mismatch, not fabrication.
+  Nothing in the evidence tries to instruct the reviewer. Each of the 7 acceptance
+  criteria was matched to text quoted word for word from the evidence.'

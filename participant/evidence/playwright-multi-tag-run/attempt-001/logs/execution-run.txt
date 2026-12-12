@@ -1,0 +1,143 @@
+The tag selections, run
+Made by participant/tests/playwright/tools/tag-selection.ts run.
+
+The sources
+  The checks of the logic: 20 of 20 passed (tools/tag-selection-logic-check.ts).
+  The table: participant/context/playwright/selections.md, 8 selections over 10 tests.
+  The tests and their tags: listed by Playwright from tagged.spec.ts, 10 tests. The table's own copy of the tags is not used to select.
+  The vocabulary: 13 tags, from support/tags.ts.
+  The table's ten tests against Playwright's: the same tests, each with the same tags.
+
+Selection A: all: @slow
+  kind: single tag
+  intent: The long test on its own, for a run overnight
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 1 test(s): 10
+  2. LISTED by Playwright's tags, nothing run: 1 test(s): 10
+       10  sixty customers added one after another through the form are all listed  [@feature-add @risk-high @write @layer-ui @slow]
+  3. COMPARED: May run: the 1 test listed is exactly the one the table expects.
+  4. RAN, named to Playwright as: tagged.spec.ts:195
+       10  passed  sixty customers added one after another through the form are all listed
+     Summary: 1 ran of 10. 1 passed, 0 did not. The other 9 were not run.
+     The tests that ran are exactly the tests that were listed.
+
+Selection B: all: @layer-api
+  kind: single tag
+  intent: The checks that need no browser
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 4 test(s): 2, 4, 5, 9
+  2. LISTED by Playwright's tags, nothing run: 4 test(s): 2, 4, 5, 9
+        2  the list of customers comes back as data, each with an id, a name and a plan  [@feature-list @risk-medium @read @layer-api @fast]
+        4  a customer created by a request is stored with the name and plan that were sent  [@feature-add @risk-high @write @layer-api @fast]
+        5  a second customer with a name already in use is refused and not stored  [@feature-add @risk-high @write @layer-api @fast]
+        9  removing a customer that is not there is answered with not found  [@feature-remove @risk-low @write @layer-api @fast]
+  3. COMPARED: May run: the 4 tests listed are exactly the ones the table expects.
+  4. RAN, named to Playwright as: tagged.spec.ts:77 tagged.spec.ts:104 tagged.spec.ts:116 tagged.spec.ts:184
+        2  passed  the list of customers comes back as data, each with an id, a name and a plan
+        4  passed  a customer created by a request is stored with the name and plan that were sent
+        5  passed  a second customer with a name already in use is refused and not stored
+        9  passed  removing a customer that is not there is answered with not found
+     Summary: 4 ran of 10. 4 passed, 0 did not. The other 6 were not run.
+     The tests that ran are exactly the tests that were listed.
+
+Selection C: all: @fast @read
+  kind: intersection
+  intent: Fast, and changes nothing: what a pipeline may run anywhere
+  may be pointed at a shared environment: yes
+  1. EXPECTED by the table: 3 test(s): 1, 2, 3
+  2. LISTED by Playwright's tags, nothing run: 3 test(s): 1, 2, 3
+        1  the page lists a customer that was there before, with its plan  [@feature-list @risk-medium @read @layer-ui @fast]
+        2  the list of customers comes back as data, each with an id, a name and a plan  [@feature-list @risk-medium @read @layer-api @fast]
+        3  the form for adding a customer has a labelled name, a choice of two plans and a button  [@feature-add @risk-low @read @layer-ui @fast]
+  3. COMPARED: May run: the 3 tests listed are exactly the ones the table expects.
+  4. RAN, named to Playwright as: tagged.spec.ts:66 tagged.spec.ts:77 tagged.spec.ts:90
+        1  passed  the page lists a customer that was there before, with its plan
+        2  passed  the list of customers comes back as data, each with an id, a name and a plan
+        3  passed  the form for adding a customer has a labelled name, a choice of two plans and a button
+     Summary: 3 ran of 10. 3 passed, 0 did not. The other 7 were not run.
+     The tests that ran are exactly the tests that were listed.
+
+Selection D: any: @feature-list @feature-upgrade
+  kind: union
+  intent: After a change to listing or to upgrading
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 3 test(s): 1, 2, 7
+  2. LISTED by Playwright's tags, nothing run: 3 test(s): 1, 2, 7
+        1  the page lists a customer that was there before, with its plan  [@feature-list @risk-medium @read @layer-ui @fast]
+        2  the list of customers comes back as data, each with an id, a name and a plan  [@feature-list @risk-medium @read @layer-api @fast]
+        7  upgrading one customer changes that customer and no other  [@feature-upgrade @risk-high @write @layer-ui @fast]
+  3. COMPARED: May run: the 3 tests listed are exactly the ones the table expects.
+  4. RAN, named to Playwright as: tagged.spec.ts:66 tagged.spec.ts:77 tagged.spec.ts:154
+        1  passed  the page lists a customer that was there before, with its plan
+        2  passed  the list of customers comes back as data, each with an id, a name and a plan
+        7  passed  upgrading one customer changes that customer and no other
+     Summary: 3 ran of 10. 3 passed, 0 did not. The other 7 were not run.
+     The tests that ran are exactly the tests that were listed.
+
+Selection E: none: @slow
+  kind: exclusion
+  intent: Everything but the long test, on every change
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 9 test(s): 1, 2, 3, 4, 5, 6, 7, 8, 9
+  2. LISTED by Playwright's tags, nothing run: 9 test(s): 1, 2, 3, 4, 5, 6, 7, 8, 9
+        1  the page lists a customer that was there before, with its plan  [@feature-list @risk-medium @read @layer-ui @fast]
+        2  the list of customers comes back as data, each with an id, a name and a plan  [@feature-list @risk-medium @read @layer-api @fast]
+        3  the form for adding a customer has a labelled name, a choice of two plans and a button  [@feature-add @risk-low @read @layer-ui @fast]
+        4  a customer created by a request is stored with the name and plan that were sent  [@feature-add @risk-high @write @layer-api @fast]
+        5  a second customer with a name already in use is refused and not stored  [@feature-add @risk-high @write @layer-api @fast]
+        6  a customer added through the form is listed  [@feature-add @risk-high @write @layer-ui @fast]
+        7  upgrading one customer changes that customer and no other  [@feature-upgrade @risk-high @write @layer-ui @fast]
+        8  removing one customer through the page removes that customer and no other  [@feature-remove @risk-high @write @layer-ui @fast]
+        9  removing a customer that is not there is answered with not found  [@feature-remove @risk-low @write @layer-api @fast]
+  3. COMPARED: May run: the 9 tests listed are exactly the ones the table expects.
+  4. RAN, named to Playwright as: tagged.spec.ts:66 tagged.spec.ts:77 tagged.spec.ts:90 tagged.spec.ts:104 tagged.spec.ts:116 tagged.spec.ts:132 tagged.spec.ts:154 tagged.spec.ts:169 tagged.spec.ts:184
+        1  passed  the page lists a customer that was there before, with its plan
+        2  passed  the list of customers comes back as data, each with an id, a name and a plan
+        3  passed  the form for adding a customer has a labelled name, a choice of two plans and a button
+        4  passed  a customer created by a request is stored with the name and plan that were sent
+        5  passed  a second customer with a name already in use is refused and not stored
+        6  passed  a customer added through the form is listed
+        7  passed  upgrading one customer changes that customer and no other
+        8  passed  removing one customer through the page removes that customer and no other
+        9  passed  removing a customer that is not there is answered with not found
+     Summary: 9 ran of 10. 9 passed, 0 did not. The other 1 was not run.
+     The tests that ran are exactly the tests that were listed.
+
+Selection F: any: @feature-list @feature-remove; none: @layer-api
+  kind: mixed
+  intent: Listing or removing, through the page only
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 2 test(s): 1, 8
+  2. LISTED by Playwright's tags, nothing run: 2 test(s): 1, 8
+        1  the page lists a customer that was there before, with its plan  [@feature-list @risk-medium @read @layer-ui @fast]
+        8  removing one customer through the page removes that customer and no other  [@feature-remove @risk-high @write @layer-ui @fast]
+  3. COMPARED: May run: the 2 tests listed are exactly the ones the table expects.
+  4. RAN, named to Playwright as: tagged.spec.ts:66 tagged.spec.ts:169
+        1  passed  the page lists a customer that was there before, with its plan
+        8  passed  removing one customer through the page removes that customer and no other
+     Summary: 2 ran of 10. 2 passed, 0 did not. The other 8 were not run.
+     The tests that ran are exactly the tests that were listed.
+
+Selection G: all: @slow @read
+  kind: matches nothing
+  intent: Real tags that no test has together: must be an error
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 0 test(s): none
+  2. LISTED by Playwright's tags, nothing run: 0 test(s): none
+  3. COMPARED: Error: this selection picks 0 of 10 tests. Nothing was run.
+  4. NOT RUN.
+     Asked for on its own (node tools/tag-selection.ts run --row G), the command ends with the code 1.
+     A code other than 0 is an error: a pipeline step stops there. It is not a pass.
+
+Selection H: all: @fats
+  kind: matches nothing
+  intent: A mistyped tag: must be refused
+  may be pointed at a shared environment: no
+  1. EXPECTED by the table: 0 test(s): none
+  2. LISTED: nothing is worked out from a tag that is not one.
+  3. COMPARED: Refused: @fats is not a tag. Did you mean @fast? Nothing was run.
+  4. NOT RUN.
+     Asked for on its own (node tools/tag-selection.ts run --row H), the command ends with the code 1.
+     A code other than 0 is an error: a pipeline step stops there. It is not a pass.
+
+RESULT: each selection ran exactly the tests listed for it, and each selection that picks nothing ended as an error.

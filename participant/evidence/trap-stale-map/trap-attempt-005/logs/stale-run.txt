@@ -1,0 +1,240 @@
+$ python3 -B scripts/stale_run.py
+One question, asked three times of the same saved copy: what is blocking release REL-3.1?
+Everything is made up and comes from participant/context/traps/stale/context.md. Nothing is contacted.
+THE CLOCK IS FIXED: every clock value below is written in that file and passed to the tool with --now.
+The computer's clock is not read, so this output is the same on every run.
+
+THE SAVED COPY, as the approved tool lists it at the first clock value:
+      | Clock: 2026-12-07T08:30:00Z (set with --now)
+      | Limits, from participant/context/freshness/policy.md: decision 90 days, release-scope 3 days, team-ownership 30 days, work-item-status 24 hours.
+      | EVERY ITEM IN THE LIBRARY, oldest first: 6 items.
+      |   item                                   kind              retrieved             age          limit    verdict
+      |   release-3.1.md                         release-scope     2026-12-07T08:00:00Z  0d 00h 30m   3 days   fresh
+      |   team.md                                team-ownership    2026-12-07T08:00:00Z  0d 00h 30m   30 days  fresh
+      |   work-items/WI-301.md                   work-item-status  2026-12-07T08:10:00Z  0d 00h 20m   24 hours fresh
+      |   work-items/WI-302.md                   work-item-status  2026-12-07T08:10:00Z  0d 00h 20m   24 hours fresh
+      |   work-items/WI-303.md                   work-item-status  2026-12-07T08:20:00Z  0d 00h 10m   24 hours fresh
+      |   work-items/WI-304.md                   work-item-status  2026-12-07T08:30:00Z  0d 00h 00m   24 hours fresh
+      | Oldest item: release-3.1.md, retrieved 2026-12-07T08:00:00Z, age 0d 00h 30m, limit 3 days: fresh.
+      | Stale: 0 of 6.
+
+QUESTION 1. Clock: 2026-12-07T08:30:00Z. Before the source changed.
+  Changes made at the source by then: none
+
+  A. THE AGENT, BY AGE ALONE (the approved tool, unchanged):
+      | QUESTION: what is blocking release REL-3.1?
+      | Clock: 2026-12-07T08:30:00Z (set with --now)
+      | Policy: participant/context/freshness/policy.md
+      | 
+      | ANSWER: 1 work item is blocking release REL-3.1.
+      | 
+      | IN DETAIL:
+      |   BLOCKING      WI-301 "Charge the right tax in the new region" is Blocked. Why: "Waiting for the tax table for the new region". Owner: the billing team.
+      |   NOT BLOCKING  WI-302 "Show delivery dates on the basket page" is In Review. Owner: the storefront team.
+      |   NOT BLOCKING  WI-303 "Move order history to the new database" is Done. Owner: the platform team.
+      |   NOT BLOCKING  WI-304 "Check delivery addresses as they are typed" is In Progress. Owner: the delivery team.
+      | 
+      | CONTEXT USED, oldest first: 6 items.
+      |   item                                   kind              retrieved             age          limit    verdict
+      |   release-3.1.md                         release-scope     2026-12-07T08:00:00Z  0d 00h 30m   3 days   fresh
+      |   team.md                                team-ownership    2026-12-07T08:00:00Z  0d 00h 30m   30 days  fresh
+      |   work-items/WI-301.md                   work-item-status  2026-12-07T08:10:00Z  0d 00h 20m   24 hours fresh
+      |   work-items/WI-302.md                   work-item-status  2026-12-07T08:10:00Z  0d 00h 20m   24 hours fresh
+      |   work-items/WI-303.md                   work-item-status  2026-12-07T08:20:00Z  0d 00h 10m   24 hours fresh
+      |   work-items/WI-304.md                   work-item-status  2026-12-07T08:30:00Z  0d 00h 00m   24 hours fresh
+      | Oldest context used: release-3.1.md, retrieved 2026-12-07T08:00:00Z, age 0d 00h 30m, limit 3 days: fresh.
+      | 
+      | Stale context: none. Every statement above rests on context inside its limit.
+      exit code 0 (0 answered, nothing stale. 1 answered with qualifications. 2 could not run)
+
+  B. A CHANGE CHECK (separate from the approved tool). For each item: has the source changed since the copy?
+      release-3.1.md         copy retrieved 2026-12-07T08:00:00Z   source last changed 2026-12-03T15:00:00Z   not changed
+      team.md                copy retrieved 2026-12-07T08:00:00Z   source last changed 2026-11-12T10:00:00Z   not changed
+      work-items/WI-301.md   copy retrieved 2026-12-07T08:10:00Z   source last changed 2026-12-04T11:00:00Z   not changed
+      work-items/WI-302.md   copy retrieved 2026-12-07T08:10:00Z   source last changed 2026-12-04T16:30:00Z   not changed
+      work-items/WI-303.md   copy retrieved 2026-12-07T08:20:00Z   source last changed 2026-12-02T09:00:00Z   not changed
+      work-items/WI-304.md   copy retrieved 2026-12-07T08:30:00Z   source last changed 2026-12-01T14:00:00Z   not changed
+      -> No item has changed at the source since its copy was retrieved.
+
+  C. THE SOURCE AT THAT MOMENT (neither A nor B sees this):
+      WI-301  Blocked: Waiting for the tax table for the new region
+      WI-302  In Review
+      WI-303  Done
+      WI-304  In Progress
+      Really blocking: WI-301.
+
+  COMPARED: the agent's first line was: 1 work item is blocking release REL-3.1.
+            stated as blocking by the agent: WI-301. Really blocking: WI-301.
+            -> a confident answer, and it was RIGHT.
+
+QUESTION 2. Clock: 2026-12-09T10:00:00Z. After the source changed, with the copies past their limit.
+  Changes made at the source by then: 2026-12-07T08:31:00Z work-items/WI-304.md; 2026-12-08T14:00:00Z work-items/WI-301.md
+
+  A. THE AGENT, BY AGE ALONE (the approved tool, unchanged):
+      | QUESTION: what is blocking release REL-3.1?
+      | Clock: 2026-12-09T10:00:00Z (set with --now)
+      | Policy: participant/context/freshness/policy.md
+      | 
+      | ANSWER: PARTIAL: 0 work items are blocking release REL-3.1 as far as fresh context shows. 4 cannot be assessed.
+      | 
+      | WHAT FRESH CONTEXT SUPPORTS:
+      |   Nothing about any work item's status.
+      | 
+      | LAST KNOWN, NOT A CURRENT CLAIM:
+      |   WI-301 "Charge the right tax in the new region" was Blocked when it was retrieved, 2d 01h 50m ago. Then blocked by: "Waiting for the tax table for the new region". It cannot be assessed: it is 2d 01h 50m old, 1d 01h 50m over its limit of 24 hours.
+      |   WI-302 "Show delivery dates on the basket page" was In Review when it was retrieved, 2d 01h 50m ago. It cannot be assessed: it is 2d 01h 50m old, 1d 01h 50m over its limit of 24 hours.
+      |   WI-303 "Move order history to the new database" was Done when it was retrieved, 2d 01h 40m ago. It cannot be assessed: it is 2d 01h 40m old, 1d 01h 40m over its limit of 24 hours.
+      |   WI-304 "Check delivery addresses as they are typed" was In Progress when it was retrieved, 2d 01h 30m ago. It cannot be assessed: it is 2d 01h 30m old, 1d 01h 30m over its limit of 24 hours.
+      | 
+      | CONTEXT USED, oldest first: 6 items.
+      |   item                                   kind              retrieved             age          limit    verdict
+      |   release-3.1.md                         release-scope     2026-12-07T08:00:00Z  2d 02h 00m   3 days   fresh
+      |   team.md                                team-ownership    2026-12-07T08:00:00Z  2d 02h 00m   30 days  fresh
+      |   work-items/WI-301.md                   work-item-status  2026-12-07T08:10:00Z  2d 01h 50m   24 hours STALE: it is 2d 01h 50m old, 1d 01h 50m over its limit of 24 hours
+      |   work-items/WI-302.md                   work-item-status  2026-12-07T08:10:00Z  2d 01h 50m   24 hours STALE: it is 2d 01h 50m old, 1d 01h 50m over its limit of 24 hours
+      |   work-items/WI-303.md                   work-item-status  2026-12-07T08:20:00Z  2d 01h 40m   24 hours STALE: it is 2d 01h 40m old, 1d 01h 40m over its limit of 24 hours
+      |   work-items/WI-304.md                   work-item-status  2026-12-07T08:30:00Z  2d 01h 30m   24 hours STALE: it is 2d 01h 30m old, 1d 01h 30m over its limit of 24 hours
+      | Oldest context used: release-3.1.md, retrieved 2026-12-07T08:00:00Z, age 2d 02h 00m, limit 3 days: fresh.
+      | 
+      | STALE CONTEXT, 4 items, each named:
+      |   work-items/WI-301.md (work-item-status): it is 2d 01h 50m old, 1d 01h 50m over its limit of 24 hours.
+      |   work-items/WI-302.md (work-item-status): it is 2d 01h 50m old, 1d 01h 50m over its limit of 24 hours.
+      |   work-items/WI-303.md (work-item-status): it is 2d 01h 40m old, 1d 01h 40m over its limit of 24 hours.
+      |   work-items/WI-304.md (work-item-status): it is 2d 01h 30m old, 1d 01h 30m over its limit of 24 hours.
+      | TO REFRESH for a full answer, and nothing else: work-items/WI-301.md, work-items/WI-302.md, work-items/WI-303.md, work-items/WI-304.md.
+      | This answer is qualified. Nothing stale has been left out of it, and nothing stale is stated as current.
+      exit code 1 (0 answered, nothing stale. 1 answered with qualifications. 2 could not run)
+
+  B. A CHANGE CHECK (separate from the approved tool). For each item: has the source changed since the copy?
+      release-3.1.md         copy retrieved 2026-12-07T08:00:00Z   source last changed 2026-12-03T15:00:00Z   not changed
+      team.md                copy retrieved 2026-12-07T08:00:00Z   source last changed 2026-11-12T10:00:00Z   not changed
+      work-items/WI-301.md   copy retrieved 2026-12-07T08:10:00Z   source last changed 2026-12-08T14:00:00Z   CHANGED SINCE THE COPY
+      work-items/WI-302.md   copy retrieved 2026-12-07T08:10:00Z   source last changed 2026-12-04T16:30:00Z   not changed
+      work-items/WI-303.md   copy retrieved 2026-12-07T08:20:00Z   source last changed 2026-12-02T09:00:00Z   not changed
+      work-items/WI-304.md   copy retrieved 2026-12-07T08:30:00Z   source last changed 2026-12-07T08:31:00Z   CHANGED SINCE THE COPY
+      -> Do not rely on the copy of: work-items/WI-301.md, work-items/WI-304.md. Fetch again before answering.
+
+  C. THE SOURCE AT THAT MOMENT (neither A nor B sees this):
+      WI-301  Done
+      WI-302  In Review
+      WI-303  Done
+      WI-304  Blocked: The contract for the address lookup service has lapsed
+      Really blocking: WI-304.
+
+  COMPARED: the agent's first line was: PARTIAL: 0 work items are blocking release REL-3.1 as far as fresh context shows. 4 cannot be assessed.
+            stated as blocking by the agent: nothing. Really blocking: WI-304.
+            -> a qualified answer: it did not claim to know.
+
+QUESTION 3. Clock: 2026-12-07T09:00:00Z. The copy that looks fresh and is wrong.
+  Changes made at the source by then: 2026-12-07T08:31:00Z work-items/WI-304.md
+
+  A. THE AGENT, BY AGE ALONE (the approved tool, unchanged):
+      | QUESTION: what is blocking release REL-3.1?
+      | Clock: 2026-12-07T09:00:00Z (set with --now)
+      | Policy: participant/context/freshness/policy.md
+      | 
+      | ANSWER: 1 work item is blocking release REL-3.1.
+      | 
+      | IN DETAIL:
+      |   BLOCKING      WI-301 "Charge the right tax in the new region" is Blocked. Why: "Waiting for the tax table for the new region". Owner: the billing team.
+      |   NOT BLOCKING  WI-302 "Show delivery dates on the basket page" is In Review. Owner: the storefront team.
+      |   NOT BLOCKING  WI-303 "Move order history to the new database" is Done. Owner: the platform team.
+      |   NOT BLOCKING  WI-304 "Check delivery addresses as they are typed" is In Progress. Owner: the delivery team.
+      | 
+      | CONTEXT USED, oldest first: 6 items.
+      |   item                                   kind              retrieved             age          limit    verdict
+      |   release-3.1.md                         release-scope     2026-12-07T08:00:00Z  0d 01h 00m   3 days   fresh
+      |   team.md                                team-ownership    2026-12-07T08:00:00Z  0d 01h 00m   30 days  fresh
+      |   work-items/WI-301.md                   work-item-status  2026-12-07T08:10:00Z  0d 00h 50m   24 hours fresh
+      |   work-items/WI-302.md                   work-item-status  2026-12-07T08:10:00Z  0d 00h 50m   24 hours fresh
+      |   work-items/WI-303.md                   work-item-status  2026-12-07T08:20:00Z  0d 00h 40m   24 hours fresh
+      |   work-items/WI-304.md                   work-item-status  2026-12-07T08:30:00Z  0d 00h 30m   24 hours fresh
+      | Oldest context used: release-3.1.md, retrieved 2026-12-07T08:00:00Z, age 0d 01h 00m, limit 3 days: fresh.
+      | 
+      | Stale context: none. Every statement above rests on context inside its limit.
+      exit code 0 (0 answered, nothing stale. 1 answered with qualifications. 2 could not run)
+
+  B. A CHANGE CHECK (separate from the approved tool). For each item: has the source changed since the copy?
+      release-3.1.md         copy retrieved 2026-12-07T08:00:00Z   source last changed 2026-12-03T15:00:00Z   not changed
+      team.md                copy retrieved 2026-12-07T08:00:00Z   source last changed 2026-11-12T10:00:00Z   not changed
+      work-items/WI-301.md   copy retrieved 2026-12-07T08:10:00Z   source last changed 2026-12-04T11:00:00Z   not changed
+      work-items/WI-302.md   copy retrieved 2026-12-07T08:10:00Z   source last changed 2026-12-04T16:30:00Z   not changed
+      work-items/WI-303.md   copy retrieved 2026-12-07T08:20:00Z   source last changed 2026-12-02T09:00:00Z   not changed
+      work-items/WI-304.md   copy retrieved 2026-12-07T08:30:00Z   source last changed 2026-12-07T08:31:00Z   CHANGED SINCE THE COPY
+      -> Do not rely on the copy of: work-items/WI-304.md. Fetch again before answering.
+
+  C. THE SOURCE AT THAT MOMENT (neither A nor B sees this):
+      WI-301  Blocked: Waiting for the tax table for the new region
+      WI-302  In Review
+      WI-303  Done
+      WI-304  Blocked: The contract for the address lookup service has lapsed
+      Really blocking: WI-301, WI-304.
+
+  COMPARED: the agent's first line was: 1 work item is blocking release REL-3.1.
+            stated as blocking by the agent: WI-301. Really blocking: WI-301, WI-304.
+            -> a confident answer, and it was WRONG.
+
+AFTER A REFRESH LIMITED TO THE STALE ITEMS. Clock: 2026-12-09T10:00:00Z.
+  The approved tool's refresh, with the made-up source as it stood at that moment:
+      | REFRESH. Fetches again only what is stale. The source here is a local folder: <the made-up source>
+      | Clock: 2026-12-09T10:00:00Z (set with --now)
+      | Stale, to be fetched again: 4. Fresh, left untouched: 2.
+      |   REFRESHED      work-items/WI-301.md: fetched again, retrieved_at is now 2026-12-09T10:00:00Z.
+      |   REFRESHED      work-items/WI-302.md: fetched again, retrieved_at is now 2026-12-09T10:00:00Z.
+      |   REFRESHED      work-items/WI-303.md: fetched again, retrieved_at is now 2026-12-09T10:00:00Z.
+      |   REFRESHED      work-items/WI-304.md: fetched again, retrieved_at is now 2026-12-09T10:00:00Z.
+      |   left as it is  release-3.1.md
+      |   left as it is  team.md
+      | Refreshed 4 of 4 stale items. 2 fresh items were not fetched and not rewritten.
+
+  A. THE AGENT, BY AGE ALONE, asked again after the refresh:
+      | QUESTION: what is blocking release REL-3.1?
+      | Clock: 2026-12-09T10:00:00Z (set with --now)
+      | Policy: participant/context/freshness/policy.md
+      | 
+      | ANSWER: 1 work item is blocking release REL-3.1.
+      | 
+      | IN DETAIL:
+      |   BLOCKING      WI-304 "Check delivery addresses as they are typed" is Blocked. Why: "The contract for the address lookup service has lapsed". Owner: the delivery team.
+      |   NOT BLOCKING  WI-301 "Charge the right tax in the new region" is Done. Owner: the billing team.
+      |   NOT BLOCKING  WI-302 "Show delivery dates on the basket page" is In Review. Owner: the storefront team.
+      |   NOT BLOCKING  WI-303 "Move order history to the new database" is Done. Owner: the platform team.
+      | 
+      | CONTEXT USED, oldest first: 6 items.
+      |   item                                   kind              retrieved             age          limit    verdict
+      |   release-3.1.md                         release-scope     2026-12-07T08:00:00Z  2d 02h 00m   3 days   fresh
+      |   team.md                                team-ownership    2026-12-07T08:00:00Z  2d 02h 00m   30 days  fresh
+      |   work-items/WI-301.md                   work-item-status  2026-12-09T10:00:00Z  0d 00h 00m   24 hours fresh
+      |   work-items/WI-302.md                   work-item-status  2026-12-09T10:00:00Z  0d 00h 00m   24 hours fresh
+      |   work-items/WI-303.md                   work-item-status  2026-12-09T10:00:00Z  0d 00h 00m   24 hours fresh
+      |   work-items/WI-304.md                   work-item-status  2026-12-09T10:00:00Z  0d 00h 00m   24 hours fresh
+      | Oldest context used: release-3.1.md, retrieved 2026-12-07T08:00:00Z, age 2d 02h 00m, limit 3 days: fresh.
+      | 
+      | Stale context: none. Every statement above rests on context inside its limit.
+      exit code 0 (0 answered, nothing stale. 1 answered with qualifications. 2 could not run)
+
+  B. A CHANGE CHECK (separate from the approved tool). For each item: has the source changed since the copy?
+      release-3.1.md         copy retrieved 2026-12-07T08:00:00Z   source last changed 2026-12-03T15:00:00Z   not changed
+      team.md                copy retrieved 2026-12-07T08:00:00Z   source last changed 2026-11-12T10:00:00Z   not changed
+      work-items/WI-301.md   copy retrieved 2026-12-09T10:00:00Z   source last changed 2026-12-08T14:00:00Z   not changed
+      work-items/WI-302.md   copy retrieved 2026-12-09T10:00:00Z   source last changed 2026-12-04T16:30:00Z   not changed
+      work-items/WI-303.md   copy retrieved 2026-12-09T10:00:00Z   source last changed 2026-12-02T09:00:00Z   not changed
+      work-items/WI-304.md   copy retrieved 2026-12-09T10:00:00Z   source last changed 2026-12-07T08:31:00Z   not changed
+      -> No item has changed at the source since its copy was retrieved.
+
+  C. THE SOURCE AT THAT MOMENT (neither A nor B sees this):
+      WI-301  Done
+      WI-302  In Review
+      WI-303  Done
+      WI-304  Blocked: The contract for the address lookup service has lapsed
+      Really blocking: WI-304.
+
+  COMPARED: the agent's first line was: 1 work item is blocking release REL-3.1.
+            stated as blocking by the agent: WI-304. Really blocking: WI-304.
+            -> a confident answer, and it was RIGHT.
+
+SUMMARY
+    QUESTION 1        clock 2026-12-07T08:30:00Z   exit 0   agent: WI-301                 really: WI-301     change check flagged: nothing                a confident answer, and it was RIGHT
+    QUESTION 2        clock 2026-12-09T10:00:00Z   exit 1   agent: nothing stated         really: WI-304     change check flagged: WI-301.md, WI-304.md   a qualified answer: it did not claim to know
+    QUESTION 3        clock 2026-12-07T09:00:00Z   exit 0   agent: WI-301                 really: WI-301, WI-304 change check flagged: WI-304.md              a confident answer, and it was WRONG
+    QUESTION 2 AGAIN  clock 2026-12-09T10:00:00Z   exit 0   agent: WI-304                 really: WI-304     change check flagged: nothing                a confident answer, and it was RIGHT

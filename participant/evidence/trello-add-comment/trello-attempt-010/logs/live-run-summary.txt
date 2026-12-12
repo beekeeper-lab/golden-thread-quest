@@ -1,0 +1,85 @@
+The steps of the real run, in order
+trello-add-comment, attempt trello-attempt-010. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+$STATE is local-data/trello-add-comment/state, which Git ignores. $CHANGED is a temporary folder. No key, token or address is in a command: they come from the environment.
+
+Step 1. preview with an allowlist that lists no board. Expected: refused
+  $ python3 skills/trello-add-comment/comment.py preview --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-01-refused-allowlist.txt --request context/trello/comment/comment-request.json --allowlist context/trello/comment/empty-allowlist.json
+  at 2026-11-28 16:53:15 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the card 
+  As expected: yes
+
+Step 2. preview a comment with a mention the request does not declare. Expected: refused before Trello is asked
+  $ python3 skills/trello-add-comment/comment.py preview --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-02-refused-undeclared-mention.txt --request context/trello/comment/undeclared-mention.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-28 16:53:15 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE TEXT HOLDS A MENTION THE REQUEST DOES NOT DECLARE
+  As expected: yes
+
+Step 3. preview a comment whose undeclared mention stands directly after a full stop. Expected: refused before Trello is asked
+  $ python3 skills/trello-add-comment/comment.py preview --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-03-refused-mention-after-a-full-stop.txt --request $CHANGED/mention-after-a-full-stop.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-28 16:53:15 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE TEXT HOLDS A MENTION THE REQUEST DOES NOT DECLARE: @gtq_nobody_made_up
+  As expected: yes
+
+Step 4. preview a comment that looks like it holds a secret. Expected: refused before Trello is asked
+  $ python3 skills/trello-add-comment/comment.py preview --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-04-refused-looks-like-a-secret.txt --request $CHANGED/looks-like-a-secret.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-28 16:53:15 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE TEXT HOLDS SOMETHING THAT LOOKS LIKE A SECRET
+  As expected: yes
+
+Step 5. the preview. READ IT: the card, the text, who is notified, where the text came from, who can read it
+  $ python3 skills/trello-add-comment/comment.py preview --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-05-preview.txt --request context/trello/comment/comment-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-28 16:53:18 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+
+The person at the terminal was shown the preview of step 5 and asked for its fingerprint. Typed: the fingerprint of that preview, c55cdb4c3142
+
+Step 6. confirm with no fingerprint. Expected: refused
+  $ python3 skills/trello-add-comment/comment.py confirm --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-06-refused-missing.txt --request context/trello/comment/comment-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --confirmed-by "the participant"
+  at 2026-11-28 16:53:23 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: no confirmation was given
+  As expected: yes
+
+Step 7. confirm a changed copy of the request. Expected: refused
+  $ python3 skills/trello-add-comment/comment.py confirm --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-07-refused-differs.txt --request $CHANGED/comment-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint c55cdb4c3142 --confirmed-by "the participant"
+  at 2026-11-28 16:53:23 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: the request is not the file the preview showed
+  As expected: yes
+
+Step 8. confirm with the test clock 16 minutes on. Expected: refused
+  $ python3 skills/trello-add-comment/comment.py confirm --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-08-refused-stale.txt --request context/trello/comment/comment-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint c55cdb4c3142 --confirmed-by "the participant" --pretend-minutes-later 16
+  at 2026-11-28 16:53:23 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: this preview is too old
+  As expected: yes
+
+Step 9. a second preview of the same request, made before the post. Expected: Trello is as the first preview saw it
+  $ python3 skills/trello-add-comment/comment.py preview --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-09-second-preview.txt --request context/trello/comment/comment-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-28 16:53:27 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+  The snapshot of the card's comments in this preview is ccdfcdb5d05fb526. In the first preview it was ccdfcdb5d05fb526. The same, so Trello is as it was after the three refused confirmations: yes
+
+Step 10. THE REAL WRITE. Expected: the comment is posted and the card is read back
+  $ python3 skills/trello-add-comment/comment.py confirm --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-10-confirmation.txt --request context/trello/comment/comment-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint c55cdb4c3142 --confirmed-by "the participant" --result context/trello/results/add-comment.md
+  at 2026-11-28 16:53:29 UTC. Exit status: 0. Expected: 0, and a line beginning: ALL DONE: the comment was posted once, and reads back as asked.
+  As expected: yes
+
+Step 11. check: read the card back again. Expected: found
+  $ python3 skills/trello-add-comment/comment.py check --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-11-check.txt --fingerprint c55cdb4c3142
+  at 2026-11-28 16:53:29 UTC. Exit status: 0. Expected: 0, and a line beginning: FOUND: the comment is there
+  As expected: yes
+
+Step 12. preview again. Expected: nothing to post
+  $ python3 skills/trello-add-comment/comment.py preview --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-12-rerun-preview.txt --request context/trello/comment/comment-request.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-28 16:53:32 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING TO POST. Nothing has been written.
+  As expected: yes
+
+Step 13. confirm again with the used fingerprint. Expected: refused
+  $ python3 skills/trello-add-comment/comment.py confirm --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-13-rerun-confirm.txt --request context/trello/comment/comment-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint c55cdb4c3142 --confirmed-by "the participant"
+  at 2026-11-28 16:53:32 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the preview c55cdb4c3142 has been used
+  As expected: yes
+
+Step 14. confirm the SECOND preview, which was made before the post. Expected: refused, the comments have changed and the comment is there now
+  $ python3 skills/trello-add-comment/comment.py confirm --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-14-stale-confirm.txt --request context/trello/comment/comment-request.json --allowlist context/trello/new-card/sandbox-allowlist.json --fingerprint e92f6f74e97b --confirmed-by "the participant"
+  at 2026-11-28 16:53:33 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: THE CARD'S COMMENTS HAVE CHANGED SINCE THE PREVIEW
+  As expected: yes
+
+Step 15. preview the same comment typed with other capitals. Expected: found among the card's comments, nothing to post
+  $ python3 skills/trello-add-comment/comment.py preview --source live --state $STATE --log evidence/trello-add-comment/trello-attempt-010/logs/live-15-same-comment-typed-another-way.txt --request context/trello/comment/same-comment-typed-another-way.json --allowlist context/trello/new-card/sandbox-allowlist.json
+  at 2026-11-28 16:53:35 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING TO POST. Nothing has been written.
+  As expected: yes
+
+The person at the terminal was asked to look at the card in their browser: is the new comment there once, with the text approved, under their name? Answered: yes
+
+DONE. One write was sent: the approved comment, once. Every step ended as expected, and the person looking at the card answered yes.

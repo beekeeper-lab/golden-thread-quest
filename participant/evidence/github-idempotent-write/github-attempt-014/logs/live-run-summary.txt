@@ -1,0 +1,105 @@
+The steps of the real run, in order
+github-idempotent-write, attempt github-attempt-014. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+$REQUESTS and $STATE are under local-data/github-idempotent-write, and $ALLOWLISTS is local-data/github-add-comment: Git ignores both, and their files hold the repository's owner.
+$MADE is a temporary folder for requests this script makes. No token is in a command: it comes from the environment.
+
+The tool that was run: skills/github-idempotent-write/write.py, sha256 ffe7c6c6d7e0e7675da3e1ebc69a6af532c8b0d74bb28e850665d173121cd415.
+Before anything else, Git was asked whether it ignores local-data/github-idempotent-write: yes
+Before anything else, Git was asked whether it ignores local-data/github-add-comment/allowlist.json: yes
+
+Step 1. preview with an allowlist that lists no repository. Expected: refused, before GitHub is asked anything
+  $ python3 skills/github-idempotent-write/write.py preview --log evidence/github-idempotent-write/github-attempt-014/logs/live-01-refused-allowlist.txt --source live --state $STATE --request $MADE/write-request.json --allowlist context/github/comment/empty-allowlist.json
+  at 2026-12-01 16:33:11 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the repository  and holding: is not on the sandbox allowlist
+  As expected: yes
+
+Step 2. preview a request that gives a list. Expected: refused
+  $ python3 skills/github-idempotent-write/write.py preview --log evidence/github-idempotent-write/github-attempt-014/logs/live-02-refused-bulk.txt --source live --state $STATE --request $MADE/bulk.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 16:33:11 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: ONE REQUEST MAKES ONE ISSUE
+  As expected: yes
+
+Step 3. preview a request with a label the repository does not have. Expected: refused: this tool never makes a label
+  $ python3 skills/github-idempotent-write/write.py preview --log evidence/github-idempotent-write/github-attempt-014/logs/live-03-refused-no-such-label.txt --source live --state $STATE --request $MADE/no-such-label.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 16:33:14 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE LABEL "gtq-no-such-label" IS NOT IN THE REPOSITORY
+  As expected: yes
+
+Step 4. THE PREVIEW OF THE WHOLE WRITE. READ IT: the repository, the title, the text, the two labels and the comment
+  $ python3 skills/github-idempotent-write/write.py preview --log evidence/github-idempotent-write/github-attempt-014/logs/live-04-preview.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 16:33:21 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+  This preview shows all three steps as TO DO, and no issue carrying the key: yes
+
+The person at the terminal was shown the preview of step 4 and asked for its fingerprint. Typed, 35 seconds after it was shown: the fingerprint of that preview, 9acfbf89c74a
+
+Step 5. confirm with no fingerprint. Expected: refused
+  $ python3 skills/github-idempotent-write/write.py confirm --log evidence/github-idempotent-write/github-attempt-014/logs/live-05-refused-missing.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json --confirmed-by "the participant"
+  at 2026-12-01 16:33:56 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: no confirmation was given. A confirmation names the fingerprint of the preview it approves
+  As expected: yes
+
+Step 6. confirm a changed copy of the request, with another comment. Expected: refused
+  $ python3 skills/github-idempotent-write/write.py confirm --log evidence/github-idempotent-write/github-attempt-014/logs/live-06-refused-differs.txt --source live --state $STATE --request $MADE/write-request.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint 9acfbf89c74a --confirmed-by "the participant"
+  at 2026-12-01 16:33:56 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: the request is not the file the preview showed
+  As expected: yes
+
+Step 7. confirm with the test clock 16 minutes on. Expected: refused
+  $ python3 skills/github-idempotent-write/write.py confirm --log evidence/github-idempotent-write/github-attempt-014/logs/live-07-refused-expired.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint 9acfbf89c74a --confirmed-by "the participant" --pretend-minutes-later 16
+  at 2026-12-01 16:33:56 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: this preview is too old
+  As expected: yes
+
+Step 8. confirm with an allowlist that lists no repository. Expected: refused
+  $ python3 skills/github-idempotent-write/write.py confirm --log evidence/github-idempotent-write/github-attempt-014/logs/live-08-refused-allowlist-confirm.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist context/github/comment/empty-allowlist.json --fingerprint 9acfbf89c74a --confirmed-by "the participant"
+  at 2026-12-01 16:33:56 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: worked out again against GitHub, the request can no longer be made as previewed: the repository  and holding: is not on the sandbox allowlist
+  As expected: yes
+
+Step 9. preview again, after the four refused confirmations. Expected: GitHub is as the first preview saw it
+  $ python3 skills/github-idempotent-write/write.py preview --log evidence/github-idempotent-write/github-attempt-014/logs/live-09-unchanged-preview.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 16:34:02 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+  The snapshot of the repository in this preview is d03530c3335a357e. In the first preview it was d03530c3335a357e. The same, so GitHub is as it was after the four refused confirmations: yes
+
+Step 10. THE REAL WRITE, STOPPED ON PURPOSE AFTER THE ISSUE IS MADE. Expected: one issue, no labels, no comment
+  $ python3 skills/github-idempotent-write/write.py confirm --log evidence/github-idempotent-write/github-attempt-014/logs/live-10-interrupted.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint 9acfbf89c74a --confirmed-by "the participant" --stop-after issue
+  at 2026-12-01 16:34:06 UTC. Exit status: 4. Expected: 4, and a line beginning: STOPPED ON PURPOSE after step 1 of 3 (the issue), by --stop-after.
+  As expected: yes
+
+Step 11. confirm the unused preview that was made BEFORE the issue. Expected: refused: the steps are not as that preview showed
+  $ python3 skills/github-idempotent-write/write.py confirm --log evidence/github-idempotent-write/github-attempt-014/logs/live-11-stale-confirm.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint 4763d6aa8fb7 --confirmed-by "the participant"
+  at 2026-12-01 16:34:08 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: THE STEPS ARE NOT AS THE PREVIEW SHOWED.
+  As expected: NO
+
+STOPPED at step 11. A command that can write had been run by then, so a write may have been sent.
+
+CARRIED ON at 2026-12-01 16:37:09 UTC by a second run of this script, with --carry-on. Step 11 was refused, and sent no write, with other words than the script expected:
+GITHUB'S ANSWERS DO NOT AGREE. The list of issues did not yet show the issue made two seconds before. The script was changed to carry on from here. Steps 1 to 11 were not run again.
+The tool was not changed: its sha256 is the one given above.
+
+Step 12. THE PREVIEW AGAIN: THE RESUME. READ IT. It must show the issue as ALREADY THERE, and the labels and the comment as TO DO
+  $ python3 skills/github-idempotent-write/write.py preview --log evidence/github-idempotent-write/github-attempt-014/logs/live-12-resume-preview.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 16:37:16 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+  This preview found the issue the interrupted run made, #5, by its key, and shows it as ALREADY THERE, with the labels and the comment TO DO: yes
+
+The person at the terminal was shown the preview of step 12 and asked for its fingerprint. Typed, 5 seconds after it was shown: the fingerprint of that preview, c8d610190b24
+
+Step 13. THE REAL WRITE: THE RESUME. Expected: only the labels and the comment are sent, and everything reads back
+  $ python3 skills/github-idempotent-write/write.py confirm --log evidence/github-idempotent-write/github-attempt-014/logs/live-13-resume.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint c8d610190b24 --confirmed-by "the participant" --result context/github/results/idempotent-write.md
+  at 2026-12-01 16:37:32 UTC. Exit status: 0. Expected: 0, and a line beginning: ALL DONE: issue #5 carries the key
+  As expected: yes
+
+Step 14. confirm again with the same fingerprint. Expected: already written, nothing is sent
+  $ python3 skills/github-idempotent-write/write.py confirm --log evidence/github-idempotent-write/github-attempt-014/logs/live-14-rerun-confirm.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint c8d610190b24 --confirmed-by "the participant"
+  at 2026-12-01 16:37:34 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING WAS SENT: no duplicate, repeated or conflicting change was made. The write is still complete.
+  As expected: yes
+
+Step 15. preview the same request again. Expected: nothing to do, and no fingerprint
+  $ python3 skills/github-idempotent-write/write.py preview --log evidence/github-idempotent-write/github-attempt-014/logs/live-15-rerun-preview.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 16:37:40 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING TO DO. Nothing has been written.
+  As expected: yes
+
+Step 16. confirm the FIRST fingerprint again, the one of the interrupted run. Expected: refused: it has been used
+  $ python3 skills/github-idempotent-write/write.py confirm --log evidence/github-idempotent-write/github-attempt-014/logs/live-16-rerun-first.txt --source live --state $STATE --request $REQUESTS/write-request.json --allowlist $ALLOWLISTS/allowlist.json --fingerprint 9acfbf89c74a --confirmed-by "the participant"
+  at 2026-12-01 16:37:40 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the preview 9acfbf89c74a has been used
+  As expected: yes
+
+The person at the terminal was asked to look at the repository's issues in their browser: is there exactly one issue with the title, with two labels and one comment? Answered: yes
+
+DONE. One issue was made, in two runs with an interruption between them. Every step ended as expected, and the person looking at the repository answered yes.

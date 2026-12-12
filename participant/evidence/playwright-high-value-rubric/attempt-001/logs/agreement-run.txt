@@ -1,0 +1,91 @@
+The comparison of two scorings of eighteen tests against the rubric
+
+Made up: both applications are invented. The two scorers are AI sessions, not people.
+TWO SCORES AGREE when they differ by at most one level. A TEST AGREES only when all five of its criteria agree.
+A LARGE DIFFERENCE is one of more than one level.
+
+1. The checks of the comparison's logic
+  $ node --test tools/agreement-check.mjs
+  checks 17, passed 17, failed 0. Expected: 17 checks, all passing.
+  That the checks fail when the logic is broken is shown in logs/planted-faults.txt.
+
+2. The files read, each with its fingerprint (the first 16 characters of its sha256)
+  participant/context/playwright/value-rubric-v1.md   ab1b6c15ae02a1a2
+  participant/context/playwright/value-facts.md   84aa55a08f8b85ba
+  participant/context/playwright/scores-a.md   6900273776c59a8c
+  participant/context/playwright/scores-b.md   edf3c082b104e148
+
+  Each scoring has a header added by the assistant, then a line of three dashes, then the scorer's own file.
+  The header gives the fingerprint the scorer's file had when it came back, before it was opened or compared.
+  scorer A: header says 3ee7b581d55e72e8   the part below the line is now 3ee7b581d55e72e8   the same: yes
+  scorer B: header says de12efcb27b0227c   the part below the line is now de12efcb27b0227c   the same: yes
+
+3. Each scoring read: one score and one reason for every test on every criterion
+  tests 18, criteria 5, so 90 scores each.
+  scorer A: 90 scores, each with a reason.   scorer B: 90 scores, each with a reason.
+  A file with a score missing, given twice, not 1 to 4, or without a reason would have been refused here.
+
+4. Agreement (criterion 4)
+  By test: 18 of 18 (100%) of the tests have two scorings that differ by at most one level on every criterion.
+  By pair of scores: 90 of 90 (100%) differ by at most one level.
+  Of those, the same level exactly: 87 of 90 (97%).
+
+  By criterion, of the 18 tests:
+    A  what it protects                   within one level 18 of 18 (100%)  the same level 17 of 18 (94%)
+    B  what it would catch                within one level 18 of 18 (100%)  the same level 17 of 18 (94%)
+    C  whether its result can be trusted  within one level 18 of 18 (100%)  the same level 18 of 18 (100%)
+    D  what a failure tells you           within one level 18 of 18 (100%)  the same level 17 of 18 (94%)
+    E  what it costs                      within one level 18 of 18 (100%)  the same level 18 of 18 (100%)
+
+5. Every test: scorer A's level / scorer B's level on each criterion (criterion 2)
+  test       A     B     C     D     E     largest difference
+  DIR-T01    3/3   3/3   3/3   3/3   3/3   0
+  DIR-T02    3/3   3/3   3/3   3/3   4/4   0
+  DIR-T03    2/2   3/3   3/3   3/2   3/3   1
+  DIR-T04    4/4   3/3   3/3   4/4   4/4   0
+  DIR-T05    4/4   3/3   3/3   3/3   4/4   0
+  DIR-T06    4/4   3/3   3/3   3/3   3/3   0
+  DIR-T07    4/4   3/3   3/3   3/3   3/3   0
+  DIR-T08    4/4   3/3   3/3   3/3   3/3   0
+  DIR-T09    1/1   3/3   3/3   4/4   4/4   0
+  DIR-T10    1/2   3/3   3/3   3/3   2/2   1
+  DIR-T11    2/2   3/2   3/3   3/3   4/4   1
+  DIR-T12    4/4   3/3   3/3   3/3   4/4   0
+  ORD-2001   3/3   3/3   3/3   4/4   3/3   0
+  ORD-2002   3/3   3/3   1/1   4/4   3/3   0
+  ORD-2003   3/3   3/3   3/3   4/4   3/3   0
+  ORD-2004   3/3   3/3   3/3   4/4   3/3   0
+  ORD-2005   3/3   3/3   1/1   4/4   3/3   0
+  ORD-2006   3/3   3/3   2/2   4/4   3/3   0
+  The reason for each score is in the two scorings, beside the score.
+
+6. How often each scorer gave each level, by criterion
+  A rubric whose scorers put every test on the same level would agree and say nothing. This shows the spread.
+              scorer A: level 1  2  3  4      scorer B: level 1  2  3  4
+    A                      2  2  8  6                      1  3  8  6
+    B                      0  0 18  0                      0  1 17  0
+    C                      2  1 15  0                      2  1 15  0
+    D                      0  0 10  8                      0  1  9  8
+    E                      0  1 11  6                      0  1 11  6
+
+7. Three tests worked out by hand first
+  Chosen before any score was read. Their rows were read from the two files and compared by hand before this
+  script existed.
+  DIR-T10   by hand: A 1/2  B 3/3  C 3/3  D 3/3  E 2/2, largest 1   script: A 1/2  B 3/3  C 3/3  D 3/3  E 2/2, largest 1   AS AGREED BY HAND
+  ORD-2002  by hand: A 3/3  B 3/3  C 1/1  D 4/4  E 3/3, largest 0   script: A 3/3  B 3/3  C 1/1  D 4/4  E 3/3, largest 0   AS AGREED BY HAND
+  ORD-2005  by hand: A 3/3  B 3/3  C 1/1  D 4/4  E 3/3, largest 0   script: A 3/3  B 3/3  C 1/1  D 4/4  E 3/3, largest 0   AS AGREED BY HAND
+
+8. Each difference of more than one level, with both reasons and a note (criteria 5 and 6)
+  There is no file of notes.
+  Large differences between scorer A and scorer B: 0.
+  None. No test has scorer A and scorer B more than one level apart on any criterion.
+
+What this record does not show:
+  - That either score is right. It compares two scorings with each other, not with the truth.
+  - That two people would agree as much. Both scorers are sessions of one AI model and read alike.
+  - That the second scorer could not have seen the first. How that was arranged is in scores-b.md.
+  - That a scorer did not know another scorer existed. The rubric and the fact sheet each say "both scorers".
+  - That each scoring is the file that came back. Its fingerprint and its text are in one file, both put there
+    by the assistant. The check in part 2 shows only that they still agree.
+
+RESULT: the comparison is complete. There was no large difference, so no note was needed

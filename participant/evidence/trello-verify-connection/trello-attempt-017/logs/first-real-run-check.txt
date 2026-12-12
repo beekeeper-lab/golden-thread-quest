@@ -1,0 +1,55 @@
+TRELLO CONNECTION CHECK. It only reads.
+Purpose of this connection, as given to the check: to read. Boards it is meant to reach: the file sandbox-allowlist.json, sha256 1d70779aab529683, which lists 2 boards.
+
+THE MEMBER THIS CONNECTION ACTS AS, read from Trello (GET /members/me), not typed in:
+  member id [an account's id: shown on screen and not saved], code bccd4b155f3d. Username and name: shown on screen and not saved.
+
+THE TOKEN, from its own record at Trello (/tokens/[the token]):
+  Scope, boards:                      read: yes  write: YES  for every one (*)
+  Scope, the member's account:        read: yes  write: YES  for 1 named by id
+  Scope, organisations (workspaces):  read: yes  write: YES  for every one (*)
+  Made: 2026-11-28T13:53:37.931Z.
+  Expires: NEVER. Trello gives no expiry for this token.
+  PERMISSIONS THE TOKEN HAS AND, FOR A CONNECTION WHOSE PURPOSE IS TO READ, SHOULD NOT NEED:
+    - write on boards. A connection that only reads needs a token made with read scope alone
+    - write on the member's account (Trello's "account" scope): it could change the member's profile and settings
+    - write on organisations (workspaces)
+  NOTED, AND NOT A WARNING: the token is for every board of the member, not only the boards this connection is meant for. Trello's ordinary
+    tokens cannot be narrowed to one board, so there is nothing to put right. Which boards that is, is listed below.
+
+THE BOARDS THIS MEMBER IS A MEMBER OF, by id (GET /members/me/boards). Names are not asked for. 19 boards:
+  This is Trello's list of the member's own boards. A board the member can see only because a workspace shows it, or because it is public, is not in it.
+  board id 559966706fa3a2b338bfd682   open     not on the expected list
+  board id 5b2f0755777a0d920793eb9f   closed   not on the expected list
+  board id 5d5d96925bfae06d54a53ab1   open     not on the expected list
+  board id 5d5d99350777491da0585fe7   open     not on the expected list
+  board id 5d5d995ae698e9557fc504a8   open     not on the expected list
+  board id 5d5d9a5f857459539b7edfa2   open     not on the expected list
+  board id 5d5da182d51ab93362a591e2   open     not on the expected list
+  board id 5d5da22a5242ae7e364b5c16   open     not on the expected list
+  board id 5d5da29f79e2b93d91a2297c   open     not on the expected list
+  board id 5d5e9df84dc98d53329270b3   open     not on the expected list
+  board id 5d5e9e13e1acd17be5630324   closed   not on the expected list
+  board id 5d5e9e47a77b4b2eb0b02990   closed   not on the expected list
+  board id 5d5e9eb1460b0c4cff1c8cff   closed   not on the expected list
+  board id 5d5e9eda48f5d3782d1810c5   closed   not on the expected list
+  board id 5d5ea3e879b2e08482fd5b85   closed   not on the expected list
+  board id 5d5ea5aa9b1d83497f71487a   closed   not on the expected list
+  board id 611971741a829362c7b28a8b   closed   not on the expected list
+  board id 614227301aa8f5444f1d1fb2   closed   not on the expected list
+  board id 6afdf376f8b9111df7e27f99   open     EXPECTED
+
+ONE SAFE READ of each expected board: how many open lists it has (GET /boards/{id}/lists). No name or text is read.
+  board id 6afdf376f8b9111df7e27f99   READ. Open lists: 4.
+
+ONLY READ OPERATIONS WERE ISSUED. Requests sent to Trello: 4. Every one was a GET, which reads and cannot change anything.
+  This tool has one way to send a request, and it sends a GET. The list is the tool's own.
+  GET /members/me
+  GET /tokens/[the token]
+  GET /members/me/boards
+  GET /boards/6afdf376f8b9111df7e27f99/lists
+
+RESULT: NOT USABLE. THE EXPECTED BOARD 80b000000000000000000001 IS NOT AMONG THE BOARDS THIS MEMBER IS A MEMBER OF. It is not reported as empty: it was not read.
+
+SEARCHED FOR THE KEY AND THE TOKEN: the 52 lines of this output, as shown and as saved, and the 3 addresses this run built other than the one that reads the token's own record. NEITHER WAS FOUND. Each was looked for whole, and as every run of 12 characters in it. (Had either been found, this output would not have been shown or saved.)
+The one address not searched is /tokens/[the token]: Trello's API puts the token in it. It is never shown or saved.

@@ -1,0 +1,366 @@
+Clean run: README.md followed in a brand-new folder
+
+Computer: darwin 25.6.0 arm64
+Node: v22.23.5   npm: 10.9.9
+Git: git version 2.50.1 (Apple Git-155)
+Fresh folder: <fresh>/work, an empty folder in the system's temporary folder, outside the repository
+Commands read from README.md, section "Quick start": step 0, then 6 more
+Set aside for the whole run, to stand in for a computer that has never done this:
+  npm's saved packages  -> an empty folder, <fresh>/never-used/npm-cache
+  downloaded browsers   -> an empty folder, <fresh>/never-used/browsers
+  Both empty before the first command: yes
+
+STEP 0. Get the project
+  As written:  git clone <the repository's address>
+               cd <the folder it made>/participant/tests/playwright
+  The two blanks, filled in for this run: the address is this repository on this computer,
+  and the folder the clone made is golden-thread-quest.
+
+  $ git clone "<this repository, on this computer>"
+    Cloning into 'golden-thread-quest'...
+    done.
+  exit code: 0   (1.1 s)
+  $ cd golden-thread-quest/participant/tests/playwright
+    (now in the project folder: it holds package.json)
+
+  The clone is at commit a07cdb9, the last commit here (same).
+  A clone holds only what is committed. Files of this project changed since that commit,
+  copied over the clone so that the run tests the document as it now is: 3
+    changed  README.md
+    changed  tools/clean-run.mts
+    changed  tools/setup-check.mts
+  Before step 1 the project folder has: node_modules no, .env no, test-results no
+
+PART A. Steps 1 to 6, as written
+
+  Step 1: $ node --version
+    v22.23.5
+  exit code: 0   (0 s)
+
+  Step 2: $ npm ci
+    added 3 packages, and audited 4 packages in 422ms
+    
+    found 0 vulnerabilities
+  exit code: 0   (0.5 s)
+
+  Step 3: $ npx playwright install chromium
+    Downloading Chrome for Testing 153.0.8010.12 (playwright chromium v1243) from https://cdn.playwright.dev/builds/cft/153.0.8010.12/mac-arm64/chrome-mac-arm64.zip
+    |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 182.1 MiB
+    Chrome for Testing 153.0.8010.12 (playwright chromium v1243) downloaded to <fresh>/never-used/browsers/chromium-1243
+    Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-mac-arm64.zip
+    |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1 MiB
+    FFmpeg (playwright ffmpeg v1011) downloaded to <fresh>/never-used/browsers/ffmpeg-1011
+    Downloading Chrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243) from https://cdn.playwright.dev/builds/cft/153.0.8010.12/mac-arm64/chrome-headless-shell-mac-arm64.zip
+    |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 94.3 MiB
+    Chrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243) downloaded to <fresh>/never-used/browsers/chromium_headless_shell-1243
+  exit code: 0   (14 s)
+
+  Step 4: $ cp .env.example .env
+    (printed nothing)
+  exit code: 0   (0 s)
+
+  Step 5: $ npm run check
+    > gtq-playwright-project@1.0.0 check
+    > node tools/setup-check.mts
+    
+    Setup check for the Playwright project
+    
+    ok    Node v22.23.5 (22.18.0 or newer is needed)
+    ok    Git 2.50.1 (Apple Git-155) (needed to fetch the project, not to run the tests)
+    ok    Playwright 1.63.0 is installed, the version package.json pins
+    ok    The Chromium browser this Playwright version uses is downloaded
+    ok    A .env file exists
+    ok    BASE_URL is http://127.0.0.1:4793
+    ok    Nothing answers at http://127.0.0.1:4793 yet; the test run will start the application with: node demo-app/server.mjs
+    
+    Nothing is in the way. Next: npm run test:smoke
+  exit code: 0   (0.3 s)
+
+  Step 6: $ npm run test:smoke
+    > gtq-playwright-project@1.0.0 test:smoke
+    > playwright test smoke.spec.ts
+    
+    Running 1 test using 1 worker
+    
+      ✓  1 smoke.spec.ts:13:5 › the customer directory opens at the configured address @smoke @read-only (333ms)
+    
+      1 passed (1.8s)
+  exit code: 0   (2.1 s)
+
+  Steps 1 to 6 that ended with exit code 0: 6 of 6.
+  Browser folders downloaded during the run: chromium-1243, chromium_headless_shell-1243, ffmpeg-1011
+  Smoke test: PASSED (the last step printed "1 passed").
+
+PART B. What the run left behind, as Git sees it in the fresh folder
+  Ignored by Git: .env, node_modules/, test-results/
+  Changed or new files Git sees there: 3. Files copied over the clone: 3.
+  Of those Git sees, not among the copied ones (things the run created that Git would keep): 0
+
+PART C. Broken on purpose, to record the real messages
+  Each trial changes one thing, runs the check and the smoke test, then puts it back.
+
+  [no .env file]  $ npm run check
+    > gtq-playwright-project@1.0.0 check
+    > node tools/setup-check.mts
+    
+    Setup check for the Playwright project
+    
+    ok    Node v22.23.5 (22.18.0 or newer is needed)
+    ok    Git 2.50.1 (Apple Git-155) (needed to fetch the project, not to run the tests)
+    ok    Playwright 1.63.0 is installed, the version package.json pins
+    ok    The Chromium browser this Playwright version uses is downloaded
+    STOP  There is no .env file, so the tests do not know which address to open.
+          Fix: run: cp .env.example .env
+    
+    1 thing(s) to fix first. Fix the first STOP, then run this check again.
+  exit code: 1   (0.2 s)
+
+  [no .env file]  $ npm run test:smoke
+    > gtq-playwright-project@1.0.0 test:smoke
+    > playwright test smoke.spec.ts
+    
+    Running 1 test using 1 worker
+    
+      ✘  1 smoke.spec.ts:13:5 › the customer directory opens at the configured address @smoke @read-only (5.3s)
+    
+      1) smoke.spec.ts:13:5 › the customer directory opens at the configured address @smoke @read-only ─
+    
+        Error: expect(locator).toHaveText(expected) failed
+    
+        Locator:  getByRole('heading', { level: 1 })
+    ... (26 lines left out here) ...
+        ../../../local-data/playwright-results/smoke-the-customer-directory-opens-at-the-configured-address/trace.zip
+        Usage:
+    
+            npx playwright show-trace ../../../local-data/playwright-results/smoke-the-customer-directory-opens-at-the-configured-address/trace.zip
+    
+        ────────────────────────────────────────────────────────────────────────────────────────────────
+    
+      1 failed
+        smoke.spec.ts:13:5 › the customer directory opens at the configured address @smoke @read-only ──
+    
+    [WebServer] built 407 page(s) into generated
+    [WebServer] validated 128 quest(s), 9 region(s), 4 badge(s), 2 track(s) — 0 warning(s)
+  exit code: 1   (17.9 s)
+
+  [BASE_URL is not an address]  $ npm run check
+    > gtq-playwright-project@1.0.0 check
+    > node tools/setup-check.mts
+    
+    Setup check for the Playwright project
+    
+    ok    Node v22.23.5 (22.18.0 or newer is needed)
+    ok    Git 2.50.1 (Apple Git-155) (needed to fetch the project, not to run the tests)
+    ok    Playwright 1.63.0 is installed, the version package.json pins
+    ok    The Chromium browser this Playwright version uses is downloaded
+    ok    A .env file exists
+    STOP  BASE_URL is not a full address: "banana".
+          Fix: write it like http://127.0.0.1:4793
+    
+    1 thing(s) to fix first. Fix the first STOP, then run this check again.
+  exit code: 1   (0.3 s)
+
+  [BASE_URL is not an address]  $ npm run test:smoke
+    > gtq-playwright-project@1.0.0 test:smoke
+    > playwright test smoke.spec.ts
+    
+    Error: BASE_URL must be a full address such as http://127.0.0.1:4793, not "banana".
+        at Object.<anonymous> (<fresh>/work/golden-thread-quest/participant/tests/playwright/playwright.config.ts:40:11)
+        at Module._compile (node:internal/modules/cjs/loader:1781:14)
+        at Object.<anonymous> (node:internal/modules/cjs/loader:1913:10)
+        at Module.load (node:internal/modules/cjs/loader:1505:32)
+        at Function._load (node:internal/modules/cjs/loader:1309:12)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+        at Module.require (node:internal/modules/cjs/loader:1527:12)
+        at require (node:internal/modules/helpers:147:16)
+        at requireOrImport (<fresh>/work/golden-thread-quest/participant/tests/playwright/node_modules/playwright/lib/common/index.js:1083:18)
+        at loadUserConfig (<fresh>/work/golden-thread-quest/participant/tests/playwright/node_modules/playwright/lib/common/index.js:1268:52)
+        at loadConfig (<fresh>/work/golden-thread-quest/participant/tests/playwright/node_modules/playwright/lib/common/index.js:1275:28)
+        at Object.loadConfigFromFile (<fresh>/work/golden-thread-quest/participant/tests/playwright/node_modules/playwright/lib/common/index.js:1490:10)
+        at runTests (<fresh>/work/golden-thread-quest/participant/tests/playwright/node_modules/playwright/lib/cli/testActions.js:46:18)
+        at _Command.<anonymous> (<fresh>/work/golden-thread-quest/participant/tests/playwright/node_modules/playwright/lib/program.js:55:7)
+  exit code: 1   (0.3 s)
+
+  [APP_START empty, nothing running]  $ npm run check
+    > gtq-playwright-project@1.0.0 check
+    > node tools/setup-check.mts
+    
+    Setup check for the Playwright project
+    
+    ok    Node v22.23.5 (22.18.0 or newer is needed)
+    ok    Git 2.50.1 (Apple Git-155) (needed to fetch the project, not to run the tests)
+    ok    Playwright 1.63.0 is installed, the version package.json pins
+    ok    The Chromium browser this Playwright version uses is downloaded
+    ok    A .env file exists
+    ok    BASE_URL is http://127.0.0.1:4793
+    STOP  APP_START is empty and nothing answers at http://127.0.0.1:4793.
+          Fix: start the application yourself, or set APP_START in .env so the test run starts it.
+    
+    1 thing(s) to fix first. Fix the first STOP, then run this check again.
+  exit code: 1   (0.3 s)
+
+  [APP_START empty, nothing running]  $ npm run test:smoke
+    > gtq-playwright-project@1.0.0 test:smoke
+    > playwright test smoke.spec.ts
+    
+    Running 1 test using 1 worker
+    
+      ✘  1 smoke.spec.ts:13:5 › the customer directory opens at the configured address @smoke @read-only (127ms)
+    
+      1) smoke.spec.ts:13:5 › the customer directory opens at the configured address @smoke @read-only ─
+    
+        Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4793/
+        Call log:
+          - navigating to "http://127.0.0.1:4793/", waiting until "load"
+    ... (14 lines left out here) ...
+        Error Context: test-results/smoke-the-customer-directory-opens-at-the-configured-address/error-context.md
+    
+        attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+        test-results/smoke-the-customer-directory-opens-at-the-configured-address/trace.zip
+        Usage:
+    
+            npx playwright show-trace test-results/smoke-the-customer-directory-opens-at-the-configured-address/trace.zip
+    
+        ────────────────────────────────────────────────────────────────────────────────────────────────
+    
+      1 failed
+        smoke.spec.ts:13:5 › the customer directory opens at the configured address @smoke @read-only ──
+  exit code: 1   (0.7 s)
+
+  [APP_START names a file that is not there]  $ npm run test:smoke
+    > gtq-playwright-project@1.0.0 test:smoke
+    > playwright test smoke.spec.ts
+    
+    Error: Process from config.webServer was not able to start. Exit code: 1
+    
+    [WebServer] node:internal/modules/cjs/loader:1433
+    [WebServer]   throw err;
+    [WebServer]   ^
+    [WebServer]
+    [WebServer] Error: Cannot find module '<fresh>/work/golden-thread-quest/participant/tests/playwright/demo-app/no-such-file.mjs'
+    [WebServer]     at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    [WebServer]     at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    [WebServer]     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    [WebServer]     at Function._load (node:internal/modules/cjs/loader:1216:25)
+    [WebServer]     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    [WebServer]     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    [WebServer]     at node:internal/main/run_main_module:36:49 {
+    [WebServer]   code: 'MODULE_NOT_FOUND',
+    [WebServer]   requireStack: []
+    [WebServer] }
+    [WebServer]
+    [WebServer] Node.js v22.23.5
+  exit code: 1   (0.3 s)
+
+  [the application is already running on the port]  $ npm run check
+    > gtq-playwright-project@1.0.0 check
+    > node tools/setup-check.mts
+    
+    Setup check for the Playwright project
+    
+    ok    Node v22.23.5 (22.18.0 or newer is needed)
+    ok    Git 2.50.1 (Apple Git-155) (needed to fetch the project, not to run the tests)
+    ok    Playwright 1.63.0 is installed, the version package.json pins
+    ok    The Chromium browser this Playwright version uses is downloaded
+    ok    A .env file exists
+    ok    BASE_URL is http://127.0.0.1:4793
+    STOP  Something already answers at http://127.0.0.1:4793, and APP_START is set, so the test run would try to start a second one.
+          Fix: stop what is running there, or pick another port in BASE_URL, or empty APP_START to test what is already running.
+    
+    1 thing(s) to fix first. Fix the first STOP, then run this check again.
+  exit code: 1   (0.3 s)
+
+  [the application is already running on the port]  $ npm run test:smoke
+    > gtq-playwright-project@1.0.0 test:smoke
+    > playwright test smoke.spec.ts
+    
+    Error: http://127.0.0.1:4793/healthz is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.
+  exit code: 1   (0.3 s)
+
+  [the browser is not downloaded]  $ npm run check
+    > gtq-playwright-project@1.0.0 check
+    > node tools/setup-check.mts
+    
+    Setup check for the Playwright project
+    
+    ok    Node v22.23.5 (22.18.0 or newer is needed)
+    ok    Git 2.50.1 (Apple Git-155) (needed to fetch the project, not to run the tests)
+    ok    Playwright 1.63.0 is installed, the version package.json pins
+    STOP  The Chromium browser this Playwright version uses is not downloaded.
+          Fix: run: npx playwright install chromium
+    ok    A .env file exists
+    ok    BASE_URL is http://127.0.0.1:4793
+    ok    Nothing answers at http://127.0.0.1:4793 yet; the test run will start the application with: node demo-app/server.mjs
+    
+    1 thing(s) to fix first. Fix the first STOP, then run this check again.
+  exit code: 1   (0.3 s)
+
+  [the browser is not downloaded]  $ npm run test:smoke
+    > gtq-playwright-project@1.0.0 test:smoke
+    > playwright test smoke.spec.ts
+    
+    Running 1 test using 1 worker
+    
+      ✘  1 smoke.spec.ts:13:5 › the customer directory opens at the configured address @smoke @read-only (0ms)
+    
+      1) smoke.spec.ts:13:5 › the customer directory opens at the configured address @smoke @read-only ─
+    
+        Error: browserType.launch: Executable doesn't exist at <fresh>/no-browsers-here/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell
+        ╔════════════════════════════════════════════════════════════╗
+        ║ Looks like Playwright was just installed or updated.       ║
+    ... (7 lines left out here) ...
+        Error Context: test-results/smoke-the-customer-directory-opens-at-the-configured-address/error-context.md
+    
+        attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+        test-results/smoke-the-customer-directory-opens-at-the-configured-address/trace.zip
+        Usage:
+    
+            npx playwright show-trace test-results/smoke-the-customer-directory-opens-at-the-configured-address/trace.zip
+    
+        ────────────────────────────────────────────────────────────────────────────────────────────────
+    
+      1 failed
+        smoke.spec.ts:13:5 › the customer directory opens at the configured address @smoke @read-only ──
+  exit code: 1   (0.6 s)
+
+  [npm ci run in the wrong folder]  $ npm ci
+    npm error code EUSAGE
+    npm error
+    npm error The `npm ci` command can only install with an existing package-lock.json or
+    npm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or
+    npm error later to generate a package-lock.json file, then try again.
+    npm error
+    npm error Clean install a project
+    npm error
+    npm error Usage:
+    npm error npm ci
+    npm error
+    npm error Options:
+    npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]
+    npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]
+    npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]
+    npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+    npm error [--no-bin-links] [--no-fund] [--dry-run]
+    npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+    npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
+    npm error
+    npm error aliases: clean-install, ic, install-clean, isntall-clean
+    npm error
+    npm error Run "npm help ci" for more info
+    npm error A complete log of this run can be found in: <fresh>/never-used/npm-cache/_logs/2026-12-10T15_45_54_586Z-debug-0.log
+  exit code: 1   (0.2 s)
+
+PART D. Everything put back, and the smoke test once more
+  .env is the same as after step 4: yes
+  $ npm run test:smoke
+    > gtq-playwright-project@1.0.0 test:smoke
+    > playwright test smoke.spec.ts
+    
+    Running 1 test using 1 worker
+    
+      ✓  1 smoke.spec.ts:13:5 › the customer directory opens at the configured address @smoke @read-only (102ms)
+    
+      1 passed (464ms)
+  exit code: 0   (0.7 s)
+
+RESULT: from a real clone, the quick start reached a passing smoke test, and it passes again after the trials.

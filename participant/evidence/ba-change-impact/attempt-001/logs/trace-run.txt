@@ -1,0 +1,234 @@
+TRACE RUN: a proposed change is traced through the made-up repository, every listed impact cites a file, what could not be traced is reported, and the repository is left as it was
+
+impact.py sha256 ea45b96759d75e1d8d38015c9d6b1adee8444b4de976953b11476a752aac8605
+In this log "by hand" means "without the tool". A checksum (sha256) is a fingerprint of a file's bytes:
+two files with the same one are, for every practical purpose, the same bytes.
+
+   1. ok      [inputs file] the copy of the sample repository holds 21 files: 19 in the five areas (5 requirements, 5 code, 3 tests, 4 documentation, 2 release), one proposed change and a README
+   2. ok      [this script] the by-hand piles written in this script hold each of the 19 files once, and all four piles are in use: 10, 2, 6 and 1
+
+STEP 1. Trace the change CHG-1 and write the report. What the tool printed, in full:
+    $ python3 -B impact.py trace --repo repo --change CHG-1 --out out/impact-report.md
+    | Change CHG-1: `Raise the guest limit for one booking from 6 to 8`
+    | Read 19 files in the five areas. Fingerprint of what was read: 95aa83096c406322db4dd18090bfd224baaf928757ac3f37a82a246a8cbe9493
+    | Reached requirements: REQ-3 (direct), REQ-7 (1 step away), REQ-9 (2 steps away)
+    | Outside the five areas, and so not read or searched: 1 file, the proposed changes in changes/, and any name there that begins with a dot. `marks` lists them.
+    | 
+    | AREA BY AREA  (by identifier / by old words only / checked, not affected / could not be traced)
+    |   Requirements: 5 files: 3 / 0 / 2 / 0
+    |   Code: 5 files: 3 / 1 / 1 / 0
+    |   Tests: 3 files: 2 / 0 / 1 / 0
+    |   Documentation: 4 files: 1 / 1 / 1 / 1
+    |   Release: 2 files: 1 / 0 / 1 / 0
+    |   How each area was checked: every file's mark was followed, and every line was searched for the old words and for the name CHG-1.
+    | 
+    | AFFECTED, FOUND BY IDENTIFIER: 10
+    |   `requirements/REQ-3.md`  REQ-3, named by the change
+    |       the change names it: `changes/CHG-1.yaml` line 4
+    |       it holds the old words `6 guests`: `requirements/REQ-3.md` line 1
+    |       it holds the old words `6 guests`: `requirements/REQ-3.md` line 3
+    |   `requirements/REQ-7.md`  REQ-7, 1 step away, through REQ-3
+    |       its @depends-on names REQ-3: `requirements/REQ-7.md` line 3
+    |   `requirements/REQ-9.md`  REQ-9, 2 steps away, through REQ-7
+    |       its @depends-on names REQ-7: `requirements/REQ-9.md` line 3
+    |   `src/booking.py`  direct
+    |       its @implements names REQ-3: `src/booking.py` line 2
+    |   `src/kitchen.py`  2 steps away
+    |       its @implements names REQ-9, which is 2 steps away from the change: `src/kitchen.py` line 2
+    |   `src/seating.py`  1 step away
+    |       its @implements names REQ-7, which is 1 step away from the change: `src/seating.py` line 2
+    |   `tests/test_booking.py`  direct
+    |       its @verifies names REQ-3: `tests/test_booking.py` line 2
+    |   `tests/test_seating.py`  1 step away
+    |       its @verifies names REQ-7, which is 1 step away from the change: `tests/test_seating.py` line 2
+    |   `docs/guide.md`  direct
+    |       its @describes names REQ-3: `docs/guide.md` line 3
+    |       it holds the old words `6 guests`: `docs/guide.md` line 9
+    |   `release/notes-2.3.md`  direct
+    |       its @includes names REQ-3: `release/notes-2.3.md` line 3
+    | 
+    | AFFECTED, FOUND BY THE OLD WORDS ONLY: 2
+    |   `src/confirmation.py`  it has no mark
+    |       it holds the old words `6 guests`: `src/confirmation.py` line 4
+    |   `docs/faq.md`  it has no mark
+    |       it holds the old words `six guests`: `docs/faq.md` line 5
+    | 
+    | CHECKED AND NOT AFFECTED: 6
+    |   `requirements/REQ-1.md`  no chain of @depends-on leads from the change to REQ-1, and none of the old words, nor the name CHG-1, is on any of its lines
+    |   `requirements/REQ-12.md`  no chain of @depends-on leads from the change to REQ-12, and none of the old words, nor the name CHG-1, is on any of its lines
+    |   `src/hours.py`  its @implements names REQ-12 (line 2), which the change does not reach, and none of the old words, nor the name CHG-1, is on any of its lines
+    |   `tests/test_hours.py`  its @verifies names REQ-12 (line 2), which the change does not reach, and none of the old words, nor the name CHG-1, is on any of its lines
+    |   `docs/opening.md`  its @describes names REQ-12 (line 3), which the change does not reach, and none of the old words, nor the name CHG-1, is on any of its lines
+    |   `release/notes-2.4.md`  its @includes names REQ-12 (line 3), which the change does not reach, and none of the old words, nor the name CHG-1, is on any of its lines
+    | 
+    | COULD NOT BE TRACED: 1
+    |   `docs/history.md`  it has no @describes mark, and none of the old words nor the name CHG-1
+    | 
+    | MARKS THAT NAME SOMETHING THE REPOSITORY DOES NOT HAVE: 1
+    |   REQ-8: `tests/test_seating.py` line 2
+    | 
+    | THE CHANGE IN RELEASE
+    |   No file in release/ carries an @includes mark that names CHG-1.
+    |   A release file that names a reached requirement is listed above. Whether it covers THIS change the tool cannot tell.
+    | 
+    | WHAT IS MARKED FOR EACH REACHED REQUIREMENT
+    |   REQ-3 (direct)
+    |       code: `src/booking.py`
+    |       tests: `tests/test_booking.py`
+    |       documentation: `docs/guide.md`
+    |       release: `release/notes-2.3.md`
+    |   REQ-7 (1 step away)
+    |       code: `src/seating.py`
+    |       tests: `tests/test_seating.py`
+    |       documentation: NOTHING MARKED
+    |       release: NOTHING MARKED
+    |   REQ-9 (2 steps away)
+    |       code: `src/kitchen.py`
+    |       tests: NOTHING MARKED
+    |       documentation: NOTHING MARKED
+    |       release: NOTHING MARKED
+    | 
+    | Affected means: look here. Whether a file really has to change, a person decides.
+    | 
+    | Wrote the report: impact-report.md, 8148 bytes, sha256 2e9fa88db6af9909638143f97ef919b6f88e648f34aeaf1a9f4fa29f873a8bde
+
+   3. ok      [by hand] the trace ended with exit code 0, and the report says the change reaches REQ-3 (named by the change), REQ-7 (1 step away, through REQ-3) and REQ-9 (2 steps away, through REQ-7), and no other
+   4. ok      [the folder] the report has a section for each of the five areas: requirements, code, tests, documentation and release, in that order (criterion 1)
+   5. ok      [by hand] in each area, each of the four piles holds the files agreed by hand: all 19 files, each in one pile
+   6. ok      [by hand] the summary table counts them the same way: 5 lines, one per area, of the number of files and of the four piles
+
+STEP 2. Read the report it wrote. Does every listed impact cite a file, and is what could not be traced reported?
+    The report lists 12 affected files and gives 15 pieces of evidence under them. For example:
+    | Affected, found by identifier: 2
+    | - `tests/test_booking.py`: direct
+    |   - its @verifies names REQ-3: `tests/test_booking.py` line 2: `# @verifies REQ-3`
+    | - `tests/test_seating.py`: 1 step away
+    |   - its @verifies names REQ-7, which is 1 step away from the change: `tests/test_seating.py` line 2: `# @verifies REQ-7, REQ-8`
+
+   7. ok      [the folder] every affected file in the report has at least one piece of evidence under it, and every piece names a file and a line number and shows a line that is not empty (criterion 2)
+   8. ok      [second way] every piece of evidence is true to the repository: this script opened each file named, went to the line number given, and found there the line the report shows. The report shows a line without the spaces at its two ends, and so does this comparison (criterion 2)
+   9. ok      [by hand] the evidence under each affected file is the file and line agreed by hand: 15 pieces, among them `changes/CHG-1.yaml` line 4 for REQ-3 and line 2 of `tests/test_seating.py`
+  10. ok      [by hand] what could not be traced is reported, and not counted as unaffected: `docs/history.md` is under "Could not be traced" in the documentation section and is not under "Checked and not affected" anywhere (criterion 4)
+  11. ok      [the folder] no area is silent about it: each of the five sections has all four piles, each heading gives a number, the number is the number of files listed under it, and a pile of 0 says "None." (criteria 3 and 4)
+  12. ok      [the folder] each area says how it was checked: how many of its files were read (all of them: this script counts the same), which mark was followed, and what every line was searched for. That a search was made is the tool's own statement; checks 18 and 13 search again without the tool (criterion 3)
+  13. ok      [second way] each of the 6 files under "Checked and not affected" says why: the requirement its mark names, with the line, or that no chain leads to it; and that neither the old words nor the name CHG-1 is in it. This script went to each line named and found that mark there, and searched each of the 6 files itself: no old words, and no "CHG-1". For the two requirements among them, "no chain leads to it" is the tool's sentence here; check 17 works the reach out again without the tool (criterion 3)
+  14. ok      [by hand] the mark that leads nowhere is reported: REQ-8, on line 2 of `tests/test_seating.py`; and the report says that no file in release/ carries a mark that names CHG-1
+  15. ok      [by hand] for each reached requirement the report shows what is marked with it: REQ-3 in all four other areas, REQ-7 in code and tests only, REQ-9 in code only
+  16. ok      [the folder] the report says of itself that its numbers count files and are not an estimate of work
+
+STEP 3. The same answer by another road. This script reads the copied files itself, with its own few lines:
+    it finds the change is about REQ-3, with the old words "6 guests", "six guests";
+    it reaches REQ-3 (0), REQ-7 (1), REQ-9 (2);
+    it puts 10, 2, 6, 1 files in the four piles.
+  17. ok      [second way] this script's own reading reaches the same requirements at the same distances as the report, and puts each of the 19 files in the pile the report puts it in (criterion 5: the links are marks that hold identifiers)
+  18. ok      [second way] this script's own search finds the old words on 5 lines of 4 files, and they are the 5 lines the report gives as old-words evidence
+  19. ok      [tool's words] what the trace printed and what the report says name the same files in the same four piles. Both come from one part of the tool, so this shows that they agree, not that either is right
+
+STEP 4. Trace again, to a second file, and once more over the first. Checksums by /usr/bin/shasum:
+    $ python3 -B impact.py trace --repo repo --change CHG-1 --out out/again.md
+    $ python3 -B impact.py trace --repo repo --change CHG-1 --out out/impact-report.md
+    $ (in out/) /usr/bin/shasum -a 256 impact-report.md again.md
+    | 2e9fa88db6af9909638143f97ef919b6f88e648f34aeaf1a9f4fa29f873a8bde  impact-report.md
+    | 2e9fa88db6af9909638143f97ef919b6f88e648f34aeaf1a9f4fa29f873a8bde  again.md
+  20. ok      [second sum] the report is the same every time: the two files have one checksum, and the report written first, read before it was written over, had the same bytes (criterion 7)
+  21. ok      [tool's words] the checksum each of the three runs printed is the one shasum gives
+  22. ok      [the folder] the report does not hold the folder it was made from: the folder's name is not in it, and nothing in it begins with "/" and a letter, as a full path would. It holds no date written as year-month-day. A date written another way would not be seen by this check; that the three runs gave the same bytes speaks against one, as far as runs seconds apart can
+
+STEP 5. The trace only reads. The repository copy after the three traces, and three more tries:
+  23. ok      [second sum] after three traces the copy of the repository holds the same 21 files and no other, and shasum gives each the checksum it had before (criterion 6)
+    $ python3 -B impact.py trace --repo repo --change CHG-1 --out repo/docs/impact-report.md
+    | REFUSED: --out is inside the repository, and the trace must not change the repository. Nothing was written.
+  24. ok      [another run] asked to write the report INSIDE the repository, the tool refuses: exit code 1, one line that starts with REFUSED, and every file in the temporary folder is as it was (criterion 6)
+    $ python3 -B impact.py trace --repo repo --change CHG-1      (output not repeated: see the check)
+  25. ok      [another run] without --out the trace prints the same findings and writes nothing at all
+    $ python3 -B impact.py trace --repo locked --change CHG-1 --out out/locked.md      (locked/ is a second copy in which no file or folder may be written)
+  26. ok      [another run] on a copy of the repository that cannot be written to, the trace works all the same and gives the same report, byte for byte: it asks for nothing but reading (criterion 6)
+
+STEP 6. Identifiers, not only text. A copy of the repository whose change gives NO old words is traced.
+The 10, 6 and 3 files below are compared with lists written in this script, not with the first run:
+    $ python3 -B impact.py trace --repo no-words --change CHG-1
+    | AFFECTED, FOUND BY IDENTIFIER: 10
+    |   `requirements/REQ-3.md`  REQ-3, named by the change
+    |   `requirements/REQ-7.md`  REQ-7, 1 step away, through REQ-3
+    |   `requirements/REQ-9.md`  REQ-9, 2 steps away, through REQ-7
+    |   `src/booking.py`  direct
+    |   `src/kitchen.py`  2 steps away
+    |   `src/seating.py`  1 step away
+    |   `tests/test_booking.py`  direct
+    |   `tests/test_seating.py`  1 step away
+    |   `docs/guide.md`  direct
+    |   `release/notes-2.3.md`  direct
+    | AFFECTED, FOUND BY THE OLD WORDS ONLY: 0
+    | CHECKED AND NOT AFFECTED: 6
+    |   `requirements/REQ-1.md`  no chain of @depends-on leads from the change to REQ-1; the change gives no old words, so only its name CHG-1 was searched for, and that is on none of its lines
+    |   `requirements/REQ-12.md`  no chain of @depends-on leads from the change to REQ-12; the change gives no old words, so only its name CHG-1 was searched for, and that is on none of its lines
+    |   `src/hours.py`  its @implements names REQ-12 (line 2), which the change does not reach; the change gives no old words, so only its name CHG-1 was searched for, and that is on none of its lines
+    |   `tests/test_hours.py`  its @verifies names REQ-12 (line 2), which the change does not reach; the change gives no old words, so only its name CHG-1 was searched for, and that is on none of its lines
+    |   `docs/opening.md`  its @describes names REQ-12 (line 3), which the change does not reach; the change gives no old words, so only its name CHG-1 was searched for, and that is on none of its lines
+    |   `release/notes-2.4.md`  its @includes names REQ-12 (line 3), which the change does not reach; the change gives no old words, so only its name CHG-1 was searched for, and that is on none of its lines
+    | COULD NOT BE TRACED: 3
+    |   `src/confirmation.py`  it has no @implements mark, the change gives no old words, and the name CHG-1 is not in it
+    |   `docs/faq.md`  it has no @describes mark, the change gives no old words, and the name CHG-1 is not in it
+    |   `docs/history.md`  it has no @describes mark, the change gives no old words, and the name CHG-1 is not in it
+  27. ok      [by hand, later] the copy differs from the repository in that one line. With nothing to search for, the same 10 files are still found by identifier: none of them was found through text (criterion 5)
+  28. ok      [by hand, later] the two files that only the old words had found are no longer called affected, and are NOT called unaffected either: `src/confirmation.py` and `docs/faq.md` join `docs/history.md` under "could not be traced" (criterion 4)
+    Its opening warning, and how it says each area was checked:
+    | A WEAKER SEARCH THAN USUAL. The change gives no old words, so the search for old words did not run. Marks were followed, and the change's own name was looked for, and that is all: a file with no mark is very unlikely to be found. Read "not affected" below as "no mark leads there", and no more.
+    |   How each area was checked: every file's mark was followed, and NO LINE WAS SEARCHED FOR OLD WORDS: the change gives none. Every line was searched for the name CHG-1.
+  29. ok      [another run] the tool does not claim a search it did not make: with no old words it says the search for old words did not run, and nowhere says that lines were searched for the old words or that none of the old words was found. This is the "weak search" of the quest's hint, said out loud (criterion 3)
+
+STEP 7. Nothing is passed over in silence. A copy with a hidden file in src/ and with docs/ emptied is traced:
+    $ python3 -B impact.py trace --repo hidden --change CHG-1
+    |   Code: 6 files: 3 / 1 / 1 / 1
+    |   Documentation: NO FILES in docs/. Nothing could be checked there: that is not 'no impact'.
+    | COULD NOT BE TRACED: 1
+    |   `src/.hidden.py`  it was not read: its name begins with a dot, and such names are not looked into
+  30. ok      [by hand, later] the hidden file `src/.hidden.py`, which the tool does not open, is not dropped: it is the one entry under "could not be traced", and the code area counts 6 entries, not 5 (criterion 4)
+  31. ok      [by hand, later] the emptied area is reported as an area where nothing could be checked, in words that say this is not "no impact"; it is not left out and not called clean (criteria 1 and 3)
+
+STEP 8. The other direction: from a test back to the requirement (the stretch goal).
+    $ python3 -B impact.py back --repo repo --from tests/test_seating.py
+    | Back from `tests/test_seating.py`  (Tests)
+    |     line 2: `# @verifies REQ-7, REQ-8`
+    |     REQ-7  `requirements/REQ-7.md`  `# REQ-7: A booking is seated at one table`
+    |         line 3: `<!-- @depends-on REQ-3 -->`
+    |         REQ-3  `requirements/REQ-3.md`  `# REQ-3: A booking may have at most 6 guests`
+    |             no @depends-on mark: nothing more to follow. The trace ends here.
+    |     REQ-8  THE REPOSITORY HAS NO SUCH REQUIREMENT. The trace stops here.
+    | 
+    | Requirements found going back: 2. Names that lead nowhere: 1.
+    | A step shown here is a mark in a file. Whether the mark is true, the tool cannot tell.
+  32. ok      [by hand, later] from `tests/test_seating.py` the trace goes back to REQ-7 and from there to REQ-3, the requirement the change is about; REQ-8 is shown as a name that leads nowhere
+    $ python3 -B impact.py back --repo repo --from tests/test_booking.py
+    | Back from `tests/test_booking.py`  (Tests)
+    |     line 2: `# @verifies REQ-3`
+    |     REQ-3  `requirements/REQ-3.md`  `# REQ-3: A booking may have at most 6 guests`
+    |         no @depends-on mark: nothing more to follow. The trace ends here.
+    | 
+    | Requirements found going back: 1. Names that lead nowhere: 0.
+    | A step shown here is a mark in a file. Whether the mark is true, the tool cannot tell.
+  33. ok      [by hand, later] from `tests/test_booking.py` the trace goes back to REQ-3 and stops there: REQ-3 leans on nothing
+  34. ok      [the folder] the two traces back wrote nothing: every file in the temporary folder has the checksum it had before them
+  35. ok      [second sum] at the end of all the runs the copy of the repository is still as it was at the start: the same 21 files, each with its first checksum (criterion 6)
+
+AFTERWARDS.
+  36. ok      [handed in] the report handed in, context/impact/impact-report.md, is byte for byte the report written in step 1
+  37. ok      [kept files] the tool and the 21 files of the sample repository, where they are kept, have the checksums they had when this script started: the script worked on copies
+  38. ok      [this log] nothing above names a folder outside the copy: no home folder and no temporary folder
+
+38 checks, 0 failed. 4 of the 38 test only the inputs, this log or this script, not the tool.
+
+What this does not show:
+- Anything about a real project. The repository is invented. No real repository, tracker or other system was read.
+- That a mark is TRUE. The tool follows the identifiers it finds. A file marked with the wrong requirement is
+  followed to the wrong place, and a file that should carry a mark and does not is only "could not be traced".
+- That an affected file has to change, or how much work that is. The tool counts files and estimates nothing.
+- That the old limit is found when it is said in other words. Only the two old words of the change are searched
+  for. `src/booking.py` holds the limit as a number in the code, and is found by its mark, not by the search.
+- That [second way] is independent of the tool's author. The same assistant wrote the tool and this script. The
+  script shares no code with the tool, and that is all.
+- That the facts tagged [by hand, later] were predicted. They were worked out without the tool, but after the
+  first by-hand list was agreed, by the same author who was writing the rules.
+- That every odd repository is handled. One hidden file and one emptied area were tried here. Linked folders,
+  folders that cannot be opened, unreadable files and others are in the tests, not in this log.
+- That the same report comes out on another machine or another version of Python. The runs here were on one.

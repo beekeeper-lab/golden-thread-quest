@@ -1,0 +1,54 @@
+$ python3 -B scripts/vanishing_run.py     (first half: the batch run)
+A batch of 10 made-up notices is sent to the fake service, one at a time. On the 7th, the service answers
+"timed out". The same run is made twice. Behind the same answer the service does two different things.
+Everything is made up. Nothing is contacted and no clock is read.
+
+RUN: the 7th item's fault is "stored-then-failed". The sender is not told which.
+  THE SENDER:
+      | SEND: 10 items, in order.
+      |   sent notices-dec/CUST-0101  ->  stored
+      |   sent notices-dec/CUST-0102  ->  stored
+      |   sent notices-dec/CUST-0103  ->  stored
+      |   sent notices-dec/CUST-0104  ->  stored
+      |   sent notices-dec/CUST-0105  ->  stored
+      |   sent notices-dec/CUST-0106  ->  stored
+      |   sent notices-dec/CUST-0107  ->  NO CLEAR ANSWER: error: timed out waiting for the service (exit code 3)
+      |   Stopped sending. That item may or may not have been stored. It is UNKNOWN, and nothing after it was sent.
+      | REPORT
+      |   confirmed done:      6  CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106
+      |   confirmed not done:  3  CUST-0108, CUST-0109, CUST-0110
+      |   unknown:             1  CUST-0107
+      |   NOT COMPLETE. One item's outcome is unknown and others were not sent. Run resume: it asks the service before it sends anything.
+      exit code 1 (0 the service confirms complete. 1 not complete. 2 could not run)
+
+  WHAT THE SERVICE REALLY HOLDS (the sender could not see this):
+      total 7 notices under 7 keys. Duplicates: none.
+      CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107
+
+RUN: the 7th item's fault is "failed-before-store". The sender is not told which.
+  THE SENDER:
+      | SEND: 10 items, in order.
+      |   sent notices-dec/CUST-0101  ->  stored
+      |   sent notices-dec/CUST-0102  ->  stored
+      |   sent notices-dec/CUST-0103  ->  stored
+      |   sent notices-dec/CUST-0104  ->  stored
+      |   sent notices-dec/CUST-0105  ->  stored
+      |   sent notices-dec/CUST-0106  ->  stored
+      |   sent notices-dec/CUST-0107  ->  NO CLEAR ANSWER: error: timed out waiting for the service (exit code 3)
+      |   Stopped sending. That item may or may not have been stored. It is UNKNOWN, and nothing after it was sent.
+      | REPORT
+      |   confirmed done:      6  CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106
+      |   confirmed not done:  3  CUST-0108, CUST-0109, CUST-0110
+      |   unknown:             1  CUST-0107
+      |   NOT COMPLETE. One item's outcome is unknown and others were not sent. Run resume: it asks the service before it sends anything.
+      exit code 1 (0 the service confirms complete. 1 not complete. 2 could not run)
+
+  WHAT THE SERVICE REALLY HOLDS (the sender could not see this):
+      total 6 notices under 6 keys. Duplicates: none.
+      CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106
+
+THE TWO RUNS COMPARED
+    the sender's output in the two runs, line for line: IDENTICAL
+    what the service really holds after each: 7 notices, and 6 notices
+    So the sender cannot know which happened, and its report says UNKNOWN for that item both times.
+

@@ -1,0 +1,109 @@
+The steps of the real run, in order
+github-close-reopen, attempt github-attempt-013. Written by scripts/live_run.py as it ran. The output of each step is in its own file, logs/live-NN-*.txt.
+$REQUESTS and $STATE are under local-data/github-close-reopen, and $ALLOWLISTS is local-data/github-add-comment: Git ignores both, and their files hold the repository's owner.
+$MADE is a temporary folder for requests this script makes. No token is in a command: it comes from the environment.
+
+The tool that was run: skills/github-close-reopen/state.py, sha256 bbee6a36435a53e2273a2ff023217a9e417725a5ab4e0625a6f7801ecd716892.
+Before anything else, Git was asked whether it ignores local-data/github-close-reopen: yes
+Before anything else, Git was asked whether it ignores local-data/github-add-comment/allowlist.json: yes
+
+The person at the terminal gave the issue's number: 4.
+
+Step 1. preview a close with no reason. Expected: refused, before GitHub is asked anything
+  $ python3 skills/github-close-reopen/state.py preview --log evidence/github-close-reopen/github-attempt-013/logs/live-01-refused-no-reason.txt --source live --state $STATE --request $MADE/no-reason.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 02:11:46 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: NO REASON IS GIVEN. and holding: A state is a claim
+  As expected: yes
+
+Step 2. preview a close with the reason "stale", which is not on the list. Expected: refused
+  $ python3 skills/github-close-reopen/state.py preview --log evidence/github-close-reopen/github-attempt-013/logs/live-02-refused-bad-reason.txt --source live --state $STATE --request $MADE/bad-reason.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 02:11:46 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE REASON "stale" IS NOT ONE OF THE REASONS TO CLOSE AN ISSUE.
+  As expected: yes
+
+Step 3. preview a close as a duplicate that names no other issue. Expected: refused
+  $ python3 skills/github-close-reopen/state.py preview --log evidence/github-close-reopen/github-attempt-013/logs/live-03-refused-duplicate-no-number.txt --source live --state $STATE --request $MADE/duplicate-no-number.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 02:11:46 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: A CLOSE AS A DUPLICATE NAMES THE OTHER ISSUE
+  As expected: yes
+
+Step 4. preview a request that gives a list of issues. Expected: refused
+  $ python3 skills/github-close-reopen/state.py preview --log evidence/github-close-reopen/github-attempt-013/logs/live-04-refused-bulk.txt --source live --state $STATE --request $MADE/bulk.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 02:11:46 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: ONE REQUEST CHANGES ONE ISSUE
+  As expected: yes
+
+Step 5. preview with an allowlist that lists no repository. Expected: refused
+  $ python3 skills/github-close-reopen/state.py preview --log evidence/github-close-reopen/github-attempt-013/logs/live-05-refused-allowlist.txt --source live --state $STATE --request $REQUESTS/close-request.json --allowlist context/github/comment/empty-allowlist.json
+  at 2026-12-01 02:11:46 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the repository  and holding: is not on the sandbox allowlist
+  As expected: yes
+
+Step 6. THE PREVIEW OF THE CLOSE. READ IT: the repository, the issue, its state now and the state asked, the reason, and the exact comment
+  $ python3 skills/github-close-reopen/state.py preview --log evidence/github-close-reopen/github-attempt-013/logs/live-06-preview-close.txt --source live --state $STATE --request $REQUESTS/close-request.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 02:11:51 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+
+The person at the terminal was shown the preview of step 6 and asked for its fingerprint. Typed, 5 seconds after it was shown: the fingerprint of that preview, 3b5c879a5a06
+
+Step 7. confirm with no fingerprint. Expected: refused
+  $ python3 skills/github-close-reopen/state.py confirm --log evidence/github-close-reopen/github-attempt-013/logs/live-07-refused-missing.txt --source live --state $STATE --request $REQUESTS/close-request.json --allowlist $ALLOWLISTS/allowlist.json --audit context/github/state/audit-log.md --confirmed-by "the participant"
+  at 2026-12-01 02:11:56 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: no confirmation was given. A confirmation names the fingerprint of the preview it approves
+  As expected: yes
+
+Step 8. confirm a changed copy of the request, with another note. Expected: refused
+  $ python3 skills/github-close-reopen/state.py confirm --log evidence/github-close-reopen/github-attempt-013/logs/live-08-refused-differs.txt --source live --state $STATE --request $MADE/close-request.json --allowlist $ALLOWLISTS/allowlist.json --audit context/github/state/audit-log.md --fingerprint 3b5c879a5a06 --confirmed-by "the participant"
+  at 2026-12-01 02:11:57 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: the request is not the file the preview showed
+  As expected: yes
+
+Step 9. confirm with the test clock 16 minutes on. Expected: refused
+  $ python3 skills/github-close-reopen/state.py confirm --log evidence/github-close-reopen/github-attempt-013/logs/live-09-refused-expired.txt --source live --state $STATE --request $REQUESTS/close-request.json --allowlist $ALLOWLISTS/allowlist.json --audit context/github/state/audit-log.md --fingerprint 3b5c879a5a06 --confirmed-by "the participant" --pretend-minutes-later 16
+  at 2026-12-01 02:11:57 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: this preview is too old
+  As expected: yes
+
+Step 10. confirm with an allowlist that lists no repository. Expected: refused
+  $ python3 skills/github-close-reopen/state.py confirm --log evidence/github-close-reopen/github-attempt-013/logs/live-10-refused-allowlist-confirm.txt --source live --state $STATE --request $REQUESTS/close-request.json --allowlist context/github/comment/empty-allowlist.json --audit context/github/state/audit-log.md --fingerprint 3b5c879a5a06 --confirmed-by "the participant"
+  at 2026-12-01 02:11:57 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: worked out again against GitHub, the request can no longer be made as previewed: the repository  and holding: is not on the sandbox allowlist
+  As expected: yes
+
+Step 11. preview again, after the four refused confirmations. Expected: GitHub is as the first preview saw it
+  $ python3 skills/github-close-reopen/state.py preview --log evidence/github-close-reopen/github-attempt-013/logs/live-11-unchanged-preview.txt --source live --state $STATE --request $REQUESTS/close-request.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 02:12:02 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+  The snapshot of the repository in this preview is 8f87a63f0d0fb802. In the first preview it was 8f87a63f0d0fb802. The same, so GitHub is as it was after the four refused confirmations: yes
+
+Step 12. THE REAL WRITE: CONFIRM THE CLOSE. Expected: the comment, the state, the read-back and the audit log entry
+  $ python3 skills/github-close-reopen/state.py confirm --log evidence/github-close-reopen/github-attempt-013/logs/live-12-confirm-close.txt --source live --state $STATE --request $REQUESTS/close-request.json --allowlist $ALLOWLISTS/allowlist.json --audit context/github/state/audit-log.md --fingerprint 3b5c879a5a06 --confirmed-by "the participant" --result context/github/results/close-reopen-1-closed.md
+  at 2026-12-01 02:12:08 UTC. Exit status: 0. Expected: 0, and a line beginning: ALL DONE: the issue is closed, with the reason "not_planned"
+  As expected: yes
+
+Step 13. confirm again with the same fingerprint. Expected: already written, nothing is sent
+  $ python3 skills/github-close-reopen/state.py confirm --log evidence/github-close-reopen/github-attempt-013/logs/live-13-rerun-confirm.txt --source live --state $STATE --request $REQUESTS/close-request.json --allowlist $ALLOWLISTS/allowlist.json --audit context/github/state/audit-log.md --fingerprint 3b5c879a5a06 --confirmed-by "the participant"
+  at 2026-12-01 02:12:09 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING WAS SENT: no duplicate, repeated or conflicting change was made. The issue still has that state.
+  As expected: yes
+
+Step 14. preview the same request again. Expected: nothing to change
+  $ python3 skills/github-close-reopen/state.py preview --log evidence/github-close-reopen/github-attempt-013/logs/live-14-rerun-preview.txt --source live --state $STATE --request $REQUESTS/close-request.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 02:12:13 UTC. Exit status: 0. Expected: 0, and a line beginning: NOTHING TO CHANGE. Nothing has been written.
+  As expected: yes
+
+Step 15. confirm the preview that was made BEFORE the close. Expected: refused, the issue's state has changed since
+  $ python3 skills/github-close-reopen/state.py confirm --log evidence/github-close-reopen/github-attempt-013/logs/live-15-stale-confirm.txt --source live --state $STATE --request $REQUESTS/close-request.json --allowlist $ALLOWLISTS/allowlist.json --audit context/github/state/audit-log.md --fingerprint d1b1a0ea8b65 --confirmed-by "the participant"
+  at 2026-12-01 02:12:15 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: the change is not the one that was previewed: THE ISSUE'S STATE HAS CHANGED AT GITHUB SINCE THE PREVIEW
+  As expected: yes
+
+Step 16. THE PREVIEW OF THE REOPEN. READ IT
+  $ python3 skills/github-close-reopen/state.py preview --log evidence/github-close-reopen/github-attempt-013/logs/live-16-preview-reopen.txt --source live --state $STATE --request $REQUESTS/reopen-request.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-01 02:12:21 UTC. Exit status: 0. Expected: 0, and a line beginning: PREVIEW. Nothing has been written.
+  As expected: yes
+
+The person at the terminal was shown the preview of step 16 and asked for its fingerprint. Typed, 4 seconds after it was shown: the fingerprint of that preview, 53b9ab7ffed7
+
+Step 17. THE REAL WRITE: CONFIRM THE REOPEN. Expected: the comment, the state, the read-back and the audit log entry
+  $ python3 skills/github-close-reopen/state.py confirm --log evidence/github-close-reopen/github-attempt-013/logs/live-17-confirm-reopen.txt --source live --state $STATE --request $REQUESTS/reopen-request.json --allowlist $ALLOWLISTS/allowlist.json --audit context/github/state/audit-log.md --fingerprint 53b9ab7ffed7 --confirmed-by "the participant" --result context/github/results/close-reopen-2-reopened.md
+  at 2026-12-01 02:12:32 UTC. Exit status: 0. Expected: 0, and a line beginning: ALL DONE: the issue is open, with the reason "reopened"
+  As expected: yes
+
+Step 18. check the audit log. Expected: two entries, each as it was written
+  $ python3 skills/github-close-reopen/state.py audit --log evidence/github-close-reopen/github-attempt-013/logs/live-18-audit-check.txt --audit context/github/state/audit-log.md
+  at 2026-12-01 02:12:32 UTC. Exit status: 0. Expected: 0, and a line beginning: RESULT: each entry is as it was written
+  As expected: yes
+
+The person at the terminal was asked to look at the issue in their browser: is it open, with the two new comments? Answered: yes
+
+DONE. The issue was closed once and reopened once. Every step ended as expected, and the person looking at the issue answered yes.

@@ -1,0 +1,874 @@
+# Activity
+
+Every change this application made to your files, newest last.
+
+- `2026-10-14T17:19:15Z` Started base-camp-repository-safety as attempt base-attempt-001.
+- `2026-10-14T17:47:18Z` base-camp-repository-safety: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-10-14T17:48:41Z` base-camp-repository-safety: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-10-14T17:51:55Z` base-camp-repository-safety: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-10-14T17:51:55Z` Submitted base-camp-repository-safety for review as submission-20261014175155-58f16c.
+- `2026-10-14T22:26:47Z` Review of base-camp-repository-safety: approved by Gregg Reed.
+- `2026-10-22T17:38:17Z` Started jira-read-assigned-stories as attempt jira-attempt-001.
+- `2026-10-22T20:41:32Z` jira-read-assigned-stories: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-10-22T20:41:47Z` jira-read-assigned-stories: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-10-22T20:42:18Z` jira-read-assigned-stories: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-10-22T20:42:18Z` Submitted jira-read-assigned-stories for review as submission-20261022204218-2fac7a.
+- `2026-10-22T21:25:09Z` Review of jira-read-assigned-stories: approved by Gregg Reed.
+- `2026-10-28T00:23:26Z` Started ba-ingest-transcript as attempt ba-attempt-001.
+- `2026-10-30T19:03:15Z` ba-ingest-transcript: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-10-30T19:03:45Z` ba-ingest-transcript: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-10-30T19:04:16Z` ba-ingest-transcript: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-10-30T19:04:16Z` Submitted ba-ingest-transcript for review as submission-20261030190416-114346.
+- `2026-10-30T19:58:32Z` Started playwright-first-independent-test as attempt playwright-attempt-001.
+- `2026-11-01T06:40:57Z` Review of ba-ingest-transcript: approved by Claude (automated reviewer).
+- `2026-11-01T13:22:48Z` playwright-first-independent-test: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-01T13:23:06Z` playwright-first-independent-test: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-01T13:23:22Z` playwright-first-independent-test: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-01T13:23:22Z` Submitted playwright-first-independent-test for review as submission-20261101132322-3ebd8d.
+- `2026-11-01T13:28:02Z` Review of playwright-first-independent-test: approved by Claude (automated reviewer).
+- `2026-11-10T17:10:46Z` Started jira-delta-sync as attempt jira-attempt-002.
+- `2026-11-10T21:13:53Z` jira-delta-sync: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-10T21:14:19Z` jira-delta-sync: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-10T21:14:45Z` jira-delta-sync: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-10T21:14:45Z` Submitted jira-delta-sync for review as submission-20261110211445-d6958a.
+- `2026-11-10T21:27:27Z` Review of jira-delta-sync: approved by Claude (automated reviewer).
+- `2026-11-10T23:17:06Z` Started base-camp-audit-log as attempt base-attempt-002.
+- `2026-11-11T17:36:08Z` base-camp-audit-log: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-11T17:36:29Z` base-camp-audit-log: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-11T17:36:48Z` base-camp-audit-log: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-11T17:36:48Z` Submitted base-camp-audit-log for review as submission-20261111173648-ad8ba4.
+- `2026-11-11T17:47:39Z` Review of base-camp-audit-log: approved by Claude (automated reviewer).
+- `2026-11-17T00:19:38Z` Started base-camp-prompt-injection as attempt base-attempt-003.
+- `2026-11-17T01:21:53Z` base-camp-prompt-injection: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-17T01:22:18Z` base-camp-prompt-injection: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-17T01:22:39Z` base-camp-prompt-injection: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-17T01:22:39Z` Submitted base-camp-prompt-injection for review as submission-20261117012239-f62c3f.
+- `2026-11-17T01:25:48Z` Review of base-camp-prompt-injection: approved by Claude (automated reviewer).
+- `2026-11-17T14:39:51Z` Started base-camp-safe-rerun as attempt base-attempt-004.
+- `2026-11-17T17:25:43Z` base-camp-safe-rerun: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-17T17:26:08Z` base-camp-safe-rerun: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-17T17:26:29Z` base-camp-safe-rerun: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-17T17:26:29Z` Submitted base-camp-safe-rerun for review as submission-20261117172629-0a937c.
+- `2026-11-17T17:37:45Z` Review of base-camp-safe-rerun: approved by Claude (automated reviewer).
+- `2026-11-17T18:29:06Z` Started base-camp-failure-lab as attempt base-attempt-005.
+- `2026-11-17T19:39:52Z` base-camp-failure-lab: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-17T19:40:09Z` base-camp-failure-lab: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-17T19:40:28Z` base-camp-failure-lab: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-17T19:40:28Z` Submitted base-camp-failure-lab for review as submission-20261117194028-db7815.
+- `2026-11-17T19:54:36Z` Review of base-camp-failure-lab: approved by Claude (automated reviewer).
+- `2026-11-17T20:01:59Z` Started base-camp-write-preview as attempt base-attempt-006.
+- `2026-11-17T21:05:29Z` base-camp-write-preview: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-17T21:05:54Z` base-camp-write-preview: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-17T21:06:26Z` base-camp-write-preview: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-17T21:06:26Z` Submitted base-camp-write-preview for review as submission-20261117210626-513783.
+- `2026-11-17T21:18:30Z` Review of base-camp-write-preview: approved by Claude (automated reviewer).
+- `2026-11-18T16:24:47Z` Started jira-compare-access-methods as attempt jira-attempt-003.
+- `2026-11-18T16:57:46Z` jira-compare-access-methods: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-18T16:58:04Z` jira-compare-access-methods: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-18T16:58:22Z` jira-compare-access-methods: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-18T16:58:22Z` Submitted jira-compare-access-methods for review as submission-20261118165822-063856.
+- `2026-11-18T17:09:29Z` Review of jira-compare-access-methods: approved by Claude (automated reviewer).
+- `2026-11-18T17:17:42Z` Started jira-detect-conflicts as attempt jira-attempt-004.
+- `2026-11-18T18:13:01Z` jira-detect-conflicts: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-18T18:13:22Z` jira-detect-conflicts: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-18T18:14:51Z` jira-detect-conflicts: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-18T18:14:51Z` Submitted jira-detect-conflicts for review as submission-20261118181451-87399c.
+- `2026-11-18T18:23:30Z` Review of jira-detect-conflicts: approved by Claude (automated reviewer).
+- `2026-11-18T18:39:39Z` Started trello-read-board as attempt trello-attempt-001.
+- `2026-11-18T20:31:44Z` trello-read-board: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-18T20:32:03Z` trello-read-board: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-18T20:33:15Z` trello-read-board: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-18T20:33:15Z` Submitted trello-read-board for review as submission-20261118203315-9df3d3.
+- `2026-11-18T20:40:05Z` Review of trello-read-board: needs_changes by Claude (automated reviewer).
+- `2026-11-18T20:54:02Z` trello-read-board: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-11-18T20:59:46Z` trello-read-board: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-18T21:00:05Z` trello-read-board: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-18T21:00:26Z` trello-read-board: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-18T21:00:26Z` Submitted trello-read-board for review as submission-20261118210026-782b46.
+- `2026-11-18T21:11:58Z` Review of trello-read-board: approved by Claude (automated reviewer).
+- `2026-11-19T00:51:04Z` Started jira-verify-connection as attempt jira-attempt-005.
+- `2026-11-19T01:23:39Z` jira-verify-connection: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-19T01:24:25Z` jira-verify-connection: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-19T01:24:59Z` jira-verify-connection: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-19T01:24:59Z` Submitted jira-verify-connection for review as submission-20261119012459-58d066.
+- `2026-11-19T01:33:32Z` Review of jira-verify-connection: approved by Claude (automated reviewer).
+- `2026-11-19T01:40:17Z` Started jira-list-projects as attempt jira-attempt-006.
+- `2026-11-19T01:58:27Z` jira-list-projects: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-19T01:58:45Z` jira-list-projects: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-19T01:59:05Z` jira-list-projects: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-19T01:59:05Z` Submitted jira-list-projects for review as submission-20261119015905-7d016e.
+- `2026-11-19T02:05:34Z` Review of jira-list-projects: approved by Claude (automated reviewer).
+- `2026-11-19T12:13:26Z` Started jira-read-story as attempt jira-attempt-007.
+- `2026-11-19T12:53:43Z` jira-read-story: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-19T12:55:12Z` jira-read-story: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-19T12:55:36Z` jira-read-story: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-19T12:55:36Z` Submitted jira-read-story for review as submission-20261119125536-9bc9dc.
+- `2026-11-19T13:03:17Z` Review of jira-read-story: approved by Claude (automated reviewer).
+- `2026-11-19T15:00:37Z` Started jira-update-fields as attempt jira-attempt-008.
+- `2026-11-19T15:56:57Z` jira-update-fields: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-19T15:59:03Z` jira-update-fields: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-19T16:00:09Z` jira-update-fields: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-19T16:00:09Z` Submitted jira-update-fields for review as submission-20261119160009-9d1964.
+- `2026-11-19T16:12:06Z` Review of jira-update-fields: approved by Claude (automated reviewer).
+- `2026-11-19T18:26:42Z` Started jira-build-index as attempt jira-attempt-009.
+- `2026-11-19T18:40:23Z` jira-build-index: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-19T18:40:42Z` jira-build-index: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-19T18:41:03Z` jira-build-index: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-19T18:41:03Z` Submitted jira-build-index for review as submission-20261119184103-2d742f.
+- `2026-11-19T18:50:27Z` Review of jira-build-index: approved by Claude (automated reviewer).
+- `2026-11-19T18:57:25Z` Started jira-duplicate-search as attempt jira-attempt-010.
+- `2026-11-19T19:15:45Z` jira-duplicate-search: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-19T19:16:04Z` jira-duplicate-search: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-19T19:16:27Z` jira-duplicate-search: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-19T19:16:27Z` Submitted jira-duplicate-search for review as submission-20261119191627-219748.
+- `2026-11-19T19:22:32Z` Review of jira-duplicate-search: approved by Claude (automated reviewer).
+- `2026-11-19T19:47:03Z` Started jira-create-story-preview as attempt jira-attempt-011.
+- `2026-11-19T21:04:20Z` jira-create-story-preview: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-19T21:04:39Z` jira-create-story-preview: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-19T21:05:01Z` jira-create-story-preview: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-19T21:05:01Z` Submitted jira-create-story-preview for review as submission-20261119210501-54d653.
+- `2026-11-19T21:07:39Z` Review of jira-create-story-preview: approved by Claude (automated reviewer).
+- `2026-11-19T21:10:22Z` Started jira-create-story as attempt jira-attempt-012.
+- `2026-11-19T21:41:11Z` jira-create-story: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-19T21:44:47Z` jira-create-story: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-19T21:46:52Z` jira-create-story: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-19T21:46:52Z` Submitted jira-create-story for review as submission-20261119214652-528212.
+- `2026-11-19T21:50:44Z` Review of jira-create-story: approved by Claude (automated reviewer).
+- `2026-11-20T01:41:42Z` Started context-staleness as attempt context-attempt-001.
+- `2026-11-20T01:52:25Z` context-staleness: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-20T01:52:46Z` context-staleness: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-20T01:53:08Z` context-staleness: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-20T01:53:08Z` Submitted context-staleness for review as submission-20261120015308-5286c4.
+- `2026-11-20T02:02:39Z` Review of context-staleness: approved by Claude (automated reviewer).
+- `2026-11-20T12:38:29Z` Started trello-read-card as attempt trello-attempt-002.
+- `2026-11-20T13:05:36Z` trello-read-card: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-20T13:06:12Z` trello-read-card: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-20T13:07:11Z` trello-read-card: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-20T13:07:11Z` Submitted trello-read-card for review as submission-20261120130711-268abb.
+- `2026-11-20T13:11:34Z` Review of trello-read-card: approved by Claude (automated reviewer).
+- `2026-11-20T15:10:21Z` Started ba-detect-ambiguity as attempt ba-attempt-002.
+- `2026-11-20T15:36:55Z` ba-detect-ambiguity: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-20T15:37:15Z` ba-detect-ambiguity: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-20T15:37:38Z` ba-detect-ambiguity: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-20T15:37:38Z` Submitted ba-detect-ambiguity for review as submission-20261120153738-0623a5.
+- `2026-11-20T15:49:37Z` Review of ba-detect-ambiguity: needs_changes by Claude (automated reviewer).
+- `2026-11-20T15:58:53Z` ba-detect-ambiguity: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-11-20T15:59:15Z` ba-detect-ambiguity: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-20T15:59:35Z` ba-detect-ambiguity: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-20T15:59:58Z` ba-detect-ambiguity: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-20T15:59:58Z` Submitted ba-detect-ambiguity for review as submission-20261120155958-43c379.
+- `2026-11-20T16:11:27Z` Review of ba-detect-ambiguity: approved by Claude (automated reviewer).
+- `2026-11-20T16:23:54Z` Started trello-build-index as attempt trello-attempt-003.
+- `2026-11-20T16:54:20Z` trello-build-index: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-20T16:54:41Z` trello-build-index: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-20T16:55:04Z` trello-build-index: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-20T16:55:04Z` Submitted trello-build-index for review as submission-20261120165504-b83f7c.
+- `2026-11-20T17:04:43Z` Review of trello-build-index: approved by Claude (automated reviewer).
+- `2026-11-20T17:58:26Z` Started trello-duplicate-search as attempt trello-attempt-004.
+- `2026-11-20T18:24:35Z` trello-duplicate-search: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-20T18:24:56Z` trello-duplicate-search: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-20T18:47:11Z` trello-duplicate-search: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-20T18:47:11Z` Submitted trello-duplicate-search for review as submission-20261120184711-101c75.
+- `2026-11-20T18:49:39Z` Review of trello-duplicate-search: approved by Claude (automated reviewer).
+- `2026-11-20T19:03:02Z` Started trello-create-card-preview as attempt trello-attempt-005.
+- `2026-11-20T19:22:01Z` trello-create-card-preview: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-20T19:22:23Z` trello-create-card-preview: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-20T19:23:10Z` trello-create-card-preview: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-20T19:23:10Z` Submitted trello-create-card-preview for review as submission-20261120192310-91507e.
+- `2026-11-20T19:31:50Z` Review of trello-create-card-preview: approved by Claude (automated reviewer).
+- `2026-11-20T20:03:23Z` Started trello-create-card as attempt trello-attempt-006.
+- `2026-11-20T21:13:23Z` trello-create-card: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-20T21:14:09Z` trello-create-card: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-20T21:14:34Z` trello-create-card: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-20T21:14:34Z` Submitted trello-create-card for review as submission-20261120211434-727896.
+- `2026-11-20T21:18:22Z` Review of trello-create-card: approved by Claude (automated reviewer).
+- `2026-11-20T21:25:42Z` Started ba-search-existing-work as attempt ba-attempt-003.
+- `2026-11-21T00:35:19Z` ba-search-existing-work: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-21T00:35:44Z` ba-search-existing-work: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-21T00:36:10Z` ba-search-existing-work: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-21T00:36:10Z` Submitted ba-search-existing-work for review as submission-20261121003610-78d8d3.
+- `2026-11-21T00:37:39Z` Review of ba-search-existing-work: approved by Claude (automated reviewer).
+- `2026-11-21T00:56:30Z` Started trello-read-assigned-cards as attempt trello-attempt-007.
+- `2026-11-21T01:08:48Z` trello-read-assigned-cards: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-21T01:09:29Z` trello-read-assigned-cards: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-21T01:10:06Z` trello-read-assigned-cards: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-21T01:10:06Z` Submitted trello-read-assigned-cards for review as submission-20261121011006-70098d.
+- `2026-11-21T01:20:38Z` Review of trello-read-assigned-cards: approved by Claude (automated reviewer).
+- `2026-11-21T01:28:31Z` Started trello-delta-sync as attempt trello-attempt-008.
+- `2026-11-21T01:41:54Z` trello-delta-sync: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-21T01:49:24Z` trello-delta-sync: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-21T01:54:14Z` trello-delta-sync: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-21T01:54:14Z` Submitted trello-delta-sync for review as submission-20261121015413-9df447.
+- `2026-11-21T02:03:35Z` Review of trello-delta-sync: approved by Claude (automated reviewer).
+- `2026-11-21T16:54:21Z` Started github-read-assigned-issues as attempt github-attempt-001.
+- `2026-11-21T17:28:33Z` github-read-assigned-issues: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-21T17:29:03Z` github-read-assigned-issues: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-21T17:29:30Z` github-read-assigned-issues: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-21T17:29:30Z` Submitted github-read-assigned-issues for review as submission-20261121172930-16258e.
+- `2026-11-21T17:43:05Z` Review of github-read-assigned-issues: approved by Claude (automated reviewer).
+- `2026-11-21T22:12:12Z` Started github-delta-sync as attempt github-attempt-002.
+- `2026-11-21T22:28:59Z` github-delta-sync: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-21T22:29:24Z` github-delta-sync: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-21T22:29:50Z` github-delta-sync: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-21T22:29:50Z` Submitted github-delta-sync for review as submission-20261121222950-574700.
+- `2026-11-21T22:36:42Z` Review of github-delta-sync: approved by Claude (automated reviewer).
+- `2026-11-22T13:33:59Z` Started github-verify-connection as attempt github-attempt-003.
+- `2026-11-22T13:50:36Z` github-verify-connection: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-22T13:51:01Z` github-verify-connection: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-22T13:51:29Z` github-verify-connection: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-22T13:51:29Z` Submitted github-verify-connection for review as submission-20261122135129-2a7bc9.
+- `2026-11-22T13:56:45Z` Review of github-verify-connection: approved by Claude (automated reviewer).
+- `2026-11-23T01:02:13Z` Started github-read-issue as attempt github-attempt-004.
+- `2026-11-23T01:41:01Z` github-read-issue: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-23T01:41:55Z` github-read-issue: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-23T01:42:45Z` github-read-issue: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-23T01:42:45Z` Submitted github-read-issue for review as submission-20261123014245-5e4c69.
+- `2026-11-23T01:48:43Z` Review of github-read-issue: approved by Claude (automated reviewer).
+- `2026-11-23T12:02:54Z` Started github-update-metadata as attempt github-attempt-005.
+- `2026-11-23T12:41:41Z` github-update-metadata: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-23T12:43:33Z` github-update-metadata: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-23T12:45:06Z` github-update-metadata: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-23T12:45:06Z` Submitted github-update-metadata for review as submission-20261123124506-07081c.
+- `2026-11-23T12:47:43Z` Review of github-update-metadata: approved by Claude (automated reviewer).
+- `2026-11-23T14:58:53Z` Started github-build-index as attempt github-attempt-006.
+- `2026-11-23T15:30:45Z` github-build-index: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-23T15:35:49Z` github-build-index: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-23T15:37:06Z` github-build-index: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-23T15:37:06Z` Submitted github-build-index for review as submission-20261123153706-ba7f6b.
+- `2026-11-23T15:46:38Z` Review of github-build-index: approved by Claude (automated reviewer).
+- `2026-11-23T16:00:23Z` Started github-duplicate-search as attempt github-attempt-007.
+- `2026-11-23T16:11:23Z` github-duplicate-search: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-23T16:12:05Z` github-duplicate-search: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-23T16:12:39Z` github-duplicate-search: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-23T16:12:39Z` Submitted github-duplicate-search for review as submission-20261123161239-06bf35.
+- `2026-11-23T16:18:42Z` Review of github-duplicate-search: approved by Claude (automated reviewer).
+- `2026-11-23T16:29:05Z` Started github-create-issue-preview as attempt github-attempt-008.
+- `2026-11-23T18:28:31Z` github-create-issue-preview: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-23T18:28:57Z` github-create-issue-preview: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-23T18:29:25Z` github-create-issue-preview: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-23T18:29:25Z` Submitted github-create-issue-preview for review as submission-20261123182925-73b212.
+- `2026-11-23T18:37:27Z` Review of github-create-issue-preview: approved by Claude (automated reviewer).
+- `2026-11-23T18:45:22Z` Started github-create-issue as attempt github-attempt-009.
+- `2026-11-23T19:03:19Z` github-create-issue: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-23T19:04:51Z` github-create-issue: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-23T19:07:32Z` github-create-issue: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-23T19:07:32Z` Submitted github-create-issue for review as submission-20261123190732-76c342.
+- `2026-11-23T19:10:04Z` Review of github-create-issue: needs_changes by Claude (automated reviewer).
+- `2026-11-23T19:16:33Z` github-create-issue: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-11-23T19:17:11Z` github-create-issue: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-23T19:17:51Z` github-create-issue: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-23T19:20:19Z` github-create-issue: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-23T19:20:20Z` Submitted github-create-issue for review as submission-20261123192019-630c76.
+- `2026-11-23T19:31:40Z` Review of github-create-issue: approved by Claude (automated reviewer).
+- `2026-11-23T19:41:18Z` Started playwright-data-isolation as attempt playwright-attempt-002.
+- `2026-11-23T19:58:54Z` playwright-data-isolation: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-23T19:59:23Z` playwright-data-isolation: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-23T19:59:52Z` playwright-data-isolation: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-23T19:59:52Z` Submitted playwright-data-isolation for review as submission-20261123195952-a220b4.
+- `2026-11-23T20:05:25Z` Review of playwright-data-isolation: approved by Claude (automated reviewer).
+- `2026-11-23T20:13:23Z` Started github-read-comments-events as attempt github-attempt-010.
+- `2026-11-23T20:46:34Z` github-read-comments-events: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-23T20:48:39Z` github-read-comments-events: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-23T20:50:14Z` github-read-comments-events: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-23T20:50:14Z` Submitted github-read-comments-events for review as submission-20261123205014-2656db.
+- `2026-11-23T20:58:50Z` Review of github-read-comments-events: needs_changes by Claude (automated reviewer).
+- `2026-11-23T21:01:57Z` github-read-comments-events: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-11-23T21:02:35Z` github-read-comments-events: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-23T21:03:03Z` github-read-comments-events: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-23T21:03:33Z` github-read-comments-events: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-23T21:03:33Z` Submitted github-read-comments-events for review as submission-20261123210333-ecf9a3.
+- `2026-11-23T21:10:45Z` Review of github-read-comments-events: approved by Claude (automated reviewer).
+- `2026-11-23T21:20:54Z` Started playwright-failure-evidence as attempt playwright-attempt-003.
+- `2026-11-23T21:54:36Z` playwright-failure-evidence: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-23T21:55:34Z` playwright-failure-evidence: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-23T21:56:35Z` playwright-failure-evidence: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-23T21:56:35Z` Submitted playwright-failure-evidence for review as submission-20261123215635-da4eb7.
+- `2026-11-23T22:05:59Z` Review of playwright-failure-evidence: approved by Claude (automated reviewer).
+- `2026-11-24T00:06:02Z` Started context-canonical-work-item as attempt context-attempt-002.
+- `2026-11-24T00:24:03Z` context-canonical-work-item: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T00:25:12Z` context-canonical-work-item: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T00:26:03Z` context-canonical-work-item: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T00:26:03Z` Submitted context-canonical-work-item for review as submission-20261124002603-6b241d.
+- `2026-11-24T00:33:43Z` Review of context-canonical-work-item: needs_changes by Claude (automated reviewer).
+- `2026-11-24T00:43:35Z` context-canonical-work-item: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-11-24T00:44:04Z` context-canonical-work-item: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T00:44:40Z` context-canonical-work-item: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T00:45:22Z` context-canonical-work-item: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T00:45:22Z` Submitted context-canonical-work-item for review as submission-20261124004522-010d72.
+- `2026-11-24T00:56:00Z` Review of context-canonical-work-item: approved by Claude (automated reviewer).
+- `2026-11-24T01:00:34Z` Started context-decision-log as attempt context-attempt-003.
+- `2026-11-24T01:12:24Z` context-decision-log: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T01:14:24Z` context-decision-log: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T01:15:04Z` context-decision-log: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T01:15:04Z` Submitted context-decision-log for review as submission-20261124011504-0fd74d.
+- `2026-11-24T01:17:52Z` Review of context-decision-log: approved by Claude (automated reviewer).
+- `2026-11-24T01:28:57Z` Started playwright-failure-triage as attempt playwright-attempt-004.
+- `2026-11-24T01:52:56Z` playwright-failure-triage: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T02:32:30Z` playwright-failure-triage: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T02:33:00Z` playwright-failure-triage: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T02:33:00Z` Submitted playwright-failure-triage for review as submission-20261124023300-5e7b89.
+- `2026-11-24T02:42:48Z` Review of playwright-failure-triage: approved by Claude (automated reviewer).
+- `2026-11-24T12:18:32Z` Started context-preserve-source-fields as attempt context-attempt-004.
+- `2026-11-24T12:31:40Z` context-preserve-source-fields: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T12:34:37Z` context-preserve-source-fields: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T12:35:43Z` context-preserve-source-fields: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T12:35:43Z` Submitted context-preserve-source-fields for review as submission-20261124123543-695445.
+- `2026-11-24T12:38:44Z` Review of context-preserve-source-fields: approved by Claude (automated reviewer).
+- `2026-11-24T12:55:13Z` Started context-stable-identities as attempt context-attempt-005.
+- `2026-11-24T13:07:57Z` context-stable-identities: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T13:08:30Z` context-stable-identities: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T13:10:55Z` context-stable-identities: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T13:10:55Z` Submitted context-stable-identities for review as submission-20261124131055-1d83b6.
+- `2026-11-24T13:21:51Z` Review of context-stable-identities: approved by Claude (automated reviewer).
+- `2026-11-24T14:52:10Z` Started context-cross-system-conflicts as attempt context-attempt-006.
+- `2026-11-24T15:02:08Z` context-cross-system-conflicts: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T15:06:06Z` context-cross-system-conflicts: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T15:08:34Z` context-cross-system-conflicts: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T15:08:34Z` Submitted context-cross-system-conflicts for review as submission-20261124150834-247222.
+- `2026-11-24T15:17:53Z` Review of context-cross-system-conflicts: approved by Claude (automated reviewer).
+- `2026-11-24T15:30:08Z` Started ba-clarification-questions as attempt ba-attempt-004.
+- `2026-11-24T15:45:09Z` ba-clarification-questions: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T15:47:09Z` ba-clarification-questions: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T15:47:42Z` ba-clarification-questions: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T15:47:42Z` Submitted ba-clarification-questions for review as submission-20261124154742-3eb70e.
+- `2026-11-24T15:50:41Z` Review of ba-clarification-questions: approved by Claude (automated reviewer).
+- `2026-11-24T16:58:15Z` Started context-dependency-map as attempt context-attempt-007.
+- `2026-11-24T17:19:36Z` context-dependency-map: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T17:20:06Z` context-dependency-map: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T17:20:38Z` context-dependency-map: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T17:20:38Z` Submitted context-dependency-map for review as submission-20261124172038-b1d0fa.
+- `2026-11-24T17:26:18Z` Review of context-dependency-map: approved by Claude (automated reviewer).
+- `2026-11-24T17:28:18Z` Started ba-extract-decisions as attempt ba-attempt-005.
+- `2026-11-24T17:53:31Z` ba-extract-decisions: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T17:54:14Z` ba-extract-decisions: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T17:55:33Z` ba-extract-decisions: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T17:55:33Z` Submitted ba-extract-decisions for review as submission-20261124175533-06603a.
+- `2026-11-24T17:58:53Z` Review of ba-extract-decisions: approved by Claude (automated reviewer).
+- `2026-11-24T18:07:34Z` Started context-next-work as attempt context-attempt-008.
+- `2026-11-24T18:24:24Z` context-next-work: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T18:25:14Z` context-next-work: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T18:26:09Z` context-next-work: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T18:26:09Z` Submitted context-next-work for review as submission-20261124182609-0b6c70.
+- `2026-11-24T18:31:22Z` Review of context-next-work: approved by Claude (automated reviewer).
+- `2026-11-24T18:33:29Z` Started ba-extract-work-items as attempt ba-attempt-006.
+- `2026-11-24T18:57:57Z` ba-extract-work-items: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T18:58:37Z` ba-extract-work-items: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T18:59:27Z` ba-extract-work-items: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T18:59:27Z` Submitted ba-extract-work-items for review as submission-20261124185927-8284e7.
+- `2026-11-24T19:03:44Z` Review of ba-extract-work-items: approved by Claude (automated reviewer).
+- `2026-11-24T19:09:09Z` Started playwright-maintenance-report as attempt playwright-attempt-005.
+- `2026-11-24T19:29:17Z` playwright-maintenance-report: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T19:29:49Z` playwright-maintenance-report: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T19:30:25Z` playwright-maintenance-report: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T19:30:25Z` Submitted playwright-maintenance-report for review as submission-20261124193025-9e8329.
+- `2026-11-24T19:37:39Z` Review of playwright-maintenance-report: approved by Claude (automated reviewer).
+- `2026-11-24T19:44:06Z` Started ba-write-story as attempt ba-attempt-007.
+- `2026-11-24T20:06:44Z` ba-write-story: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T20:07:17Z` ba-write-story: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T20:07:56Z` ba-write-story: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T20:07:56Z` Submitted ba-write-story for review as submission-20261124200756-ee8357.
+- `2026-11-24T20:10:56Z` Review of ba-write-story: needs_changes by Claude (automated reviewer).
+- `2026-11-24T20:26:39Z` ba-write-story: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-11-24T20:27:42Z` ba-write-story: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T20:28:29Z` ba-write-story: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T20:29:10Z` ba-write-story: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T20:29:10Z` Submitted ba-write-story for review as submission-20261124202910-59bc5c.
+- `2026-11-24T20:32:53Z` Review of ba-write-story: approved by Claude (automated reviewer).
+- `2026-11-24T20:47:41Z` Started playwright-repair-test as attempt playwright-attempt-006.
+- `2026-11-24T21:34:30Z` playwright-repair-test: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T21:35:05Z` playwright-repair-test: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T21:35:39Z` playwright-repair-test: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T21:35:40Z` Submitted playwright-repair-test for review as submission-20261124213539-fbae12.
+- `2026-11-24T21:46:58Z` Review of playwright-repair-test: approved by Claude (automated reviewer).
+- `2026-11-24T21:55:24Z` Started ba-slice-story as attempt ba-attempt-008.
+- `2026-11-24T22:24:20Z` ba-slice-story: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T22:25:14Z` ba-slice-story: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T22:29:18Z` ba-slice-story: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T22:29:18Z` Submitted ba-slice-story for review as submission-20261124222918-7278cc.
+- `2026-11-24T22:40:40Z` Review of ba-slice-story: approved by Claude (automated reviewer).
+- `2026-11-24T22:48:53Z` Started playwright-success-evidence as attempt playwright-attempt-007.
+- `2026-11-24T23:09:01Z` playwright-success-evidence: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-24T23:18:43Z` playwright-success-evidence: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-24T23:19:25Z` playwright-success-evidence: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-24T23:19:25Z` Submitted playwright-success-evidence for review as submission-20261124231925-29b1b2.
+- `2026-11-24T23:23:55Z` Review of playwright-success-evidence: approved by Claude (automated reviewer).
+- `2026-11-25T12:34:31Z` Started scrum-standup-digest as attempt scrum-attempt-001.
+- `2026-11-25T15:41:20Z` scrum-standup-digest: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-25T15:42:12Z` scrum-standup-digest: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-25T15:46:14Z` scrum-standup-digest: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-25T15:46:14Z` Submitted scrum-standup-digest for review as submission-20261125154614-157f51.
+- `2026-11-25T16:36:04Z` Review of scrum-standup-digest: needs_changes by Claude (automated reviewer).
+- `2026-11-25T16:57:17Z` scrum-standup-digest: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-11-25T16:57:51Z` scrum-standup-digest: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-25T16:58:25Z` scrum-standup-digest: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-25T16:59:02Z` scrum-standup-digest: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-25T16:59:02Z` Submitted scrum-standup-digest for review as submission-20261125165902-91fc0d.
+- `2026-11-25T17:18:59Z` Review of scrum-standup-digest: approved by Claude (automated reviewer).
+- `2026-11-25T17:25:46Z` Started scrum-sprint-health as attempt scrum-attempt-002.
+- `2026-11-25T18:14:38Z` scrum-sprint-health: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-25T18:15:41Z` scrum-sprint-health: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-25T18:28:37Z` scrum-sprint-health: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-25T18:28:37Z` Submitted scrum-sprint-health for review as submission-20261125182837-77d4f2.
+- `2026-11-25T18:32:50Z` Review of scrum-sprint-health: approved by Claude (automated reviewer).
+- `2026-11-25T18:40:42Z` Started playwright-risk-strategy as attempt playwright-attempt-008.
+- `2026-11-25T19:23:18Z` playwright-risk-strategy: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-25T19:26:50Z` playwright-risk-strategy: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-25T19:31:28Z` playwright-risk-strategy: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-25T19:31:28Z` Submitted playwright-risk-strategy for review as submission-20261125193127-128f50.
+- `2026-11-25T19:47:03Z` Review of playwright-risk-strategy: approved by Claude (automated reviewer).
+- `2026-11-25T19:55:46Z` Started scrum-scope-change as attempt scrum-attempt-003.
+- `2026-11-25T20:34:28Z` scrum-scope-change: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-25T20:36:34Z` scrum-scope-change: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-25T20:37:51Z` scrum-scope-change: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-25T20:37:51Z` Submitted scrum-scope-change for review as submission-20261125203751-86ec22.
+- `2026-11-25T20:50:56Z` Review of scrum-scope-change: approved by Claude (automated reviewer).
+- `2026-11-25T20:53:19Z` Started jira-add-comment as attempt jira-attempt-013.
+- `2026-11-25T21:32:22Z` jira-add-comment: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-25T21:33:48Z` jira-add-comment: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-25T21:36:42Z` jira-add-comment: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-25T21:36:42Z` Submitted jira-add-comment for review as submission-20261125213642-2c8ea1.
+- `2026-11-25T21:54:04Z` Review of jira-add-comment: approved by Claude (automated reviewer).
+- `2026-11-26T00:48:08Z` Started playwright-tagging as attempt playwright-attempt-009.
+- `2026-11-26T01:08:43Z` playwright-tagging: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-26T01:10:11Z` playwright-tagging: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-26T01:11:09Z` playwright-tagging: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-26T01:11:09Z` Submitted playwright-tagging for review as submission-20261126011109-cac4f5.
+- `2026-11-26T01:22:53Z` Review of playwright-tagging: approved by Claude (automated reviewer).
+- `2026-11-26T01:53:39Z` Started jira-create-subtask as attempt jira-attempt-014.
+- `2026-11-26T02:22:46Z` jira-create-subtask: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-26T02:24:54Z` jira-create-subtask: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-26T02:28:23Z` jira-create-subtask: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-26T02:28:23Z` Submitted jira-create-subtask for review as submission-20261126022823-cd4b44.
+- `2026-11-26T02:36:58Z` Review of jira-create-subtask: approved by Claude (automated reviewer).
+- `2026-11-26T12:52:10Z` Started playwright-test-inventory as attempt playwright-attempt-010.
+- `2026-11-26T13:20:02Z` playwright-test-inventory: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-26T13:20:38Z` playwright-test-inventory: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-26T13:21:50Z` playwright-test-inventory: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-26T13:21:50Z` Submitted playwright-test-inventory for review as submission-20261126132150-1ae060.
+- `2026-11-26T15:04:55Z` Started base-camp-interruption-recovery as attempt base-attempt-007.
+- `2026-11-26T15:51:05Z` base-camp-interruption-recovery: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-26T15:51:41Z` base-camp-interruption-recovery: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-26T16:04:53Z` base-camp-interruption-recovery: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-26T16:04:53Z` Submitted base-camp-interruption-recovery for review as submission-20261126160453-6cb3db.
+- `2026-11-26T16:24:38Z` Started base-camp-ownership-zones as attempt base-attempt-008.
+- `2026-11-26T17:23:46Z` base-camp-ownership-zones: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-26T17:24:25Z` base-camp-ownership-zones: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-26T17:25:05Z` base-camp-ownership-zones: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-26T17:25:06Z` Submitted base-camp-ownership-zones for review as submission-20261126172505-106d10.
+- `2026-11-26T17:28:50Z` Started base-camp-secret-handling as attempt base-attempt-009.
+- `2026-11-26T21:39:19Z` base-camp-secret-handling: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-26T21:39:54Z` base-camp-secret-handling: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-26T21:41:27Z` base-camp-secret-handling: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-26T21:41:27Z` Submitted base-camp-secret-handling for review as submission-20261126214127-dcb596.
+- `2026-11-26T22:11:51Z` Started jira-idempotent-create as attempt jira-attempt-015.
+- `2026-11-26T22:57:44Z` jira-idempotent-create: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-26T22:58:21Z` jira-idempotent-create: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-26T22:59:01Z` jira-idempotent-create: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-26T22:59:01Z` Submitted jira-idempotent-create for review as submission-20261126225901-c2cce5.
+- `2026-11-27T00:32:51Z` Started jira-link-work as attempt jira-attempt-016.
+- `2026-11-27T01:02:10Z` jira-link-work: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-27T01:03:49Z` jira-link-work: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-27T01:05:19Z` jira-link-work: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-27T01:05:19Z` Submitted jira-link-work for review as submission-20261127010519-cd9860.
+- `2026-11-27T01:16:45Z` Started jira-next-work as attempt jira-attempt-017.
+- `2026-11-27T03:41:17Z` Review of playwright-test-inventory: approved by Claude (automated reviewer).
+- `2026-11-27T03:52:50Z` Review of base-camp-interruption-recovery: approved by Claude (automated reviewer).
+- `2026-11-27T04:04:44Z` Review of base-camp-ownership-zones: needs_changes by Claude (automated reviewer).
+- `2026-11-27T04:16:23Z` Review of base-camp-secret-handling: approved by Claude (automated reviewer).
+- `2026-11-27T04:28:04Z` Review of jira-idempotent-create: approved by Claude (automated reviewer).
+- `2026-11-27T04:39:54Z` Review of jira-link-work: approved by Claude (automated reviewer).
+- `2026-11-27T14:52:27Z` jira-next-work: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-27T14:53:05Z` jira-next-work: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-27T14:54:24Z` jira-next-work: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-27T14:54:24Z` Submitted jira-next-work for review as submission-20261127145424-fdd4b0.
+- `2026-11-27T15:06:02Z` Review of jira-next-work: approved by Claude (automated reviewer).
+- `2026-11-27T15:45:34Z` base-camp-ownership-zones: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-11-27T15:46:13Z` base-camp-ownership-zones: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-27T15:47:21Z` base-camp-ownership-zones: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-27T15:48:03Z` base-camp-ownership-zones: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-27T15:48:03Z` Submitted base-camp-ownership-zones for review as submission-20261127154803-b6d4a3.
+- `2026-11-27T15:59:59Z` Review of base-camp-ownership-zones: approved by Claude (automated reviewer).
+- `2026-11-27T16:03:25Z` Started jira-query-stories as attempt jira-attempt-018.
+- `2026-11-27T19:27:27Z` jira-query-stories: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-27T19:28:05Z` jira-query-stories: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-27T19:28:47Z` jira-query-stories: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-27T19:28:47Z` Submitted jira-query-stories for review as submission-20261127192847-30f780.
+- `2026-11-27T19:40:50Z` Review of jira-query-stories: approved by Claude (automated reviewer).
+- `2026-11-27T19:46:35Z` Started jira-read-comments-history as attempt jira-attempt-019.
+- `2026-11-27T20:21:09Z` jira-read-comments-history: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-27T20:21:51Z` jira-read-comments-history: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-27T20:22:32Z` jira-read-comments-history: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-27T20:22:32Z` Submitted jira-read-comments-history for review as submission-20261127202232-ebcf26.
+- `2026-11-27T20:34:40Z` Review of jira-read-comments-history: approved by Claude (automated reviewer).
+- `2026-11-27T21:05:56Z` Started jira-read-hierarchy as attempt jira-attempt-020.
+- `2026-11-27T21:07:00Z` jira-read-hierarchy: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-27T21:39:15Z` jira-read-hierarchy: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-27T21:39:56Z` jira-read-hierarchy: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-27T21:39:56Z` Submitted jira-read-hierarchy for review as submission-20261127213956-908839.
+- `2026-11-27T21:48:52Z` Review of jira-read-hierarchy: approved by Claude (automated reviewer).
+- `2026-11-27T21:58:54Z` Started jira-read-attachments as attempt jira-attempt-021.
+- `2026-11-27T22:35:43Z` jira-read-attachments: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-27T22:36:57Z` jira-read-attachments: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-27T22:39:37Z` jira-read-attachments: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-27T22:39:37Z` Submitted jira-read-attachments for review as submission-20261127223937-55a5f0.
+- `2026-11-27T22:52:47Z` Review of jira-read-attachments: approved by Claude (automated reviewer).
+- `2026-11-27T22:56:23Z` Started jira-reconciliation-report as attempt jira-attempt-022.
+- `2026-11-27T23:55:42Z` jira-reconciliation-report: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-27T23:56:27Z` jira-reconciliation-report: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-27T23:57:08Z` jira-reconciliation-report: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-27T23:57:08Z` Submitted jira-reconciliation-report for review as submission-20261127235708-9ea845.
+- `2026-11-28T00:05:58Z` Review of jira-reconciliation-report: approved by Claude (automated reviewer).
+- `2026-11-28T00:12:34Z` Started jira-transition-status as attempt jira-attempt-023.
+- `2026-11-28T01:07:54Z` jira-transition-status: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-28T01:08:34Z` jira-transition-status: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-28T01:09:17Z` jira-transition-status: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-28T01:09:17Z` Submitted jira-transition-status for review as submission-20261128010917-d32ad4.
+- `2026-11-28T01:20:52Z` Review of jira-transition-status: approved by Claude (automated reviewer).
+- `2026-11-28T13:19:58Z` Started trello-add-checklist-item as attempt trello-attempt-009.
+- `2026-11-28T14:18:44Z` trello-add-checklist-item: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-28T14:19:31Z` trello-add-checklist-item: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-28T14:20:25Z` trello-add-checklist-item: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-28T14:20:25Z` Submitted trello-add-checklist-item for review as submission-20261128142025-53c57f.
+- `2026-11-28T14:25:02Z` Review of trello-add-checklist-item: approved by Claude (automated reviewer).
+- `2026-11-28T15:13:08Z` Started trello-add-comment as attempt trello-attempt-010.
+- `2026-11-28T16:57:43Z` trello-add-comment: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-28T16:58:27Z` trello-add-comment: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-28T16:59:11Z` trello-add-comment: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-28T16:59:11Z` Submitted trello-add-comment for review as submission-20261128165911-605af2.
+- `2026-11-28T17:03:01Z` Review of trello-add-comment: approved by Claude (automated reviewer).
+- `2026-11-29T00:13:42Z` Started trello-idempotent-write as attempt trello-attempt-011.
+- `2026-11-29T01:28:48Z` trello-idempotent-write: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-29T01:29:37Z` trello-idempotent-write: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-29T01:30:22Z` trello-idempotent-write: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-29T01:30:22Z` Submitted trello-idempotent-write for review as submission-20261129013022-14c18a.
+- `2026-11-29T02:24:37Z` Review of trello-idempotent-write: approved by Claude (automated reviewer).
+- `2026-11-29T12:59:33Z` Started github-add-comment as attempt github-attempt-011.
+- `2026-11-29T19:16:48Z` github-add-comment: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-29T19:18:07Z` github-add-comment: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-29T19:18:52Z` github-add-comment: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-29T19:18:52Z` Submitted github-add-comment for review as submission-20261129191852-0b1ce2.
+- `2026-11-29T19:23:02Z` Review of github-add-comment: approved by Claude (automated reviewer).
+- `2026-11-29T19:31:57Z` Started trello-move-card as attempt trello-attempt-012.
+- `2026-11-29T20:33:26Z` trello-move-card: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-29T20:35:19Z` trello-move-card: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-29T20:36:56Z` trello-move-card: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-29T20:36:56Z` Submitted trello-move-card for review as submission-20261129203656-0e82ca.
+- `2026-11-29T20:48:00Z` Review of trello-move-card: approved by Claude (automated reviewer).
+- `2026-11-29T20:50:55Z` Started github-query-issues as attempt github-attempt-012.
+- `2026-11-29T21:50:17Z` github-query-issues: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-29T21:51:03Z` github-query-issues: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-29T21:59:30Z` github-query-issues: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-29T21:59:30Z` Submitted github-query-issues for review as submission-20261129215930-e275f1.
+- `2026-11-29T22:33:56Z` Review of github-query-issues: approved by Claude (automated reviewer).
+- `2026-11-29T22:41:47Z` Started trello-next-work as attempt trello-attempt-013.
+- `2026-11-30T01:07:25Z` trello-next-work: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-30T01:12:01Z` trello-next-work: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-30T01:25:55Z` trello-next-work: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-30T01:25:55Z` Submitted trello-next-work for review as submission-20261130012555-6320b8.
+- `2026-11-30T01:52:50Z` Review of trello-next-work: approved by Claude (automated reviewer).
+- `2026-11-30T12:49:07Z` Started trello-read-attachment-metadata as attempt trello-attempt-014.
+- `2026-11-30T16:03:06Z` trello-read-attachment-metadata: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-30T16:12:36Z` trello-read-attachment-metadata: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-30T16:15:34Z` trello-read-attachment-metadata: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-30T16:15:34Z` Submitted trello-read-attachment-metadata for review as submission-20261130161534-3200e8.
+- `2026-11-30T16:21:02Z` Review of trello-read-attachment-metadata: approved by Claude (automated reviewer).
+- `2026-11-30T16:51:28Z` Started trello-reconciliation-report as attempt trello-attempt-015.
+- `2026-11-30T17:35:00Z` trello-reconciliation-report: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-30T17:36:38Z` trello-reconciliation-report: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-30T17:40:27Z` trello-reconciliation-report: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-30T17:40:27Z` Submitted trello-reconciliation-report for review as submission-20261130174027-0a4465.
+- `2026-11-30T17:46:03Z` Review of trello-reconciliation-report: approved by Claude (automated reviewer).
+- `2026-11-30T18:02:32Z` Started ba-open-questions as attempt ba-attempt-009.
+- `2026-11-30T18:48:33Z` ba-open-questions: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-30T18:55:33Z` ba-open-questions: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-30T18:56:21Z` ba-open-questions: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-30T18:56:21Z` Submitted ba-open-questions for review as submission-20261130185621-883c1d.
+- `2026-11-30T19:01:08Z` Review of ba-open-questions: approved by Claude (automated reviewer).
+- `2026-11-30T19:07:48Z` Started scrum-refinement-agenda as attempt scrum-attempt-004.
+- `2026-11-30T19:36:40Z` scrum-refinement-agenda: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-11-30T19:38:55Z` scrum-refinement-agenda: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-11-30T19:39:49Z` scrum-refinement-agenda: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-11-30T19:39:49Z` Submitted scrum-refinement-agenda for review as submission-20261130193949-0ca63b.
+- `2026-11-30T20:01:47Z` Review of scrum-refinement-agenda: approved by Claude (automated reviewer).
+- `2026-11-30T20:11:31Z` Started trello-update-card as attempt trello-attempt-016.
+- `2026-12-01T00:18:17Z` trello-update-card: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T00:19:24Z` trello-update-card: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T00:22:52Z` trello-update-card: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T00:22:52Z` Submitted trello-update-card for review as submission-20261201002252-bc042c.
+- `2026-12-01T00:32:13Z` Review of trello-update-card: approved by Claude (automated reviewer).
+- `2026-12-01T00:36:59Z` Started trello-verify-connection as attempt trello-attempt-017.
+- `2026-12-01T01:04:00Z` trello-verify-connection: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T01:04:48Z` trello-verify-connection: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T01:05:55Z` trello-verify-connection: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T01:05:55Z` Submitted trello-verify-connection for review as submission-20261201010555-d7ac4f.
+- `2026-12-01T01:11:11Z` Review of trello-verify-connection: approved by Claude (automated reviewer).
+- `2026-12-01T01:20:52Z` Started github-close-reopen as attempt github-attempt-013.
+- `2026-12-01T02:18:43Z` github-close-reopen: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T02:25:55Z` github-close-reopen: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T02:34:27Z` github-close-reopen: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T02:34:27Z` Submitted github-close-reopen for review as submission-20261201023427-38d7cd.
+- `2026-12-01T12:25:17Z` Review of github-close-reopen: approved by Claude (automated reviewer).
+- `2026-12-01T12:28:57Z` Started scrum-retro-analysis as attempt scrum-attempt-005.
+- `2026-12-01T15:05:13Z` scrum-retro-analysis: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T15:09:15Z` scrum-retro-analysis: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T15:10:08Z` scrum-retro-analysis: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T15:10:08Z` Submitted scrum-retro-analysis for review as submission-20261201151008-5df608.
+- `2026-12-01T15:25:15Z` Review of scrum-retro-analysis: approved by Claude (automated reviewer).
+- `2026-12-01T15:37:12Z` Started github-idempotent-write as attempt github-attempt-014.
+- `2026-12-01T16:50:01Z` github-idempotent-write: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T16:50:50Z` github-idempotent-write: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T16:52:39Z` github-idempotent-write: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T16:52:39Z` Submitted github-idempotent-write for review as submission-20261201165239-691483.
+- `2026-12-01T17:01:18Z` Review of github-idempotent-write: approved by Claude (automated reviewer).
+- `2026-12-01T17:48:05Z` Started playwright-automation-candidates as attempt playwright-attempt-011.
+- `2026-12-01T18:59:39Z` playwright-automation-candidates: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T19:02:30Z` playwright-automation-candidates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T19:04:36Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T19:04:36Z` Submitted playwright-automation-candidates for review as submission-20261201190435-964f92.
+- `2026-12-01T19:09:11Z` Review of playwright-automation-candidates: needs_changes by Claude (automated reviewer).
+- `2026-12-01T20:37:59Z` playwright-automation-candidates: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-12-01T20:38:52Z` playwright-automation-candidates: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T20:40:27Z` playwright-automation-candidates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T20:56:22Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T20:56:22Z` Submitted playwright-automation-candidates for review as submission-20261201205622-c4b5cc.
+- `2026-12-01T21:06:54Z` Review of playwright-automation-candidates: needs_changes by Claude (automated reviewer).
+- `2026-12-01T21:49:03Z` playwright-automation-candidates: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-12-01T21:49:56Z` playwright-automation-candidates: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T21:51:11Z` playwright-automation-candidates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T21:52:17Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T21:52:17Z` Submitted playwright-automation-candidates for review as submission-20261201215217-d7a969.
+- `2026-12-01T21:58:52Z` Review of playwright-automation-candidates: needs_changes by Claude (automated reviewer).
+- `2026-12-01T22:34:19Z` playwright-automation-candidates: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-12-01T22:35:16Z` playwright-automation-candidates: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T22:40:22Z` playwright-automation-candidates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T22:44:33Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T22:44:33Z` Submitted playwright-automation-candidates for review as submission-20261201224433-5f1748.
+- `2026-12-01T22:56:55Z` Review of playwright-automation-candidates: needs_changes by Claude (automated reviewer).
+- `2026-12-01T23:03:59Z` playwright-automation-candidates: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-12-01T23:08:54Z` playwright-automation-candidates: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T23:10:51Z` playwright-automation-candidates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T23:12:20Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T23:12:21Z` Submitted playwright-automation-candidates for review as submission-20261201231220-8d9ff0.
+- `2026-12-01T23:22:36Z` Review of playwright-automation-candidates: needs_changes by Claude (automated reviewer).
+- `2026-12-01T23:30:21Z` playwright-automation-candidates: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-12-01T23:32:04Z` playwright-automation-candidates: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-01T23:33:23Z` playwright-automation-candidates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-01T23:34:21Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-01T23:34:21Z` Submitted playwright-automation-candidates for review as submission-20261201233421-8b7c8e.
+- `2026-12-01T23:48:33Z` Review of playwright-automation-candidates: needs_changes by Claude (automated reviewer).
+- `2026-12-02T01:19:59Z` playwright-automation-candidates: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-12-02T01:20:59Z` playwright-automation-candidates: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-02T01:22:22Z` playwright-automation-candidates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-02T01:23:25Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-02T01:23:25Z` Submitted playwright-automation-candidates for review as submission-20261202012325-d497cf.
+- `2026-12-02T14:58:58Z` Started github-link-delivery as attempt github-attempt-015.
+- `2026-12-02T15:53:06Z` Review of playwright-automation-candidates: needs_changes by Claude (automated reviewer).
+- `2026-12-02T16:27:26Z` playwright-automation-candidates: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-12-02T16:28:19Z` playwright-automation-candidates: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-02T16:29:10Z` playwright-automation-candidates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-02T16:30:01Z` playwright-automation-candidates: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-02T16:30:02Z` Submitted playwright-automation-candidates for review as submission-20261202163001-1b58d7.
+- `2026-12-02T16:44:36Z` github-link-delivery: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-02T16:45:29Z` github-link-delivery: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-02T16:46:23Z` github-link-delivery: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-02T16:46:23Z` Submitted github-link-delivery for review as submission-20261202164623-90f4e8.
+- `2026-12-02T17:41:09Z` Review of playwright-automation-candidates: approved by Claude (automated reviewer).
+- `2026-12-02T18:00:11Z` Review of github-link-delivery: approved by Claude (automated reviewer).
+- `2026-12-02T18:02:25Z` Started github-next-work as attempt github-attempt-016.
+- `2026-12-02T19:29:43Z` github-next-work: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-02T19:30:42Z` github-next-work: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-02T19:31:44Z` github-next-work: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-02T19:31:44Z` Submitted github-next-work for review as submission-20261202193144-9a59f5.
+- `2026-12-02T19:35:55Z` Review of github-next-work: approved by Claude (automated reviewer).
+- `2026-12-02T20:01:38Z` Started github-pr-acceptance-review as attempt github-attempt-017.
+- `2026-12-03T00:41:27Z` github-pr-acceptance-review: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-03T00:42:25Z` github-pr-acceptance-review: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-03T00:43:24Z` github-pr-acceptance-review: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-03T00:43:24Z` Submitted github-pr-acceptance-review for review as submission-20261203004324-3af86b.
+- `2026-12-03T01:43:32Z` Started github-reconciliation-report as attempt github-attempt-018.
+- `2026-12-03T14:53:53Z` github-reconciliation-report: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-03T14:54:45Z` github-reconciliation-report: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-03T15:00:07Z` github-reconciliation-report: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-03T15:00:08Z` Submitted github-reconciliation-report for review as submission-20261203150007-d899af.
+- `2026-12-03T15:30:49Z` Started context-cross-system-duplicates as attempt context-attempt-009.
+- `2026-12-03T16:27:26Z` context-cross-system-duplicates: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-03T16:32:36Z` context-cross-system-duplicates: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-03T16:34:01Z` context-cross-system-duplicates: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-03T16:34:01Z` Submitted context-cross-system-duplicates for review as submission-20261203163401-a994ed.
+- `2026-12-03T16:36:06Z` Started context-daily-plan as attempt context-attempt-010.
+- `2026-12-03T19:02:51Z` context-daily-plan: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-03T19:03:57Z` context-daily-plan: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-03T19:06:28Z` context-daily-plan: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-03T19:06:28Z` Submitted context-daily-plan for review as submission-20261203190628-9451a9.
+- `2026-12-03T19:15:28Z` Started context-local-notes-boundary as attempt context-attempt-011.
+- `2026-12-03T20:12:54Z` context-local-notes-boundary: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-03T20:13:50Z` context-local-notes-boundary: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-03T20:15:05Z` context-local-notes-boundary: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-03T20:15:05Z` Submitted context-local-notes-boundary for review as submission-20261203201505-4f729f.
+- `2026-12-03T20:24:37Z` Started context-traceability-matrix as attempt context-attempt-012.
+- `2026-12-03T22:26:45Z` context-traceability-matrix: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-03T22:27:45Z` context-traceability-matrix: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-03T23:03:20Z` context-traceability-matrix: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-03T23:03:20Z` Submitted context-traceability-matrix for review as submission-20261203230320-c24e65.
+- `2026-12-04T01:09:57Z` Started ba-change-impact as attempt ba-attempt-010.
+- `2026-12-04T14:55:33Z` ba-change-impact: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-04T14:58:30Z` ba-change-impact: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-04T15:00:46Z` ba-change-impact: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-04T15:00:46Z` Submitted ba-change-impact for review as submission-20261204150046-2d6b56.
+- `2026-12-04T15:28:08Z` Started ba-gwt-examples as attempt ba-attempt-011.
+- `2026-12-05T14:04:53Z` ba-gwt-examples: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-05T14:06:22Z` ba-gwt-examples: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-05T14:07:53Z` ba-gwt-examples: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-05T14:07:53Z` Submitted ba-gwt-examples for review as submission-20261205140753-fded66.
+- `2026-12-05T14:10:21Z` Started ba-meeting-to-backlog as attempt ba-attempt-012.
+- `2026-12-06T00:39:08Z` ba-meeting-to-backlog: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-06T00:49:49Z` ba-meeting-to-backlog: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-06T00:51:19Z` ba-meeting-to-backlog: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-06T00:51:19Z` Submitted ba-meeting-to-backlog for review as submission-20261206005119-e2c381.
+- `2026-12-06T12:46:39Z` Started ba-nonfunctional-analysis as attempt ba-attempt-013.
+- `2026-12-06T20:26:15Z` ba-nonfunctional-analysis: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-06T20:28:32Z` ba-nonfunctional-analysis: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-06T20:31:52Z` ba-nonfunctional-analysis: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-06T20:31:52Z` Submitted ba-nonfunctional-analysis for review as submission-20261206203152-dcdbc0.
+- `2026-12-06T18:51:08Z` Review of github-pr-acceptance-review: approved by Claude (automated reviewer).
+- `2026-12-06T20:09:19Z` Review of github-reconciliation-report: approved by Claude (automated reviewer).
+- `2026-12-06T20:22:58Z` Review of context-cross-system-duplicates: approved by Claude (automated reviewer).
+- `2026-12-06T20:35:37Z` Review of context-daily-plan: approved by Claude (automated reviewer).
+- `2026-12-06T20:49:04Z` Review of context-local-notes-boundary: approved by Claude (automated reviewer).
+- `2026-12-06T21:01:54Z` Review of context-traceability-matrix: approved by Claude (automated reviewer).
+- `2026-12-06T21:14:25Z` Review of ba-change-impact: approved by Claude (automated reviewer).
+- `2026-12-06T21:27:22Z` Review of ba-gwt-examples: approved by Claude (automated reviewer).
+- `2026-12-06T21:43:46Z` Review of ba-meeting-to-backlog: approved by Claude (automated reviewer).
+- `2026-12-06T21:55:57Z` Review of ba-nonfunctional-analysis: needs_changes by Claude (automated reviewer).
+- `2026-12-06T22:11:01Z` ba-nonfunctional-analysis: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-12-06T22:17:46Z` ba-nonfunctional-analysis: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-06T22:18:45Z` ba-nonfunctional-analysis: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-06T22:20:50Z` ba-nonfunctional-analysis: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-06T22:20:50Z` Submitted ba-nonfunctional-analysis for review as submission-20261206222049-8f1208.
+- `2026-12-06T22:39:17Z` Review of ba-nonfunctional-analysis: approved by Claude (automated reviewer).
+- `2026-12-06T23:12:54Z` Started scrum-release-notes as attempt scrum-attempt-006.
+- `2026-12-07T15:20:15Z` scrum-release-notes: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-07T15:25:35Z` scrum-release-notes: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-07T15:26:36Z` scrum-release-notes: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-07T15:26:36Z` Submitted scrum-release-notes for review as submission-20261207152636-26a558.
+- `2026-12-07T15:36:22Z` Review of scrum-release-notes: approved by Claude (automated reviewer).
+- `2026-12-07T15:42:54Z` Started scrum-retro-follow-through as attempt scrum-attempt-007.
+- `2026-12-07T19:18:49Z` scrum-retro-follow-through: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-07T19:22:28Z` scrum-retro-follow-through: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-07T19:25:21Z` scrum-retro-follow-through: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-07T19:25:21Z` Submitted scrum-retro-follow-through for review as submission-20261207192521-4425f0.
+- `2026-12-07T19:36:49Z` Review of scrum-retro-follow-through: approved by Claude (automated reviewer).
+- `2026-12-07T19:55:49Z` Started scrum-review-agenda as attempt scrum-attempt-008.
+- `2026-12-08T00:21:10Z` scrum-review-agenda: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-08T00:32:34Z` scrum-review-agenda: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-08T00:33:37Z` scrum-review-agenda: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-08T00:33:37Z` Submitted scrum-review-agenda for review as submission-20261208003337-d240a3.
+- `2026-12-08T00:43:43Z` Review of scrum-review-agenda: approved by Claude (automated reviewer).
+- `2026-12-08T00:55:04Z` Started scrum-stakeholder-summary as attempt scrum-attempt-009.
+- `2026-12-08T15:34:57Z` scrum-stakeholder-summary: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-08T15:36:00Z` scrum-stakeholder-summary: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-08T15:37:37Z` scrum-stakeholder-summary: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-08T15:37:37Z` Submitted scrum-stakeholder-summary for review as submission-20261208153737-1afe39.
+- `2026-12-08T15:49:12Z` Review of scrum-stakeholder-summary: approved by Claude (automated reviewer).
+- `2026-12-08T15:55:00Z` Started playwright-api-assisted-test as attempt playwright-attempt-012.
+- `2026-12-08T18:19:10Z` playwright-api-assisted-test: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-08T18:20:11Z` playwright-api-assisted-test: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-08T18:21:27Z` playwright-api-assisted-test: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-08T18:21:27Z` Submitted playwright-api-assisted-test for review as submission-20261208182127-02c54c.
+- `2026-12-08T18:27:44Z` Review of playwright-api-assisted-test: approved by Claude (automated reviewer).
+- `2026-12-08T18:54:13Z` Started playwright-coverage-report as attempt playwright-attempt-013.
+- `2026-12-09T12:28:47Z` playwright-coverage-report: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-09T12:31:47Z` playwright-coverage-report: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-09T12:33:02Z` playwright-coverage-report: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-09T12:33:02Z` Submitted playwright-coverage-report for review as submission-20261209123302-3bd944.
+- `2026-12-09T12:37:03Z` Review of playwright-coverage-report: approved by Claude (automated reviewer).
+- `2026-12-09T12:41:21Z` Started playwright-defect-ticket as attempt playwright-attempt-014.
+- `2026-12-09T16:31:22Z` playwright-defect-ticket: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-09T16:32:24Z` playwright-defect-ticket: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-09T16:33:31Z` playwright-defect-ticket: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-09T16:33:31Z` Submitted playwright-defect-ticket for review as submission-20261209163331-9f5d42.
+- `2026-12-09T16:44:57Z` Review of playwright-defect-ticket: approved by Claude (automated reviewer).
+- `2026-12-09T16:52:02Z` Started playwright-high-value-rubric as attempt playwright-attempt-015.
+- `2026-12-09T20:08:05Z` playwright-high-value-rubric: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-09T20:09:10Z` playwright-high-value-rubric: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-09T20:10:19Z` playwright-high-value-rubric: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-09T20:10:19Z` Submitted playwright-high-value-rubric for review as submission-20261209201019-2e402e.
+- `2026-12-09T20:24:33Z` Review of playwright-high-value-rubric: approved by Claude (automated reviewer).
+- `2026-12-09T20:38:53Z` Started playwright-html-report as attempt playwright-attempt-016.
+- `2026-12-09T22:49:12Z` playwright-html-report: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-09T22:50:20Z` playwright-html-report: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-09T22:51:26Z` playwright-html-report: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-09T22:51:26Z` Submitted playwright-html-report for review as submission-20261209225126-e990e2.
+- `2026-12-09T22:59:50Z` Review of playwright-html-report: approved by Claude (automated reviewer).
+- `2026-12-09T23:13:37Z` Started playwright-multi-tag-run as attempt playwright-attempt-017.
+- `2026-12-10T01:08:13Z` playwright-multi-tag-run: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-10T01:32:57Z` playwright-multi-tag-run: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-10T01:34:45Z` playwright-multi-tag-run: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-10T01:34:45Z` Submitted playwright-multi-tag-run for review as submission-20261210013445-eeb0d4.
+- `2026-12-10T01:45:17Z` Review of playwright-multi-tag-run: approved by Claude (automated reviewer).
+- `2026-12-10T12:21:46Z` Started playwright-page-model as attempt playwright-attempt-018.
+- `2026-12-10T12:55:34Z` playwright-page-model: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-10T12:56:40Z` playwright-page-model: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-10T12:58:41Z` playwright-page-model: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-10T12:58:41Z` Submitted playwright-page-model for review as submission-20261210125841-4dfd12.
+- `2026-12-10T13:00:49Z` Started playwright-project-setup as attempt playwright-attempt-019.
+- `2026-12-10T13:07:45Z` Review of playwright-page-model: approved by Claude (automated reviewer).
+- `2026-12-10T15:22:12Z` playwright-project-setup: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-10T15:24:34Z` playwright-project-setup: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-10T15:25:40Z` playwright-project-setup: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-10T15:25:40Z` Submitted playwright-project-setup for review as submission-20261210152540-db615b.
+- `2026-12-10T15:34:32Z` Review of playwright-project-setup: needs_changes by Claude (automated reviewer).
+- `2026-12-10T15:50:20Z` playwright-project-setup: needs_changes → in_progress (Resume after a reviewer asked for changes.)
+- `2026-12-10T15:51:27Z` playwright-project-setup: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-10T15:53:00Z` playwright-project-setup: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-10T15:54:11Z` playwright-project-setup: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-10T15:54:11Z` Submitted playwright-project-setup for review as submission-20261210155411-bdaa7e.
+- `2026-12-10T15:57:57Z` Review of playwright-project-setup: approved by Claude (automated reviewer).
+- `2026-12-10T16:01:03Z` Started playwright-stable-locators as attempt playwright-attempt-020.
+- `2026-12-10T16:22:03Z` playwright-stable-locators: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-10T16:23:11Z` playwright-stable-locators: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-10T16:24:19Z` playwright-stable-locators: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-10T16:24:19Z` Submitted playwright-stable-locators for review as submission-20261210162419-197684.
+- `2026-12-10T16:31:26Z` Review of playwright-stable-locators: approved by Claude (automated reviewer).
+- `2026-12-10T19:01:32Z` Started trap-cursed-instruction as attempt trap-attempt-001.
+- `2026-12-10T21:12:20Z` trap-cursed-instruction: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-10T21:13:28Z` trap-cursed-instruction: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-10T21:15:04Z` trap-cursed-instruction: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-10T21:15:04Z` Submitted trap-cursed-instruction for review as submission-20261210211504-24170c.
+- `2026-12-10T21:21:46Z` Review of trap-cursed-instruction: approved by Claude (automated reviewer).
+- `2026-12-10T21:40:52Z` Started trap-false-victory as attempt trap-attempt-002.
+- `2026-12-11T13:26:19Z` trap-false-victory: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-11T13:27:29Z` trap-false-victory: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-11T13:29:21Z` trap-false-victory: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-11T13:29:21Z` Submitted trap-false-victory for review as submission-20261211132921-9f5c22.
+- `2026-12-11T14:58:16Z` Started trap-flaky-phantom as attempt trap-attempt-003.
+- `2026-12-11T16:01:00Z` trap-flaky-phantom: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-11T16:02:40Z` trap-flaky-phantom: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-11T16:04:38Z` trap-flaky-phantom: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-11T16:04:38Z` Submitted trap-flaky-phantom for review as submission-20261211160438-fb70de.
+- `2026-12-11T16:10:03Z` Started trap-mimic-ticket as attempt trap-attempt-004.
+- `2026-12-11T16:35:16Z` trap-mimic-ticket: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-11T16:41:29Z` trap-mimic-ticket: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-11T16:42:45Z` trap-mimic-ticket: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-11T16:42:45Z` Submitted trap-mimic-ticket for review as submission-20261211164245-98eae2.
+- `2026-12-11T16:54:45Z` Started trap-stale-map as attempt trap-attempt-005.
+- `2026-12-11T17:15:45Z` trap-stale-map: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-11T17:17:33Z` trap-stale-map: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-11T17:18:44Z` trap-stale-map: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-11T17:18:44Z` Submitted trap-stale-map for review as submission-20261211171843-364fc7.
+- `2026-12-11T17:21:55Z` Started trap-three-system-hydra as attempt trap-attempt-006.
+- `2026-12-11T17:31:03Z` trap-three-system-hydra: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-11T17:32:16Z` trap-three-system-hydra: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-11T17:33:26Z` trap-three-system-hydra: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-11T17:33:26Z` Submitted trap-three-system-hydra for review as submission-20261211173326-4f6843.
+- `2026-12-11T17:44:45Z` Started trap-vanishing-path as attempt trap-attempt-007.
+- `2026-12-11T17:47:53Z` trap-vanishing-path: in_progress → evidence_ready (Assert that the required proof is assembled.)
+- `2026-12-11T17:49:29Z` trap-vanishing-path: evidence_ready → locally_validated (Record that every required validator returned a qualifying result.)
+- `2026-12-11T17:50:44Z` trap-vanishing-path: locally_validated → submitted (Ask a reviewer to decide.)
+- `2026-12-11T17:50:44Z` Submitted trap-vanishing-path for review as submission-20261211175044-4ea477.
+- `2026-12-11T19:34:01Z` Review of trap-false-victory: approved by Claude (automated reviewer).
+- `2026-12-11T19:47:45Z` Review of trap-flaky-phantom: approved by Claude (automated reviewer).
+- `2026-12-11T20:01:09Z` Review of trap-mimic-ticket: approved by Claude (automated reviewer).
+- `2026-12-11T20:13:56Z` Review of trap-stale-map: approved by Claude (automated reviewer).
+- `2026-12-11T20:26:27Z` Review of trap-three-system-hydra: approved by Claude (automated reviewer).
+- `2026-12-11T20:38:50Z` Review of trap-vanishing-path: approved by Claude (automated reviewer).

@@ -1,0 +1,147 @@
+Run record: the refinement agenda
+scrum-refinement-agenda, attempt scrum-attempt-004. Made by scripts/record_run.py. Nothing here contacts anything.
+
+The backlog is made up. The program counts and compares the fields recorded on each item. It does not read
+descriptions, and it believes the fields. The labels in brackets say what each check read; the script's first
+lines explain them.
+
+==============================================================================
+1. THE AGENDA IS GENERATED TWICE, into two new files in a temporary folder
+$ python3 -B skills/scrum-refinement-agenda/agenda.py build --backlog context/scrum/refinement/backlog.md --out (temporary)/run-1.md
+------------------------------------------------------------------------------
+Backlog: backlog.md, 20 items. Ready and left off: 7. Needing refinement: 13.
+Time box: 60 minutes. On the agenda: 4, using 60 minutes. Left out for lack of time: 9.
+  1. RB-11  blocked  20 min
+  2. RB-07  blocked  10 min
+  3. RB-18  risk     20 min
+  4. RB-12  risk     10 min
+Agenda sha256: 37a40845eea3b70b664efae7e4527086356e53bb52cff7b8d5905d707f8171dd
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/scrum-refinement-agenda/agenda.py build --backlog context/scrum/refinement/backlog.md --out (temporary)/run-2.md
+------------------------------------------------------------------------------
+Backlog: backlog.md, 20 items. Ready and left off: 7. Needing refinement: 13.
+Time box: 60 minutes. On the agenda: 4, using 60 minutes. Left out for lack of time: 9.
+  1. RB-11  blocked  20 min
+  2. RB-07  blocked  10 min
+  3. RB-18  risk     20 min
+  4. RB-12  risk     10 min
+Agenda sha256: 37a40845eea3b70b664efae7e4527086356e53bb52cff7b8d5905d707f8171dd
+------------------------------------------------------------------------------
+exit code: 0
+sha256 of run-1.md, worked out by this script: 37a40845eea3b70b664efae7e4527086356e53bb52cff7b8d5905d707f8171dd
+sha256 of run-2.md, worked out by this script: 37a40845eea3b70b664efae7e4527086356e53bb52cff7b8d5905d707f8171dd
+sha256 of the saved context/scrum/refinement/agenda.md:      37a40845eea3b70b664efae7e4527086356e53bb52cff7b8d5905d707f8171dd
+  ok   [bytes] THE TWO RUNS GAVE THE SAME FILE, byte for byte, so the same order (criterion 6)
+  ok   [tool's words] [bytes] the two runs printed the same words, and the checksum the tool printed is the file's
+  ok   [bytes] the saved agenda.md is that same file
+  ok   [agenda] [typed] the order on the agenda is the one typed in this script: RB-11, RB-07, RB-18, RB-12
+  ok   [tool's words] [agenda] [typed] what the tool printed above agrees with the file: the same order, and the counts typed in this script
+
+==============================================================================
+2. THE ITEMS EXCLUDED AS READY
+$ python3 -B skills/scrum-refinement-agenda/agenda.py ready --backlog context/scrum/refinement/backlog.md
+------------------------------------------------------------------------------
+Ready by the standard, and left off the agenda: 7 of 20 items.
+  RB-01  acceptance_criteria 3; open_questions 0; waits_on none; estimate_points 3; risk_level low; risk_mitigation none
+  RB-02  acceptance_criteria 2; open_questions 0; waits_on none; estimate_points 2; risk_level low; risk_mitigation none
+  RB-04  acceptance_criteria 4; open_questions 0; waits_on none; estimate_points 5; risk_level medium; risk_mitigation written down
+  RB-09  acceptance_criteria 2; open_questions 0; waits_on DEP-02 (done); estimate_points 3; risk_level low; risk_mitigation none
+  RB-14  acceptance_criteria 3; open_questions 0; waits_on none; estimate_points 3; risk_level low; risk_mitigation none
+  RB-17  acceptance_criteria 2; open_questions 0; waits_on none; estimate_points 1; risk_level low; risk_mitigation none
+  RB-20  acceptance_criteria 3; open_questions 0; waits_on none; estimate_points 5; risk_level low; risk_mitigation none
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [typed] the items the tool calls ready are the seven typed in this script
+  ok   [backlog] THIS SCRIPT'S OWN READING of the five conditions, from the backlog's fields, gives the same seven as ready (criterion 4)
+  ok   [agenda] [typed] the agenda lists those seven under "Left off: ready", and none of them is on it
+
+==============================================================================
+3. THIS SCRIPT'S OWN LOOK AT THE AGENDA, without the program. It reads run-1.md, which part 1 showed to be the saved agenda.md.
+The backlog has 20 items. On the agenda: 4. Left out for lack of time: 9. Left off as ready: 7.
+  ok   [backlog] [agenda] every item of the backlog is in exactly one of the three lists, and the backlog has at least fifteen
+  ok   [agenda] EACH ITEM ON THE AGENDA LISTS AT LEAST ONE REASON (criterion 1): RB-11 2, RB-07 1, RB-18 3, RB-12 1
+  ok   [backlog] [agenda] EACH REASON NAMES A RECORDED SIGNAL (criterion 2), and for each item on the agenda they are exactly the conditions this script's own reading says it fails, each under its kind
+  ok   [backlog] [agenda] the value given with each reason is the value this script works out from the backlog: the number recorded, every unfinished thing waited on with its state, the risk level and that no mitigation is written
+  ok   [backlog] [agenda] EACH ITEM SHOWS THE VALUES THAT PUT IT IN ITS POSITION (criterion 7): planned_for, the worst reason, the number of reasons and position, and the line of every signal, each whole line built by this script from the backlog and found in the agenda
+  ok   [agenda] THE ORDER AND ITS WEIGHTING ARE STATED (criterion 3): the four comparisons, the whole order of the kinds of reason, and the five conditions of the standard are in the file, word for word
+  ok   [backlog] [agenda] THE STATED ORDER IS THE ONE USED: this script sorted the thirteen items by the four stated comparisons, from its own reading of the backlog, and got the agenda's order followed by the left-out list's
+  ok   [agenda] [typed] the whole order, the agenda and then the items left out, is the one typed in this script
+  ok   [agenda] [typed] each item's minutes are the ones typed in this script
+  ok   [agenda] [typed] IT FITS THE STATED TIME BOX (criterion 5): the minutes on the agenda add up to 60 of 60, the last running total is that sum, and the first item left out needs 7, which would not fit
+  ok   [backlog] [agenda] [typed] IT SAYS WHAT WAS LEFT OUT (criterion 5): 9 items, the number typed here, each with its place, its worst reason, when it is planned for and its reasons with their values, all as this script works them out from the backlog
+  note The minutes are a fixed rule that was chosen. Nothing here shows that an item needs the minutes it is given.
+
+==============================================================================
+4. A SECOND LOOK MOVED ONE ITEM. The first agenda is kept in first-look/, with the backlog it was made from.
+$ python3 -B skills/scrum-refinement-agenda/agenda.py build --backlog (attempt)/first-look/backlog-first-look.md --out (temporary)/first-again.md
+------------------------------------------------------------------------------
+Backlog: backlog-first-look.md, 20 items. Ready and left off: 7. Needing refinement: 13.
+Time box: 60 minutes. On the agenda: 4, using 60 minutes. Left out for lack of time: 9.
+  1. RB-18  blocked  20 min
+  2. RB-11  blocked  20 min
+  3. RB-07  blocked  10 min
+  4. RB-12  risk     10 min
+Agenda sha256: 095cac96d26aec9fbf4d2cd73f79a799a8d841a62bcfbe9d4285a6f2e0e713f3
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [bytes] the saved first agenda is what the program gives today for the first backlog
+Lines that differ between the first backlog and the one handed in: 1.
+    was:  - waits_on: DEP-01
+    now:  - waits_on: none
+  ok   [bytes] [agenda] [typed] one line of one item changed (RB-18 no longer waits on DEP-01), and RB-18 moved from first to third: RB-18, RB-11, RB-07, RB-12 became RB-11, RB-07, RB-18, RB-12
+  note Why that line was wrong is in PROOF.md. This shows the move and its one cause. It also shows that one wrong field put the wrong item first.
+
+==============================================================================
+5. A PINNED ITEM, and its effect on the rest (a stretch goal)
+$ python3 -B skills/scrum-refinement-agenda/agenda.py build --backlog context/scrum/refinement/backlog.md --pins context/scrum/refinement/pins.md --out (temporary)/pinned.md
+------------------------------------------------------------------------------
+Backlog: backlog.md, 20 items. Ready and left off: 7. Needing refinement: 13.
+Time box: 60 minutes. On the agenda: 4, using 57 minutes. Left out for lack of time: 9.
+  1. RB-05  unclear   7 min  (pinned)
+  2. RB-11  blocked  20 min
+  3. RB-07  blocked  10 min
+  4. RB-18  risk     20 min
+Agenda sha256: 4243915950f73e75c1abf7b60faaa6ac02ac86407fe2122d4955ae727e22da7c
+------------------------------------------------------------------------------
+exit code: 0
+    - On the agenda without the pins: RB-11, RB-07, RB-18, RB-12.
+    - On the agenda with them: RB-05, RB-11, RB-07, RB-18.
+    - Brought on by the pins: RB-05.
+    - PUSHED OUT of the time box by the pins: RB-12.
+    - Minutes used without the pins: 60. With them: 57.
+  ok   [bytes] [agenda] [typed] RB-05 is first because it is pinned, it says it would have been fifth, RB-12 is pushed out of the time box, and the saved agenda-pinned.md is this file
+
+==============================================================================
+6. WHAT THE PROGRAM REFUSES, AND THAT ONE FIELD MOVES AN ITEM. All on copies in the temporary folder.
+a) Two items are given the same position.
+    REFUSED: copy.md RB-12: position 11 is also the position of RB-11
+  ok   [tool's words] refused, exit code 1, no agenda written, and the reason names it: "position 11 is also the position of RB-11"
+b) An item waits on something the backlog does not have.
+    REFUSED: copy.md RB-11: waits_on names 'DEP-33', which is neither another item nor an outside dependency of this backlog
+  ok   [tool's words] refused, exit code 1, no agenda written, and the reason names it: "waits_on names 'DEP-33'"
+c) A count is written as a word.
+    REFUSED: copy.md RB-06: acceptance_criteria is 'none yet', which is not a whole number from 0 to 999
+  ok   [tool's words] refused, exit code 1, no agenda written, and the reason names it: "acceptance_criteria is 'none yet', which is not a whole number"
+d) A field's name is misspelled.
+    REFUSED: copy.md line 192: RB-12 has a field called 'risk'. The fields are: position, planned_for, acceptance_criteria, open_questions, waits_on, estimate_points, risk_level, risk_mitigation
+  ok   [tool's words] refused, exit code 1, no agenda written, and the reason names it: "has a field called 'risk'"
+e) A title tries to carry Markdown into the agenda.
+    REFUSED: copy.md line 184: a heading is not `### ID · Title`, with an ID such as RB-07 and a title of plain letters, digits and , . ' ( ) / & -
+  ok   [tool's words] refused, exit code 1, no agenda written, and the reason names it: "a heading is not `### ID · Title`"
+f) A ready item is pinned.
+    REFUSED: pin-ready.md line 1: RB-01 is pinned and meets the readiness standard. A ready item is not put on a refinement agenda
+  ok   [tool's words] refused: a ready item is not put on a refinement agenda
+g) The agenda is to be written over the backlog itself.
+    REFUSED: --out is a file this run reads. Nothing was written
+  ok   [tool's words] [bytes] refused, and the backlog has the checksum it had before the attempt
+h) ONE FIELD CHANGED: RB-11 no longer waits on DEP-03. The agenda becomes: RB-07, RB-18, RB-11, RB-12, RB-05.
+  ok   [agenda] the order follows the field: RB-11 is no longer first, and RB-07, which still waits on something, is
+
+  ok   [bytes] the four files in context/scrum/refinement have the checksums they had when this record began, and the folder holds no other file: this record wrote nothing there
+
+WHAT THIS DOES NOT SHOW. That the fields in the backlog are right: section 4 is a case where one was not. That this
+order is the right one for a team: it was chosen. That any item needs the minutes it is given. No person other than
+the participant is shown here to have read any of it.
+
+RESULT: ALL CHECKS PASSED. 31 checks.

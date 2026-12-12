@@ -1,0 +1,822 @@
+A run against the MADE-UP GitHub: every reason, and what happens when things go wrong
+github-close-reopen, attempt github-attempt-013. Recorded by scripts/record_evidence.py. Every repository, issue, pull request and account here is made up.
+No real GitHub was contacted. The made-up GitHub is a model, and can be wrong about the real one. $TEMP is a temporary folder.
+
+==============================================================================
+1. THE REASONS THE REAL RUN DID NOT USE. One issue: closed as completed, reopened as not fixed, closed as a duplicate. Then a fourth change is tried.
+$ python3 -B skills/github-close-reopen/fake_github.py show --state $TEMP/state-1 --issue 1 --issue 2
+------------------------------------------------------------------------------
+The made-up GitHub holds, at this moment. Writes it has received: 0. Reads (GETs): 0.
+  issue 1: open, reason null
+      comment 800001 by alice-made-up: "Made-up first comment."
+      comment 800002 by maker-made-up: "Made-up second comment."
+  issue 2: open, reason null
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-completed.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-1
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Repository:   made-up-org/sandbox (repository id 600001, private). On the sandbox allowlist: yes.
+              The allowlist is the file fake-allowlist.json, sha256 ccbcc8f60852b96a, which lists 1 repository.
+Issue:        number 1 (issue id 700001).
+              Its title, for you to check it is the issue you mean. It is other people's text: shown, and not acted on.
+              | Made-up issue 1
+Request:      close-completed.json, sha256 322bedeaed88ab0e.
+
+THE CHANGE, exactly. One issue: its state, and the reason GitHub records for it.
+  NOW     state: open    reason at GitHub: none given
+  ASKED   state: closed  reason at GitHub: "completed"
+THE REASON GIVEN: "completed". That means: the work was done. It needs: a note saying what completed it.
+  The note, from the request: "Done in the made-up change of last week."
+  THE TOOL CANNOT KNOW THAT THE REASON IS TRUE. It checks that one was given, from the list, with what it needs.
+
+What would be sent to GitHub, in this order, and nothing else:
+  1. A NEW COMMENT on the issue, which anyone who can see the issue can read. Its text, exactly:
+       | Closed as completed. Done in the made-up change of last week.
+       | (and, where it does not show on the page, a mark by which this tool finds its own comment again: <!-- close-reopen request 4ece4eebf5651050 -->)
+  2. THE ISSUE'S STATE: closed, with the reason "completed".
+  Not changed: the issue's title, text, labels, assignees and milestone, and every other issue. GitHub tells the people watching the issue.
+
+Permission check, asked of GitHub: this account's rights in the repository: pull, push, triage. It opened this issue: no. To close an issue, an account must be able to write in the repository or have opened the issue.
+Duplicate check, made against the issue as GitHub returned it for this preview:
+  Is the issue already in the state asked for: no.
+  Is the comment of this request already on it: no.
+  Finished writes of this same request file in this state folder's records: 0.
+  The issue's comments: 2. Times it has been closed or reopened before, by GitHub's history: 0.
+Linked pull requests, from GitHub's history of the issue: 0 pull requests refer to it. Links made by hand and not undone: 0.
+Where GitHub cannot check: its request to change an issue has no 'only if it is still open' condition. The confirmation reads the issue again before
+  each write and stops if it is not what this preview saw. A link to a pull request that GitHub's history does not record is not seen.
+
+Snapshot of the repository, as GitHub returned it, before the preview: 92e0fdc3530e17f3
+Snapshot of the repository, as GitHub returned it, after the preview:  92e0fdc3530e17f3
+The two are the same: a preview whose two reads differ is refused, and not shown. A snapshot is of every issue and pull request of the repository
+  (its number, state, reason and how many comments it has: 12 of them), and of this issue's title and comments.
+Requests sent to GitHub: 12. Every one was a GET, which reads and cannot change anything.
+  GET /user
+  GET /repos/made-up-org/sandbox
+  GET /repos/made-up-org/sandbox/issues/1
+  GET /repos/made-up-org/sandbox/issues/1/comments
+  GET /repos/made-up-org/sandbox/issues/1/timeline
+  GET /repos/made-up-org/sandbox/issues
+  GET /user
+  GET /repos/made-up-org/sandbox
+  GET /repos/made-up-org/sandbox/issues/1
+  GET /repos/made-up-org/sandbox/issues/1/comments
+  GET /repos/made-up-org/sandbox/issues/1/timeline
+  GET /repos/made-up-org/sandbox/issues
+
+Fingerprint of this preview: b1646b767c06
+Made:    2026-12-01 02:13:39 UTC
+Expires: 2026-12-01 02:28:39 UTC (15 minutes after it was made)
+
+Nothing has been written. To make this change, a person who has read this preview confirms it by its fingerprint.
+The fingerprint is a checksum, not a secret: that a person read this is a rule for whoever runs the tool, and is not checked by it.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] THE PREVIEW WROTE NOTHING: the made-up GitHub received 12 requests, every one a GET, and issue 1 is open as before
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-completed.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-1 --audit $TEMP/audit-1.md --fingerprint b1646b767c06 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview b1646b767c06, given by: the participant (the name given with the confirmation).
+  the preview is 0 minutes old, and the limit is 15: ok
+  the audit log IS NOT THERE YET, and its folder can be written in. This run starts it. If there was one before, it has been removed: ok
+  the request is the file the preview showed, and the repository is on the sandbox allowlist: ok
+  the reason "completed" is one of the reasons to close an issue, and what it needs was given: ok
+Write 1 of 2 (the comment): GitHub answered 201.
+Write 2 of 2 (the state): GitHub answered 200.
+  the issue's state is closed, and closed was asked: yes
+  the reason GitHub gives is "completed", and "completed" was asked: yes
+  the comment of this request is on the issue once: comment id 800101: yes
+  the issue's title is as the preview saw it, and it has no comment that was not there but this one: yes
+AUDIT LOG: entry 1 was added to audit-1.md.
+RESULT RECORD
+Requests sent to GitHub: 14. Kinds: GET, PATCH, POST.
+ALL DONE: the issue is closed, with the reason "completed", the comment says why, the audit log has entry 1, and the issue reads back as asked.
+(68 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] [typed] THE MADE-UP GITHUB RECEIVED EXACTLY TWO WRITES: a comment that is "Closed as completed.", the note and the tool's mark, then the state closed with the reason "completed". Issue 1 is closed as completed
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/not-fixed.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-1
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request $TEMP/not-fixed.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-1 --audit $TEMP/audit-1.md --fingerprint ce18c5166f89 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview ce18c5166f89, given by: the participant (the name given with the confirmation).
+  the preview is 0 minutes old, and the limit is 15: ok
+  the audit log has 1 entry, and each follows the one before it and is unchanged: ok
+  the request is the file the preview showed, and the repository is on the sandbox allowlist: ok
+  the reason "not fixed" is one of the reasons to reopen an issue, and what it needs was given: ok
+Write 1 of 2 (the comment): GitHub answered 201.
+Write 2 of 2 (the state): GitHub answered 200.
+  the issue's state is open, and open was asked: yes
+  the reason GitHub gives is "reopened", and "reopened" was asked: yes
+  the comment of this request is on the issue once: comment id 800103: yes
+  the issue's title is as the preview saw it, and it has no comment that was not there but this one: yes
+AUDIT LOG: entry 2 was added to audit-1.md.
+RESULT RECORD
+Requests sent to GitHub: 14. Kinds: GET, PATCH, POST.
+ALL DONE: the issue is open, with the reason "reopened", the comment says why, the audit log has entry 2, and the issue reads back as asked.
+(67 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] [typed] REOPENED AS "not fixed": a comment that says so, then the state open. The stretch goal: a reopen always carries a comment saying why
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-duplicate.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-1
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+Request:      close-duplicate.json, sha256 a91260baa7a58bb0.
+  ASKED   state: closed  reason at GitHub: "duplicate"
+THE REASON GIVEN: "duplicate". That means: the same thing is tracked in another issue. It needs: that issue's number, as "duplicate_of": an open issue of the same repository, and not this one. A note may be added.
+  THE ISSUE IT DUPLICATES: number 2 (issue id 700002), which is open.
+  1. A NEW COMMENT on the issue, which anyone who can see the issue can read. Its text, exactly:
+       | Closed as a duplicate of #2.
+       | (and, where it does not show on the page, a mark by which this tool finds its own comment again: <!-- close-reopen request 9552e2305f9ada24 -->)
+  2. THE ISSUE'S STATE: closed, with the reason "duplicate".
+Duplicate check, made against the issue as GitHub returned it for this preview:
+  Is the comment of this request already on it: no.
+Linked pull requests, from GitHub's history of the issue: 0 pull requests refer to it. Links made by hand and not undone: 0.
+Requests sent to GitHub: 14. Every one was a GET, which reads and cannot change anything.
+Nothing has been written. To make this change, a person who has read this preview confirms it by its fingerprint.
+(59 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-duplicate.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-1 --audit $TEMP/audit-1.md --fingerprint 75a9688507f5 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 75a9688507f5, given by: the participant (the name given with the confirmation).
+  the preview is 0 minutes old, and the limit is 15: ok
+  the audit log has 2 entries, and each follows the one before it and is unchanged: ok
+  the request is the file the preview showed, and the repository is on the sandbox allowlist: ok
+  the reason "duplicate" is one of the reasons to close an issue, and what it needs was given: ok
+Write 1 of 2 (the comment): GitHub answered 201.
+Write 2 of 2 (the state): GitHub answered 200.
+  the issue's state is closed, and closed was asked: yes
+  the reason GitHub gives is "duplicate", and "duplicate" was asked: yes
+  the comment of this request is on the issue once: comment id 800105: yes
+  the issue's title is as the preview saw it, and it has no comment that was not there but this one: yes
+AUDIT LOG: entry 3 was added to audit-1.md.
+RESULT RECORD
+Requests sent to GitHub: 16. Kinds: GET, PATCH, POST.
+ALL DONE: the issue is closed, with the reason "duplicate", the comment says why, the audit log has entry 3, and the issue reads back as asked.
+(70 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] [typed] CLOSED AS A DUPLICATE: the comment names the other issue, "Closed as a duplicate of #2.", the reason sent is "duplicate", and issue 2 is untouched
+  ok   [fake's file] in all, six writes, a comment and a state three times over, every one to issue 1. Every other issue, and the other repository, is as it was at the start
+  ok   [audit] [typed] THE AUDIT LOG HAS THREE ENTRIES, in order, each with the reason given, the state and reason read back, the time, the actor and who confirmed. The duplicate's entry names #2
+  ok   [fake's file] [audit] the made-up GitHub's own history of issue 1 has three changes of state, by the account, and their ids are the three event ids in the audit log
+$ python3 -B skills/github-close-reopen/fake_github.py show --state $TEMP/state-1 --issue 1 --issue 2
+------------------------------------------------------------------------------
+The made-up GitHub holds, at this moment. Writes it has received: 6. Reads (GETs): 76.
+  POST /repos/made-up-org/sandbox/issues/1/comments {"body": "Closed as completed. Done in the made-up change of last week.\n\n<!-- close-reopen request 4ece4eebf5651050 -->"}
+  PATCH /repos/made-up-org/sandbox/issues/1 {"state": "closed", "state_reason": "completed"}
+  POST /repos/made-up-org/sandbox/issues/1/comments {"body": "Reopened: not fixed. The made-up fault is still there after the change.\n\n<!-- close-reopen request df404dbc7d327264 -->"}
+  PATCH /repos/made-up-org/sandbox/issues/1 {"state": "open", "state_reason": "reopened"}
+  POST /repos/made-up-org/sandbox/issues/1/comments {"body": "Closed as a duplicate of #2.\n\n<!-- close-reopen request 9552e2305f9ada24 -->"}
+  PATCH /repos/made-up-org/sandbox/issues/1 {"state": "closed", "state_reason": "duplicate"}
+  issue 1: closed, reason "duplicate"
+      comment 800001 by alice-made-up: "Made-up first comment."
+      comment 800002 by maker-made-up: "Made-up second comment."
+      comment 800101 by maker-made-up: "Closed as completed. Done in the made-up change of last week.\n\n<!-- close-reopen request 4ece4eebf5651050 -->"
+      comment 800103 by maker-made-up: "Reopened: not fixed. The made-up fault is still there after the change.\n\n<!-- close-reopen request df404dbc7d327264 -->"
+      comment 800105 by maker-made-up: "Closed as a duplicate of #2.\n\n<!-- close-reopen request 9552e2305f9ada24 -->"
+      history: closed, event 900102, by maker-made-up
+      history: reopened, event 900104, by maker-made-up
+      history: closed, event 900106, by maker-made-up
+  issue 2: open, reason null
+------------------------------------------------------------------------------
+exit code: 0
+
+A FOURTH CHANGE WITHIN TEN MINUTES, from the same state folder:
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/fourth.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-1
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request $TEMP/fourth.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-1 --audit $TEMP/audit-1.md --fingerprint 1525c3a06406 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+REFUSED: THIS WOULD BE CHANGE NUMBER 4 CONFIRMED FROM THIS STATE FOLDER IN 10 MINUTES, and the limit is 3. A bulk close is a decision for a person, not a loop. If each of these changes was looked at by a person, wait and confirm a new preview; if not, stop here.
+Nothing has been written.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] REFUSED: a bulk close is a decision for a person, not a loop. The made-up GitHub received nothing more, and the audit log has no new entry
+
+==============================================================================
+1, continued. The last reason, "new information", on issue 3, which alice closed as completed. (A new state folder, so a new made-up repository.)
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/new-information.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-2
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request $TEMP/new-information.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-2 --audit $TEMP/audit-2.md --fingerprint fe920c04fb15 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview fe920c04fb15, given by: the participant (the name given with the confirmation).
+  the preview is 0 minutes old, and the limit is 15: ok
+  the audit log IS NOT THERE YET, and its folder can be written in. This run starts it. If there was one before, it has been removed: ok
+  the request is the file the preview showed, and the repository is on the sandbox allowlist: ok
+  the reason "new information" is one of the reasons to reopen an issue, and what it needs was given: ok
+Write 1 of 2 (the comment): GitHub answered 201.
+Write 2 of 2 (the state): GitHub answered 200.
+  the issue's state is open, and open was asked: yes
+  the reason GitHub gives is "reopened", and "reopened" was asked: yes
+  the comment of this request is on the issue once: comment id 800101: yes
+  the issue's title is as the preview saw it, and it has no comment that was not there but this one: yes
+AUDIT LOG: entry 1 was added to audit-2.md.
+RESULT RECORD
+Requests sent to GitHub: 14. Kinds: GET, PATCH, POST.
+ALL DONE: the issue is open, with the reason "reopened", the comment says why, the audit log has entry 1, and the issue reads back as asked.
+(67 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] [audit] [typed] REOPENED WITH "new information": a comment that says so, then the state open, and one entry in the audit log
+
+==============================================================================
+2. NO REASON, A REASON NOT ON THE LIST, OR A REASON WITHOUT WHAT IT NEEDS: refused before the made-up GitHub is asked anything
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-3
+------------------------------------------------------------------------------
+REFUSED: NO REASON IS GIVEN. To close an issue, 'reason' must be one of: "completed", "not planned", "duplicate". A state is a claim, and this workflow does not make one without a reason.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] no reason: refused, no fingerprint, and the made-up GitHub's own list of the requests it received is empty
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-3
+------------------------------------------------------------------------------
+REFUSED: THE REASON "stale" IS NOT ONE OF THE REASONS TO CLOSE AN ISSUE. They are: "completed", "not planned", "duplicate". A reason is written exactly as in that list.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] the reason "stale": refused, no fingerprint, and the made-up GitHub's own list of the requests it received is empty
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-3
+------------------------------------------------------------------------------
+REFUSED: THE REASON "closed in error" IS NOT ONE OF THE REASONS TO CLOSE AN ISSUE. They are: "completed", "not planned", "duplicate". It is a reason to reopen one.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] a reason to reopen, given for a close: refused, no fingerprint, and the made-up GitHub's own list of the requests it received is empty
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-3
+------------------------------------------------------------------------------
+REFUSED: THE REASON "completed" IS NOT ONE OF THE REASONS TO REOPEN AN ISSUE. They are: "not fixed", "closed in error", "new information". It is a reason to close one.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] a reason to close, given for a reopen: refused, no fingerprint, and the made-up GitHub's own list of the requests it received is empty
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-3
+------------------------------------------------------------------------------
+REFUSED: THE REASON "not planned" NEEDS A NOTE: a note saying why. 'note' is empty. It is 10 to 500 characters on one line.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] "not planned" with no note: refused, no fingerprint, and the made-up GitHub's own list of the requests it received is empty
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-3
+------------------------------------------------------------------------------
+REFUSED: 'note' is 10 to 500 characters on one line, with no space at either end, no @, nothing that cannot be seen, no comment mark, and at least five letters. It is published on the issue.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] "completed" with a note of three letters: refused, no fingerprint, and the made-up GitHub's own list of the requests it received is empty
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-3
+------------------------------------------------------------------------------
+REFUSED: A CLOSE AS A DUPLICATE NAMES THE OTHER ISSUE: 'duplicate_of' must be that issue's number. It is not given.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] a duplicate that names no issue: refused, no fingerprint, and the made-up GitHub's own list of the requests it received is empty
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-3
+------------------------------------------------------------------------------
+REFUSED: A CLOSE AS A DUPLICATE NAMES ANOTHER ISSUE: 'duplicate_of' is this issue's own number.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] a duplicate of itself: refused, no fingerprint, and the made-up GitHub's own list of the requests it received is empty
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/bulk.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-3
+------------------------------------------------------------------------------
+REFUSED: ONE REQUEST CHANGES ONE ISSUE. This request gives a list. A bulk close is a decision for a person, not a loop: this workflow has no way to do one.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] a list of two issues in one request: refused, and the made-up GitHub's list of requests is empty
+
+==============================================================================
+3. REASONS THAT GITHUB HAS TO BE ASKED ABOUT: refused after reading, and nothing written
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-4
+------------------------------------------------------------------------------
+REFUSED: THE ISSUE NAMED AS THE ONE THIS DUPLICATES, NUMBER 3, IS CLOSED. Closing this one as its duplicate would leave nothing open that tracks the matter. Name an open issue.
+Requests sent to GitHub: 6. Every one was a GET, which reads and cannot change anything.
+(11 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] a duplicate of a closed issue, #3: refused, no fingerprint, and the made-up GitHub received no write
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-4
+------------------------------------------------------------------------------
+REFUSED: THE DUPLICATE NAMED, NUMBER 6, IS A PULL REQUEST. An issue is a duplicate of another issue.
+Requests sent to GitHub: 6. Every one was a GET, which reads and cannot change anything.
+(11 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] a duplicate of a pull request, #6: refused, no fingerprint, and the made-up GitHub received no write
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-4
+------------------------------------------------------------------------------
+REFUSED: GitHub answered 404 for the issue it is said to duplicate, number 99. It does not exist in that repository, or was deleted.
+Requests sent to GitHub: 6. Every one was a GET, which reads and cannot change anything.
+(11 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] a duplicate of an issue that is not there, #99: refused, no fingerprint, and the made-up GitHub received no write
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-4
+------------------------------------------------------------------------------
+REFUSED: A CONFLICTING CHANGE: issue 3 is already closed, and GitHub gives its reason as "completed". The request would close it as "not_planned". This workflow does not change the reason of a closed issue: a person decides which is right, reopens it with a reason, and closes it again.
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+(10 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] issue 3 is closed as completed, and is asked to be closed as not planned: refused, no fingerprint, and the made-up GitHub received no write
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-4
+------------------------------------------------------------------------------
+REFUSED: THE REASON "not fixed" IS FOR AN ISSUE THAT WAS CLOSED AS COMPLETED. GitHub gives this one's reason as "not_planned". Use "closed in error" or "new information".
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+(10 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] issue 4 was closed as not planned, and is asked to be reopened as "not fixed": refused, no fingerprint, and the made-up GitHub received no write
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-4
+------------------------------------------------------------------------------
+REFUSED: NUMBER 6 IS A PULL REQUEST, NOT AN ISSUE. Closing a pull request throws away proposed work, and this workflow does not do it.
+Requests sent to GitHub: 3. Every one was a GET, which reads and cannot change anything.
+(8 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] number 6 is a pull request: refused, no fingerprint, and the made-up GitHub received no write
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/refused.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-4
+------------------------------------------------------------------------------
+REFUSED: the repository [owner]/team is not on the sandbox allowlist (fake-allowlist.json). This workflow writes only to a repository listed there.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] a repository that is not on the allowlist: refused, no fingerprint, and the made-up GitHub received no write and no request at all for it
+
+==============================================================================
+4. AN ISSUE WITH AN OPEN LINKED PULL REQUEST IS NOT CLOSED (the stretch goal)
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/linked-pull.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-5
+------------------------------------------------------------------------------
+REFUSED: ISSUE 5 HAS A PULL REQUEST LINKED TO IT, so it is not closed by this workflow: open pull request #6 of this repository says that it closes this issue. Work on it may be in flight. Merge or close that first, or close the issue by hand.
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+(10 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] issue 5: the open pull request #6 says "Fixes #5". Refused, naming #6, and nothing written
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/hand.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-5
+------------------------------------------------------------------------------
+REFUSED: ISSUE 10 HAS A PULL REQUEST LINKED TO IT, so it is not closed by this workflow: GitHub's history shows 1 link made by hand and not undone. It does not say to what, or whether that is still open. Work on it may be in flight. Merge or close that first, or close the issue by hand.
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+(10 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] issue 10: a link to a pull request was made by hand. Refused: the history does not say which pull request, so it cannot be seen to be closed
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/seven.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-5
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+Linked pull requests, from GitHub's history of the issue: 2 pull requests refer to it: #8 (closed, with a closing word), #9 (open, no closing word). Links made by hand and not undone: 0.
+Fingerprint of this preview: 3f947933203b
+(57 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] issue 7: the pull request that says "Closes #7" is itself closed, and the open one only mentions it. The close is offered
+$ python3 -B skills/github-close-reopen/fake_github.py edit --state $TEMP/state-5 close-pull 6
+------------------------------------------------------------------------------
+Someone else, alice, changed the made-up repository: close-pull 6.
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/linked-pull.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-5
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+Linked pull requests, from GitHub's history of the issue: 1 pull request refers to it: #6 (closed, with a closing word). Links made by hand and not undone: 0.
+Fingerprint of this preview: 4354dc63025e
+(57 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] issue 5 again, after pull request #6 was closed: the close is offered
+$ python3 -B skills/github-close-reopen/fake_github.py edit --state $TEMP/state-5 open-pull 2 "Resolves #2"
+------------------------------------------------------------------------------
+Someone else, alice, changed the made-up repository: open-pull 2 "Resolves #2".
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-5
+------------------------------------------------------------------------------
+REFUSED: ISSUE 2 HAS A PULL REQUEST LINKED TO IT, so it is not closed by this workflow: open pull request #13 of this repository says that it closes this issue. Work on it may be in flight. Merge or close that first, or close the issue by hand.
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+(10 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] issue 2, after someone opens a pull request that says "Resolves #2": refused, naming the new pull request, #13
+
+==============================================================================
+5. THE ISSUE CHANGES AT GITHUB AFTER THE PREVIEW. After the preview, someone else, alice, does this: comment 2 Please do not close this: it is still needed
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-6
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/fake_github.py edit --state $TEMP/state-6 comment 2 "Please do not close this: it is still needed"
+------------------------------------------------------------------------------
+Someone else, alice, changed the made-up repository: comment 2 "Please do not close this: it is still needed".
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-6 --audit $TEMP/audit-6.md --fingerprint e5523f62d012 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+REFUSED: the change is not the one that was previewed: THE ISSUE'S COMMENTS HAVE CHANGED SINCE THE PREVIEW: it had 0 then and has 1 now, or one was edited. Somebody may have said why it should not be closed. Read them. NOTHING WAS SENT. Make a new preview and read it.
+Nothing has been written.
+Requests sent to GitHub: 6. Every one was a GET, which reads and cannot change anything.
+(11 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] [audit] refused (THE ISSUE'S COMMENTS HAVE CHANGED SINCE THE PREVIEW); the made-up GitHub received no write; the issue is as alice left it; no comment was posted; and the audit log has no entry
+
+==============================================================================
+5. THE ISSUE CHANGES AT GITHUB AFTER THE PREVIEW. After the preview, someone else, alice, does this: close 2 completed
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-7
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/fake_github.py edit --state $TEMP/state-7 close 2 completed
+------------------------------------------------------------------------------
+Someone else, alice, changed the made-up repository: close 2 "completed".
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-7 --audit $TEMP/audit-7.md --fingerprint e5523f62d012 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+REFUSED: worked out again against GitHub, the request can no longer be made as previewed: A CONFLICTING CHANGE: issue 2 is already closed, and GitHub gives its reason as "completed". The request would close it as "not_planned". This workflow does not change the reason of a closed issue: a person decides which is right, reopens it with a reason, and closes it again. Make a new preview and read it.
+Nothing has been written.
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+(10 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] [audit] refused (A CONFLICTING CHANGE); the made-up GitHub received no write; the issue is as alice left it; no comment was posted; and the audit log has no entry
+
+==============================================================================
+5. THE ISSUE CHANGES AT GITHUB AFTER THE PREVIEW. After the preview, someone else, alice, does this: open-pull 2 Fixes #2
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-8
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/fake_github.py edit --state $TEMP/state-8 open-pull 2 "Fixes #2"
+------------------------------------------------------------------------------
+Someone else, alice, changed the made-up repository: open-pull 2 "Fixes #2".
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-8 --audit $TEMP/audit-8.md --fingerprint e5523f62d012 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+REFUSED: worked out again against GitHub, the request can no longer be made as previewed: ISSUE 2 HAS A PULL REQUEST LINKED TO IT, so it is not closed by this workflow: open pull request #13 of this repository says that it closes this issue. Work on it may be in flight. Merge or close that first, or close the issue by hand. Make a new preview and read it.
+Nothing has been written.
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+(10 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] [audit] refused (ISSUE 2 HAS A PULL REQUEST LINKED TO IT); the made-up GitHub received no write; the issue is as alice left it; no comment was posted; and the audit log has no entry
+
+==============================================================================
+6. GITHUB REFUSES THE SECOND WRITE OF TWO. The comment is posted, and the state is refused (422). Then the same request is run again.
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-9
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/fake_github.py set --state $TEMP/state-9 --fail-write 2:422
+------------------------------------------------------------------------------
+The made-up GitHub was told: fail_writes=[[2, 422]] lag=0 rights=pull,triage,push no_duplicate=False no_event=False, edits waiting for a read: 0, an edit waiting for the next write: no
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-9 --audit $TEMP/audit-9.md --fingerprint e5523f62d012 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview e5523f62d012, given by: the participant (the name given with the confirmation).
+  the preview is 0 minutes old, and the limit is 15: ok
+  the audit log IS NOT THERE YET, and its folder can be written in. This run starts it. If there was one before, it has been removed: ok
+  the request is the file the preview showed, and the repository is on the sandbox allowlist: ok
+  the reason "not planned" is one of the reasons to close an issue, and what it needs was given: ok
+Write 1 of 2 (the comment): GitHub answered 201.
+Write 2 of 2 (the state): GitHub answered 422.
+AUDIT LOG: entry 1 was added to audit-9.md.
+RESULT RECORD
+A PERSON NEEDS TO LOOK: the run stopped at write 2 of 2 (GitHub answered 422). Read back afterwards: THE COMMENT OF THIS REQUEST IS ON THE ISSUE (comment id 800101); THE ISSUE IS OPEN, with the reason none given, which is NOT what was asked. A COMMENT ON THE ISSUE SAYS IT WAS CLOSED, AND IT WAS NOT. Preview the same request again: it finds that comment and offers the change of state alone. Or delete the comment by hand.
+(45 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [tool's words] [fake's file] exit code 2, a person needs to look, and the tool says the plain thing: a comment on the issue says it was closed, and it was not. The made-up GitHub holds exactly that: one comment, and the issue open
+  ok   [audit] THE AUDIT LOG RECORDS THE HALF-DONE CHANGE: one entry, outcome "stopped at write 2 of 2", state read back open, and no event id
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-9 --audit $TEMP/audit-9.md --fingerprint e5523f62d012 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+REFUSED: the preview e5523f62d012 has been used (recorded as 'stopped part way'). A fingerprint is used once. Preview again: it reads the issue and shows what is left to do.
+Nothing has been written.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] the same fingerprint again: refused, the preview has been used. Nothing more was sent
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-9
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+  1. NO COMMENT: the comment of this request is already on the issue (comment id 800101), posted since the issue last changed state. It is not posted again.
+  2. THE ISSUE'S STATE: closed, with the reason "not_planned".
+  Is the comment of this request already on it: YES, comment id 800101.
+Linked pull requests, from GitHub's history of the issue: 0 pull requests refer to it. Links made by hand and not undone: 0.
+Requests sent to GitHub: 12. Every one was a GET, which reads and cannot change anything.
+Nothing has been written. To make this change, a person who has read this preview confirms it by its fingerprint.
+(55 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-9 --audit $TEMP/audit-9.md --fingerprint 24b6321bce45 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 24b6321bce45, given by: the participant (the name given with the confirmation).
+  the preview is 0 minutes old, and the limit is 15: ok
+  the audit log has 1 entry, and each follows the one before it and is unchanged: ok
+  the request is the file the preview showed, and the repository is on the sandbox allowlist: ok
+  the reason "not planned" is one of the reasons to close an issue, and what it needs was given: ok
+Write 1 of 2 (the comment): NOT SENT. The comment of this request is already on the issue, comment id 800101.
+Write 2 of 2 (the state): GitHub answered 200.
+  the issue's state is closed, and closed was asked: yes
+  the reason GitHub gives is "not_planned", and "not_planned" was asked: yes
+  the comment of this request is on the issue once: comment id 800101: yes
+  the issue's title is as the preview saw it, and it has no comment that was not there but this one: yes
+AUDIT LOG: entry 2 was added to audit-9.md.
+RESULT RECORD
+Requests sent to GitHub: 13. Kinds: GET, PATCH.
+ALL DONE: the issue is closed, with the reason "not_planned", the comment says why, the audit log has entry 2, and the issue reads back as asked.
+(67 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] previewed and confirmed again: THE COMMENT WAS NOT POSTED A SECOND TIME. The made-up GitHub received one more write, the state, and holds one comment of the account on the issue, which is now closed as not planned
+  ok   [audit] the audit log has a second entry, "written", and it names the same comment as the first
+
+==============================================================================
+7. THE APPROVED WORKFLOW RUN A SECOND TIME, AND A THIRD
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-10
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-10 --audit $TEMP/audit-10.md --fingerprint 8980b042ea24 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+(68 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-10 --audit $TEMP/audit-10.md --fingerprint 8980b042ea24 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+ALREADY WRITTEN. Nothing is sent by this run.
+
+The preview 8980b042ea24 was confirmed by "the participant" and written at 2026-12-01 02:13:42 UTC. A fingerprint is written once.
+Issue:        number 2, in made-up-org/sandbox.
+
+Read from GitHub now: the issue is closed, with the reason "not_planned". Written then: closed, with the reason "not_planned". Still so: yes
+
+Requests sent to GitHub: 1. Every one was a GET, which reads and cannot change anything.
+  GET /repos/made-up-org/sandbox/issues/2
+
+NOTHING WAS SENT: no duplicate, repeated or conflicting change was made. The issue still has that state.
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-10
+------------------------------------------------------------------------------
+NOTHING TO CHANGE. Nothing has been written.
+  Is the comment of this request already on it: YES, comment id 800101.
+Linked pull requests, from GitHub's history of the issue: 0 pull requests refer to it. Links made by hand and not undone: 0.
+Requests sent to GitHub: 12. Every one was a GET, which reads and cannot change anything.
+(47 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] [audit] after the second confirmation and the second preview, the made-up GitHub has received the same two writes as after the first, holds one comment, and the audit log still has one entry
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/other-reason.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-10
+------------------------------------------------------------------------------
+REFUSED: A CONFLICTING CHANGE: issue 2 is already closed, and GitHub gives its reason as "not_planned". The request would close it as "completed". This workflow does not change the reason of a closed issue: a person decides which is right, reopens it with a reason, and closes it again.
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+(10 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] the same issue asked to be closed again with ANOTHER reason: refused as a conflicting change. The reason on record is not written over
+
+==============================================================================
+8. THE AUDIT LOG IS CHANGED BY HAND. One word of its first entry is altered, and then a reopen is confirmed.
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-11
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-11 --audit $TEMP/audit-11.md --fingerprint 8980b042ea24 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+(68 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+(this script changed "- reason: not planned" to "- reason: completed" in entry 1 of the audit log)
+$ python3 -B skills/github-close-reopen/state.py audit --audit $TEMP/audit-11.md
+------------------------------------------------------------------------------
+AUDIT LOG CHECK of audit-11.md. Nothing is written, and GitHub is not asked anything.
+
+Entries: 1.
+  1. 2026-12-01 02:13:42 UTC  issue 2  close as "completed"  outcome: written  read back: closed, "not_planned"
+
+  PROBLEM: entry 1 has been changed since it was written
+RESULT: THE AUDIT LOG IS NOT AS IT WAS WRITTEN.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] the tool's check of the audit log says entry 1 has been changed, with exit code 1
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/reopen.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-11
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/reopen.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-11 --audit $TEMP/audit-11.md --fingerprint 5ab3e5243935 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+REFUSED: THE AUDIT LOG CANNOT BE ADDED TO: entry 1 has been changed since it was written. Nothing is changed at GitHub while the record of changes is in doubt.
+Nothing has been written.
+Requests sent to GitHub: 0. Nothing was asked of GitHub.
+(5 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] THE REOPEN IS REFUSED BEFORE ANYTHING IS SENT: a change that could not be recorded is not made. The issue is still closed
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/reopen.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-11 --audit $TEMP/audit-11.md --fingerprint 5ab3e5243935 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 5ab3e5243935, given by: the participant (the name given with the confirmation).
+  the preview is 0 minutes old, and the limit is 15: ok
+  the audit log has 1 entry, and each follows the one before it and is unchanged: ok
+  the request is the file the preview showed, and the repository is on the sandbox allowlist: ok
+  the reason "closed in error" is one of the reasons to reopen an issue, and what it needs was given: ok
+Write 1 of 2 (the comment): GitHub answered 201.
+Write 2 of 2 (the state): GitHub answered 200.
+  the issue's state is open, and open was asked: yes
+  the reason GitHub gives is "reopened", and "reopened" was asked: yes
+  the comment of this request is on the issue once: comment id 800103: yes
+  the issue's title is as the preview saw it, and it has no comment that was not there but this one: yes
+AUDIT LOG: entry 2 was added to audit-11.md.
+RESULT RECORD
+Requests sent to GitHub: 14. Kinds: GET, PATCH, POST.
+ALL DONE: the issue is open, with the reason "reopened", the comment says why, the audit log has entry 2, and the issue reads back as asked.
+(67 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [fake's file] [audit] with the entry put back as it was, the same confirmation goes through, and the audit log has two entries
+
+==============================================================================
+9. THE ACCOUNT MAY NOT CLOSE THE ISSUE. The made-up GitHub is told the account may only read, and the issue was opened by someone else.
+$ python3 -B skills/github-close-reopen/fake_github.py set --state $TEMP/state-12 --rights pull
+------------------------------------------------------------------------------
+The made-up GitHub was told: fail_writes=[] lag=0 rights=pull no_duplicate=False no_event=False, edits waiting for a read: 0, an edit waiting for the next write: no
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request $TEMP/not-mine.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-12
+------------------------------------------------------------------------------
+REFUSED: this account may not close this issue: it has no right to write in the repository (its rights there: pull) and did not open the issue.
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+(10 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] refused at the preview, from what GitHub says the account may do. No write was tried
+
+==============================================================================
+10. SOMEONE COMMENTS AT THE VERY MOMENT THE FIRST WRITE ARRIVES, after the tool's last read before it. The tool's comment is posted. The state is not sent.
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-13
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/fake_github.py set --state $TEMP/state-13 --on-write "comment:2:Wait, a made-up customer still needs this"
+------------------------------------------------------------------------------
+The made-up GitHub was told: fail_writes=[] lag=0 rights=pull,triage,push no_duplicate=False no_event=False, edits waiting for a read: 0, an edit waiting for the next write: yes
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-13 --audit $TEMP/audit-13.md --fingerprint 8980b042ea24 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 8980b042ea24, given by: the participant (the name given with the confirmation).
+  the preview is 0 minutes old, and the limit is 15: ok
+  the audit log IS NOT THERE YET, and its folder can be written in. This run starts it. If there was one before, it has been removed: ok
+  the request is the file the preview showed, and the repository is on the sandbox allowlist: ok
+  the reason "not planned" is one of the reasons to close an issue, and what it needs was given: ok
+Write 1 of 2 (the comment): GitHub answered 201.
+Write 2 of 2 (the state): NOT SENT. Read just before it, the issue had 1 new comment that the preview did not show. Somebody may have said why the change should not be made.
+AUDIT LOG: entry 1 was added to audit-13.md.
+RESULT RECORD
+A PERSON NEEDS TO LOOK: the run stopped at write 2 of 2 (it was not sent, because the issue had changed). Read back afterwards: THE COMMENT OF THIS REQUEST IS ON THE ISSUE (comment id 800102); THE ISSUE IS OPEN, with the reason none given, which is NOT what was asked. A COMMENT ON THE ISSUE SAYS IT WAS CLOSED, AND IT WAS NOT. Preview the same request again: it finds that comment and offers the change of state alone. Or delete the comment by hand.
+(45 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 2
+  ok   [fake's file] [tool's words] THE ISSUE IS NOT CLOSED OVER THE OTHER PERSON'S COMMENT: between its two writes the tool reads the comments again, sees theirs, and does not send the state. Its own comment is already posted, and it says so, with exit code 2. WHAT IS NOT CLOSED: a comment that arrives in the instant between that read and the second write. GitHub has no 'only if unchanged' write
+  ok   [audit] the audit log has one entry, "stopped at write 2 of 2"
+
+==============================================================================
+10b. GITHUB'S ANSWERS DO NOT AGREE. After a close, the issue goes on reading as open while its history shows the close. The same request is previewed again.
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-14
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/fake_github.py set --state $TEMP/state-14 --lag 60
+------------------------------------------------------------------------------
+The made-up GitHub was told: fail_writes=[] lag=60 rights=pull,triage,push no_duplicate=False no_event=False, edits waiting for a read: 0, an edit waiting for the next write: no
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-14 --audit $TEMP/audit-14.md --fingerprint 8980b042ea24 --confirmed-by "the participant"
+------------------------------------------------------------------------------
+CONFIRMATION for preview 8980b042ea24, given by: the participant (the name given with the confirmation).
+  the preview is 0 minutes old, and the limit is 15: ok
+  the audit log IS NOT THERE YET, and its folder can be written in. This run starts it. If there was one before, it has been removed: ok
+  the request is the file the preview showed, and the repository is on the sandbox allowlist: ok
+  the reason "not planned" is one of the reasons to close an issue, and what it needs was given: ok
+Write 1 of 2 (the comment): GitHub answered 201.
+Write 2 of 2 (the state): GitHub answered 200.
+  the issue's state is open, and closed was asked: NO
+  the reason GitHub gives is none given, and "not_planned" was asked: NO
+  the comment of this request is on the issue once: comment id 800101: yes
+  the issue's title is as the preview saw it, and it has no comment that was not there but this one: yes
+AUDIT LOG: entry 1 was added to audit-14.md.
+RESULT RECORD
+A PERSON NEEDS TO LOOK: the writes were accepted, and the issue does not read back as asked. See the lines marked NO. Someone else may have changed the issue at the same moment.
+(56 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 2
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/close-not-planned.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-14
+------------------------------------------------------------------------------
+REFUSED: GITHUB'S ANSWERS DO NOT AGREE: it gives issue 2 as open, and the last change in the issue's own history is "closed". One of the two is behind. Nothing is assumed, and nothing is offered: wait a minute and preview again.
+Requests sent to GitHub: 5. Every one was a GET, which reads and cannot change anything.
+(10 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 1
+  ok   [tool's words] [fake's file] the confirmation ends with exit code 2, because the issue does not read back as closed. Previewed again, it is REFUSED, and no second comment is offered: the made-up GitHub holds one comment and received two writes. (An independent reader found that an earlier version posted the comment a second time here.)
+
+==============================================================================
+10c. THE SAME REOPEN PREVIEWED AGAIN is nothing to change. (An independent reader found that an earlier version refused it and said its comment was not there.)
+$ python3 -B skills/github-close-reopen/fake_github.py edit --state $TEMP/state-15 close 2 not_planned
+------------------------------------------------------------------------------
+Someone else, alice, changed the made-up repository: close 2 "not_planned".
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/reopen.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-15
+------------------------------------------------------------------------------
+(57 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py confirm --source fake --request skills/github-close-reopen/fixtures/reopen.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-15 --audit $TEMP/audit-15.md --fingerprint db17b6d1e05e --confirmed-by "the participant"
+------------------------------------------------------------------------------
+(67 lines, not shown here)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B skills/github-close-reopen/state.py preview --source fake --request skills/github-close-reopen/fixtures/reopen.json --allowlist skills/github-close-reopen/fixtures/fake-allowlist.json --state $TEMP/state-15
+------------------------------------------------------------------------------
+NOTHING TO CHANGE. Nothing has been written.
+  Is the comment of this request already on it: YES, comment id 800102.
+Linked pull requests, from GitHub's history of the issue: 0 pull requests refer to it. Links made by hand and not undone: 0.
+Requests sent to GitHub: 12. Every one was a GET, which reads and cannot change anything.
+(47 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] [fake's file] NOTHING TO CHANGE, exit code 0, and nothing more was sent
+
+==============================================================================
+11. THE SEQUENCE OF THE REAL RUN, REHEARSED against the made-up GitHub, and its records put together and checked
+$ python3 -B evidence/github-close-reopen/github-attempt-013/scripts/live_run.py --rehearse --keep-logs=$TEMP/rehearsal
+------------------------------------------------------------------------------
+--- step 1: preview a close with no reason. Expected: refused, before GitHub is asked anything
+--- step 2: preview a close with the reason "stale", which is not on the list. Expected: refused
+--- step 3: preview a close as a duplicate that names no other issue. Expected: refused
+--- step 4: preview a request that gives a list of issues. Expected: refused
+--- step 5: preview with an allowlist that lists no repository. Expected: refused
+--- step 6: THE PREVIEW OF THE CLOSE. READ IT: the repository, the issue, its state now and the state asked, the reason, and the exact comment
+--- step 7: confirm with no fingerprint. Expected: refused
+--- step 8: confirm a changed copy of the request, with another note. Expected: refused
+--- step 9: confirm with the test clock 16 minutes on. Expected: refused
+--- step 10: confirm with an allowlist that lists no repository. Expected: refused
+--- step 11: preview again, after the four refused confirmations. Expected: GitHub is as the first preview saw it
+--- step 12: THE REAL WRITE: CONFIRM THE CLOSE. Expected: the comment, the state, the read-back and the audit log entry
+--- step 13: confirm again with the same fingerprint. Expected: already written, nothing is sent
+--- step 14: preview the same request again. Expected: nothing to change
+--- step 15: confirm the preview that was made BEFORE the close. Expected: refused, the issue's state has changed since
+--- step 16: THE PREVIEW OF THE REOPEN. READ IT
+--- step 17: THE REAL WRITE: CONFIRM THE REOPEN. Expected: the comment, the state, the read-back and the audit log entry
+--- step 18: check the audit log. Expected: two entries, each as it was written
+DONE. The issue was closed once and reopened once. Every step ended as expected.
+(363 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 -B evidence/github-close-reopen/github-attempt-013/scripts/assemble_records.py --from $TEMP/rehearsal --to $TEMP/assembled
+------------------------------------------------------------------------------
+RESULT: ALL CHECKS PASSED. 43 checks.
+(66 lines of output in all. Shown here: those that say what was done or refused.)
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [the scripts' words] the rehearsal ran its 18 steps, each as expected, and the records put together from it pass their checks
+
+WHAT THIS DOES NOT SHOW. That the real GitHub answers as the made-up one does: in particular, that it takes the reason "duplicate", which the real run did not send.
+Only a run against the real one can show that, and it is recorded separately, in the files live-NN-*.txt. No person other than the participant is shown
+here to have read any of it.
+
+RESULT: ALL CHECKS PASSED. 49 checks.

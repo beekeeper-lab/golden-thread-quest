@@ -1,0 +1,128 @@
+A label changed on purpose, and absorbed by the page model alone
+Made by participant/tests/playwright/tools/page-model-change.ts.
+
+The files
+  All under participant/tests/playwright. The fingerprint is the first 16 characters of the file's sha256.
+    3565c180d11c722a  demo-app/directory-for-model.mjs
+    7b14188eb37c2b2c  pages/models.ts
+    e550fbc5a4676d39  model-usage.spec.ts   (a tests file: must not change)
+    9285a384d2dd9838  support/directory.ts   (a tests file: must not change)
+    be94b6dab26d3070  model.config.ts   (a tests file: must not change)
+
+That the tests find nothing themselves, and the model checks nothing
+  The checks of this reading: 16 of 16 passed (tools/page-model-logic-check.ts).
+  model-usage.spec.ts: 0 place(s) where a test finds something on the page itself.
+  support/directory.ts: 0. This file hands the page to the model, so it may name the page. It may not find anything with it.
+  pages/models.ts: 0 problem(s). Looked for: a check in the model, an action named for an element, fewer than two components.
+  The model's components: 3: CustomerList, AddCustomerForm, DirectoryPage.
+  What the model offers: row, upgrade, remove, addCustomer, open, message, refusal.
+  The same reading, on spoiled copies held in memory. No file is changed:
+    caught  a test presses the button itself, by its label
+              line 18: the test finds something on the page itself, with getByRole(. That belongs in the model.
+    caught  a test asks for the page
+              line 14: the test asks for "page". A test uses the model, and the model holds the page.
+    caught  a test hands the model a selector written as text
+              line 17: the test acts on the page itself, with press(. An action belongs in the model, under the name of what a user does.
+    caught  a test picks one of several by position
+              line 20: the test narrows what the model gave it, by position or by what it holds. That is finding, and belongs in the model.
+    caught  a test narrows what the model gave it by its text
+              line 20: the test narrows what the model gave it, by position or by what it holds. That is finding, and belongs in the model.
+    caught  a test presses a key on the page itself
+              line 18: the test acts on the page itself, with press(. An action belongs in the model, under the name of what a user does.
+    caught  a test reaches the page through the model
+              line 17: the test reaches the page through the model. The model holds the page so that tests do not.
+    caught  a test switches off the type checks to get at the model's insides
+              line 17: the test uses "as any". That switches off the checks that keep a test out of the model's insides.
+    caught  the model checks that the customer was added
+              line 56: the model uses expect. A check belongs in a test.
+    caught  the model's action is renamed clickAddButton
+              "clickAddButton" is named for an element or for what the hand does, not for what a user does.
+    Tried: 10. Caught: 10.
+
+1. BEFORE: the tests, with nothing changed
+    1  passed   a customer added through the form is listed
+    2  passed   upgrading one customer changes that customer and no other
+    3  passed   removing one customer removes that customer and no other
+    4  passed   a name already in use is refused, and no second customer is listed
+    4 ran. 4 passed, 0 did not.
+
+2. CHANGE: the button "Add customer" is relabelled "Add", in the application
+    diff --git a/before/demo-app/directory-for-model.mjs b/broken/demo-app/directory-for-model.mjs
+    index 81520e1..46b4502 100644
+    --- a/before/demo-app/directory-for-model.mjs
+    +++ b/broken/demo-app/directory-for-model.mjs
+    @@ -102 +102 @@ ${rows}
+    -    <button>Add customer</button>
+    +    <button>Add</button>
+
+3. BROKEN: the tests, with the application changed and nothing else
+    Expected to fail, worked out before the first run: tests 1 and 4. They add a customer through the form.
+    Expected to pass: the others. They make their customers by request, and never press that button.
+    1  failed   a customer added through the form is listed
+         TimeoutError: locator.click: Timeout 3000ms exceeded.
+    2  passed   upgrading one customer changes that customer and no other
+    3  passed   removing one customer removes that customer and no other
+    4  failed   a name already in use is refused, and no second customer is listed
+         TimeoutError: locator.click: Timeout 3000ms exceeded.
+    4 ran. 2 passed, 2 did not.
+    Failed: tests 1 and 4. That is what was expected.
+
+4. FIX: one line of the page model. No other file is edited
+    diff --git a/broken/pages/models.ts b/after/pages/models.ts
+    index d441c84..3124a95 100644
+    --- a/broken/pages/models.ts
+    +++ b/after/pages/models.ts
+    @@ -55 +55 @@ export class AddCustomerForm {
+    -    await this.page.getByRole("button", { name: "Add customer", exact: true }).click();
+    +    await this.page.getByRole("button", { name: "Add", exact: true }).click();
+
+5. AFTER: the tests, with the model fixed
+    1  passed   a customer added through the form is listed
+    2  passed   upgrading one customer changes that customer and no other
+    3  passed   removing one customer removes that customer and no other
+    4  passed   a name already in use is refused, and no second customer is listed
+    4 ran. 4 passed, 0 did not.
+
+6. DIFF: every file as it was before, against how it is now
+    These files are new in this quest and not yet committed, so Git is asked to compare a copy taken before
+    the change with a copy taken after it: git diff --no-index.
+
+     {before => after}/demo-app/directory-for-model.mjs | 2 +-
+     {before => after}/pages/models.ts                  | 2 +-
+     2 files changed, 2 insertions(+), 2 deletions(-)
+
+    diff --git a/before/demo-app/directory-for-model.mjs b/after/demo-app/directory-for-model.mjs
+    index 81520e1..46b4502 100644
+    --- a/before/demo-app/directory-for-model.mjs
+    +++ b/after/demo-app/directory-for-model.mjs
+    @@ -101,3 +101,3 @@ ${rows}
+         <label>Plan <select name="plan"><option>basic</option><option>plus</option></select></label>
+    -    <button>Add customer</button>
+    +    <button>Add</button>
+       </form>
+    diff --git a/before/pages/models.ts b/after/pages/models.ts
+    index d441c84..3124a95 100644
+    --- a/before/pages/models.ts
+    +++ b/after/pages/models.ts
+    @@ -54,3 +54,3 @@ export class AddCustomerForm {
+         await this.page.getByLabel("Plan").selectOption(plan);
+    -    await this.page.getByRole("button", { name: "Add customer", exact: true }).click();
+    +    await this.page.getByRole("button", { name: "Add", exact: true }).click();
+       }
+
+    3565c180d11c722a -> 0f337b1c41a6e11f  CHANGED   demo-app/directory-for-model.mjs
+    7b14188eb37c2b2c -> 3283a973badce90f  CHANGED   pages/models.ts
+    e550fbc5a4676d39 -> e550fbc5a4676d39  the same  model-usage.spec.ts
+    9285a384d2dd9838 -> 9285a384d2dd9838  the same  support/directory.ts
+    be94b6dab26d3070 -> be94b6dab26d3070  the same  model.config.ts
+
+    Files changed: 2: demo-app/directory-for-model.mjs and pages/models.ts.
+    One is the application, where the label was changed on purpose. The other is the model, where it was absorbed.
+    Tests files changed: 0.
+    Lines of the model changed: 1 added, 1 removed.
+
+For contrast: tests written without a model
+    tagged.spec.ts, from an earlier quest, finds this button itself. It names the label "Add customer" in 3 place(s).
+    Each of those would need its own edit. It was not changed here, and it runs against the original application.
+
+RESULT: the label change broke the tests that press the button, one line of the model fixed them, and no tests file changed.

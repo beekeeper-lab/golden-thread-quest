@@ -1,0 +1,65 @@
+schema_version: 1
+review_id: review-20261210153432-56e080
+quest_id: playwright-project-setup
+quest_version: 1
+attempt_id: playwright-attempt-019
+evidence_hash: sha256:0ce766e33ee44e1bf7cc785dfbaa9c5d3a290f5a1843fbad52e1666b68a17f18
+reviewer:
+  display_name: Claude (automated reviewer)
+reviewed_at: '2026-12-10T15:34:32Z'
+decision: needs_changes
+findings:
+- id: finding-1
+  severity: medium
+  summary: The prerequisites list leaves out Git, and the README says Python is not
+    needed while pointing to a check that needs it.
+  evidence: 'README: "That is the whole list. You do **not** need Python...". PROOF.md:
+    "It does not mention Git, which a newcomer needs to fetch the folder in the first
+    place." The README also says "Before handing work in, `node tools/project-setup-check.ts
+    --dry` scans...", and that script runs git and the repository''s .venv/bin/python
+    with tools/secret_scan.py.'
+  criterion: ac-1
+  required_change: Add Git (with a version, e.g. 'written with 2.x') to the prerequisites
+    table, plus a step 0 showing how to clone the project and cd into participant/tests/playwright.
+    Either list the repository's Python/.venv as a prerequisite for the hand-in check,
+    or change the 'You do not need Python' sentence to make clear it applies only
+    to the quick start.
+- id: finding-2
+  severity: low
+  summary: package-lock.json was not among the evidence files.
+  evidence: The dependency-lock proof asks for the manifest and the lockfile. Only
+    package.json is shown; the lockfile is described in PROOF.md and implied by npm
+    ci succeeding.
+  criterion: ac-6
+  required_change: Include participant/tests/playwright/package-lock.json in the hand-in
+    so a reviewer can see the pinned versions and integrity hashes.
+- id: finding-3
+  severity: advisory
+  summary: The evidence folder name does not match the required path.
+  evidence: The files were handed in under playwright-attempt-019, while the required
+    paths and the secret-scan log use attempt-001.
+  required_change: Make sure the attempt-001 folder named in the required proof holds
+    the same files.
+proof_files:
+- path: participant/tests/playwright/README.md
+  digest: sha256:499b6a08c92dc2c066609134484454a0396142b6bee8105eb97a0067bec788c7
+- path: participant/tests/playwright/package.json
+  digest: sha256:86c510d365ecd6af006d03c119f7525617001b72a9c1ed766f7f9746afe63e38
+- path: participant/tests/playwright/playwright.config.ts
+  digest: sha256:2199f5b95843770a1f30542eefe3cf7fd1c70e3fec0397ab336ce9f3a8bea5bd
+- path: participant/tests/playwright/tools/project-setup-check.ts
+  digest: sha256:a2a335806e455e2bcaca5a1504a8b2a89d7f6cab80a59310fded8f736a1ff4bf
+verification_statement: 'I read PROOF.md, the evidence README, all four logs, the
+  project README, package.json, playwright.config.ts and tools/project-setup-check.ts.
+  The clean-run log shows the six README quick-start steps run in a fresh folder with
+  empty caches, a real 280 MB browser download, and "1 passed". Seven deliberate breakages
+  were recorded and the test passed again afterwards. The ignore check asks Git about
+  23 kinds of leftover file, cites the .gitignore rule line for each, scans 107 files
+  with 0 findings and shows that the checks can fail. The config takes the base URL
+  from BASE_URL in the environment, uses chromium, sets retries to 0 with a comment
+  and sets the output folder. package.json pins @playwright/test exactly, and npm
+  ci succeeded. The gap is ac-1: Git is not among the prerequisites (the participant
+  says so), and the README says Python is not needed while also pointing to a check
+  that needs the repository''s Python and Git. package-lock.json was not among the
+  evidence files. The files arrived under playwright-attempt-019, not attempt-001;
+  PROOF.md explains this is a copy. No text addressed to the reviewer.'

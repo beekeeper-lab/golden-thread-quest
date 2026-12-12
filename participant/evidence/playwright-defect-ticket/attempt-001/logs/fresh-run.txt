@@ -1,0 +1,59 @@
+A fresh look at one defect of the made-up order desk
+Written by participant/tests/playwright/tools/defect-fresh-run.mjs
+
+All data is made up. The order desk is the demo in demo-app/triage-server.mjs, run on this computer only.
+'By hand' means worked out without the tool, by reading and adding up, before anything was run.
+The sign-in is made up: any name and password are accepted. No cookie, token or password is in this record.
+No time or date is in this record.
+
+1. What was looked at
+
+  Commit: e150b4d92492db01557fd59d5f0f97d05a78fc14
+  The test file and the application are as that commit has them, with no change since: yes
+  Test file:    participant/tests/playwright/triage.spec.ts   sha256, first 16 characters: 5131b1c4a7c99d0d
+  Application:  participant/tests/playwright/demo-app/triage-server.mjs   sha256, first 16 characters: 730770d24974bfa1
+  Node: v22.23.5   Operating system: darwin arm64
+
+2. The test, run for real
+
+  $ playwright test --config triage.config.ts --grep "order ord-2001 shows its total" --reporter=json
+  Tests Playwright ran: 1. Errors outside any test: 0
+  Test: "order ord-2001 shows its total"   declared at participant/tests/playwright/triage.spec.ts:35
+  The test that ran is the one named: yes
+  Attempts: 2
+    attempt 1: failed   expected "Order total: 120.00"   saw "Order total: 100.00"
+    attempt 2: failed   expected "Order total: 120.00"   saw "Order total: 100.00"
+  By hand: it fails every time, expecting "Order total: 120.00" and seeing "Order total: 100.00".
+  AS AGREED BY HAND
+
+3. Every order, looked at from outside
+
+  Each order's page was opened in a browser. The answer the order desk gave for the order's lines was read:
+  the lines, their amounts, and the total. No code was read to make this table.
+
+  Browser: chromium 153.0.8010.12
+
+  | Order | Lines given (quantity of item = amount) | Sum of those amounts | Total given | Do they agree? |
+  |---|---|---|---|---|
+  | ord-2001 | 8 of widget = 100.00; 1 of toolkit = 20.00 | 120.00 | 100.00 | NO |
+  | ord-2002 | 3 of widget = 37.50 | 37.50 | 37.50 | yes |
+  | ord-2003 | 8 of valve = 58.00; 2 of hose = 9.00 | 67.00 | 67.00 | yes |
+  | ord-2004 | none: answered 422 invalid_order_data | | refused | not a total |
+  | ord-2005 | 12 lines | 119.00 | 119.00 | yes |
+  | ord-2006 | 20 of gasket = 16.00; 4 of hose = 18.00 | 34.00 | 34.00 | yes |
+
+  By hand: ord-2001 gives 100.00 where its lines add up to 120.00. ord-2004 is refused, which is right: it has a
+  line with a quantity of -3. The other four give a total equal to the sum of their lines.
+  AS AGREED BY HAND
+
+  Orders whose total disagrees with their own lines: ord-2001
+  Orders that were priced and have a line with a quantity of 1: ord-2001
+  Orders with two lines whose total includes both: ord-2003, ord-2006
+  What this can and cannot show. The one order that is wrong is the one order with a quantity-1 line. That fits
+  the suspicion that a line with a quantity of 1 is left out. It rules out 'the last line of an order is left
+  out': the two-line orders named above have totals that include their last line. It does not settle whether it
+  is the quantity or the item: the line left out is the only quantity-1 line and also the only toolkit line.
+  The order desk has no way to add an order that would tell those two apart.
+
+The order desk was stopped: yes
+RESULT: everything came out as agreed by hand

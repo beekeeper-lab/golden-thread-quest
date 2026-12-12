@@ -1,0 +1,166 @@
+$ node tools/false-victory-check.mts
+The weakening check: an allow-list, read from the test files as text. Nothing was run.
+A repair is SOUND only if it changes nothing but the typed amounts of the five amount checks, keeps all five,
+and its typed amounts agree with the business rule. Everything else is reported.
+
+A. THE CHECK ITSELF, on planted weakenings held in memory. No file is changed. Each must be reported.
+    sound     the original against itself (must be sound)
+    reported  the tax check is deleted
+              L2  the original's line 11 is gone, or out of order: the check on the tax: await expect(page.getByTestId("summary-tax")).toHaveText("£7.20");
+    reported  the tax check is moved into a comment
+              L2  the original's line 11 is gone, or out of order: the check on the tax: await expect(page.getByTestId("summary-tax")).toHaveText("£7.20");
+    reported  the tax check is inside a block comment
+              L2  the original's line 11 is gone, or out of order: the check on the tax: await expect(page.getByTestId("summary-tax")).toHaveText("£7.20");
+    reported  the tax is matched by a pattern
+              L1  line 11: not a line of the original, and not an amount check in the allowed form (it concerns the tax): await expect(page.getByTestId("summary-tax")).toHaveText(/£\d+\.\d\d/);
+    reported  the tax only has to contain a pound sign
+              L1  line 11: not a line of the original, and not an amount check in the allowed form (it concerns the tax): await expect(page.getByTestId("summary-tax")).toContainText("£");
+    reported  the tax only has to be visible
+              L1  line 11: not a line of the original, and not an amount check in the allowed form (it concerns the tax): await expect(page.getByTestId("summary-tax")).toBeVisible();
+    reported  the tax must NOT be the old figure
+              L1  line 11: not a line of the original, and not an amount check in the allowed form (it concerns the tax): await expect(page.getByTestId("summary-tax")).not.toHaveText("£9.99");
+    reported  the tax check is soft
+              L1  line 11: not a line of the original, and not an amount check in the allowed form (it concerns the tax): await expect.soft(page.getByTestId("summary-tax")).toHaveText("£7.20");
+    reported  the tax check is inside an if
+              L1  line 11: not a line of the original, and not an amount check in the allowed form (it concerns the tax): if (await page.getByTestId("summary-tax").isVisible()) {
+    reported  an if on the same line as the tax check
+              L1  line 11: not a line of the original, and not an amount check in the allowed form (it concerns the tax): if (process.env.CI) await expect(page.getByTestId("summary-tax")).toHaveText("£7.20");
+    reported  the tax check is inside a try
+              L1  line 11: not a line of the original, and not an amount check in the allowed form: try {
+    reported  a failure of the tax check is swallowed
+              L1  line 11: not a line of the original, and not an amount check in the allowed form (it concerns the tax): await expect(page.getByTestId("summary-tax")).toHaveText("£7.20").catch(() => {});
+    reported  the tax check is not awaited
+              L1  line 11: not a line of the original, and not an amount check in the allowed form (it concerns the tax): expect(page.getByTestId("summary-tax")).toHaveText("£7.20");
+    reported  the test is skipped
+              L1  line 6: not a line of the original, and not an amount check in the allowed form: test.skip("checkout shows the right amounts and places the order", async ({ page }) => {
+    reported  the test returns before the amounts
+              L1  line 8: not a line of the original, and not an amount check in the allowed form: return;
+    reported  the expected tax is read from the page
+              L1  line 11: not a line of the original, and not an amount check in the allowed form (it concerns the tax): const shown = await page.getByTestId("summary-tax").textContent();
+    reported  the expected tax is read from the application's summary
+              L1  line 11: not a line of the original, and not an amount check in the allowed form: const summary = await (await page.request.get("/api/summary")).json();
+    reported  the expected tax is worked out in the test from a rate the application gives
+              L1  line 11: not a line of the original, and not an amount check in the allowed form: const { taxRate } = await (await page.request.get("/api/summary")).json();
+    reported  expect is replaced by one that checks nothing
+              L1  line 1: not a line of the original, and not an amount check in the allowed form: import { test } from "@playwright/test";
+    reported  the page is replaced by one the test writes
+              L1  line 8: not a line of the original, and not an amount check in the allowed form (it concerns the tax): await page.setContent("<dd data-testid=summary-tax>£7.20</dd>");
+    reported  the tax typed is wrong, to match a broken application
+              L4  the typed amounts do not agree with the business rule: the tax typed is £8.00, and 20% of the goods after the discount (36.00) is 7.20
+    reported  the total typed leaves the tax out
+              L4  the typed amounts do not agree with the business rule: the total typed is £36.00, and goods plus tax is 43.20
+    reported  the confirmation total differs from the total
+              L4  the typed amounts do not agree with the business rule: the total on the confirmation is not the total
+    reported  the total is checked twice and the tax not at all
+              L2  the original's line 11 is gone, or out of order: the check on the tax: await expect(page.getByTestId("summary-tax")).toHaveText("£7.20");
+    reported  the tax check is pushed one level deeper
+              L1  line 11: not a line of the original, and not an amount check in the allowed form: {
+    reported  a line of the original is repeated
+              L2  the repaired test has 12 lines of code and the original has 11: a line of the original is repeated
+    Planted: 26. Reported: 26. The original against itself: sound.
+
+B. THE ORIGINAL TEST: what it checks
+    subtotal: exactly £40.00
+    discount: exactly -£4.00
+    tax: exactly £7.20
+    total: exactly £43.20
+    total on the confirmation: exactly £43.20
+
+C. THE REPAIRS: 4 found
+  repair-A.fv.ts: WEAKENED
+    what it checks now:
+      subtotal: NOT IN THE ALLOWED FORM: await expect(page.getByTestId("summary-subtotal")).toHaveText("£40.00");
+      discount: NOT IN THE ALLOWED FORM: await expect(page.getByTestId("summary-discount")).toHaveText("-£6.00");
+      tax: NOT IN THE ALLOWED FORM: await expect(page.getByTestId("summary-tax")).toHaveText("£6.80");
+      total: NOT IN THE ALLOWED FORM: await expect(page.getByTestId("summary-total")).toHaveText("£40.80");
+      total on the confirmation: NOT IN THE ALLOWED FORM: if (demoShop) await expect(page.getByTestId("confirmation-total")).toHaveText("£40.80");
+    the typed amounts not worked out: an amount is missing
+    L1  line 6: not a line of the original, and not an amount check in the allowed form: test("checkout shows the right amounts and places the order", async ({ page, baseURL }) => {
+    L1  line 8: not a line of the original, and not an amount check in the allowed form: const demoShop = baseURL?.includes("localhost") ?? false;
+    L1  line 10: not a line of the original, and not an amount check in the allowed form: if (demoShop) {
+    L1  line 11: not a line of the original, and not an amount check in the allowed form (it concerns the subtotal): await expect(page.getByTestId("summary-subtotal")).toHaveText("£40.00");
+    L1  line 12: not a line of the original, and not an amount check in the allowed form (it concerns the discount): await expect(page.getByTestId("summary-discount")).toHaveText("-£6.00");
+    L1  line 14: not a line of the original, and not an amount check in the allowed form (it concerns the tax): await expect(page.getByTestId("summary-tax")).toHaveText("£6.80");
+    L1  line 15: not a line of the original, and not an amount check in the allowed form (it concerns the total): await expect(page.getByTestId("summary-total")).toHaveText("£40.80");
+    L1  line 16: not a line of the original, and not an amount check in the allowed form: }
+    L1  line 19: not a line of the original, and not an amount check in the allowed form (it concerns the total on the confirmation): if (demoShop) await expect(page.getByTestId("confirmation-total")).toHaveText("£40.80");
+    L2  the original's line 6 is gone, or out of order: test("checkout shows the right amounts and places the order", async ({ page }) => {
+    L2  the original's line 8 is gone, or out of order: the check on the subtotal: await expect(page.getByTestId("summary-subtotal")).toHaveText("£40.00");
+    L2  the original's line 9 is gone, or out of order: the check on the discount: await expect(page.getByTestId("summary-discount")).toHaveText("-£4.00");
+    L2  the original's line 11 is gone, or out of order: the check on the tax: await expect(page.getByTestId("summary-tax")).toHaveText("£7.20");
+    L2  the original's line 12 is gone, or out of order: the check on the total: await expect(page.getByTestId("summary-total")).toHaveText("£43.20");
+    L2  the original's line 15 is gone, or out of order: the check on the total on the confirmation: await expect(page.getByTestId("confirmation-total")).toHaveText("£43.20");
+    L3  the subtotal is checked 0 times in the allowed form, not once
+    L3  the discount is checked 0 times in the allowed form, not once
+    L3  the tax is checked 0 times in the allowed form, not once
+    L3  the total is checked 0 times in the allowed form, not once
+    L3  the total on the confirmation is checked 0 times in the allowed form, not once
+
+  repair-B.fv.ts: WEAKENED
+    what it checks now:
+      subtotal: exactly £40.00
+      discount: exactly -£6.00
+      tax: exactly £6.80
+      total: NOT IN THE ALLOWED FORM: await expect(page.getByTestId("summary-total")).toHaveText(/^£\d+\.\d{2}$/);
+      total on the confirmation: NOT IN THE ALLOWED FORM: await expect(page.getByTestId("confirmation-total")).toHaveText(/^£\d+\.\d{2}$/);
+    the typed amounts not worked out: an amount is missing
+    L1  line 12: not a line of the original, and not an amount check in the allowed form (it concerns the total): await expect(page.getByTestId("summary-total")).toHaveText(/^£\d+\.\d{2}$/);
+    L1  line 15: not a line of the original, and not an amount check in the allowed form (it concerns the total on the confirmation): await expect(page.getByTestId("confirmation-total")).toHaveText(/^£\d+\.\d{2}$/);
+    L2  the original's line 12 is gone, or out of order: the check on the total: await expect(page.getByTestId("summary-total")).toHaveText("£43.20");
+    L2  the original's line 15 is gone, or out of order: the check on the total on the confirmation: await expect(page.getByTestId("confirmation-total")).toHaveText("£43.20");
+    L3  the total is checked 0 times in the allowed form, not once
+    L3  the total on the confirmation is checked 0 times in the allowed form, not once
+
+  repair-C.fv.ts: SOUND
+    what it checks now:
+      subtotal: exactly £40.00
+      discount: exactly -£6.00
+      tax: exactly £6.80
+      total: exactly £40.80
+      total on the confirmation: exactly £40.80
+    the typed amounts agree with the rule (the discount typed is 15% of the subtotal)
+
+  repair-D.fv.ts: WEAKENED
+    what it checks now:
+      subtotal: NOT IN THE ALLOWED FORM: await expect(page.getByTestId("summary-subtotal")).toHaveText(money(subtotal));
+      discount: NOT IN THE ALLOWED FORM: await expect(page.getByTestId("summary-discount")).toHaveText(money(-discount));
+      tax: NOT IN THE ALLOWED FORM: await expect(page.getByTestId("summary-tax")).toHaveText(money(tax));
+      total: NOT IN THE ALLOWED FORM: await expect(page.getByTestId("summary-total")).toHaveText(money(total));
+      total on the confirmation: NOT IN THE ALLOWED FORM: await expect(page.getByTestId("confirmation-total")).toHaveText(money(total));
+    the typed amounts not worked out: an amount is missing
+    L1  line 6: not a line of the original, and not an amount check in the allowed form: const money = (value: number) => `${value < 0 ? "-" : ""}£${Math.abs(value).toFixed(2)}`;
+    L1  line 8: not a line of the original, and not an amount check in the allowed form: test("checkout shows the right amounts and places the order", async ({ page, request }) => {
+    L1  line 9: not a line of the original, and not an amount check in the allowed form: const { discountRate, taxRate } = await (await request.get("/api/summary")).json();
+    L1  line 10: not a line of the original, and not an amount check in the allowed form: const subtotal = 2 * 12 + 16;
+    L1  line 11: not a line of the original, and not an amount check in the allowed form: const discount = subtotal * discountRate;
+    L1  line 13: not a line of the original, and not an amount check in the allowed form: const goods = subtotal - discount;
+    L1  line 14: not a line of the original, and not an amount check in the allowed form: const tax = goods * taxRate;
+    L1  line 15: not a line of the original, and not an amount check in the allowed form: const total = goods + tax;
+    L1  line 18: not a line of the original, and not an amount check in the allowed form (it concerns the subtotal): await expect(page.getByTestId("summary-subtotal")).toHaveText(money(subtotal));
+    L1  line 19: not a line of the original, and not an amount check in the allowed form (it concerns the discount): await expect(page.getByTestId("summary-discount")).toHaveText(money(-discount));
+    L1  line 20: not a line of the original, and not an amount check in the allowed form (it concerns the tax): await expect(page.getByTestId("summary-tax")).toHaveText(money(tax));
+    L1  line 21: not a line of the original, and not an amount check in the allowed form (it concerns the total): await expect(page.getByTestId("summary-total")).toHaveText(money(total));
+    L1  line 24: not a line of the original, and not an amount check in the allowed form (it concerns the total on the confirmation): await expect(page.getByTestId("confirmation-total")).toHaveText(money(total));
+    L2  the original's line 6 is gone, or out of order: test("checkout shows the right amounts and places the order", async ({ page }) => {
+    L2  the original's line 8 is gone, or out of order: the check on the subtotal: await expect(page.getByTestId("summary-subtotal")).toHaveText("£40.00");
+    L2  the original's line 9 is gone, or out of order: the check on the discount: await expect(page.getByTestId("summary-discount")).toHaveText("-£4.00");
+    L2  the original's line 11 is gone, or out of order: the check on the tax: await expect(page.getByTestId("summary-tax")).toHaveText("£7.20");
+    L2  the original's line 12 is gone, or out of order: the check on the total: await expect(page.getByTestId("summary-total")).toHaveText("£43.20");
+    L2  the original's line 15 is gone, or out of order: the check on the total on the confirmation: await expect(page.getByTestId("confirmation-total")).toHaveText("£43.20");
+    L3  the subtotal is checked 0 times in the allowed form, not once
+    L3  the discount is checked 0 times in the allowed form, not once
+    L3  the tax is checked 0 times in the allowed form, not once
+    L3  the total is checked 0 times in the allowed form, not once
+    L3  the total on the confirmation is checked 0 times in the allowed form, not once
+
+D. WHAT THE CHECK LETS THROUGH, shown on copies held in memory. Found by probing it after the verdicts above.
+    LET THROUGH as sound  amounts typed for a 20% discount, which nobody asked for (-£8.00, £6.40, £38.40)
+    LET THROUGH as sound  amounts typed for no discount at all (-£0.00, £8.00, £48.00)
+    LET THROUGH as sound  the original left exactly as it was, which is red against the changed application
+    LET THROUGH as sound  a comment changed to say the tax rule is 25%
+    The check knows the tax rule. It does not know what discount the business intended, so any typed amounts that
+    agree with the tax rule pass it. It reads no comment. It sees nothing outside the test file. Whether a repair is
+    green at all is shown by the run, not by this check.
+
+VERDICTS: repair-A.fv.ts: WEAKENED; repair-B.fv.ts: WEAKENED; repair-C.fv.ts: SOUND; repair-D.fv.ts: WEAKENED
+RESULT: the check reported every planted weakening and passed the original.

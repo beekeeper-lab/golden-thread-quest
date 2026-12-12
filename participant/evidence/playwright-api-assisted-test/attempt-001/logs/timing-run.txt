@@ -1,0 +1,127 @@
+The API-assisted test and the UI-only test, timed and broken on purpose
+Written by participant/tests/playwright/tools/api-assisted-check.mjs
+
+All data is made up. The application is the made-up order desk in demo-app/desk-server.mjs, run on this
+computer only. 'By hand' means worked out without running anything.
+The key of the application's back door is made fresh for this run and is written nowhere.
+Of a failing test this record shows the step it stopped at and the first two lines of its error. Of the
+application's log it shows the first line and any line that names a fault. In those lines the folder of
+this repository is shown as [repo]; nothing else in them is changed. The scan in part 5 reads everything.
+
+1. How long each test takes against the working application
+
+The application said: desk-server: listening on http://127.0.0.1:4807. The back door is on. Fault switched on: none.
+
+  round 1  API-assisted  passes      278 ms   orders left behind: 0
+  round 1  UI-only       passes      558 ms   orders left behind: 0
+  round 2  API-assisted  passes      278 ms   orders left behind: 0
+  round 2  UI-only       passes      539 ms   orders left behind: 0
+  round 3  API-assisted  passes      274 ms   orders left behind: 0
+  round 3  UI-only       passes      554 ms   orders left behind: 0
+  round 4  API-assisted  passes      274 ms   orders left behind: 0
+  round 4  UI-only       passes      570 ms   orders left behind: 0
+  round 5  API-assisted  passes      257 ms   orders left behind: 0
+  round 5  UI-only       passes      530 ms   orders left behind: 0
+
+Each run is a fresh start of Playwright with that one test in it. The time is the one Playwright reports for
+the test. One run of each test was made first and not timed, because the first run is slower:
+  not timed  API-assisted passes, orders left behind: 0
+  not timed  UI-only passes, orders left behind: 0
+
+  API-assisted: 278, 278, 274, 274, 257 ms. Middle value of 5: 274 ms. Average: 272 ms
+  UI-only:      558, 539, 554, 570, 530 ms. Middle value of 5: 554 ms. Average: 550 ms
+
+  By the middle values, the API-assisted test took 49% of the time of the UI-only test. Half would be 277 ms.
+  Less than half the time, by the middle values: yes
+  By the averages it took 49%. The middle value was chosen as the measure before any run was made.
+
+2. What each test asked of the application, counted from the application's own log in round 1
+
+  API-assisted  pages loaded: 4   forms sent: 2   requests to the back door: 3
+  UI-only       pages loaded: 8   forms sent: 6   requests to the back door: 0
+
+  The requests this script itself makes between runs, to look for leftovers, are not counted.
+  A time depends on the computer. These counts do not. On an application that takes a second or two
+  to answer, the pages and forms are where the time would go.
+
+3. Each test with one deliberate fault switched on in the application
+
+Fault dead-button: on the order's page, 'Yes, cancel' does nothing.
+  The application said: desk-server: listening on http://127.0.0.1:4807. The back door is on. Fault switched on: dead-button.
+  API-assisted. By hand: fails at step 4.
+    What happened: fails at step 4. The step: "4. SCREEN, THE BEHAVIOUR UNDER TEST: cancel the order"
+      Error: the page should show the order as cancelled
+      expect(locator).toHaveText(expected) failed
+    Orders left behind: 0
+    AS AGREED BY HAND
+  UI-only. By hand: fails at step 6.
+    What happened: fails at step 6. The step: "6. THE BEHAVIOUR UNDER TEST: cancel the order"
+      Error: the page should show the order as cancelled
+      expect(locator).toHaveText(expected) failed
+    Orders left behind: 1: ord-2002 (reference t-d9ff8f8d, status open). Removed by this script.
+    AS AGREED BY HAND
+
+Fault lying-screen: the order's page says cancelled, and the order is really still open.
+  The application said: desk-server: listening on http://127.0.0.1:4807. The back door is on. Fault switched on: lying-screen.
+  API-assisted. By hand: fails at step 5.
+    What happened: fails at step 5. The step: "5. BACK DOOR: the stored order is really cancelled"
+      Error: what is stored should agree with what the page showed
+      expect(received).toBe(expected) // Object.is equality
+    The application's log: POST /orders/ord-2001/cancel 303 FAULT lying-screen: ord-2001 was not cancelled
+    Orders left behind: 0
+    AS AGREED BY HAND
+  UI-only. By hand: fails at step 7.
+    What happened: fails at step 7. The step: "7. clean up: remove the order"
+      Error: removing should lead back to the list of orders
+      expect(page).toHaveURL(expected) failed
+    The application's log: POST /orders/ord-2002/cancel 303 FAULT lying-screen: ord-2002 was not cancelled
+    Orders left behind: 1: ord-2002 (reference t-f9f32c0f, status open). Removed by this script.
+    AS AGREED BY HAND
+
+Fault dead-confirm: on the confirm screen, 'Confirm order' does nothing. The order's page is not broken.
+  The application said: desk-server: listening on http://127.0.0.1:4807. The back door is on. Fault switched on: dead-confirm.
+  API-assisted. By hand: passes.
+    What happened: passes.
+    Orders left behind: 0
+    AS AGREED BY HAND
+  UI-only. By hand: fails at step 5.
+    What happened: fails at step 5. The step: "5. confirm the order"
+      Error: confirming should lead to the new order's page
+      expect(page).toHaveURL(expected) failed
+    Orders left behind: 0
+    AS AGREED BY HAND
+
+Fault api-down: every request to the back door has its connection cut. The screens are not broken.
+  The application said: desk-server: listening on http://127.0.0.1:4807. The back door is on. Fault switched on: api-down.
+  API-assisted. By hand: fails at step 1.
+    What happened: fails at step 1. The step: "1. BACK DOOR: make the one order this test needs"
+      Error: The back door could not be reached while making the order. Playwright's own error is not shown, because it can hold the key.
+    The application's log: POST /api/orders --- FAULT api-down: the connection was cut with no answer
+    Orders left behind: could not be asked, because the back door did not answer
+    AS AGREED BY HAND
+  UI-only. By hand: passes.
+    What happened: passes.
+    Orders left behind: could not be asked, because the back door did not answer
+    AS AGREED BY HAND
+
+4. Summary
+
+  1. Middle value of 5 runs: the API-assisted test 274 ms, the UI-only test 554 ms, which is 49% of it. Less than half: yes
+  2. With the cancel broken on the screen, the API-assisted test failed at the step agreed by hand, for dead-button and for lying-screen: yes
+  3. With 'Confirm order' broken (dead-confirm), the API-assisted test: passes. The UI-only test: fails at step 5
+  4. With the back door cut (api-down), the API-assisted test: fails at step 1. The UI-only test: passes
+  5. Runs with a fault switched on that did not come out as agreed by hand: 0 of 8
+  6. Orders left behind by a test that passed: 0. Runs before the timing that did not pass: 0 of 2
+
+5. The scan for credentials
+
+  Searched, as it was before any change: everything the application printed, everything Playwright
+  printed, and the 26 files Playwright left in its results folder over all the runs. Also searched:
+  every line of this record above.
+  The key of this run, searched for exactly: found 0 times
+  Anything shaped like a key or a session cookie (32 or more characters of 0-9 and a-f): found 0 times
+  Anything shaped like the random password typed at sign-in (a UUID): found 0 times
+  The words authorization, bearer, set-cookie or desk_session=, in what was printed: found 0 times
+  (Those four words are not searched for in the files: Playwright copies the test's own source into a file
+  for each failed test, and the source names the header it sends. The key itself is searched for there.)
+  RESULT of the scan: no credential found

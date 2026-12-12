@@ -1,0 +1,131 @@
+Independent reads of scrum-release-notes
+
+Written by hand by an AI assistant (Claude) at the participant's direction. It is a summary, not the readers'
+own text. Each reader was a separate AI reader with no knowledge of the session, working on its own copy of
+the files in a temporary folder. None was a person. None changed the real files. The assistant ran each
+finding again on a copy before acting on it, and told the participant what it found.
+
+The participant decided what to do, one question at a time. The answers, in the participant's words:
+"Flag the item", "Yes, allow-list", "Yes, do them", "a: take it out", "Yes, start", "Yes, close them",
+"Yes, fix it", "Yes, from the data", "Yes, refuse" (twice). Each is placed below, beside what it settled.
+
+How the numbers moved:
+
+  When                                  Tests   Planted bugs
+  Readers 1 and 2 read (the same files)   19        20
+  After their findings                    87        69
+  Reader 3 read                           90        71
+  After reader 3's findings               98        79
+
+READER 1. Task: try to break the tool. Make it pass notes that break a criterion, crash, or write where it
+should not.
+  Result: 12 findings. Every one was reproduced. 11 REPAIRED, each with a test written first and seen to
+  fail; 1 KEPT AS A LIMIT.
+  REPAIRED:
+   1. The release record counted any "- WRK-N" line anywhere in the file as released, also under a heading
+      "NOT released" or inside a comment. Now only the list under "Items in this build" is read, and a
+      comment, a code fence, a second section or a line that is not an item refuses the run.
+   2. A test result could show "FAILED" to a person while the tool read "passed" from inside a code fence.
+      Now a test result with a fence, a comment, an unknown line or loose text is not trusted.
+      The participant chose what then happens: "Flag the item". The run goes on; that item is flagged.
+   3. Known issues written without their heading were dropped without a word.
+   4. The same hole dropped the first work item of the data.
+      For 3 and 4: a list line or a heading that belongs to no item is now refused.
+   5. Several sentences passed as one when the full stops were from another alphabet. Hidden line breaks
+      and web addresses passed too.
+   6. A title passed as a new sentence with one look-alike or invisible letter in it.
+      For 5 and 6 the participant chose "Yes, allow-list": a Subject, a Change and a known issue may hold only
+      plain English letters, digits, the space and a short list of marks. Anything else flags the item.
+      The cost, stated in the skill page: the notes are English only.
+   7. The title rule named the wrong problem: a title "Out" matched "check out", and a title in another
+      script matched everything. Now whole words are compared, the shorter side must be three words or
+      more, and a side with nothing to compare is not held against the other.
+   8. Two "Build" lines at the top of the data: the last one won. An unknown line there was read past, and so
+      was an unknown line in a known issue. All three are now refused.
+   9. generate wrote over the data file when asked to. Now refused. A file is replaced only if its first
+      line is the first line of the new notes.
+  10. The data file's name was copied into the notes, so the same data under another name gave another
+      text, and a crafted name could add lines. The name is no longer in the notes.
+  11. generate could write notes too large for itself to read back. Now refused before writing.
+  12. Smaller things, taken together ("Yes, do them"): every reason is now given for a flagged
+      item, not only the first; a Subject with a capital of its own ("iPhone") is left as written; an
+      evidence folder that is a link is refused; entries and their Evidence lines are paired in order, so
+      one missing line no longer blames its neighbours; a trailing space in the record is refused.
+  KEPT AS A LIMIT:
+   - If generate has written the notes and then cannot print its report (the screen is closed), it exits
+     1 although the file is written. Rare, harmless to the notes, and said in the skill page.
+  What reader 1 said it did not try, and nobody has tried since: a hard link named by --out; swapping the
+  --out file between the tool's test of it and its write. Also by design: several changes joined into one
+  sentence with ";" or ", and" count as one sentence.
+  What reader 1 found handled correctly: every hand edit of the notes was caught by the check; empty, huge
+  and non-text data files; paths that climb out of the folder; a test result that is a pipe (no hang).
+
+READER 2. Task: read the evidence as a reviewer would. Reproduce the logs, judge each criterion, and say
+where the proof claims more than it shows.
+  Result: 16 findings (1 serious, 9 moderate, 5 minor, 1 that found nothing wrong).
+  What it confirmed: both script-made logs came out byte for byte the same when run again; the 19 tests
+  passed; the notes had the logged fingerprint; all seven criteria were met on the real files; no name,
+  address, home-folder path or secret was in any file. It could not run the second Python: its copy had none.
+  What was done:
+   1. (serious) The same release-record hole as reader 1's first finding, and the script that makes the
+      check log shared it. REPAIRED in the tool; the script now reads the record strictly with its own code.
+   2. The check log's one line per criterion could say "Holds." for seven kinds of hand-broken notes.
+      TIGHTENED: six of the seven now make the named line fail. The seventh, a title lightly reworded,
+      still passes its line. LIMIT, stated in the log and the proof.
+   3, 4. The script and the tool's check each claimed to work without the generator. Not wholly true.
+      REWORDED in both: each now says what it shares with the generator.
+   5. Three planted bugs did not do what their label said. RELABELLED OR REMADE.
+   6. Many rules had no planted bug and no test: "20 of 20" read as full cover and was not. The list was
+      extended to one bug per rule ("Yes, start"), which showed 17 rules that no test guarded. A test was
+      written for each ("Yes, close them").
+   7, 8. Criteria 3 and 7 are met by sentences a person wrote; the tool only joins them. Every real test
+      result says "passed". One item each is merged or unfinished. NOT CHANGED: stated as limits.
+   9. The log counted WRK-320 as "lacking a proof" when it has both proofs and lacks only a sentence.
+      REWORDED: it is now counted apart.
+  10. Items that were not done were named in the notes, under "Left out", though the quest asks that none
+      appears. The participant chose "a: take it out". They are now named nowhere in the notes; generate
+      lists them on screen.
+  11. The notes are not a page a customer could be sent: the flagged list names internal work. NOT CHANGED,
+      because the quest requires that list in the file. The skill page now says the notes are a draft for
+      the team.
+  12. Eight unclear or incomplete statements in the skill page. The page was REWRITTEN (see reader 3).
+  13. "Agreed by hand before the run" cannot be shown from the files, and only the count of problems was
+      compared. PARTLY: the script now compares the exit code and the start of every expected line. That
+      the answers were agreed first rests on the participant's and the assistant's word. LIMIT.
+  14. The tests log was put together by hand. Now WRITTEN BY A SCRIPT, which names both Python versions.
+  15. The script crashed, without a log, when the notes differed. REPAIRED.
+  16. Privacy: nothing found.
+
+READER 3. Task: use the tool from the rewritten skill page alone. Invent a release, say beforehand what the
+tool will do with it, run it, then try 14 named cases; only afterwards read the tool's code and mark any
+sentence of the page that is false or incomplete.
+  What matched: its own release (a library app, eight items) came out as it had written down beforehand:
+  the entries, the flagged items and their reasons, the items not done, both lines on screen and every exit
+  code. All 14 cases did what the page said. It judged about 95 statements of the page true.
+  Three faults in the tool, all reproduced, all REPAIRED with a test first:
+   1. The notes were always titled "the shop", whatever the data said. The assistant had written the name
+      into the tool. The participant chose "Yes, from the data": the data now has a Product line.
+   2. generate could write notes that its own check rejected, when a known issue, a Change or an unreadable
+      line of a test result held the number of an item that is not done. The participant chose "Yes,
+      refuse": such a known issue refuses the run; such a Subject or Change flags its item; an unreadable
+      line is given by its number and no longer quoted. This also stopped other alphabets reaching the notes
+      through a quoted line.
+   3. A release record that listed an item the data calls not done, or does not have, drew no remark.
+      The participant chose "Yes, refuse".
+  About ten loose or incomplete sentences in the page, all REWORDED. The worst: the page said a title with
+  a word added or dropped gets past the title rule. True only in the middle of the title.
+  Also from this read: asking the tool for help was answered with a refusal. REPAIRED ("Yes, fix it").
+  One thing noticed and LEFT: a test result file may be named after another item. LIMIT, in the skill page.
+
+A consequence to know: after reader 3's second fault, the reason for an unreadable test-result line reads
+"line 3", where it used to quote the line. Four tests written after reader 1 changed their expected words
+to match. What the tool does in those cases (flag the item) did not change.
+
+WHAT NO READER CHECKED
+ - No person has read the tool, the notes or this evidence.
+ - All three readers are the same kind of AI as the assistant that wrote the tool. They may share its
+   blind spots. Reader 2's first finding is an example: the tool and the script that checks it had the same
+   hole, written by the same assistant.
+ - The assistant chose which findings to put to the participant first and how to word each choice.
+ - Nothing was run on another computer. Reader 1 and reader 2 had one Python; the logs here use two.
+ - Whether the sentences in the notes are true or clear to a customer. The data is made up.

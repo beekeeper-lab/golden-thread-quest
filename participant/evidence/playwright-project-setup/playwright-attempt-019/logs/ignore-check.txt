@@ -1,0 +1,52 @@
+Project setup check: generated files and secrets stay out of Git
+Project folder: participant/tests/playwright
+
+1. Leftovers are ignored by Git
+   Question put to Git for each: git check-ignore -v --no-index <path>
+  ok    HTML report: playwright-report/index.html  <- rule "playwright-report/" (participant/tests/playwright/.gitignore line 6)
+  ok    report data: playwright-report/data/abc123.zip  <- rule "playwright-report/" (participant/tests/playwright/.gitignore line 6)
+  ok    blob report: blob-report/report-1.zip  <- rule "blob-report/" (participant/tests/playwright/.gitignore line 7)
+  ok    trace: test-results/smoke-chromium/trace.zip  <- rule "test-results/" (participant/tests/playwright/.gitignore line 10)
+  ok    failure screenshot: test-results/smoke-chromium/test-failed-1.png  <- rule "test-results/" (participant/tests/playwright/.gitignore line 10)
+  ok    failure video: test-results/smoke-chromium/video.webm  <- rule "test-results/" (participant/tests/playwright/.gitignore line 10)
+  ok    last-run record: test-results/.last-run.json  <- rule "test-results/" (participant/tests/playwright/.gitignore line 10)
+  ok    installed packages: node_modules/@playwright/test/index.js  <- rule "node_modules/" (participant/tests/playwright/.gitignore line 23)
+  ok    browser download kept in the project: node_modules/playwright-core/.local-browsers/chromium-1/chrome  <- rule "node_modules/" (participant/tests/playwright/.gitignore line 23)
+  ok    browser download in a folder of its own: ms-playwright/chromium-1/chrome  <- rule "ms-playwright/" (participant/tests/playwright/.gitignore line 24)
+  ok    saved sign-in state: playwright/.auth/user.json  <- rule "playwright/.auth/" (participant/tests/playwright/.gitignore line 27)
+  ok    trace saved by hand: trace.zip  <- rule "trace.zip" (participant/tests/playwright/.gitignore line 13)
+  ok    trace saved by hand, named: checkout-trace.zip  <- rule "*-trace.zip" (participant/tests/playwright/.gitignore line 14)
+  ok    saved sign-in state, usual name: auth.json  <- rule "auth.json" (participant/tests/playwright/.gitignore line 28)
+  ok    saved sign-in state, Playwright's own word: storageState.json  <- rule "storageState.json" (participant/tests/playwright/.gitignore line 30)
+  ok    saved sign-in state, dashed: storage-state.json  <- rule "storage-state.json" (participant/tests/playwright/.gitignore line 31)
+  ok    saved sign-in state, one per user: admin.auth.json  <- rule "*.auth.json" (participant/tests/playwright/.gitignore line 29)
+  ok    files a test downloaded: downloads/invoice.pdf  <- rule "downloads/" (participant/tests/playwright/.gitignore line 19)
+  ok    videos kept in a folder of their own: videos/run-1.webm  <- rule "videos/" (participant/tests/playwright/.gitignore line 20)
+  ok    JUnit results: junit.xml  <- rule "junit.xml" (participant/tests/playwright/.gitignore line 17)
+  ok    results from another reporter: results.xml  <- rule "results.xml" (participant/tests/playwright/.gitignore line 18)
+  ok    environment file: .env  <- rule ".env" (participant/tests/playwright/.gitignore line 34)
+  ok    environment file for one machine: .env.local  <- rule ".env.*" (participant/tests/playwright/.gitignore line 35)
+
+2. No leftover is among the files Git keeps
+   Files Git already keeps in the project folder: 107
+   Files not yet kept that the next hand-in would add: 1
+  ok    108 files looked at, 0 are leftovers
+
+3. No logins in the project's files
+   Scanner: the repository's own tools/secret_scan.py, over every file counted in part 2
+   Files handed to the scanner: 108. Files it read as text: 108.
+  ok    0 findings in 108 files
+
+4. The checks can say no
+  ok    not ignored, as it must not be: README.md
+  ok    not ignored, as it must not be: package.json
+  ok    not ignored, as it must not be: package-lock.json
+  ok    not ignored, as it must not be: playwright.config.ts
+  ok    not ignored, as it must not be: smoke.spec.ts
+  ok    not ignored, as it must not be: .env.example
+  ok    not ignored, as it must not be: .gitignore
+  ok    part 2's rule catches all 9 made-up leftover paths
+  ok    part 2's rule lets all 5 ordinary files through
+  ok    the scanner finds a made-up login planted in a throwaway file (then deleted)
+
+RESULT: every check passed.

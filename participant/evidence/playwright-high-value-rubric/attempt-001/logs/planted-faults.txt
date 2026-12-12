@@ -1,0 +1,35 @@
+Faults planted in a copy of the comparison's logic, one at a time, to prove its checks bite
+
+The logic is participant/tests/playwright/tools/agreement.mjs and its checks are agreement-check.mjs in the same
+folder. Each fault below was made in a copy in a temporary folder, and the checks were run on the copy.
+The real files were not changed. A fault is CAUGHT when at least one check fails.
+
+0. With no fault planted: 17 checks, 0 failed.
+
+ 1. a difference of two levels counts as agreeing: CAUGHT by check 02, 03, 04, 06
+ 2. only an exact match counts as agreeing: CAUGHT by check 02, 03, 04, 06
+ 3. a test agrees when its largest difference is two: CAUGHT by check 01, 05, 06
+ 4. a test agrees when any one of its criteria agrees: CAUGHT by check 01, 06, 08
+ 5. the difference keeps its sign, so a lower second score always agrees: CAUGHT by check 01, 02, 03, 04, 06, 08
+ 6. the second scorer is compared with itself: CAUGHT by check 01, 02, 03, 04, 05, 06, 08
+ 7. large differences are left off the list: CAUGHT by check 04
+ 8. the two reasons of a large difference are swapped: CAUGHT by check 04
+ 9. the count of pairs is not kept: CAUGHT by check 03, 06
+10. every criterion is counted under the first: CAUGHT by check 02
+11. a missing score is let through: CAUGHT by check 09
+12. a score given twice is let through: CAUGHT by check 10
+13. a level of 0 or 5 is let through: CAUGHT by check 11
+14. a level such as 3.5 is let through: CAUGHT by check 11
+15. a test that is not expected is let through: CAUGHT by check 12
+16. a criterion that is not expected is let through: CAUGHT by check 12
+17. a score with no reason is let through: CAUGHT by check 13
+18. a second table of scores is read past: CAUGHT by check 14
+19. a file with no table gives no scores and no complaint: CAUGHT by check 15
+20. the table is read to the end of the file, notes and all: CAUGHT by check 17
+21. a percentage is cut down, not rounded: CAUGHT by check 16
+22. a share is written without its count: CAUGHT by check 16
+
+Planted: 22. Caught: 22.
+RESULT: every planted fault was caught by at least one check
+
+What this does not show: that the logic has no fault that was not thought of. These are the faults planted, no more.

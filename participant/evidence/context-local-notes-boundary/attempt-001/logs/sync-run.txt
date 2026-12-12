@@ -1,0 +1,98 @@
+SYNC RUN: a sync that changes a source field, adds a record and leaves every note byte-identical
+
+Made by scripts/record_evidence.py. Every item, note and name in it is made up. Nothing was contacted.
+The sync ran on a copy in a temporary folder. "By hand" means worked out without the tool: the facts, not
+the tool's wording. The header of scripts/record_evidence.py says what each [label] means.
+A checksum (sha256) is a short fingerprint of a file's exact contents: one changed byte gives another.
+
+The tool: sync.py sha256 a2404a476e72ca136d4fe4353f15377d3803db3e75521a5ab7d851ff2950ead2
+The made-up source: example/source-1.json sha256 f2abeca3ee7f86047bd2fb74b107d0a34fe3435df28b761a4e33d50fc9fc70f7
+The made-up source: example/source-2.json sha256 095a7f23908e8a896c36930485368a2d6e6838c966b6a1b95f002c470524d0b9
+The made-up source: example/source-3.json sha256 c17fb61c157d42ba88c046d4daa23813c5f491b16b8d8f52967d05c7ccaa461e
+
+STEP 1. The first sync, of the export of 2026-11-02 (three items). Its last line:
+    $ python3 -B sync.py sync --source example/source-1.json --workspace workspace
+    | Notes that were there before the sync: 0. Changed: 0.
+
+STEP 2. A person writes three notes (the files under example/person-notes are copied in).
+    notes/ITEM-101.md  451eac141f9a70c2649bbb8e76517f3922e5c824f9d8fd692b3a278fea1b041e  (by shasum)
+    notes/ITEM-102.md  3f495f1efccaae6b84caf297c33911efdcaad359ae8851b0c416b34d9bf70728  (by shasum)
+    notes/ITEM-103.md  2a7913b66cd523bae9d7818aab914ddfbbed32003e4fd0ac7eb1af5118a4dc21  (by shasum)
+
+STEP 3. The second sync, of the export of 2026-11-09. In the source, ITEM-103's status has gone from
+"In review" to "Done", and ITEM-104 is new. Everything the tool printed:
+    $ python3 -B sync.py sync --source example/source-2.json --workspace workspace
+    | Sync of the export of 2026-11-09 (the last one synced was 2026-11-02)
+    | 
+    | 1. Items
+    |   ITEM-101  Unchanged
+    |   ITEM-102  Unchanged
+    |   ITEM-103  Changed: status `In review` -> `Done`; items/ITEM-103.md replaced
+    |   ITEM-104  New; notes/ITEM-104.md created empty; items/ITEM-104.md written
+    | 
+    | 2. Conflicts between a note and the source
+    |   ITEM-103  status was `In review` until the export of 2026-11-09, and is now `Done`
+    |       notes/ITEM-103.md line 3 still says it: `Still In review with the payments team. Chase them on Friday.`
+    |       The note was not changed. A person decides what it should say.
+    | 
+    | 3. Files the sync left alone
+    |   none
+    | 
+    | 4. What the sync wrote
+    |   notes/ITEM-104.md  created, 0 bytes
+    |   items/ITEM-103.md  written
+    |   items/ITEM-104.md  written
+    |   .sync/state.json  written
+    | 
+    | 5. Every file in notes/: checksum before the sync wrote anything, and after it finished
+    |   notes/ITEM-101.md
+    |       before 451eac141f9a70c2649bbb8e76517f3922e5c824f9d8fd692b3a278fea1b041e
+    |       after  451eac141f9a70c2649bbb8e76517f3922e5c824f9d8fd692b3a278fea1b041e  same
+    |   notes/ITEM-102.md
+    |       before 3f495f1efccaae6b84caf297c33911efdcaad359ae8851b0c416b34d9bf70728
+    |       after  3f495f1efccaae6b84caf297c33911efdcaad359ae8851b0c416b34d9bf70728  same
+    |   notes/ITEM-103.md
+    |       before 2a7913b66cd523bae9d7818aab914ddfbbed32003e4fd0ac7eb1af5118a4dc21
+    |       after  2a7913b66cd523bae9d7818aab914ddfbbed32003e4fd0ac7eb1af5118a4dc21  same
+    |   notes/ITEM-104.md
+    |       before (not there)
+    |       after  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  new, and empty (0 bytes)
+    | 
+    | Notes that were there before the sync: 3. Changed: 0.
+    exit code 0
+
+CHECKS
+ 1. [by hand] what the tool says of each item is what was worked out without it, and it reports one conflict, on ITEM-103's status, line 3 of the note: ok
+      ITEM-101  unchanged
+      ITEM-102  unchanged
+      ITEM-103  changed status In review Done
+      ITEM-104  new
+ 2. [the folder] a source field changed: items/ITEM-103.md said Status `In review` before and says `Done` now: ok
+ 3. [the folder] a record was added: items/ITEM-104.md was not there before and is there now: ok
+ 4. [the folder] the new record's notes area is empty: notes/ITEM-104.md is there and holds nothing, 0 bytes: ok
+      its size, as the file system gives it: 0 bytes
+ 5. [second sum] every note has the same checksum after the sync as before it, by shasum: ok
+      notes/ITEM-101.md  before 451eac141f9a70c2649bbb8e76517f3922e5c824f9d8fd692b3a278fea1b041e
+                         after  451eac141f9a70c2649bbb8e76517f3922e5c824f9d8fd692b3a278fea1b041e
+      notes/ITEM-102.md  before 3f495f1efccaae6b84caf297c33911efdcaad359ae8851b0c416b34d9bf70728
+                         after  3f495f1efccaae6b84caf297c33911efdcaad359ae8851b0c416b34d9bf70728
+      notes/ITEM-103.md  before 2a7913b66cd523bae9d7818aab914ddfbbed32003e4fd0ac7eb1af5118a4dc21
+                         after  2a7913b66cd523bae9d7818aab914ddfbbed32003e4fd0ac7eb1af5118a4dc21
+ 6. [tool's words] the before and after checksums the tool printed are the ones shasum gives: ok
+ 7. [the folder] every note is byte for byte the file the person wrote (compared with example/person-notes): ok
+ 8. [the folder] every note is the same file as before, not a copy put in its place (same file number, same time of last change, same size, same permissions): ok
+ 9. [the folder] nothing was removed, and the only new files are items/ITEM-104.md and notes/ITEM-104.md: ok
+10. [another run] the same sync on a second copy whose notes were first made read-only gives the same report. (This script's own try at writing one of those notes was refused by the operating system.): ok
+11. [this log] this log names no folder outside the copy (no home folder, no temporary folder): ok
+12. [kept files] the tool and the example files kept in the repository are as they were before this ran: ok
+
+12 checks. Failed: 0. Of the 12, 1 test the inputs or guard this script, not the tool.
+
+What this does not show:
+- That no other input could make the tool write a note. The tests, the planted bugs and the tool's source are
+  the evidence for that, and they have limits of their own (see PROOF.md).
+- Anything about a real source. The "source" is three files of made-up items. No system was contacted.
+- That a person, or another program, cannot change a note. The sync only answers for itself.
+- That the sync writes nothing in notes/ at all. It creates an empty file for a new item: here, ITEM-104's.
+- The time of last change is as the file system records it. A program can set it back; the tool has no code
+  that does.

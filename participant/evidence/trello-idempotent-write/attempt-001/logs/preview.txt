@@ -1,0 +1,157 @@
+The workflow stopping at a preview, with nothing written
+trello-idempotent-write, attempt trello-attempt-011. Recorded by scripts/record_evidence.py.
+Against the made-up Trello (skills/trello-idempotent-write/fake_trello.py). Every board, list, card and label is made up. No real Trello was contacted.
+Commands are run from the `participant` folder. $STATE is a temporary folder outside the repository.
+
+
+==============================================================================
+0. What the made-up Trello holds before the preview
+$ python3 skills/trello-idempotent-write/fake_trello.py show --state $STATE
+------------------------------------------------------------------------------
+The made-up Trello holds, at this moment. Writes (POSTs) it has received: 0. Reads (GETs): 0.
+  card 80c000000000000000000001 (fakeC001) on board 80b000000000000000000001, list 80a000000000000000000001: "Made-up older card". Labels: red. No key line.
+  card 80c000000000000000000002 (fakeC002) on board 80b000000000000000000001, list 80a000000000000000000001  ARCHIVED: "Made-up archived card". Labels: none. No key line.
+------------------------------------------------------------------------------
+exit code: 0
+
+==============================================================================
+1. THE PREVIEW of one write
+$ python3 skills/trello-idempotent-write/write.py preview --source fake --state $STATE --request skills/trello-idempotent-write/fixtures/plain-write.json --allowlist skills/trello-idempotent-write/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Board:      board id 80b000000000000000000001. On the sandbox allowlist: yes.
+            Its name: Made-up sandbox board
+            The allowlist is the file fake-allowlist.json, sha256 e144a064dc66f11f, which lists 2 boards.
+List:       list id 80a000000000000000000001.
+            Its name: To do
+Key:        made-up-write-1. On the card it is the last line of the description: `gtq-write-key: made-up-write-1`
+Request:    plain-write.json, sha256 7bf59af43c4f35fe.
+
+THE SEARCH FOR THE KEY, made now against Trello: every card of the board, open and archived, was read (2 cards), and each description
+  searched for the key line. NO CARD CARRIES THE KEY. The search was completed. So this is a write that has not begun, and the card would be created.
+
+WHAT THE CARD IS TO BE, exactly:
+    title        | Made-up export card
+    description  | A made-up card for a made-up export.
+                 | 
+                 | gtq-write-key: made-up-write-1
+    checklist    | Done when
+    item 1       | First check
+    item 2       | Second check
+    labels       | green (label id 80d000000000000000000001), yellow (label id 80d000000000000000000002)
+
+THE STEPS OF THIS WRITE, and what Trello holds of each now:
+   1. TO DO         create the card, with the key line in its description
+   2. TO DO         add the checklist "Done when" to the card
+   3. TO DO         add item 1 to the checklist: "First check"
+   4. TO DO         add item 2 to the checklist: "Second check"
+   5. TO DO         attach the label green to the card (label id 80d000000000000000000001)
+   6. TO DO         attach the label yellow to the card (label id 80d000000000000000000002)
+
+THE CHANGE, exactly: 6 calls to Trello, for the steps marked TO DO, in that order, and nothing else. One new card.
+
+The token:  it belongs to member id 80e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. That role may create and change cards. The board is private.
+Duplicate check: the search for the key above. Cards on the board that carry the key: 0.
+Where Trello cannot check: Trello has no rule against a second card, checklist or item with the same name, and its requests have no
+  'only if there is none like it' condition. So before each call the confirmation reads Trello again, and stops if it is not what
+  this preview saw plus what the run itself has added. A call that gets no answer is never sent again.
+
+Snapshot of every card of the board, as Trello returned them, before the preview: 2b88e4a41a7a20e3
+Snapshot of every card of the board, as Trello returned them, after the preview:  2b88e4a41a7a20e3
+The two are the same. The board is unchanged, as far as two reads can show. A snapshot is of every card read: its id,
+  title, description, list, whether it is archived, and its labels.
+Requests sent to Trello: 14. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /boards/80b000000000000000000001/labels
+  GET /boards/80b000000000000000000001/cards
+  GET /members/me
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /boards/80b000000000000000000001/labels
+  GET /boards/80b000000000000000000001/cards
+
+Fingerprint of this preview: 2fb57f223bc8
+Made:    2026-11-29 01:10:42 UTC
+Expires: 2026-11-29 01:25:42 UTC (15 minutes after it was made)
+
+Nothing has been written. To do the steps marked TO DO, a person who has read this preview confirms it by its fingerprint.
+The fingerprint is a checksum, not a secret: that a person read this is a rule for whoever runs the tool, and is not checked by it.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   exit code 0, and it stops at a preview
+  ok   THE PREVIEW SHOWS THE BOARD AND THE LIST (criterion 4), by their ids
+  ok   and, on screen, by the names the made-up Trello gives them
+  ok   THE EXACT MATERIAL CHANGES (criterion 4): the output gives the card's title, its description with the key line, the checklist, each item and each label, and the six calls that would be made
+  ok   THE TOKEN'S WRITE SCOPE AND EXPIRY: stated in the output, and the made-up Trello's own list of reads shows the token's record was asked for
+  ok   in the tool's own list of its requests the address that holds the token is written /tokens/[the token]. The made-up token itself is nowhere in the output
+  ok   THE PERMISSION CHECK (criterion 5): the output states the member's role, and the made-up Trello's own list of reads shows the board's memberships were asked for
+  ok   THE DUPLICATE CHECK (criterion 5): the output states the result of the search for the key, and where Trello cannot check. The made-up Trello's own list of reads shows the board's cards were asked for
+  ok   the preview has a fingerprint and a stated time limit (criterion 7)
+
+==============================================================================
+2. NOTHING WAS WRITTEN, and the board is unchanged
+  The made-up Trello's own state file (without its lists of the requests it received), sha256 before 22ce36b48bb7ead9, after 22ce36b48bb7ead9. POSTs it has received: 0.
+  ok   NOTHING WRITTEN: after the preview, the made-up Trello's own state file holds exactly what it held
+  ok   and the made-up Trello's own state file shows it has received no POST
+  ok   the tool says its own before-and-after snapshots of every card of the board are the same: 2b88e4a41a7a20e3 and 2b88e4a41a7a20e3. (It would refuse otherwise; the check that the board is unchanged is the one above, on the state file.)
+  ok   and a preview notes nothing about the key on this computer: $STATE/keys is not there
+
+==============================================================================
+3. A TOKEN OR A MEMBER THAT MAY NOT WRITE is refused at the preview
+3a. The made-up Trello is told that the token may read boards and may not write to them:
+$ python3 skills/trello-idempotent-write/fake_trello.py set --read-only --state $STATE
+------------------------------------------------------------------------------
+The made-up Trello was told: fail_posts=[] lag=0 read_only=True observer=False
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 skills/trello-idempotent-write/write.py preview --source fake --state $STATE --request skills/trello-idempotent-write/fixtures/plain-write.json --allowlist skills/trello-idempotent-write/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: this token may not write to this board. A comment sent with it would be refused by Trello. A write needs a token made with write scope.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1 and no fingerprint: the token has no write scope
+  The made-up Trello's own state file (without its lists of the requests it received), sha256 before 0cf06e53b70ad3e3, after 0cf06e53b70ad3e3. POSTs it has received: 0.
+  ok   NOTHING WRITTEN: after the refusal, the made-up Trello's own state file holds exactly what it held
+3b. A fresh made-up Trello, whose token may write, is told only that the member is an observer of the board:
+$ python3 skills/trello-idempotent-write/fake_trello.py set --observer --state $STATE
+------------------------------------------------------------------------------
+The made-up Trello was told: fail_posts=[] lag=0 read_only=False observer=True
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 skills/trello-idempotent-write/write.py preview --source fake --state $STATE --request skills/trello-idempotent-write/fixtures/plain-write.json --allowlist skills/trello-idempotent-write/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: the token's member is an observer of the board, and only an ordinary member or an admin may write with this workflow.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1 and no fingerprint: the member may not write. The refusal gives that reason alone
+  The made-up Trello's own state file (without its lists of the requests it received), sha256 before a8220d2685a7760c, after a8220d2685a7760c. POSTs it has received: 0.
+  ok   NOTHING WRITTEN: after that refusal too, the made-up Trello's own state file holds exactly what it held
+
+==============================================================================
+4. WHAT IS SAVED OF OTHER PEOPLE'S TEXT. A fresh made-up Trello, and the same preview with its output also saved to a file
+The file the tool saved ($TEMP/saved-preview.txt), its first 9 lines:
+  | PREVIEW. Nothing has been written.
+  | 
+  | Board:      board id 80b000000000000000000001. On the sandbox allowlist: yes.
+  |             Its name: [shown on screen and not saved: 21 characters]
+  |             The allowlist is the file fake-allowlist.json, sha256 e144a064dc66f11f, which lists 2 boards.
+  | List:       list id 80a000000000000000000001.
+  |             Its name: [shown on screen and not saved: 5 characters]
+  | Key:        made-up-write-1. On the card it is the last line of the description: `gtq-write-key: made-up-write-1`
+  | Request:    plain-write.json, sha256 7bf59af43c4f35fe.
+  ok   the board's name, the list's name and the member's id are on screen and NOT in the saved file. The request's own text is saved
+  ok   the other cards of the board were read to search them for the key. Nothing of them, title or description, is shown or saved
+
+RESULT: ALL CHECKS PASSED. 19 checks.

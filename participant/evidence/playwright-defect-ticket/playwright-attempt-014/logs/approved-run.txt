@@ -1,0 +1,86 @@
+The approved write to the simulated tracker, and a second run that creates no duplicate
+Written by participant/tests/playwright/tools/defect-evidence.mjs
+
+The tracker is SIMULATED: a file of made-up reports on this computer, connected to nothing. The order desk is made up.
+'By hand' means worked out without the tool, before it was run. 'Expected' marks what could not be worked out by hand.
+'AS AGREED' means the exit code was the one expected and the lines looked for were in the output. A fingerprint is the first 16 characters of a sha256.
+No time or date is in this record.
+
+Steps 1 to 4 are in duplicate-search.txt and preview.txt. They left the tracker as the starting file:
+  After steps 2 to 4 the tracker file is, character for character, the starting file: yes
+
+5. The preview is shown, and the script waits for its code
+
+  The preview of step 3 was shown on the screen, and the script waited.
+  The code b21e-eada-4d4c-a5d7 was entered at a terminal. The script does not read the code out of the preview for itself.
+  The script cannot tell who was at the terminal. That is for the person who ran it to say.
+
+6. The approval, with the code that was entered
+
+  $ node tools/defect-approve.mjs --code b21e-eada-4d4c-a5d7
+  APPROVAL of filing a defect in the SIMULATED tracker. Every report in it is made up.
+  Draft:   participant/context/playwright/defect-draft.md   fingerprint 951c3933b05d3c31
+  Tracker: participant/tests/playwright/demo-tracker/tracker.json   fingerprint before 643688f40024d8e2   reports 3
+  Code given: b21e-eada-4d4c-a5d7
+
+  APPROVED with the code b21e-eada-4d4c-a5d7, which is the code of the preview.
+  Searched again before writing: none found.
+  WRITTEN: DEF-0004  open  "The order desk leaves a line out of an order's total"   key 0f7c48dd45a16834
+
+  Tracker fingerprint after bf1039db4bd0cdef   reports 4. Changed by this command: yes
+  exit code 0
+
+  By hand: the code fits. It searches again and finds none. It writes DEF-0004. The tracker changes, from 3 reports to 4.
+  AS AGREED BY HAND
+
+7. The same approval a second time
+
+  $ node tools/defect-approve.mjs --code b21e-eada-4d4c-a5d7
+  APPROVAL of filing a defect in the SIMULATED tracker. Every report in it is made up.
+  Draft:   participant/context/playwright/defect-draft.md   fingerprint 951c3933b05d3c31
+  Tracker: participant/tests/playwright/demo-tracker/tracker.json   fingerprint before bf1039db4bd0cdef   reports 4
+  Code given: b21e-eada-4d4c-a5d7
+
+  Scan of the draft for the shapes of a credential or of personal data, and for characters that do not show: nothing found
+  Searched the tracker's 4 report(s) for the key 0f7c48dd45a16834
+    made from   test: "order ord-2001 shows its total"   expected: "Order total: 120.00"   actual: "Order total: 100.00"
+  Found: DEF-0004 (open)
+    DEF-0004  open  "The order desk leaves a line out of an order's total"
+  ALREADY FILED. Nothing has been written, and there is nothing to approve. The existing report: DEF-0004
+  NOT WRITTEN AGAIN. The defect is in the tracker already, so the approval had nothing to do.
+
+  Tracker fingerprint after bf1039db4bd0cdef   reports 4. Changed by this command: no
+  exit code 0
+
+  By hand: it searches first and finds DEF-0004, so it writes nothing. The tracker still has 4 reports and is unchanged.
+  AS AGREED BY HAND
+
+8. The preview a second time
+
+  $ node tools/defect-preview.mjs
+  PREVIEW of filing a defect in the SIMULATED tracker. Every report in it is made up.
+  Draft:   participant/context/playwright/defect-draft.md   fingerprint 951c3933b05d3c31
+  Tracker: participant/tests/playwright/demo-tracker/tracker.json   fingerprint before bf1039db4bd0cdef
+
+  Scan of the draft for the shapes of a credential or of personal data, and for characters that do not show: nothing found
+  Searched the tracker's 4 report(s) for the key 0f7c48dd45a16834
+    made from   test: "order ord-2001 shows its total"   expected: "Order total: 120.00"   actual: "Order total: 100.00"
+  Found: DEF-0004 (open)
+    DEF-0004  open  "The order desk leaves a line out of an order's total"
+  ALREADY FILED. Nothing has been written, and there is nothing to approve. The existing report: DEF-0004
+
+  Tracker fingerprint after bf1039db4bd0cdef. Changed by this command: no
+  exit code 0
+
+  By hand: it finds DEF-0004 and points to it. There is no code and nothing to approve. The tracker is unchanged.
+  AS AGREED BY HAND
+
+9. The tracker file, read by this script for itself after step 8
+
+  It holds 4 reports, one more than the starting file's 3: yes
+  Its first three reports are exactly the starting file's three: yes
+  The fourth is DEF-0004, open: yes
+  Its body is the draft, character for character: yes
+  Reports whose key is that of this defect (0f7c48dd45a16834): 1. That is exactly 1: yes
+
+RESULT: everything came out as agreed by hand

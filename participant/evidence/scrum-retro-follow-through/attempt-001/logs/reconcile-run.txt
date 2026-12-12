@@ -1,0 +1,159 @@
+What retro.py did, written by scripts/record_evidence.py
+
+All data is made up. Every run below is on a copy in a temporary folder, shown as [the copy].
+'By hand' means worked out without the tool, before the tool was run.
+A fingerprint (sha256) is a short code worked out from a file: change one letter and the code changes.
+
+1. The same input reconciled twice
+
+A fresh copy of the three retrospective files, with no ledger and no report in it.
+
+Run 1: python3 -B retro.py reconcile --folder [the copy]   (exit code 0)
+    Read 3 retrospectives of "the shop team".
+    Actions in the ledger: 8 (open 4, completed 2, dropped 2). Each key once.
+    Linked, not made again: 'ci-speed' at retrospective 3 is build-time (A-001).
+    action-ledger.md: written for the first time
+    action-ledger.md: sha256 91a4ab24152dd6b13b4bcb0bac7f3e6b389bc130da9c016f0ecc0585aa3065d7
+    reconciliation.md: written for the first time
+    reconciliation.md: sha256 56ecffd310babaf7014c7688dfa1e51eabde0378c6116a9ec471a81509330e42
+After run 1, counted by this script in the ledger file: 8 actions. Keys written twice: none.
+After run 1, fingerprints worked out by this script: ledger 91a4ab24152dd6b1, report 56ecffd310babaf7
+
+Run 2: python3 -B retro.py reconcile --folder [the copy]   (exit code 0)
+    Read 3 retrospectives of "the shop team".
+    Actions in the ledger: 8 (open 4, completed 2, dropped 2). Each key once.
+    Linked, not made again: 'ci-speed' at retrospective 3 is build-time (A-001).
+    action-ledger.md: unchanged
+    action-ledger.md: sha256 91a4ab24152dd6b13b4bcb0bac7f3e6b389bc130da9c016f0ecc0585aa3065d7
+    reconciliation.md: unchanged
+    reconciliation.md: sha256 56ecffd310babaf7014c7688dfa1e51eabde0378c6116a9ec471a81509330e42
+After run 2, counted by this script in the ledger file: 8 actions. Keys written twice: none.
+After run 2, fingerprints worked out by this script: ledger 91a4ab24152dd6b1, report 56ecffd310babaf7
+
+The check after both runs: python3 -B retro.py check --folder [the copy]   (exit code 0)
+    No problem found: 8 actions, each key once, and both files are what the retrospective files give.
+
+Second run made no duplicate action: yes (8 actions after run 1, 8 after run 2)
+Both files after run 2 are the files after run 1, byte for byte: yes
+They are also the two files kept in context/scrum/retro, byte for byte: yes
+
+2. A repeated theme linked to the action that exists
+
+At retrospective 3 the build came up again in new words, written as a new action under a new name.
+A person added one line saying which action it is. In retro-03.md:
+
+    ### ci-speed
+    - Said: Make the build faster
+    - Kind: new
+    - Same as: build-time
+    - Status: open
+
+What the ledger then holds for build-time:
+
+    ### A-001 · build-time
+    - Status: open
+    - First seen: retrospective 1
+    - Last mentioned: retrospective 3
+    - Survived: 3 retrospectives
+    - Not mentioned at: none
+    - Said at retrospective 1: "Improve the build time"
+    - Said at retrospective 2: "Make CI faster"
+    - Said at retrospective 3: "Make the build faster" (written as new under 'ci-speed', linked by a person)
+
+What the run said:
+    Linked, not made again: 'ci-speed' at retrospective 3 is build-time (A-001).
+
+The ledger has an action named ci-speed: no
+The ledger has build-time once, with the new wording under it: yes
+Actions in the ledger: 8, as worked out by hand (9 would mean the theme was made again)
+
+The same file with that one line taken away, so nobody has said which action it is:
+
+    (exit code 1)
+    REFUSED: retro-03.md: ci-speed looks like build-time (both say 'build'). A person decides: write 'Same as: build-time' or 'Not the same as: build-time' under it
+
+The tool stopped and asked, and did not guess: yes. The ledger and report were left as they were: yes
+
+3. Seven copies with one thing changed in each, and the answer agreed by hand before the tool was run
+
+Each copy starts as the real folder, with the ledger and report in it.
+
+Copy 1: flaky-tests is completed, and its Evidence line is taken away.
+  By hand: refused, nothing written.
+  The tool (exit code 1):
+    REFUSED: retro-03.md: flaky-tests is completed and names no evidence
+  Ledger and report left as they were: yes. AS AGREED BY HAND
+
+Copy 2: flaky-tests cites the evidence file that belongs to retro-timebox.
+  By hand: refused, nothing written.
+  The tool (exit code 1):
+    REFUSED: retro-03.md: flaky-tests is completed, and its evidence evidence/retro-timebox-done.md names the action retro-timebox, and this action is flaky-tests in the ledger. Its evidence must say '- Action: flaky-tests'
+  Ledger and report left as they were: yes. AS AGREED BY HAND
+
+Copy 3: onboarding-notes is dropped, and its 'Dropped by' line is taken away.
+  By hand: refused, nothing written.
+  The tool (exit code 1):
+    REFUSED: retro-03.md: onboarding-notes is dropped and does not say who dropped it; write 'unknown' if nobody knows
+  Ledger and report left as they were: yes. AS AGREED BY HAND
+
+Copy 4: retrospective 3 writes build-time again as a new action.
+  By hand: refused, nothing written.
+  The tool (exit code 1):
+    REFUSED: retro-03.md: build-time is written as new, and the action build-time exists since retrospective 1. Write 'Kind: carried' to continue it
+  Ledger and report left as they were: yes. AS AGREED BY HAND
+
+Copy 5: the dashboard action loses its 'Not the same as' line.
+  By hand: refused, nothing written.
+  The tool (exit code 1):
+    REFUSED: retro-03.md: support-dashboard looks like build-time (both say 'build'), and build-time is already written at this retrospective. One action is written once: take one out, or write 'Not the same as: build-time' under it
+  Ledger and report left as they were: yes. AS AGREED BY HAND
+
+Copy 6: retro-timebox, completed at retrospective 2, is carried as open at retrospective 3.
+  By hand: refused, nothing written.
+  The tool (exit code 1):
+    REFUSED: retro-03.md: retro-timebox was completed at retrospective 2 and is closed. If the work has come back, write 'Comes back from: retro-timebox' under a new action
+  Ledger and report left as they were: yes. AS AGREED BY HAND
+
+Copy 7: a fourth retrospective is added that carries only build-time, still open.
+  By hand: accepted; still 8 actions; the counts in the table below.
+  The tool (exit code 0):
+    Read 4 retrospectives of "the shop team".
+    Actions in the ledger: 8 (open 4, completed 2, dropped 2). Each key once.
+    Linked, not made again: 'ci-speed' at retrospective 3 is build-time (A-001).
+    action-ledger.md: changed
+    action-ledger.md: sha256 a8610afe0f800bb71cb299f957ce8c63c7c1026fe9e2341a808f5011e897b1e2
+    reconciliation.md: changed
+    reconciliation.md: sha256 a8f563a5aceee307ce5647e65f0c07c1719953c00f0fd224ced2ca998565aba0
+
+  For each action: the first line is the answer by hand, the second is what the tool wrote.
+  build-time         open, survived 4, not mentioned at none
+                     open, survived 4, not mentioned at none   same
+  flaky-tests        completed, survived 2, not mentioned at 2
+                     completed, survived 2, not mentioned at 2   same
+  retro-timebox      completed, survived 1, not mentioned at none
+                     completed, survived 1, not mentioned at none   same
+  standup-length     dropped, survived 2, not mentioned at none
+                     dropped, survived 2, not mentioned at none   same
+  onboarding-notes   dropped, survived 2, not mentioned at 2
+                     dropped, survived 2, not mentioned at 2   same
+  review-wait        open, survived 3, not mentioned at 3, 4
+                     open, survived 3, not mentioned at 3, 4   same
+  support-dashboard  open, survived 2, not mentioned at 4
+                     open, survived 2, not mentioned at 4   same
+  pair-rota          open, survived 2, not mentioned at 4
+                     open, survived 2, not mentioned at 4   same
+
+  The report on retrospective 4, group counts as the tool wrote them:
+    - Carried over, still open: 4
+    - Completed at this retrospective: 0
+    - Dropped at this retrospective: 0
+    - Newly created: 0
+    - Closed before this retrospective: 4
+  By hand: carried and still open 4, completed 0, dropped 0, new 0, closed before 4.
+  AS AGREED BY HAND
+
+Summary
+
+1. Reconciled twice from the same input, no duplicate action and no changed byte: yes
+2. The repeated theme was linked to the existing action and not made again: yes
+3. All seven changed copies came out as agreed by hand: yes

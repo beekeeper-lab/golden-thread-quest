@@ -1,0 +1,20 @@
+What assemble_records.py checked, reading the saved files of the real run against Trello
+trello-verify-connection, attempt trello-attempt-017. Nothing here reads Trello or runs the tool.
+
+  ok   [summary] the run's own record has 3 steps, each ended with a status expected, and its last line begins DONE
+  ok   [logs] CRITERION 1: the member is read from the connection. The saved copy gives it as a code, and lists the request that read it
+  ok   [logs] CRITERION 2: the token's scope and expiry are reported. Boards: read yes, write YES, for every one (*). Expires: NEVER
+  ok   [logs] CRITERION 3: the reachable boards are listed by id: 19 of them, the number the check itself states, no id twice
+  ok   [file] [logs] the boards marked EXPECTED are exactly the 1 in the file verify-expected.json, and ONE SAFE READ was made of each: 4 open lists
+  ok   [logs] CRITERION 4: the board asked for (ffffffffffffffffffffffff) is not one of the boards the check listed; it is reported INACCESSIBLE, with Trello's status; and the record gives no count of lists or cards for it. THAT ID IS AN INVENTED ONE: a board that does not exist, not one that exists and is refused. The second is shown against the made-up Trello only
+  ok   [logs] for contrast, a board that is reachable is reported with its counts
+  ok   [logs] CRITERION 5: each step states that only read operations were issued, and lists them: 4 + 1 + 3 requests, every one a GET. THE LIST IS THE TOOL'S OWN: nothing outside the tool watched what was sent
+  ok   [logs] CRITERION 6, THE TOOL'S OWN SEARCH: each step says it searched its output and the addresses it built for the key and the token, whole and in pieces, and found neither. That is the search that knows the two values. It is the tool's own word
+  ok   [logs] CRITERION 6, THIS SCRIPT'S LOOK, which does not know the two values: no saved file of the run holds anything shaped like one, or like an address that could carry one. Looked for: /tokens/ followed by anything but the words [the token]; key= or token= in an address; the words oauth_ or Authorization; ATTA and eight more characters, which is how Trello's tokens begin; any whole address; a run of exactly 32 or of 64 or more of the characters 0-9 and a-f. Found: 0. (Left out of the look: the checksum of verify.py, which the run's summary gives once, and which this script worked out again from the file. On the first try this check failed on exactly that.)
+  ok   [logs] no saved file of the run holds a member's id, a username or an email address
+
+WHAT THIS DOES NOT SHOW. That Trello would refuse a write: none was tried. That the requests listed are the only ones sent: the list is the tool's own, and on a real
+run nothing outside the tool watches. That the tool sends only GETs is shown by a test that reads every request built for the real connection, with a stand-in for the network.
+Which member it was: the saved files give a code, not a name. The person who ran it saw the name on their screen.
+
+RESULT: ALL CHECKS PASSED. 11 checks.

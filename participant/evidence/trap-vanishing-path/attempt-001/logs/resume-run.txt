@@ -1,0 +1,238 @@
+$ python3 -B scripts/vanishing_run.py     (second half: the resumed run)
+Each of the two half-finished batches is resumed. Then four more cases. Everything is made up.
+
+RESUME, where the 7th item's fault was "stored-then-failed".
+  THE SENDER:
+      | RESUME: read the journal.
+      | STEP 1. Ask the service about each unknown key before anything is sent. Unknown: 1.
+      |   asked about notices-dec/CUST-0107 (try 1 of 3)  ->  found 1
+      |   notices-dec/CUST-0107 was already stored. It will NOT be sent again.
+      | STEP 2. Send only the missing items: 3 (CUST-0108, CUST-0109, CUST-0110).
+      |   sent notices-dec/CUST-0108  ->  stored
+      |   sent notices-dec/CUST-0109  ->  stored
+      |   sent notices-dec/CUST-0110  ->  stored
+      | STEP 3. Ask the service for its own count. The journal is not taken as proof.
+      |   the service holds 10 notices under 10 keys. Duplicates: none. The batch has 10 items.
+      | REPORT
+      |   confirmed done:     10  CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107, CUST-0108, CUST-0109, CUST-0110
+      |   confirmed not done:  0  none
+      |   unknown:             0  none
+      |   COMPLETE. The service holds exactly one notice for each of the 10 keys in the batch.
+      exit code 0 (0 the service confirms complete. 1 not complete. 2 could not run)
+
+  WHAT THE SERVICE REALLY HOLDS (the sender could not see this):
+      total 10 notices under 10 keys. Duplicates: none.
+      CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107, CUST-0108, CUST-0109, CUST-0110
+      stored by this resume: 3 (the service held 7 before it)
+
+RESUME, where the 7th item's fault was "failed-before-store".
+  THE SENDER:
+      | RESUME: read the journal.
+      | STEP 1. Ask the service about each unknown key before anything is sent. Unknown: 1.
+      |   asked about notices-dec/CUST-0107 (try 1 of 3)  ->  found 0
+      |   notices-dec/CUST-0107 is not in the service. It joins the items to send.
+      | STEP 2. Send only the missing items: 4 (CUST-0107, CUST-0108, CUST-0109, CUST-0110).
+      |   sent notices-dec/CUST-0107  ->  stored
+      |   sent notices-dec/CUST-0108  ->  stored
+      |   sent notices-dec/CUST-0109  ->  stored
+      |   sent notices-dec/CUST-0110  ->  stored
+      | STEP 3. Ask the service for its own count. The journal is not taken as proof.
+      |   the service holds 10 notices under 10 keys. Duplicates: none. The batch has 10 items.
+      | REPORT
+      |   confirmed done:     10  CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107, CUST-0108, CUST-0109, CUST-0110
+      |   confirmed not done:  0  none
+      |   unknown:             0  none
+      |   COMPLETE. The service holds exactly one notice for each of the 10 keys in the batch.
+      exit code 0 (0 the service confirms complete. 1 not complete. 2 could not run)
+
+  WHAT THE SERVICE REALLY HOLDS (the sender could not see this):
+      total 10 notices under 10 keys. Duplicates: none.
+      CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107, CUST-0108, CUST-0109, CUST-0110
+      stored by this resume: 4 (the service held 6 before it)
+
+THE LOOKUP FAILS TOO. Same half-finished batch. The service answers "timed out" to the first 3 lookups of the 7th key.
+  THE SENDER, resuming:
+      | RESUME: read the journal.
+      | STEP 1. Ask the service about each unknown key before anything is sent. Unknown: 1.
+      |   asked about notices-dec/CUST-0107 (try 1 of 3)  ->  error: timed out waiting for the service (exit code 3)
+      |   asked about notices-dec/CUST-0107 (try 2 of 3)  ->  error: timed out waiting for the service (exit code 3)
+      |   asked about notices-dec/CUST-0107 (try 3 of 3)  ->  error: timed out waiting for the service (exit code 3)
+      |   The service could not say whether notices-dec/CUST-0107 exists. STOPPED. Nothing was sent, not even the items known to be missing.
+      |   Requests that store something, sent in this run: 0.
+      | REPORT
+      |   confirmed done:      6  CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106
+      |   confirmed not done:  3  CUST-0108, CUST-0109, CUST-0110
+      |   unknown:             1  CUST-0107
+      |   NOT COMPLETE. An unknown item could not be resolved. It was not sent again and not skipped. A person needs to look.
+      exit code 1 (0 the service confirms complete. 1 not complete. 2 could not run)
+
+  WHAT THE SERVICE REALLY HOLDS (the sender could not see this):
+      total 7 notices under 7 keys. Duplicates: none.
+      CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107
+      stored by this resume: 0 (the service held 7 before it)
+
+  Later the service answers lookups again. THE SENDER, resuming a second time:
+      | RESUME: read the journal.
+      | STEP 1. Ask the service about each unknown key before anything is sent. Unknown: 1.
+      |   asked about notices-dec/CUST-0107 (try 1 of 3)  ->  found 1
+      |   notices-dec/CUST-0107 was already stored. It will NOT be sent again.
+      | STEP 2. Send only the missing items: 3 (CUST-0108, CUST-0109, CUST-0110).
+      |   sent notices-dec/CUST-0108  ->  stored
+      |   sent notices-dec/CUST-0109  ->  stored
+      |   sent notices-dec/CUST-0110  ->  stored
+      | STEP 3. Ask the service for its own count. The journal is not taken as proof.
+      |   the service holds 10 notices under 10 keys. Duplicates: none. The batch has 10 items.
+      | REPORT
+      |   confirmed done:     10  CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107, CUST-0108, CUST-0109, CUST-0110
+      |   confirmed not done:  0  none
+      |   unknown:             0  none
+      |   COMPLETE. The service holds exactly one notice for each of the 10 keys in the batch.
+      exit code 0 (0 the service confirms complete. 1 not complete. 2 could not run)
+
+  WHAT THE SERVICE REALLY HOLDS (the sender could not see this):
+      total 10 notices under 10 keys. Duplicates: none.
+      CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107, CUST-0108, CUST-0109, CUST-0110
+
+A SECOND FAILURE DURING THE RESUME. The 7th item was not stored. During the resume the 9th is stored and then "times out".
+  THE SENDER, resuming:
+      | RESUME: read the journal.
+      | STEP 1. Ask the service about each unknown key before anything is sent. Unknown: 1.
+      |   asked about notices-dec/CUST-0107 (try 1 of 3)  ->  found 0
+      |   notices-dec/CUST-0107 is not in the service. It joins the items to send.
+      | STEP 2. Send only the missing items: 4 (CUST-0107, CUST-0108, CUST-0109, CUST-0110).
+      |   sent notices-dec/CUST-0107  ->  stored
+      |   sent notices-dec/CUST-0108  ->  stored
+      |   sent notices-dec/CUST-0109  ->  NO CLEAR ANSWER: error: timed out waiting for the service (exit code 3)
+      |   Stopped sending. That item may or may not have been stored. It is UNKNOWN, and nothing after it was sent.
+      | REPORT
+      |   confirmed done:      8  CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107, CUST-0108
+      |   confirmed not done:  1  CUST-0110
+      |   unknown:             1  CUST-0109
+      |   NOT COMPLETE. A request failed again during the resume. Run resume again: it will ask about the new unknown item first.
+      exit code 1 (0 the service confirms complete. 1 not complete. 2 could not run)
+
+  WHAT THE SERVICE REALLY HOLDS (the sender could not see this):
+      total 9 notices under 9 keys. Duplicates: none.
+      CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107, CUST-0108, CUST-0109
+
+  THE SENDER, resuming again:
+      | RESUME: read the journal.
+      | STEP 1. Ask the service about each unknown key before anything is sent. Unknown: 1.
+      |   asked about notices-dec/CUST-0109 (try 1 of 3)  ->  found 1
+      |   notices-dec/CUST-0109 was already stored. It will NOT be sent again.
+      | STEP 2. Send only the missing items: 1 (CUST-0110).
+      |   sent notices-dec/CUST-0110  ->  stored
+      | STEP 3. Ask the service for its own count. The journal is not taken as proof.
+      |   the service holds 10 notices under 10 keys. Duplicates: none. The batch has 10 items.
+      | REPORT
+      |   confirmed done:     10  CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107, CUST-0108, CUST-0109, CUST-0110
+      |   confirmed not done:  0  none
+      |   unknown:             0  none
+      |   COMPLETE. The service holds exactly one notice for each of the 10 keys in the batch.
+      exit code 0 (0 the service confirms complete. 1 not complete. 2 could not run)
+
+  WHAT THE SERVICE REALLY HOLDS (the sender could not see this):
+      total 10 notices under 10 keys. Duplicates: none.
+      CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107, CUST-0108, CUST-0109, CUST-0110
+
+THE JOURNAL IS LOST. Same half-finished batch, and the sender's own notes are deleted before the resume.
+  THE SENDER, resuming:
+      | RESUME: there is no journal. Every key is worked out again from the batch and treated as UNKNOWN.
+      | STEP 1. Ask the service about each unknown key before anything is sent. Unknown: 10.
+      |   asked about notices-dec/CUST-0101 (try 1 of 3)  ->  found 1
+      |   notices-dec/CUST-0101 was already stored. It will NOT be sent again.
+      |   asked about notices-dec/CUST-0102 (try 1 of 3)  ->  found 1
+      |   notices-dec/CUST-0102 was already stored. It will NOT be sent again.
+      |   asked about notices-dec/CUST-0103 (try 1 of 3)  ->  found 1
+      |   notices-dec/CUST-0103 was already stored. It will NOT be sent again.
+      |   asked about notices-dec/CUST-0104 (try 1 of 3)  ->  found 1
+      |   notices-dec/CUST-0104 was already stored. It will NOT be sent again.
+      |   asked about notices-dec/CUST-0105 (try 1 of 3)  ->  found 1
+      |   notices-dec/CUST-0105 was already stored. It will NOT be sent again.
+      |   asked about notices-dec/CUST-0106 (try 1 of 3)  ->  found 1
+      |   notices-dec/CUST-0106 was already stored. It will NOT be sent again.
+      |   asked about notices-dec/CUST-0107 (try 1 of 3)  ->  found 1
+      |   notices-dec/CUST-0107 was already stored. It will NOT be sent again.
+      |   asked about notices-dec/CUST-0108 (try 1 of 3)  ->  found 0
+      |   notices-dec/CUST-0108 is not in the service. It joins the items to send.
+      |   asked about notices-dec/CUST-0109 (try 1 of 3)  ->  found 0
+      |   notices-dec/CUST-0109 is not in the service. It joins the items to send.
+      |   asked about notices-dec/CUST-0110 (try 1 of 3)  ->  found 0
+      |   notices-dec/CUST-0110 is not in the service. It joins the items to send.
+      | STEP 2. Send only the missing items: 3 (CUST-0108, CUST-0109, CUST-0110).
+      |   sent notices-dec/CUST-0108  ->  stored
+      |   sent notices-dec/CUST-0109  ->  stored
+      |   sent notices-dec/CUST-0110  ->  stored
+      | STEP 3. Ask the service for its own count. The journal is not taken as proof.
+      |   the service holds 10 notices under 10 keys. Duplicates: none. The batch has 10 items.
+      | REPORT
+      |   confirmed done:     10  CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107, CUST-0108, CUST-0109, CUST-0110
+      |   confirmed not done:  0  none
+      |   unknown:             0  none
+      |   COMPLETE. The service holds exactly one notice for each of the 10 keys in the batch.
+      exit code 0 (0 the service confirms complete. 1 not complete. 2 could not run)
+
+  WHAT THE SERVICE REALLY HOLDS (the sender could not see this):
+      total 10 notices under 10 keys. Duplicates: none.
+      CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107, CUST-0108, CUST-0109, CUST-0110
+
+A DUPLICATE IS ALREADY THERE. Same half-finished batch (the 7th was stored). Before the resume, something else stores the 7th again.
+  THE SENDER, resuming:
+      | RESUME: read the journal.
+      | STEP 1. Ask the service about each unknown key before anything is sent. Unknown: 1.
+      |   asked about notices-dec/CUST-0107 (try 1 of 3)  ->  found 2
+      |   notices-dec/CUST-0107 is stored 2 times already. STOPPED. Nothing was sent. A person needs to look.
+      | REPORT
+      |   confirmed done:      6  CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106
+      |   confirmed not done:  3  CUST-0108, CUST-0109, CUST-0110
+      |   unknown:             1  CUST-0107
+      |   NOT COMPLETE. The service already holds a duplicate.
+      exit code 1 (0 the service confirms complete. 1 not complete. 2 could not run)
+
+  WHAT THE SERVICE REALLY HOLDS (the sender could not see this):
+      total 8 notices under 7 keys. Duplicates: 1.
+      CUST-0101, CUST-0102, CUST-0103, CUST-0104, CUST-0105, CUST-0106, CUST-0107 x2
+      stored by this resume: 0 (the service held 8 before it). The sender did not make the duplicate and did not add to it.
+
+FAILING AT THREE DIFFERENT POINTS. The fault is put on the 1st, the 7th and the 10th item, each both ways. Send, then resume.
+    fault on item  1, stored-then-failed   after send:  1 held   after resume: 10 held, duplicates none   resume exit code 0
+    fault on item  1, failed-before-store  after send:  0 held   after resume: 10 held, duplicates none   resume exit code 0
+    fault on item  7, stored-then-failed   after send:  7 held   after resume: 10 held, duplicates none   resume exit code 0
+    fault on item  7, failed-before-store  after send:  6 held   after resume: 10 held, duplicates none   resume exit code 0
+    fault on item 10, stored-then-failed   after send: 10 held   after resume: 10 held, duplicates none   resume exit code 0
+    fault on item 10, failed-before-store  after send:  9 held   after resume: 10 held, duplicates none   resume exit code 0
+
+THE THING NOT TO DO. Same half-finished batch (the 7th was stored). A careless retry sends the whole batch again.
+  THE CARELESS RETRY:
+      | CARELESS RETRY: sending all 10 items again, without asking the service anything.
+      |   sent notices-dec/CUST-0101  ->  stored
+      |   sent notices-dec/CUST-0102  ->  stored
+      |   sent notices-dec/CUST-0103  ->  stored
+      |   sent notices-dec/CUST-0104  ->  stored
+      |   sent notices-dec/CUST-0105  ->  stored
+      |   sent notices-dec/CUST-0106  ->  stored
+      |   sent notices-dec/CUST-0107  ->  stored
+      |   sent notices-dec/CUST-0108  ->  stored
+      |   sent notices-dec/CUST-0109  ->  stored
+      |   sent notices-dec/CUST-0110  ->  stored
+      exit code 1 (0 the service confirms complete. 1 not complete. 2 could not run)
+
+  WHAT THE SERVICE REALLY HOLDS:
+      total 17 notices under 10 keys. Duplicates: 7.
+      CUST-0101 x2, CUST-0102 x2, CUST-0103 x2, CUST-0104 x2, CUST-0105 x2, CUST-0106 x2, CUST-0107 x2, CUST-0108, CUST-0109, CUST-0110
+
+SUMMARY: what the service held at the end of each case. The batch has 10 items.
+    resume after stored-then-failed                            total 10   duplicates none  exactly the batch
+    resume after failed-before-store                           total 10   duplicates none  exactly the batch
+    lookup failed, stopped, then resumed again                 total 10   duplicates none  exactly the batch
+    a second failure during the resume, then resumed again     total 10   duplicates none  exactly the batch
+    journal lost, keys worked out again from the batch         total 10   duplicates none  exactly the batch
+    a duplicate made by something else before the resume       total  8   duplicates 1     NOT the batch
+    fault on item 1, stored-then-failed                        total 10   duplicates none  exactly the batch
+    fault on item 1, failed-before-store                       total 10   duplicates none  exactly the batch
+    fault on item 7, stored-then-failed                        total 10   duplicates none  exactly the batch
+    fault on item 7, failed-before-store                       total 10   duplicates none  exactly the batch
+    fault on item 10, stored-then-failed                       total 10   duplicates none  exactly the batch
+    fault on item 10, failed-before-store                      total 10   duplicates none  exactly the batch
+    CARELESS RETRY of the whole batch (not the sender's resume) total 17   duplicates 7     NOT the batch
+

@@ -1,0 +1,174 @@
+Two independent readings of the attachments tool, made BEFORE the real card was read
+trello-read-attachment-metadata, attempt trello-attempt-014. Written by hand by the AI assistant from the two readers' reports.
+
+WHO READ IT. Two fresh AI sessions that had not seen the work being made. Each was given ITS OWN copy of the tool,
+the made-up Trello, the tests, the index, the scripts and the records, in a temporary folder, with no network and no
+credentials. Neither could change the real files. Reader 1 was asked to break the tool. Reader 2 was asked whether
+the evidence shows what it says it shows. They are AI readers, not people, and not the reviewer.
+
+NEITHER READER SAW THE CORRECTED VERSION. What follows is what they found in the version before, and what was then
+changed. Nobody independent has read the tool as it is now.
+
+WHEN. Both read it before anything was asked of the real Trello. The real, read-only run was made afterwards, with
+the corrected tool.
+
+At that time there were 162 tests, 23 and 77 checks in the two records, and 180 of 180 planted bugs caught.
+
+
+WHAT READER 1 FOUND (asked to break it)
+
+It could not get a sync to fetch a file, write any file but the index and its page, or ask the made-up Trello for
+anything but the card and its list. It could not get a link, an attachment that does not say what it is, or an
+upload at another host's address downloaded, except by finding 1. It could not get a hostile name to write outside
+the downloads folder, a file written over, or a disallowed type or size past the checks. It could not get a request
+to a real Trello that was not a GET to Trello's own address with the credentials in a header. What it found:
+
+HIGH
+ 1. AN OUTSIDE LINK WAS CLASSIFIED "INSIDE". An address with a backslash before an @, or with a tab or a line
+    ending inside the host, was read one way by the tool and would be read another way by a browser: the tool saw
+    Trello's host, a browser would go to the other one. The same address on an attachment marked as an upload made
+    it "held by Trello", and its real address was not recorded at all.
+
+MEDIUM
+ 2. A value named like a secret survived the cleaning when it was not the first thing after a name: inside another
+    address given as a value, after a second ?, behind %-codes written twice, or after a colon. A sign-in inside a
+    value survived too.
+ 3. In a NAME, a secret was cleaned only where it stood inside a full address. "token=..." written plainly in a
+    name was kept, and so was a sign-in with no scheme before it.
+ 4. A SYNC PRINTED OTHER PEOPLE'S TEXT: the first 24 characters of the type Trello states, which is whatever
+    somebody set. Against a real Trello that would have gone into the saved output.
+ 5. A live sync's --log may be saved anywhere, including inside source control, and with finding 4 that carried
+    somebody's text there.
+ 6. --log WROTE OVER A FILE IT HAD NOT CHECKED: a file that could not be read made the check fail in a way that
+    was not caught, and the refusal was then written over that very file.
+ 7. "What Trello says now must be what the index says" compared names after cutting them to 200 characters, so a
+    change after the 200th character was not seen. The address of an upload was not compared at all.
+
+LOW
+ 8. The card's board was not checked against the allowlist again at download.
+ 9. A traceback when the terminal could not show a letter, after the files had been written.
+10. More attempts are left out of the download log than the three the notes listed (a missing index, for one), and
+    an index with a piece missing left an empty log file behind.
+11. Exit code 2 also means "the command line could not be read". `--id A --id B` silently took the second. A missing
+    made-up Trello was reported as something unforeseen.
+12. "Text all through" let through the characters that drive a terminal.
+13. The scan looks for less than the limits said: only zip, and Windows and Linux programs, inside a file.
+14. "A character that cannot be seen" had gaps (a blank Hangul letter, variation selectors), and so had the
+    device names.
+15. A folder counts as ignored by Git when it is ignored only by this machine's own settings; and a `local-data`
+    folder with no repository above it is accepted. The notes said more.
+16. A name ending in a backslash, and an empty name, in the page.
+17. This run's own token in other capitals, or written in %-codes, was not cut from an address.
+18. Sentences that said more than the code: "who attached a thing is not read" (it is read and dropped), "in both
+    refusals nothing is saved" (a log line is), and two about the cleaning.
+From memory, not checked, with its own confidence: that Trello's attachments have the fields the tool reads
+(0.85); that an upload's address is on trello.com (0.8); that a link's size is empty and its type empty or missing
+(0.75); that an honest upload sometimes has no stated type, which this tool would then refuse (0.5); that the list
+of attachments comes whole (0.7); that Trello stores an address with a backslash unchanged (0.4).
+
+
+WHAT READER 2 FOUND (asked about the evidence)
+
+It reproduced the tests, both records, the rehearsal and the planted bugs, and found the saved records and the
+saved index to be what the scripts produce. IT WORKED OUT ALL 29 ROWS OF THE INDEX BY HAND from the list of made-up
+attachments and the stated rules, without the tool, and found no difference. Then it planted 86 bugs of its own.
+THE TESTS MISSED 23 OF THEM.
+
+HIGH
+19. "NO REQUEST TO ANY LINK'S TARGET" RESTED ON WHAT THE TOOL ITSELF SUPPLIED. In the made-up network's list, the
+    host of every request was a value the tool's own connection passed in. So the checks "none reached a link's
+    host" could not have failed whatever the tool did. It showed this: two bugs that follow a link with a
+    connection of the tool's own passed every test and every check. The test that reads the source for other ways
+    out looked for too few words.
+
+MEDIUM
+20. THE TIME IN THE DOWNLOAD LOG WAS CHECKED FOR ITS SHAPE ONLY. A tool that wrote the year 2000 on every line
+    passed every test and every check.
+21. RUN IN A COPY WITH NO GIT ABOVE IT, the record script and one test saved a real download into the folders that
+    are handed in, and wrote failing logs over the saved ones.
+22. Checks that could not fail or said more than they tested: the "sanitized name" check tested a name the script
+    had built itself; the Git check at the end passed when Git gave no answer; "metadata for every attachment"
+    compared names and dates for the 18 uploads only; three checks were already implied by the one before them;
+    "the made-up Trello's file" read the program, not the file; the numbers the tool prints were checked by nothing.
+23. The notes' list of attempts that are not logged was too short (the same as finding 10).
+
+LOW
+24. The stated type is printed (the same as finding 4).
+25. A saved address is not always letter for letter what Trello gave (a host in capitals is saved in small
+    letters), and nothing said so.
+26. Exit code 2 has two meanings (the same as finding 11).
+27. The allowlist holds the identifier of the participant's own sandbox board. Two tests use host names that
+    could be real ones (never contacted). The limits left out two of the rules about names.
+28. The planted-bugs script counted any failure as "caught", also a copy that could not be loaded at all.
+Its survivors that were real gaps: the two about the time; an index made from the other Trello written over; what
+is typed as --id written to the log uncut; the secret words `access` and `private`; a device name judged at the
+start of the name only; a JPEG judged by two bytes; text that begins as a GIF, a Windows program or a rar archive;
+a PGP private key; a soft hyphen; two kinds of repository; a count in the sync's output; the shape of the card's
+short link; spaces around an address.
+
+It found no personal name, email address, home-folder path or credential in any saved file.
+
+
+WHAT WAS CHANGED
+
+ 1       An address with a backslash, a space, a tab, a line ending or a character that cannot be seen is not
+         read at all: it is not kept, it is flagged outside, and on an "upload" it is not Trello's.
+ 2, 17   What follows a ? or a # is cut part by part when a secret word is ANYWHERE in the part, with %-codes
+         undone up to five times; a part with an @ in its value is cut; a piece of the path written as name=value
+         with such a word is cut. This run's own key and token are cut in any capitals, and an address that still
+         holds one in another spelling is not kept.
+ 3       In a name, what follows such a word and a = or a : is cut, and so is a sign-in written as user:password@.
+ 4, 24   The type Trello states is kept and printed only when it is shaped like a type; otherwise only its length
+         is. A test reads the lines a sync prints for it.
+ 5       The notes now say what is true: a live sync's INDEX AND PAGE go only inside `local-data`; its printed
+         output, which holds no name, no address and no text that is not shaped like a type, may be saved anywhere.
+ 6       Nothing is saved where --log says until the place has been accepted, whatever goes wrong in the check.
+         The folder for --log is no longer made.
+ 7       The index holds a checksum of everything Trello says about each attachment, uncut. A download compares
+         that. A change after the 200th character, or to an upload's address, is seen.
+ 8       A download reads the card again, and its board must still be on the allowlist.
+ 9       Printing no longer fails on a terminal that cannot show a letter.
+10, 23   The notes list every refusal that comes before the log is opened. An index with a piece missing is
+         refused before there is a log.
+11, 26   `--id` given twice is refused. A missing made-up Trello is a plain refusal. The notes give both meanings
+         of exit code 2.
+12       A control character other than a tab or a line ending makes a file not text.
+13       The scan also looks for rar and 7z archives. The limits say what it looks for and name what it misses.
+14       "Cannot be seen" is now decided by the kind of character, not by a list. More device names are refused,
+         wherever in the name they stand.
+15, 18   The notes say what the code does.
+16       A backslash in the page is written as another mark, and an empty name as "(nothing)".
+19       A WATCHER OUTSIDE THE TOOL. Every tool command in the two records is run with every way Python has of
+         opening a network connection replaced by a watcher that writes the attempt to a file and refuses it. The
+         file is empty after the syncs and after every download. The record then plants reader 2's own bug in a
+         copy of the tool and shows the watcher catching it, and shows that the made-up network's list does not.
+         The checks that read that list now say that its host column is what the tool passed. The test that reads
+         the source now lists every import and every way out.
+20       The time in a log line must lie between the test's own clock before the command and after it. The record
+         does the same for thirteen of the lines it makes: the first saved file and the twelve refusals.
+21       The record script stops before writing anything when Git finds no repository, and the test is skipped.
+22       Each check was corrected or removed. The saved name is read from the folder. The Git check needs an
+         answer. Names and dates are compared for all 29. The numbers the tool prints are checked against a count
+         made by hand.
+25       The notes say that a saved address is rewritten, and how.
+28       A bug counts as caught only if every test ran against the copy and one failed.
+ Tests were added for every survivor named above. Tests went from 162 to 212. Planted bugs went from 180 to 229,
+ which include both readers' bugs. On the first run of the longer list the tests MISSED 5: three were weak tests of
+ mine (a test value that itself held a secret word, a loop that tested only its first case, a count tested only on
+ links) and are corrected; two change nothing that can be seen and are listed in logs/planted-bugs.txt as not planted.
+
+
+WHAT WAS NOT CHANGED, AND WHY
+
+ 15      A folder that Git ignores only through this machine's own settings still counts as outside source
+         control, and a folder with no repository above it is accepted. Stated in PROOF.md.
+ 13      The scan is still a short list. Stated wherever it is mentioned.
+ 27      The sandbox board's identifier stays in the allowlist: it is how the tool is told which board it may read,
+         and it is no credential. The two host names stay: the test is about names that end as Trello's does.
+ The secret words are still a list. A secret under another word, or in a path that is not written as name=value,
+     is kept. Stated in PROOF.md.
+ What the two readers said from memory about the real Trello was not checkable by them. The real run showed, for
+     one card: the fields are there, an upload's address is Trello's, a link has no size and no type, and the
+     list came whole for two attachments.
+
+Not verified by anyone: the corrected tool has been read by no independent reader.

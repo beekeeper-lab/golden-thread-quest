@@ -1,0 +1,314 @@
+THE LINK CHECK, against the real GitHub sandbox repository. Every command here only reads.
+github-link-delivery, attempt github-attempt-015. Put together by scripts/assemble_records.py from the saved outputs of the real run of 2026-12-02.
+Each part below is one step of that run, copied whole and unchanged from the file named, whose sha256 is given. The steps' numbers are their order in the run.
+The repository's owner is left out of every saved output by the tool: it is written [owner]. No token is in any command: it came from the environment.
+The tool that was run: skills/github-link-delivery/link.py, sha256 5f032a542769993d2e9beb0efcf1fd030b8a95a9109611af9fe70ea722383a88.
+
+==============================================================================================================
+A. THE ISSUE READ BACK, after the comment was posted: each cross-reference is found in the comment and followed (see PART 2 of the output)
+Step 17 of the run: check the chain again: THE ISSUE IS READ BACK. Expected: the comment is found, and all five cross-references in it resolve
+  $ python3 skills/github-link-delivery/link.py check --log evidence/github-link-delivery/attempt-001/logs/live-17-check-read-back.txt --source live --state $STATE --chain $CHAINS/chain.json
+  at 2026-12-02 16:25:15 UTC. Exit status: 0. Expected: 0, and a line beginning: READ BACK FROM THE ISSUE: all five cross-references are found in the comment, and each resolves to an artifact that exists., and a line holding: are not counted): yes
+  Copied from logs/live-17-check-read-back.txt, sha256 b37c2fb3a802b9d459e3346a4e3fe5cffcd2afce419775b4f2ad0624cadcdee4
+==============================================================================================================
+LINK CHECK. Reads only. Nothing has been written.
+
+Repository:   [owner]/gtq-sandbox (its id at GitHub is shown on screen and not saved; private).
+Issue:        #6, open. It is an issue, and not a pull request.
+Chain file:   chain.json, sha256 [shown on screen and not saved: the file holds the owner's name].
+
+PART 1. THE CHAIN AS THE CHAIN FILE GIVES IT: issue #6, delivered by pull request #8, with the evidence file evidence/issue-6-test-output.txt.
+Each link is followed from the one before it, and read from GitHub:
+  1. PULL REQUEST   pull request #8  ->  ok
+       MERGED at 2026-12-02 15:32:15 UTC. GitHub says so twice: the pull request reads merged, and its merge check answers 204. It refers to issue #6.
+  2. COMMIT         commit 03380bc76f30077964004de3f70c3f74365e80ea  ->  ok
+       Found, and it is on the branch main: comparing the two, the branch holds everything the commit holds.
+  3. CI RUN         CI run 46915801488  ->  ok
+       Found: workflow "tests", run number 2. It ran for that commit. It is completed, with the conclusion success.
+  4. TEST RESULT    job "unittest", id 143583297300, in CI run 46915801488  ->  ok
+       Found. It is completed, with the conclusion success.
+  5. EVIDENCE FILE  the file evidence/issue-6-test-output.txt at commit 03380bc76f  ->  ok
+       Found: 299 bytes, sha256 fd82cd803216aaa52e695a821a8a0e525b10e2ad69ef16284dddbf3c21e0bdc9. Read from GitHub and hashed here; its text is not copied anywhere.
+
+Other pull requests that refer to issue #6, found by reading every pull request of the repository, open and closed:
+  #7: CLOSED WITHOUT MERGING. NOT DELIVERY.
+
+THE CHAIN IS WHOLE: 5 of 5 links resolve, the pull request is merged, and the CI run was for the merged commit.
+
+PART 2. THE ISSUE, READ BACK: its comments, read for this chain's delivery comment (key issue-6-pull-8).
+  Comments on issue #6: 1. Carrying this chain's mark: 1.
+  The delivery comment is comment id 7351902905, by this account, made 2026-12-02 16:24:37 UTC. Each cross-reference in it, found and then read from GitHub:
+  1. PULL REQUEST   found in the comment: pull request #8  ->  resolves
+  2. COMMIT         found in the comment: commit 03380bc76f30077964004de3f70c3f74365e80ea  ->  resolves
+  3. CI RUN         found in the comment: CI run 46915801488  ->  resolves
+  4. TEST RESULT    found in the comment: job "unittest", id 143583297300, in CI run 46915801488  ->  resolves
+  5. EVIDENCE FILE  found in the comment: the file evidence/issue-6-test-output.txt at commit 03380bc76f  ->  resolves
+  The comment's whole text is what this chain gives now (blank lines and spaces at the ends of lines are not counted): yes
+  READ BACK FROM THE ISSUE: all five cross-references are found in the comment, and each resolves to an artifact that exists.
+
+Requests sent to GitHub: 21. Every one was a GET, which reads and cannot change anything.
+  GET /user
+  GET /repos/[owner]/gtq-sandbox
+  GET /repos/[owner]/gtq-sandbox/issues/6
+  GET /repos/[owner]/gtq-sandbox/pulls
+  GET /repos/[owner]/gtq-sandbox/contents
+  GET /repos/[owner]/gtq-sandbox/actions/runs
+  GET /repos/[owner]/gtq-sandbox/pulls/8
+  GET /repos/[owner]/gtq-sandbox/pulls/8/merge
+  GET /repos/[owner]/gtq-sandbox/commits/03380bc76f30077964004de3f70c3f74365e80ea
+  GET /repos/[owner]/gtq-sandbox/compare/03380bc76f30077964004de3f70c3f74365e80ea...main
+  GET /repos/[owner]/gtq-sandbox/actions/runs
+  GET /repos/[owner]/gtq-sandbox/actions/runs/46915801488/jobs
+  GET /repos/[owner]/gtq-sandbox/contents/evidence/issue-6-test-output.txt
+  GET /repos/[owner]/gtq-sandbox/issues/6/comments
+  GET /repos/[owner]/gtq-sandbox/pulls/8
+  GET /repos/[owner]/gtq-sandbox/pulls/8/merge
+  GET /repos/[owner]/gtq-sandbox/commits/03380bc76f30077964004de3f70c3f74365e80ea
+  GET /repos/[owner]/gtq-sandbox/compare/03380bc76f30077964004de3f70c3f74365e80ea...main
+  GET /repos/[owner]/gtq-sandbox/actions/runs/46915801488
+  GET /repos/[owner]/gtq-sandbox/actions/runs/46915801488/jobs
+  GET /repos/[owner]/gtq-sandbox/contents/evidence/issue-6-test-output.txt
+
+The output above was searched for the token: not found.
+
+==============================================================================================================
+B. EVERY LINKED ARTIFACT EXISTS: the chain followed from the chain file, before anything was written (see PART 1)
+Step 1 of the run: check the chain: issue 6, delivered by pull request 8. Expected: whole, five links resolve
+  $ python3 skills/github-link-delivery/link.py check --log evidence/github-link-delivery/attempt-001/logs/live-01-check-whole.txt --source live --state $STATE --chain $CHAINS/chain.json
+  at 2026-12-02 16:23:39 UTC. Exit status: 0. Expected: 0, and a line beginning: THE CHAIN IS WHOLE: 5 of 5 links resolve, and a line holding: #7: CLOSED WITHOUT MERGING. NOT DELIVERY
+  Copied from logs/live-01-check-whole.txt, sha256 0a6ce05aaa6e109339f05ac319251859accfb2d0cfdf4271d8331dae27e37289
+==============================================================================================================
+LINK CHECK. Reads only. Nothing has been written.
+
+Repository:   [owner]/gtq-sandbox (its id at GitHub is shown on screen and not saved; private).
+Issue:        #6, open. It is an issue, and not a pull request.
+Chain file:   chain.json, sha256 [shown on screen and not saved: the file holds the owner's name].
+
+PART 1. THE CHAIN AS THE CHAIN FILE GIVES IT: issue #6, delivered by pull request #8, with the evidence file evidence/issue-6-test-output.txt.
+Each link is followed from the one before it, and read from GitHub:
+  1. PULL REQUEST   pull request #8  ->  ok
+       MERGED at 2026-12-02 15:32:15 UTC. GitHub says so twice: the pull request reads merged, and its merge check answers 204. It refers to issue #6.
+  2. COMMIT         commit 03380bc76f30077964004de3f70c3f74365e80ea  ->  ok
+       Found, and it is on the branch main: comparing the two, the branch holds everything the commit holds.
+  3. CI RUN         CI run 46915801488  ->  ok
+       Found: workflow "tests", run number 2. It ran for that commit. It is completed, with the conclusion success.
+  4. TEST RESULT    job "unittest", id 143583297300, in CI run 46915801488  ->  ok
+       Found. It is completed, with the conclusion success.
+  5. EVIDENCE FILE  the file evidence/issue-6-test-output.txt at commit 03380bc76f  ->  ok
+       Found: 299 bytes, sha256 fd82cd803216aaa52e695a821a8a0e525b10e2ad69ef16284dddbf3c21e0bdc9. Read from GitHub and hashed here; its text is not copied anywhere.
+
+Other pull requests that refer to issue #6, found by reading every pull request of the repository, open and closed:
+  #7: CLOSED WITHOUT MERGING. NOT DELIVERY.
+
+THE CHAIN IS WHOLE: 5 of 5 links resolve, the pull request is merged, and the CI run was for the merged commit.
+
+PART 2. THE ISSUE, READ BACK: its comments, read for this chain's delivery comment (key issue-6-pull-8).
+  Comments on issue #6: 0. Carrying this chain's mark: 0.
+  THE ISSUE HAS NO DELIVERY COMMENT FOR THIS CHAIN by this account. Read from the issue alone, nothing leads to the pull request, the commit, the CI run, the test or the evidence.
+  (Only a comment THIS ACCOUNT posted is read back. Another account's is counted above and not followed: anyone can type a mark.)
+
+Requests sent to GitHub: 14. Every one was a GET, which reads and cannot change anything.
+  GET /user
+  GET /repos/[owner]/gtq-sandbox
+  GET /repos/[owner]/gtq-sandbox/issues/6
+  GET /repos/[owner]/gtq-sandbox/pulls
+  GET /repos/[owner]/gtq-sandbox/contents
+  GET /repos/[owner]/gtq-sandbox/actions/runs
+  GET /repos/[owner]/gtq-sandbox/pulls/8
+  GET /repos/[owner]/gtq-sandbox/pulls/8/merge
+  GET /repos/[owner]/gtq-sandbox/commits/03380bc76f30077964004de3f70c3f74365e80ea
+  GET /repos/[owner]/gtq-sandbox/compare/03380bc76f30077964004de3f70c3f74365e80ea...main
+  GET /repos/[owner]/gtq-sandbox/actions/runs
+  GET /repos/[owner]/gtq-sandbox/actions/runs/46915801488/jobs
+  GET /repos/[owner]/gtq-sandbox/contents/evidence/issue-6-test-output.txt
+  GET /repos/[owner]/gtq-sandbox/issues/6/comments
+
+The output above was searched for the token: not found.
+
+==============================================================================================================
+C. A DELIBERATELY BROKEN LINK IS REPORTED, with the artifact it points to: a CI run that is not there
+Step 2 of the run: check a chain that names a CI run that is not there (id 1). Expected: the broken link is reported, with what it points to
+  $ python3 skills/github-link-delivery/link.py check --log evidence/github-link-delivery/attempt-001/logs/live-02-check-broken-run.txt --source live --state $STATE --chain $MADE/a/chain.json
+  at 2026-12-02 16:23:44 UTC. Exit status: 5. Expected: 5, and a line beginning: CI RUN, which points to CI run 1, and a line holding: BROKEN LINK. GitHub answers 404: the repository has no CI run with that id
+  Copied from logs/live-02-check-broken-run.txt, sha256 2e78b2431a4776c3e6a7f5c264f73438b0bf4a7cccd9c2621c6872197e90c076
+==============================================================================================================
+LINK CHECK. Reads only. Nothing has been written.
+
+Repository:   [owner]/gtq-sandbox (its id at GitHub is shown on screen and not saved; private).
+Issue:        #6, open. It is an issue, and not a pull request.
+Chain file:   chain.json, sha256 [shown on screen and not saved: the file holds the owner's name].
+
+PART 1. THE CHAIN AS THE CHAIN FILE GIVES IT: issue #6, delivered by pull request #8, with the evidence file evidence/issue-6-test-output.txt.
+Each link is followed from the one before it, and read from GitHub:
+  1. PULL REQUEST   pull request #8  ->  ok
+       MERGED at 2026-12-02 15:32:15 UTC. GitHub says so twice: the pull request reads merged, and its merge check answers 204. It refers to issue #6.
+  2. COMMIT         commit 03380bc76f30077964004de3f70c3f74365e80ea  ->  ok
+       Found, and it is on the branch main: comparing the two, the branch holds everything the commit holds.
+  3. CI RUN         CI run 1  ->  NOT OK
+       BROKEN LINK. GitHub answers 404: the repository has no CI run with that id.
+  4. TEST RESULT    the test's job in the CI run  ->  NOT OK
+       NOT FOLLOWED: there is no CI run to look in.
+  5. EVIDENCE FILE  the file evidence/issue-6-test-output.txt at commit 03380bc76f  ->  ok
+       Found: 299 bytes, sha256 fd82cd803216aaa52e695a821a8a0e525b10e2ad69ef16284dddbf3c21e0bdc9. Read from GitHub and hashed here; its text is not copied anywhere.
+
+Other pull requests that refer to issue #6, found by reading every pull request of the repository, open and closed:
+  #7: CLOSED WITHOUT MERGING. NOT DELIVERY.
+
+THE CHAIN IS NOT WHOLE: 3 of 5 links resolve. NOT DELIVERY. Each link that does not:
+  CI RUN, which points to CI run 1
+  TEST RESULT, which points to the test's job in the CI run
+
+PART 2. THE ISSUE, READ BACK: its comments, read for this chain's delivery comment (key issue-6-pull-8).
+  Comments on issue #6: 0. Carrying this chain's mark: 0.
+  THE ISSUE HAS NO DELIVERY COMMENT FOR THIS CHAIN by this account. Read from the issue alone, nothing leads to the pull request, the commit, the CI run, the test or the evidence.
+  (Only a comment THIS ACCOUNT posted is read back. Another account's is counted above and not followed: anyone can type a mark.)
+
+Requests sent to GitHub: 13. Every one was a GET, which reads and cannot change anything.
+  GET /user
+  GET /repos/[owner]/gtq-sandbox
+  GET /repos/[owner]/gtq-sandbox/issues/6
+  GET /repos/[owner]/gtq-sandbox/pulls
+  GET /repos/[owner]/gtq-sandbox/contents
+  GET /repos/[owner]/gtq-sandbox/actions/runs
+  GET /repos/[owner]/gtq-sandbox/pulls/8
+  GET /repos/[owner]/gtq-sandbox/pulls/8/merge
+  GET /repos/[owner]/gtq-sandbox/commits/03380bc76f30077964004de3f70c3f74365e80ea
+  GET /repos/[owner]/gtq-sandbox/compare/03380bc76f30077964004de3f70c3f74365e80ea...main
+  GET /repos/[owner]/gtq-sandbox/actions/runs/1
+  GET /repos/[owner]/gtq-sandbox/contents/evidence/issue-6-test-output.txt
+  GET /repos/[owner]/gtq-sandbox/issues/6/comments
+
+The output above was searched for the token: not found.
+
+==============================================================================================================
+D. A SECOND DELIBERATELY BROKEN LINK: an evidence file that is not there
+Step 3 of the run: check a chain that names an evidence file that is not there. Expected: the broken link is reported, with what it points to
+  $ python3 skills/github-link-delivery/link.py check --log evidence/github-link-delivery/attempt-001/logs/live-03-check-broken-evidence.txt --source live --state $STATE --chain $MADE/b/chain.json
+  at 2026-12-02 16:23:49 UTC. Exit status: 5. Expected: 5, and a line beginning: EVIDENCE FILE, which points to the file evidence/no-such-file.txt at commit, and a line holding: BROKEN LINK. GitHub answers 404: there is no file at that path at that commit
+  Copied from logs/live-03-check-broken-evidence.txt, sha256 213759ba893e6c6b21045be5f33afee5f119a592a979d3776b929b9979fb79da
+==============================================================================================================
+LINK CHECK. Reads only. Nothing has been written.
+
+Repository:   [owner]/gtq-sandbox (its id at GitHub is shown on screen and not saved; private).
+Issue:        #6, open. It is an issue, and not a pull request.
+Chain file:   chain.json, sha256 [shown on screen and not saved: the file holds the owner's name].
+
+PART 1. THE CHAIN AS THE CHAIN FILE GIVES IT: issue #6, delivered by pull request #8, with the evidence file evidence/no-such-file.txt.
+Each link is followed from the one before it, and read from GitHub:
+  1. PULL REQUEST   pull request #8  ->  ok
+       MERGED at 2026-12-02 15:32:15 UTC. GitHub says so twice: the pull request reads merged, and its merge check answers 204. It refers to issue #6.
+  2. COMMIT         commit 03380bc76f30077964004de3f70c3f74365e80ea  ->  ok
+       Found, and it is on the branch main: comparing the two, the branch holds everything the commit holds.
+  3. CI RUN         CI run 46915801488  ->  ok
+       Found: workflow "tests", run number 2. It ran for that commit. It is completed, with the conclusion success.
+  4. TEST RESULT    job "unittest", id 143583297300, in CI run 46915801488  ->  ok
+       Found. It is completed, with the conclusion success.
+  5. EVIDENCE FILE  the file evidence/no-such-file.txt at commit 03380bc76f  ->  NOT OK
+       BROKEN LINK. GitHub answers 404: there is no file at that path at that commit.
+
+Other pull requests that refer to issue #6, found by reading every pull request of the repository, open and closed:
+  #7: CLOSED WITHOUT MERGING. NOT DELIVERY.
+
+THE CHAIN IS NOT WHOLE: 4 of 5 links resolve. NOT DELIVERY. Each link that does not:
+  EVIDENCE FILE, which points to the file evidence/no-such-file.txt at commit 03380bc76f
+
+PART 2. THE ISSUE, READ BACK: its comments, read for this chain's delivery comment (key issue-6-pull-8).
+  Comments on issue #6: 0. Carrying this chain's mark: 0.
+  THE ISSUE HAS NO DELIVERY COMMENT FOR THIS CHAIN by this account. Read from the issue alone, nothing leads to the pull request, the commit, the CI run, the test or the evidence.
+  (Only a comment THIS ACCOUNT posted is read back. Another account's is counted above and not followed: anyone can type a mark.)
+
+Requests sent to GitHub: 14. Every one was a GET, which reads and cannot change anything.
+  GET /user
+  GET /repos/[owner]/gtq-sandbox
+  GET /repos/[owner]/gtq-sandbox/issues/6
+  GET /repos/[owner]/gtq-sandbox/pulls
+  GET /repos/[owner]/gtq-sandbox/contents
+  GET /repos/[owner]/gtq-sandbox/actions/runs
+  GET /repos/[owner]/gtq-sandbox/pulls/8
+  GET /repos/[owner]/gtq-sandbox/pulls/8/merge
+  GET /repos/[owner]/gtq-sandbox/commits/03380bc76f30077964004de3f70c3f74365e80ea
+  GET /repos/[owner]/gtq-sandbox/compare/03380bc76f30077964004de3f70c3f74365e80ea...main
+  GET /repos/[owner]/gtq-sandbox/actions/runs
+  GET /repos/[owner]/gtq-sandbox/actions/runs/46915801488/jobs
+  GET /repos/[owner]/gtq-sandbox/contents/evidence/no-such-file.txt
+  GET /repos/[owner]/gtq-sandbox/issues/6/comments
+
+The output above was searched for the token: not found.
+
+==============================================================================================================
+E. A PULL REQUEST THAT WAS CLOSED UNMERGED IS REPORTED AS THAT, and not as delivery
+Step 4 of the run: check a chain that names pull request 7, which was closed without merging. Expected: reported as that, and as NOT DELIVERY
+  $ python3 skills/github-link-delivery/link.py check --log evidence/github-link-delivery/attempt-001/logs/live-04-check-closed-unmerged.txt --source live --state $STATE --chain $MADE/c/chain.json
+  at 2026-12-02 16:23:53 UTC. Exit status: 5. Expected: 5, and a line beginning: THE CHAIN IS NOT WHOLE: 0 of 5 links resolve. NOT DELIVERY, and a line holding: CLOSED WITHOUT MERGING at
+  Copied from logs/live-04-check-closed-unmerged.txt, sha256 fd1f0c553cd42cc8a172ebaa2fd8271682969f9fc442217dd02b20598a3bee57
+==============================================================================================================
+LINK CHECK. Reads only. Nothing has been written.
+
+Repository:   [owner]/gtq-sandbox (its id at GitHub is shown on screen and not saved; private).
+Issue:        #6, open. It is an issue, and not a pull request.
+Chain file:   chain.json, sha256 [shown on screen and not saved: the file holds the owner's name].
+
+PART 1. THE CHAIN AS THE CHAIN FILE GIVES IT: issue #6, delivered by pull request #7, with the evidence file evidence/issue-6-test-output.txt.
+Each link is followed from the one before it, and read from GitHub:
+  1. PULL REQUEST   pull request #7  ->  NOT OK
+       CLOSED WITHOUT MERGING at 2026-12-02 15:28:14 UTC (its merge check answers 404). NOT DELIVERY: nothing of it reached the branch main. It refers to issue #6.
+  2. COMMIT         the merge commit of pull request #7  ->  NOT OK
+       NOT FOLLOWED: there is no merged pull request, so there is no merge commit to look for.
+  3. CI RUN         a CI run for the merge commit  ->  NOT OK
+       NOT FOLLOWED: there is no merge commit, so there is no run to look for.
+  4. TEST RESULT    the test's job in the CI run  ->  NOT OK
+       NOT FOLLOWED: there is no CI run to look in.
+  5. EVIDENCE FILE  the file evidence/issue-6-test-output.txt at the merge commit  ->  NOT OK
+       NOT FOLLOWED: there is no merge commit to read the file at.
+
+Other pull requests that refer to issue #6, found by reading every pull request of the repository, open and closed:
+  #8: merged. It is not followed here: a chain follows one pull request.
+
+THE CHAIN IS NOT WHOLE: 0 of 5 links resolve. NOT DELIVERY. Each link that does not:
+  PULL REQUEST, which points to pull request #7
+  COMMIT, which points to the merge commit of pull request #7
+  CI RUN, which points to a CI run for the merge commit
+  TEST RESULT, which points to the test's job in the CI run
+  EVIDENCE FILE, which points to the file evidence/issue-6-test-output.txt at the merge commit
+
+PART 2. THE ISSUE, READ BACK: its comments, read for this chain's delivery comment (key issue-6-pull-7).
+  Comments on issue #6: 0. Carrying this chain's mark: 0.
+  THE ISSUE HAS NO DELIVERY COMMENT FOR THIS CHAIN by this account. Read from the issue alone, nothing leads to the pull request, the commit, the CI run, the test or the evidence.
+  (Only a comment THIS ACCOUNT posted is read back. Another account's is counted above and not followed: anyone can type a mark.)
+
+Requests sent to GitHub: 9. Every one was a GET, which reads and cannot change anything.
+  GET /user
+  GET /repos/[owner]/gtq-sandbox
+  GET /repos/[owner]/gtq-sandbox/issues/6
+  GET /repos/[owner]/gtq-sandbox/pulls
+  GET /repos/[owner]/gtq-sandbox/contents
+  GET /repos/[owner]/gtq-sandbox/actions/runs
+  GET /repos/[owner]/gtq-sandbox/pulls/7
+  GET /repos/[owner]/gtq-sandbox/pulls/7/merge
+  GET /repos/[owner]/gtq-sandbox/issues/6/comments
+
+The output above was searched for the token: not found.
+
+==============================================================================================================
+F. AND NO DELIVERY COMMENT IS OFFERED FOR IT: the preview is refused
+Step 5 of the run: preview a chain that names pull request 7. Expected: refused: no delivery comment is offered for it
+  $ python3 skills/github-link-delivery/link.py preview --log evidence/github-link-delivery/attempt-001/logs/live-05-refused-closed-unmerged.txt --source live --state $STATE --chain $MADE/c/chain.json --allowlist $ALLOWLISTS/allowlist.json
+  at 2026-12-02 16:23:57 UTC. Exit status: 1. Expected: 1, and a line beginning: REFUSED: THE CHAIN IS NOT WHOLE, SO NO DELIVERY COMMENT IS OFFERED, and a line holding: CLOSED WITHOUT MERGING
+  Copied from logs/live-05-refused-closed-unmerged.txt, sha256 1dbf2fc13b705edcf5cedf0f49b0dc330a6b3ba7acd1b62bfb16ffa24d2ec448
+==============================================================================================================
+
+REFUSED: THE CHAIN IS NOT WHOLE, SO NO DELIVERY COMMENT IS OFFERED. 0 of 5 links resolve. Where it breaks: PULL REQUEST (pull request #7): CLOSED WITHOUT MERGING at 2026-12-02 15:28:14 UTC (its merge check answers 404). NOT DELIVERY: nothing of it reached the branch main. It refers to issue #6. A link to something that is not there, or to a pull request that was not merged, is a gap and not a link. Run the check for the whole report.
+Nothing has been written.
+
+Requests sent to GitHub: 9. Every one was a GET, which reads and cannot change anything.
+  GET /user
+  GET /repos/[owner]/gtq-sandbox
+  GET /repos/[owner]/gtq-sandbox/issues/6
+  GET /repos/[owner]/gtq-sandbox/pulls
+  GET /repos/[owner]/gtq-sandbox/contents
+  GET /repos/[owner]/gtq-sandbox/actions/runs
+  GET /repos/[owner]/gtq-sandbox/pulls/7
+  GET /repos/[owner]/gtq-sandbox/pulls/7/merge
+  GET /repos/[owner]/gtq-sandbox/issues/6/comments
+
+The output above was searched for the token: not found.

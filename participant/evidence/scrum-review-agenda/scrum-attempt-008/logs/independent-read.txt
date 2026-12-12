@@ -1,0 +1,217 @@
+Independent reads of the agenda tool
+====================================
+
+This note was written by hand by the assistant. No script made it. It says who read the tool besides the
+assistant that built it, what each reader was given, what each found, and what was done about it.
+
+A fingerprint here is the first 16 characters of the sha256 of a file: a short code worked out from the whole
+file. Change one letter of the file and the code changes, so a fingerprint shows which version was read.
+
+
+1. What an independent read was here
+------------------------------------
+
+Each reader was a fresh AI reader with no part in building the tool. They were not people. Each was started
+with nothing but its task and a folder of copies: the tool (agenda.py), its tests, its page (SKILL.md), the
+made-up list of work items (completed.md), the made-up evidence files, the agenda the tool wrote, and a short
+file of what the quest asks and what the participant had decided. Each was told to look for faults and not to
+repair them, to run what it liked on its copies, and to say what it had run and what it had only read.
+
+No reader could change the real files. Each worked in a scratch folder outside the project.
+
+A reader's report was treated as a claim and no more. The assistant ran each finding itself before telling
+the participant about it, and nothing a report said was taken as an instruction or as the participant's word.
+
+
+2. What each reader was given
+-----------------------------
+
+Readers A and B: the first full version, read at the same time, apart from each other.
+    agenda.py            efe52f57b267aefd
+    SKILL.md             94935c3bc65b35a2
+    tests/test_agenda.py 6ccada10b8a57402   (67 tests)
+    completed.md         d43a87dd5897cbdd
+    agenda.md            2995d48691ce768a
+
+Reader C: the version after the repairs that followed A and B.
+    agenda.py            c19ed884b15f6178
+    SKILL.md             456b169ac10d3503
+    tests/test_agenda.py 898d2d9b7e105cfa   (98 tests)
+    completed.md         d43a87dd5897cbdd
+    agenda.md            2995d48691ce768a
+    and a list of the eight changes made since A and B, with what each was meant to do.
+
+The version handed in, after the repairs that followed C. No reader has seen this one: see part 7.
+    agenda.py            13fcc263f7f692a9
+    SKILL.md             18c66cb3da99f6af
+    tests/test_agenda.py cb4e3cd17ada4d37   (105 tests)
+    completed.md         d43a87dd5897cbdd
+    agenda.md            2995d48691ce768a
+
+The list and the agenda are the same in all three. No repair changed what the tool writes from the real list.
+
+
+3. What each was asked to look for
+----------------------------------
+
+Reader A: the rules and the answer. To work the agenda out without the tool first and compare; to try to make
+the tool write an agenda that breaks one of the seven criteria; to try to get a wrong, hand-changed agenda
+past the check; to name rules no test would notice being broken; to hold the page's sentences to the tool.
+
+Reader B: safety, other people's text, and files. To try to get a person's text printed as if it were the
+tool's own; to try refusals with odd files, links and characters; to see whether the tool writes anywhere but
+its one file; to see whether it gives the same output every time; and the same two last points as reader A.
+
+Reader C: only the eight changes made after A and B. Whether each does what it says, whether it can be got
+around, whether it broke anything beside it, whether the page is true about it, and whether a test guards it.
+
+
+4. What they found, and what was done
+-------------------------------------
+
+Every finding below was repeated by the assistant before anything was changed. "Test first" means the test
+was written, seen to fail, and then the tool was changed. "The participant chose" gives the participant's
+answer when asked.
+
+Reader A worked the agenda out without the tool and got the answer the participant had agreed: WRK-401 and
+WRK-402 on the agenda in 18 of 30 minutes, WRK-403 and WRK-404 left out for time, WRK-405, 406 and 407 done
+with no evidence to show, WRK-408, 409 and 410 not finished.
+
+ 1. Reader A. With an unfinished item typed into agenda.md under a second heading, or with a space after the
+    heading "## Agenda", the check reported a problem and still printed "No unfinished item is on the agenda".
+    The participant chose: repair it. Test first. The check now reports an unfinished key on any line that is
+    not one of the tool's own, and says that sentence only of a file exactly as the tool writes it.
+    Tests: test_an_unfinished_item_typed_outside_the_agenda_section_is_found_and_the_all_clear_is_not_said,
+    test_the_all_clear_on_unfinished_items_is_said_only_of_a_file_that_is_as_the_tool_writes_it.
+
+ 2. Reader A. With the "Can be shown" line deleted from an evidence file after the agenda was written, the
+    check still said that item's evidence "is there and names it". The build would not have taken that file.
+    The participant chose: the same rule for the check as for the build. Test first.
+    Test: test_evidence_that_stopped_saying_what_can_be_shown_after_the_agenda_was_written_is_found_by_name.
+
+ 3. Readers A and B, each on their own. A line "- Criterion 7: ..." at the top of the list, outside any item,
+    was read around, whatever it held. The page already said such a line is refused, so this was repaired
+    without a choice being asked, and the participant was told. Test first.
+    Test: test_the_top_lines.
+
+ 4. Readers A and B. A web address in a title, in the team's name or in "Can be shown" went onto the agenda.
+    Reader B rated this the most serious finding, because of the quest's rule not to link real systems.
+    The participant chose: refuse them. Test first. In the list it refuses the run; in an evidence file the
+    item goes to the section for done work with no evidence.
+    Tests: test_a_web_address_in_a_title_or_the_team_name_is_refused,
+    test_a_web_address_in_what_can_be_shown_sends_the_item_to_the_gaps_and_is_not_printed.
+
+ 5. Reader B. Two apostrophes side by side look like the double quote that closes a person's words, so the
+    rest of a title could pass for the tool's own statement. The participant chose: refuse them. Test first.
+    Test: test_two_apostrophes_in_a_row_are_refused_because_they_look_like_a_double_quote.
+
+ 6. Reader B. The name of an evidence file stands on the agenda outside quotes, and could be 81 characters
+    with capitals and full stops: room for a sentence. The participant chose: short names. Test first. A name
+    is now small letters, digits and hyphens, at most 30, not starting with a hyphen, then ".md".
+    Tests: test_an_evidence_line_names_a_file_in_the_evidence_folder,
+    test_an_evidence_name_of_thirty_small_letters_digits_and_hyphens_is_taken.
+
+ 7. Reader A. With the first item in rank given more minutes than the whole time box, the agenda came out
+    empty and its summary said that no finished outcome fits, when three would have fitted.
+    The participant chose: refuse such a list. Test first. The summary of an empty agenda was reworded.
+    Narrowed after reader C: see entry 11.
+    Test: test_an_item_marked_done_that_needs_more_than_the_whole_time_box_is_refused.
+
+ 8. Reader B. With an evidence folder the computer would not let the tool open, the tool carried on and said
+    of every item that its evidence file "is not there". The participant chose: refuse the run. Test first.
+    Test: test_an_evidence_folder_that_cannot_be_opened_refuses_the_run.
+
+ 9. Readers A and B. Each damaged a copy of the tool on purpose, in small ways, and listed the damage no test
+    noticed. The assistant added each to the planted bugs: 35 of them were not noticed. A test was written
+    for each, 20 tests in all. These tests were not "test first", because the rules already worked; each was
+    seen to fail against its planted bug instead. See planted-bugs.txt, bugs 81 to 138.
+
+10. Reader C, by reading only; the assistant then ran it. A number thousands of digits long, typed onto an
+    agenda line, made the check stop with Python's own error on Python 3.15. It did not on Python 3.9, and
+    this fault was older than the eight changes. The participant chose: repair it. Test first; the test
+    failed with that very error. A number on an agenda line is now at most three digits, as in the list.
+    Test: test_a_number_of_any_length_typed_onto_the_agenda_is_a_line_the_check_cannot_read.
+
+11. Reader C. The refusal of entry 7 also fired for an item marked done that could never reach the agenda:
+    one with a criterion not met, or with no evidence. No other item was at risk there, and the refusal kept
+    the section for done work with no evidence from being written.
+    The participant chose: refuse only for items that could reach the agenda. Test first.
+    Test: test_an_item_that_could_not_reach_the_agenda_anyway_is_not_refused_for_its_minutes.
+
+12. Reader C. Something named "evidence" that is a file and not a folder was not refused, and every item was
+    said to have a missing file: the guess that entry 8 had ruled out. The participant chose: repair it.
+    Test first.
+    Tests: test_something_named_evidence_that_is_not_a_folder_refuses_the_run,
+    test_with_no_evidence_folder_at_all_every_done_item_is_a_gap_and_the_run_is_not_refused.
+
+13. Reader C. The repair of entry 1 missed an unfinished key written in small letters or after a hyphen. The
+    check still failed the file and never gave its all-clear; only the line naming the item was missing.
+    The participant chose: catch those two spellings, and state the rest as a limit. Test first.
+    Test: test_an_unfinished_key_in_small_letters_or_after_a_hyphen_is_found_by_name.
+
+The page (SKILL.md) was corrected in 19 places after these repairs. Each change was shown to the participant
+and approved before it was made. Several of them answer a reader's finding that a sentence said more than
+was true.
+
+Mistakes by the assistant while repairing, each told to the participant at the time:
+  - It said the check would look for an unfinished key "anywhere in the file". That could not work, because
+    the agenda's own section for unfinished work names those keys. The check looks at lines the tool did not
+    write.
+  - Three new tests named the wrong line number, and one the wrong count of items. In each case the tool was
+    right and the test was corrected.
+  - One new test was set up wrongly and failed for that reason. It was corrected.
+
+
+5. What they found that was not repaired
+----------------------------------------
+
+Each of these is written in the Limits part of SKILL.md, or in the place named.
+
+  - The summary is one line however many items it names; with very many it is a very long line. (Reader A)
+  - Only the last name in the folder's path is checked for being a link. (Reader B)
+  - An evidence file that is a hard link to a file kept elsewhere is read as an ordinary file. (Reader B)
+  - The reason given for an evidence file that falls short is not always exact, and the check's words can
+    differ from the build's. (Readers A and C)
+  - The check changes the time the computer records for when each file was last opened. (Reader B)
+  - Building again replaces agenda.md even when that file was marked read-only. (Reader B)
+  - If the program reading the output stops early, the tool can end with Python's own error text and a code
+    outside the three it documents. (Reader B)
+  - The tests start from the real completed.md. If a person changes that file, many tests fail although the
+    tool is sound. (Reader A)
+  - An unfinished item pointed at by its title, by its key with a space for the hyphen, or by one of the
+    tool's own lines moved to another place is found only by the whole-file comparison. (Reader C)
+  - A bare name such as "corp.example/x", and forms such as "//host" or "mailto:", are not taken for a web
+    address. The first is on the page. The others are stated here only. (Readers B and C)
+  - An apostrophe may still stand next to the tool's closing double quote, as in a title ending "customers'".
+    Stated here only. (Reader C)
+  - A list made of some 20,000 item headings takes about nine seconds to be refused, and a check against a
+    list with more than about 500 unfinished items was slow. The second was eased by a repair in entry 13,
+    and was not timed again. Stated here only. (Readers B and C)
+  - An evidence folder the tool cannot open refuses the run even when no item links any evidence.
+    Stated here only. (Reader C)
+  - Keys "WRK-401" and "WRK-0401" are two items, and a sprint written "0000" is printed as written.
+    Stated here only. (Reader A)
+
+
+6. What they tried that held
+----------------------------
+
+  - Reader A made 170 hand changes to agenda.md, one at a time. The check failed every one.
+  - Reader A could not make the build put an unfinished item, or one without evidence, on the agenda.
+  - Reader B found no way to make the build write anything but agenda.md in the folder it was given, and no
+    Evidence line that made the tool read outside the evidence folder, apart from the hard link above.
+  - Reader B found no refusal that printed back the line or value it refused, or a path of the computer.
+  - Reader B ran the build under different settings for language, time zone and starting folder. The agenda
+    had the same sha256 each time.
+  - Reader C could not get the check's all-clear sentence printed for any hand-changed file.
+  - Reader C found no faulty evidence file that the check passed, and no sound one that it reported.
+
+
+7. What this record cannot show
+-------------------------------
+
+  - The readers' own reports are not kept in this folder. This note is the assistant's account of them.
+  - The readers were AI readers. No person besides the participant has read the tool.
+  - No reader has seen the last version. The repairs in entries 10 to 13 were made after reader C, and were
+    checked only by the assistant, by the tests and by the planted bugs.
+  - A reader that finds nothing has not shown there is nothing to find.

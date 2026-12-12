@@ -1,0 +1,115 @@
+Planted bugs: does the test set of the trace tool notice each one?
+trace.py sha256 97447c9c3fec22c86e8a406832de238d1ab1a8772f9b3bc2997a666a7d369b52.
+tests/test_trace.py sha256 6b833c7e9844bded7032ee8b2dc3592c069c7102aa44d30b0b39d58fe0365ea4.
+Each bug is planted in a copy of the skill in a temporary folder. The real skill is not changed. Nothing is contacted.
+'by a stated fact' counts the failing tests that compare what the tool did with a fact written in the test,
+and that got as far as the comparison. A test that stopped with an error in the broken copy is not counted.
+Three tests do not: two read the tool's source, one compares the kept matrix with a fresh build.
+
+  With no bug planted: every test passes (Ran 124 tests: OK)
+   1. two records with the same title are joined (criterion 1): noticed by 1 test(s), 1 of them by a stated fact
+   2. an identifier written in a title is taken as a link (criterion 1): noticed by 1 test(s), 1 of them by a stated fact
+   3. a "from" that is not an identifier is not checked (criterion 1): noticed by 2 test(s), but only because the broken copy stops with an error
+   4. an empty cell is left blank (criterion 3): noticed by 11 test(s), 10 of them by a stated fact
+   5. a missing outcome is not named as a gap (criteria 2, 3): noticed by 4 test(s), 3 of them by a stated fact
+   6. a cell lists only what is linked straight to the intent (criterion 2): noticed by 10 test(s), 9 of them by a stated fact
+   7. a record with two sources is followed through the first one only: noticed by 14 test(s), 13 of them by a stated fact
+   8. an intent with no test is not reported (criterion 4): noticed by 5 test(s), 4 of them by a stated fact
+   9. a test with no intent is not reported (criterion 4): noticed by 7 test(s), 6 of them by a stated fact
+  10. an intent is said to have no test unless a test is linked straight to it (criterion 4): noticed by 4 test(s), 3 of them by a stated fact
+  11. an orphan outcome is not found: noticed by 6 test(s), 5 of them by a stated fact
+  12. only a record that comes from nothing is an orphan, not one under an orphan: noticed by 6 test(s), 5 of them by a stated fact
+  13. the orphans of a stage are listed in the order of the file (criterion 7): noticed by 1 test(s), 1 of them by a stated fact
+  14. build prints only the first orphan: noticed by 2 test(s), 2 of them by a stated fact
+  15. the orphans list leaves out tests and outcomes: noticed by 8 test(s), 7 of them by a stated fact
+  16. a broken link is not reported: noticed by 10 test(s), 9 of them by a stated fact
+  17. the page does not say at the top that a link is broken: noticed by 4 test(s), 3 of them by a stated fact
+  18. an outcome after a record saves it from being a dead end: noticed by 7 test(s), 6 of them by a stated fact
+  19. an implementation with no test is not a dead end: noticed by 8 test(s), 6 of them by a stated fact
+  20. a decision is a dead end unless a test is after it, whatever was built: noticed by 5 test(s), 4 of them by a stated fact
+  21. for an outcome the test stage is counted as skipped: noticed by 4 test(s), 3 of them by a stated fact
+  22. a link that skips a stage is not reported: noticed by 5 test(s), 4 of them by a stated fact
+  23. an outcome on untested work is not reported: noticed by 4 test(s), 3 of them by a stated fact
+  24. an outcome with nothing built behind it is not reported: noticed by 3 test(s), 2 of them by a stated fact
+  25. any test in the data counts as a test of every implementation: noticed by 4 test(s), 3 of them by a stated fact
+  26. a test with nothing built behind it is not reported: noticed by 4 test(s), 3 of them by a stated fact
+  27. an orphan test is never said to have nothing built behind it: noticed by 3 test(s), 2 of them by a stated fact
+  28. the backward trace follows the first source only (criterion 5): noticed by 2 test(s), 2 of them by a stated fact
+  29. the backward trace names the first intent only (criterion 5): noticed by 2 test(s), 2 of them by a stated fact
+  30. the backward trace gives an orphan the first intent in the data (criterion 5): noticed by 2 test(s), 2 of them by a stated fact
+  31. the forward trace says it reaches every test in the data (criterion 6): noticed by 3 test(s), 3 of them by a stated fact
+  32. the forward trace reaches no outcome (criterion 6): noticed by 4 test(s), 4 of them by a stated fact
+  33. a trace writes a file: noticed by 3 test(s), 2 of them by a stated fact
+  34. an --id that is not in the data is not refused: noticed by 2 test(s), but only because the broken copy stops with an error
+  35. an --id that is the same number written another way gets no hint: noticed by 1 test(s), 1 of them by a stated fact
+  36. a record already shown in a trace is opened again: noticed by 1 test(s), 1 of them by a stated fact
+  37. the forward trace does not say where a thread stops: noticed by 3 test(s), 3 of them by a stated fact
+  38. the forward trace does not say what is shared with another intent: noticed by 2 test(s), 2 of them by a stated fact
+  39. the backward trace does not say where a link is broken: noticed by 2 test(s), 2 of them by a stated fact
+  40. the backward trace says of an intent that it 'comes from no record': noticed by 1 test(s), 1 of them by a stated fact
+  41. the forward trace works the dead ends out again for every record it shows: noticed by 1 test(s), 1 of them by a stated fact
+  42. the forward trace from a record that is not an intent does not say which intents reach it: noticed by 1 test(s), 1 of them by a stated fact
+  43. identifiers are ordered as text, so INT-10 comes before INT-9 (criterion 7): noticed by 6 test(s), 6 of them by a stated fact
+  44. records are listed in the order of the file (criterion 7): noticed by 4 test(s), 3 of them by a stated fact
+  45. the page carries today's date (criterion 7): noticed by 3 test(s), 2 of them by a stated fact
+  46. the page carries the full path of the data file: noticed by 2 test(s), 1 of them by a stated fact
+  47. the fingerprint build prints is not that of the page: noticed by 1 test(s), 1 of them by a stated fact
+  48. the data fingerprint on the page is not a sha256 of the file: noticed by 2 test(s), 1 of them by a stated fact
+  49. what build prints leaves out the findings themselves: noticed by 2 test(s), 2 of them by a stated fact
+  50. the same identifier twice: the later record wins: noticed by 2 test(s), 2 of them by a stated fact
+  51. INT-1 and INT-01 are accepted side by side: noticed by 1 test(s), 1 of them by a stated fact
+  52. a broken link to a number written another way is joined to that record after all: noticed by 1 test(s), 1 of them by a stated fact
+  53. a broken link to a number written another way does not say so: noticed by 1 test(s), 1 of them by a stated fact
+  54. a link to a later stage is not refused (the broken copy then stops with an error): noticed by 1 test(s), but only because the broken copy stops with an error
+  55. a link to a record of the same stage is accepted: noticed by 1 test(s), 1 of them by a stated fact
+  56. the same source twice is accepted: noticed by 1 test(s), 1 of them by a stated fact
+  57. an unknown part of a record is ignored: noticed by 2 test(s), 2 of them by a stated fact
+  58. a name there twice in one record: the later value wins: noticed by 1 test(s), 1 of them by a stated fact
+  59. a json block opened another way is silently skipped: noticed by 1 test(s), 1 of them by a stated fact
+  60. a json block inside another fenced block is silently skipped: noticed by 1 test(s), 1 of them by a stated fact
+  61. a json block inside a comment is silently skipped: noticed by 1 test(s), 1 of them by a stated fact
+  62. other fenced blocks are not followed, so an example inside one is read as data: noticed by 1 test(s), 1 of them by a stated fact
+  63. comments are not followed, so an example inside one is read as data: noticed by 1 test(s), 1 of them by a stated fact
+  64. a comment that closes and opens again on one line is taken as closed: noticed by 1 test(s), 1 of them by a stated fact
+  65. a fence line with a word after it closes a fenced block: noticed by 1 test(s), 1 of them by a stated fact
+  66. a file that starts with a byte-order mark loses its first block without a word: noticed by 1 test(s), 1 of them by a stated fact
+  67. a data file with any name is accepted, and its name goes on the page: noticed by 1 test(s), 1 of them by a stated fact
+  68. a json block that is never closed is silently dropped: noticed by 1 test(s), 1 of them by a stated fact
+  69. a data file with no record is accepted: noticed by 2 test(s), 2 of them by a stated fact
+  70. the cap on records is not applied: noticed by 1 test(s), 1 of them by a stated fact
+  71. the cap on a title's length is not applied: noticed by 1 test(s), 1 of them by a stated fact
+  72. the cap on the size of the data file is not applied: noticed by 2 test(s), 2 of them by a stated fact
+  73. an identifier may have any number of digits: noticed by 1 test(s), 1 of them by a stated fact
+  74. a title may hold a line break or a hidden character: noticed by 1 test(s), 1 of them by a stated fact
+  75. a title may begin or end with a space: noticed by 1 test(s), 1 of them by a stated fact
+  76. a file the tool did not write is written over: noticed by 1 test(s), 1 of them by a stated fact
+  77. a file that only begins like the tool's own is written over: noticed by 1 test(s), 1 of them by a stated fact
+  78. --out that is a link is accepted: noticed by 1 test(s), 1 of them by a stated fact
+  79. --out that is a folder is refused, but not as 'not a plain file': noticed by 1 test(s), 1 of them by a stated fact
+  80. --out that is the data file is accepted when it starts like the tool's own page: noticed by 3 test(s), 3 of them by a stated fact
+  81. --out is compared with the data file by name, so a hard link to it is accepted: noticed by 1 test(s), 1 of them by a stated fact
+  82. --out that cannot be looked at gives a traceback, not a refusal: noticed by 1 test(s), but only because the broken copy stops with an error
+  83. a working file in the way is not named in the refusal: noticed by 1 test(s), 1 of them by a stated fact
+  84. --out may have any name: noticed by 1 test(s), 1 of them by a stated fact
+  85. a missing folder for --out is not named as the reason: noticed by 1 test(s), 1 of them by a stated fact
+  86. the working file is written through if it is already there: noticed by 2 test(s), 1 of them by a stated fact
+  87. a failed swap leaves the working file behind: noticed by 2 test(s), 1 of them by a stated fact
+  88. a page that cannot be written gives a traceback, not a refusal: noticed by 2 test(s), but only because the broken copy stops with an error
+  89. a data file that cannot be read gives a traceback, not a refusal: noticed by 1 test(s), but only because the broken copy stops with an error
+  90. a title is put on the page as it is, not as code: noticed by 3 test(s), 2 of them by a stated fact
+  91. a | in a title is not escaped, so it makes a new cell: noticed by 1 test(s), 1 of them by a stated fact
+  92. a title in a trace is shown as it is, not as code: noticed by 2 test(s), 2 of them by a stated fact
+  93. a bad identifier is repeated in full in the refusal: noticed by 1 test(s), 1 of them by a stated fact
+  94. a name from the data is repeated in a refusal even when it cannot be shown: noticed by 1 test(s), 1 of them by a stated fact
+  95. a refusal may run over several lines: noticed by 1 test(s), 1 of them by a stated fact
+  96. no screen at all stops the tool: noticed by 1 test(s), but only because the broken copy stops with an error
+  97. one of a thing is written as many: '1 work items': noticed by 2 test(s), 2 of them by a stated fact
+  98. with no intent in the data the page does not say why the matrix has no row: noticed by 1 test(s), 1 of them by a stated fact
+  99. -h prints a page of help instead of one REFUSED line: noticed by 1 test(s), but only because the broken copy stops with an error
+  100. 'a intent', 'a outcome', 'a implementation': noticed by 1 test(s), 1 of them by a stated fact
+  101. a screen that cannot show a character stops the tool: noticed by 1 test(s), but only because the broken copy stops with an error
+
+101 bugs planted. Noticed: 101. Not noticed, or not planted: 0.
+Noticed only by a test that states no fact: 0.
+Noticed only because the broken copy stops with an error, so that no test reaches its comparison: 9.
+What this shows: for these 101 ways of breaking the program, a test fails. It does not show that no other way exists.

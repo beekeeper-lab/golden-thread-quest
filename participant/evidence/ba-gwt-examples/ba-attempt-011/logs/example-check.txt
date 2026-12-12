@@ -1,0 +1,228 @@
+EXAMPLE CHECK: every rule of the story has an example, every example names a rule that is there, and no example holds a listed vague word
+
+examples.py sha256 1a961a566603910159f7985d226fbcec8e8eebe1e8b42c2273ed26e0bc78eb5f
+story-with-examples.md sha256 bbd119bbff6fded55198c54831189b64fa708b34252dcce13497a91f51685723
+example-rules.md sha256 4b3e9c7d12aa5f91ba3e4d96dbd409cb5285d150c23559a5a127e22e3078746e
+In this log "by hand" means "without the tool". A checksum (sha256) is a fingerprint of a file's bytes:
+two files with the same one are, for every practical purpose, the same bytes. Nothing had to be blacked
+out: the story is made up, and the files are shown by name, without the folder they are in.
+
+   1. ok      [inputs file] the story has one line '## Rules' and one line '## Examples', rules first, and the rules file gives a list of 48 vague words, none twice
+   2. ok      [this script] the by-hand answer written in this script holds 7 examples for 4 rules, its kinds add up to 7 and its lines to 24
+
+STEP 1. The check of the story as it is handed in. What the tool printed, in full:
+    $ python3 -B examples.py check --story story-with-examples.md
+    | Check of story-with-examples.md
+    | sha256 of the file: bbd119bbff6fded55198c54831189b64fa708b34252dcce13497a91f51685723
+    | 
+    | Rules: 4, numbered 1, 2, 3, 4
+    | Examples: 7
+    |   rule 1: 2 examples: 1.1, 1.2
+    |   rule 2: 2 examples: 2.1, 2.2
+    |   rule 3: 2 examples: 3.1, 3.2
+    |   rule 4: 1 example: 4.1
+    |   linked to no rule: 0
+    | Kinds: 2 failure, 4 boundary, 1 value, 0 with no kind
+    | Given lines: 7
+    | When lines: 7
+    | Then lines: 7
+    | And lines: 3
+    | Tables: 2
+    |   Example 3.2: 2 columns, 2 cases
+    |   Example 4.1: 2 columns, 2 cases
+    | Vague words: 0 found. 24 steps and 8 table cells were searched for the 48 listed words.
+    | Lines not read: 6 in the Rules section that are not rules, 6 outside the rules and the examples.
+    | 
+    | By criterion of the quest:
+    |   1  0 problems   checked: rules numbered 1, 2, 3 in order
+    |   2  0 problems   checked: every rule has an example; every example names a rule that is there
+    |   3  0 problems   checked: concrete values; no listed vague word; tables filled
+    |   4  0 problems   checked: at least one example shows a boundary or a failure
+    |   5  0 problems   checked: every example has a Shows line with one of the three kinds
+    |   6  0 problems   checked: one Given, one When, one Then; And only after Given; nothing unread in an example
+    |   7  0 problems   checked: no steps, tables or numbered lines outside their places
+    | 
+    | Problems: 0
+    | RESULT: PASS
+    | 
+    | What this check does not show: whether a rule is in plain words (1); whether an example only
+    | repeats its rule or a Shows line is true (5); whether one Then line hides two outcomes (6); whether
+    | a reader finds the rules easily (7); vague words that are not on the list (3). A person reads
+    | for those.
+    exit code 0
+   3. ok      [by hand] the tool says RESULT: PASS and Problems: 0, and prints no PROBLEM line
+   4. ok      [by hand] 4 rules, numbered 1, 2, 3, 4 (criterion 1)
+   5. ok      [by hand] 7 examples; rule 1 has 1.1 and 1.2, rule 2 has 2.1 and 2.2, rule 3 has 3.1 and 3.2, rule 4 has 4.1: every rule has an example (criterion 2)
+   6. ok      [by hand] no example is linked to no rule: every example names a rule that is there (criterion 2)
+   7. ok      [by hand] the kinds are 2 failure, 4 boundary and 1 value, and no example is without a kind, so at least one shows a boundary or a failure (criterion 4), and each has a Shows line
+   8. ok      [by hand] 7 Given, 7 When and 7 Then lines for 7 examples, and 3 And lines (criterion 6)
+   9. ok      [by hand] two tables, in Examples 3.2 and 4.1, each with 2 columns and 2 cases
+  10. ok      [by hand] no vague word was found (criterion 3)
+  11. ok      [second way] this script's own reading finds the same: rules 1 to 4; 7 example headings; each rule is named by at least one heading and each heading names a rule that is there
+  12. ok      [second way] its own count of the kinds on the Shows lines is 2 failure, 4 boundary, 1 value
+  13. ok      [second way] its own count of the lines in the blocks of steps is 7 Given, 7 When, 7 Then and 3 And: 24 steps, and every And line follows a Given or another And
+  14. ok      [second way] its own search of those 24 steps and of the 8 cells of the two tables for the 48 words of the rules file finds none; each of the 5 blocks of steps without a name in angle brackets holds a digit, and so does each of the 4 rows of the tables
+  15. ok      [tool's words] the tool says it searched 24 steps and 8 table cells for 48 listed words: the numbers this script counted, and the length of the list in the rules file
+  16. ok      [second sum] the fingerprint the tool printed is the checksum the program shasum gives for the story that was checked, and for the story where it is kept
+
+STEP 2. The tables of Examples 3.2 and 4.1 written out, one case for each row. Only their lines are shown:
+    $ python3 -B examples.py cases --story story-with-examples.md
+    | Example 3.2 with day = 22 March, outcome = allowed
+    |   Given a loan is due on 22 March
+    |   And the loan has been renewed 0 times
+    |   When the member asks to renew it on 22 March
+    |   Then the renewal is allowed
+    | Example 3.2 with day = 23 March, outcome = refused
+    |   Given a loan is due on 22 March
+    |   And the loan has been renewed 0 times
+    |   When the member asks to renew it on 23 March
+    |   Then the renewal is refused
+    | Example 4.1 with fine = 10.00, outcome = allowed
+    |   Given a member owes 10.00 in fines
+    |   And the member has 0 books on loan
+    |   When the member asks to borrow 1 book
+    |   Then the loan is allowed
+    | Example 4.1 with fine = 10.01, outcome = refused
+    |   Given a member owes 10.01 in fines
+    |   And the member has 0 books on loan
+    |   When the member asks to borrow 1 book
+    |   Then the loan is refused
+    | Cases of story-with-examples.md: 9, from 7 examples.
+    exit code 0
+  17. ok      [by hand] the rows read: 22 March allowed and 23 March refused; 10.00 allowed and 10.01 refused; each filled into the steps
+  18. ok      [by hand] 9 cases from 7 examples: 5 examples of one case and two of two
+
+STEP 3. Nine copies of the story, each broken in one way on purpose. A check that can only say PASS shows
+nothing. Only the PROBLEM lines, the count and the result are shown.
+  Copy A: Example 4.1 is taken out.
+    $ python3 -B examples.py check --story broken-A.md
+    | PROBLEM (criterion 2): rule 4: has no example
+    | Problems: 1
+    | RESULT: FAIL
+    exit code 2
+  19. ok      [by hand, later] copy A: RESULT: FAIL, and a problem of criterion 2 that names rule 4 and says: no example
+  Copy B: Example 2.1 is renamed 'Example 5.1 (for rule 5)'.
+    $ python3 -B examples.py check --story broken-B.md
+    | PROBLEM (criterion 2): rule 2: its examples are numbered 2.2; expected 2.1
+    | PROBLEM (criterion 2): Example 5.1: names rule 5, which is not there
+    | Problems: 2
+    | RESULT: FAIL
+    exit code 2
+  20. ok      [by hand, later] copy B: RESULT: FAIL, and a problem of criterion 2 that names Example 5.1 and says: rule 5; not there
+  Copy C: in Example 1.2, 'borrow 2 more books' becomes 'borrow a few more books'.
+    $ python3 -B examples.py check --story broken-C.md
+    | PROBLEM (criterion 3): Example 1.2: line 45: vague word "a few": When the member asks to borrow a few more books
+    | Problems: 1
+    | RESULT: FAIL
+    exit code 2
+  21. ok      [by hand, later] copy C: RESULT: FAIL, and a problem of criterion 3 that names Example 1.2 and says: line 45; vague word; "a few"
+  Copy D: in Example 2.2, a line 'And a letter is sent' is added after Then.
+    $ python3 -B examples.py check --story broken-D.md
+    | PROBLEM (criterion 6): Example 2.2: line 67: 'And' after Then; two outcomes are two examples
+    | Problems: 1
+    | RESULT: FAIL
+    exit code 2
+  22. ok      [by hand, later] copy D: RESULT: FAIL, and a problem of criterion 6 that names Example 2.2 and says: line 67; 'And' after Then
+  Copy E: in Example 2.1, '1 March' becomes 'in spring' and '22 March' becomes 'in summer'.
+    $ python3 -B examples.py check --story broken-E.md
+    | PROBLEM (criterion 3): Example 2.1: holds no concrete value (a number, or words in double quotes)
+    | Problems: 1
+    | RESULT: FAIL
+    exit code 2
+  23. ok      [by hand, later] copy E: RESULT: FAIL, and a problem of criterion 3 that names Example 2.1 and says: no concrete value
+  Copy F: in Example 4.1, the cell '10.00' is emptied.
+    $ python3 -B examples.py check --story broken-F.md
+    | PROBLEM (criterion 3): Example 4.1: line 109: empty cell in column 'fine'
+    | PROBLEM (criterion 3): Example 4.1: line 109: this case holds no concrete value (a number, or words in double quotes)
+    | Problems: 2
+    | RESULT: FAIL
+    exit code 2
+  24. ok      [by hand, later] copy F: RESULT: FAIL, and a problem of criterion 3 that names Example 4.1 and says: line 109; empty cell
+  Copy G: rule 3 is given the number 5.
+    $ python3 -B examples.py check --story broken-G.md
+    | PROBLEM (criterion 1): line 14: rule numbered 5 where 3 was expected
+    | PROBLEM (criterion 2): rule 5: has no example
+    | PROBLEM (criterion 2): Example 3.1: names rule 3, which is not there
+    | PROBLEM (criterion 2): Example 3.2: names rule 3, which is not there
+    | Problems: 4
+    | RESULT: FAIL
+    exit code 2
+  25. ok      [by hand, later] copy G: RESULT: FAIL, and a problem of criterion 1 that names line 14 and says: rule numbered 5 where 3 was expected
+  Copy H: every Shows line is given the kind 'value'.
+    $ python3 -B examples.py check --story broken-H.md
+    | PROBLEM (criterion 4): the examples: none shows a boundary or a failure
+    | Problems: 1
+    | RESULT: FAIL
+    exit code 2
+  26. ok      [by hand, later] copy H: RESULT: FAIL, and a problem of criterion 4 that names the examples and says: none shows a boundary or a failure
+  Copy I: three steps with vague words are put into the Rules section, outside any example.
+    $ python3 -B examples.py check --story broken-I.md
+    | PROBLEM (criterion 7): line 12: a step stands outside an example: Given some books
+    | PROBLEM (criterion 7): line 13: a step stands outside an example: When a few pass
+    | PROBLEM (criterion 7): line 14: a step stands outside an example: Then tbd
+    | Problems: 3
+    | RESULT: FAIL
+    exit code 2
+  27. ok      [by hand, later] copy I: RESULT: FAIL, and a problem of criterion 7 that names line 13 and says: a step stands outside an example
+  28. ok      [by hand, later] the exit codes: 0 for the story and 2 for each of the nine broken copies, with nothing on the error channel
+  Some copies show more problems than the one that was written down first: B the gap that renaming 2.1
+  leaves in rule 2's numbers, F that the emptied row holds no value, G that rule 5 has no example and that
+  3.1 and 3.2 name a rule 3 that is gone, I the other two pasted steps. All are true of the copy.
+  Copy I is the quest's own scenario in small: scenarios among the rules. The vague words in them are
+  not searched, because they stand in no example; the copy fails for where the steps stand.
+
+STEP 4. What the check cannot do. Five examples were removed from the story. Four of them are kept word for
+word in the rules file; those four are put back, each with a Shows line, as Examples 2.3, 3.3, 1.3 and 1.4.
+  29. ok      [inputs file] these four removed examples are in the rules file, word for word, as worked cases
+    $ python3 -B examples.py check --story removed-put-back.md
+    | Examples: 11
+    |   rule 1: 4 examples: 1.1, 1.2, 1.3, 1.4
+    |   rule 2: 3 examples: 2.1, 2.2, 2.3
+    |   rule 3: 3 examples: 3.1, 3.2, 3.3
+    |   rule 4: 1 example: 4.1
+    | Problems: 0
+    | RESULT: PASS
+    exit code 0
+  30. ok      [by hand, later] the check PASSES all four: each has one When, one Then and a number. That two only repeat their rule, and that two show nothing a kept example does not, is seen by a reader only (criterion 5)
+    $ python3 -B examples.py check --story no-shows.md
+    | PROBLEM (criterion 5): Example 2.3: has no 'Shows:' line
+    | Problems: 1
+    | RESULT: FAIL
+    exit code 2
+  31. ok      [by hand, later] without its Shows line the first of them fails the check: the line has to be written by somebody. That is all the check asks of criterion 5
+
+STEP 5. Files the tool will not check.
+    $ python3 -B examples.py check --story example-rules.md
+    | REFUSED: the story must have exactly one line '## Rules'; it has 0. Nothing was written.
+    exit code 1
+  32. ok      [by hand, later] the rules file, which holds the removed examples, is refused in one line with exit code 1: it is not a story, so its examples are never counted
+    $ python3 -B examples.py check --story not-there.md
+    | REFUSED: there is no file not-there.md. Nothing was written.
+    exit code 1
+  33. ok      [by hand, later] a file that is not there is refused in one line with exit code 1
+
+STEP 6. The same check again, and what the runs left behind.
+  34. ok      [another run] a second check of the story prints exactly what the first did
+  35. ok      [the folder] the runs wrote nothing in the temporary folder: it holds the tool, the story, the rules file and the 11 copies this script made, and the first three have the checksums they had before the first run. Other folders were not looked at
+
+AFTERWARDS.
+  36. ok      [kept files] the tool, the story and the rules file, where they are kept, have the checksums they had when this script started: the script worked on copies
+  37. ok      [this log] nothing above names a home folder or a temporary folder, and nothing was blacked out: the words this script would put in place of the temporary folder's name are not there
+
+37 checks, 0 failed. 5 of the 37 test only the inputs, this log or this script, not the tool.
+
+What this does not show:
+- Anything about a real library or a real system. The story is invented. Nothing was run but the check.
+- That a rule is in plain words, or that a business reader finds the rules without reading the examples
+  (criteria 1 and 7). The check sees that the rules are numbered and stand in their own section, before the
+  examples. Whether they read well is for a reader.
+- That no example only repeats its rule (criterion 5). Step 4 shows the check passing two that do. Two
+  readers found such examples in an earlier form of this story after the check had passed it.
+- That a Shows line is true, or that a Then line holds one outcome and not two joined by 'and' (criterion 6).
+- That no vague word is there. The 48 listed words are not there. A vague word nobody listed would pass.
+- That the examples are right: that 1 March plus 21 days is 22 March is arithmetic the check does not do.
+- That [second way] is independent of the tool's author. The same assistant wrote the tool and this script.
+  The script shares no code with the tool, and that is all.
+- That [by hand] was agreed before the tool was run on this story. That is the participant's word; no file
+  shows it. The tool had been written by then, and had been run on an earlier form of the story.
+- That the same output comes on another machine or another version of Python. The runs here were on one.

@@ -1,0 +1,134 @@
+Two independent readings of the connection check, made BEFORE the real Trello was asked anything
+trello-verify-connection, attempt trello-attempt-017. Written by hand by the AI assistant that built the work, from the
+two readers' reports. It is that assistant's account.
+
+WHO READ IT. Two fresh AI sessions that had not seen the work being made. Each was given ITS OWN copy of the tool, the
+made-up Trello, the tests, the scripts and the records, in a temporary folder, with no network and no credentials.
+Neither could change the real files, and neither ran anything against the real Trello. Reader 1 was asked to break
+the tool. Reader 2 was asked whether the evidence shows what it says it shows. They are AI readers of the same make
+as the assistant. They are not people and not the reviewer.
+
+NEITHER READER SAW THE CORRECTED VERSION. What follows is what they found in the version before, and what was then
+changed. Nobody independent has read the tool as it is now.
+
+WHEN. Both read it before the real run. The tool was not changed after the real run: the run's summary records its
+checksum, and it is the checksum of the tool handed in. One of the scripts that reads the saved files was corrected
+after the run: see the end.
+
+At that time there were 23 tests, 14 checks in the made-up record, and 60 of 60 planted bugs caught.
+
+
+WHAT READER 1 FOUND (asked to break it)
+
+It could not get an inaccessible, errored or timed-out board reported as empty or with a count of 0. It could not get
+an error reported as inaccessible, or the reverse. It could not get "usable" for a token that was expired, revoked,
+another member's or unable to read. It could not make the tool send anything but a GET, or get the member's id,
+username or name, or the key or the token, into a saved file. What it found:
+
+MEDIUM
+ 1. EXIT CODE 0 COULD NOT BE REACHED WITH AN ORDINARY REAL TOKEN. "The token is for every board" was a warning, and
+    Trello's ordinary tokens are always for every board. So a real connection would always end with 3, a job would
+    learn to carry on at 3, and "expires in two days" would have the same code. That is the quest's own story.
+ 2. "EVERY BOARD THAT MEMBER CAN SEE" SAID TOO MUCH. Trello's list is of the boards the member is a member of. A
+    board seen only through a workspace, or a public one, can be read and was neither listed nor counted.
+ 3. ODD PERMISSION ROWS WERE READ AS GOOD NEWS. `"write": 1`, `"write": "true"`, a missing `write`, or a kind of
+    permission the tool does not know, with write: all ended USABLE with no warning.
+ 4. A token record with the expiry LEFT OUT was reported as "Expires: NEVER".
+
+LOW
+ 5. `--warn-days 0` let a token about to expire in five seconds pass with no warning.
+ 6. Exit code 1 from `probe` was not only "inaccessible": a refusal of the command itself also ended with 1.
+ 7. The search for the key and the token looked for each whole. A token cut short before it was shown was not found.
+ 8. A check in the script that puts the records together looked for a token made only of the characters 0-9 and
+    a-f. Trello's tokens do not look like that.
+ 9. Misleading messages with a safe exit code: no answer for the token's record was called a record that could not
+    be read; a date that does not exist stopped the program.
+10. An answer of any length was read. A step's saved output could be an older file if the new one failed to save.
+
+About the real Trello it separated what it knew from the published API from what it guessed, with its confidence:
+that the header form works for the token's own record (85%); that the invented id gets 404 and not 400 (80%).
+
+
+WHAT READER 2 FOUND (asked about the evidence)
+
+It reproduced the tests, the made-up record, the planted bugs, the rehearsal and the assembled records. Then it
+planted 56 bugs of its own. THE TESTS MISSED 34, of which it judged 19 real gaps.
+
+HIGH
+11. THE CHECK FOR A TOKEN IN THE SAVED FILES WOULD HAVE PASSED FOR THE WRONG REASON (the same as 8). It showed this
+    with a token of Trello's real form added to a saved file: every check still passed.
+12. THE REAL CONNECTION'S REFUSAL PATH WAS NEVER RUN BY ANY TEST. The stand-in for the network only ever answered 200.
+    A bug that turned Trello's refusal into an empty answer, on the path a real 401 or 404 takes, passed every test.
+
+MEDIUM
+13. The real denied run asks for a board that does not exist, not one that exists and is refused.
+14. THE MADE-UP TRELLO WRITES DOWN "GET" FOR WHATEVER ARRIVES, because the tool is handed only its reading door. So
+    "every one a GET", read from the made-up Trello's file, could not fail. Only the count and the paths are evidence.
+15. A token record with no expiry at all was "NEVER" (the same as 4).
+16. The tests of the days left took "now" from the tool's own clock, always an hour past a whole day. Bugs missed:
+    the local clock in place of UTC; days rounded and not cut; a token expiring at this very second not expired.
+17. The test of redirects tested a class and not that the real connection uses it. Also missed: no time limit on a
+    request; an empty token accepted.
+18. A reviewer cannot tell from the saved files which member it was: only a code is saved.
+
+LOW
+19. Any word but the exact `--rehearse` made the REAL run.
+20. Tests missing for: write on an organisation; an answer that is not a list counted as nothing; a board's answer
+    about another board.
+21. "Key found: 0 times" was fixed words, not a count.
+
+It found no real name, email address, home-folder path or credential.
+
+
+WHAT WAS CHANGED
+
+ 1      A TOKEN THAT EXPIRES SOON HAS AN EXIT CODE OF ITS OWN, 4. "For every board" is a note and not a warning,
+        because nothing can be done about it. The participant was told of this change to their decision before the
+        real run.
+ 2      The heading, the docstring and the notes say "the boards the member is a member of", and say what is left out.
+ 3, 4, 15  The token's record is read strictly. Each permission must say plainly what it is for and whether it may
+        read and write, or the connection is NOT USABLE. A record with the member or the expiry left out is NOT
+        USABLE. Write on a kind of permission the tool does not know is a warning.
+ 5      `--warn-days` must be at least 1.
+ 6      A refusal of the command ends with 2 for both commands. 1 now means only "not usable" or "inaccessible".
+ 7      Each secret is looked for whole and as every run of 12 characters in it.
+ 8, 11  The check was rebuilt as two. One reports the tool's own search, which knows the two values. The other is the
+        script's own look, which does not: for anything shaped like a token or an address that could carry one.
+ 9, 10  Corrected. An answer longer than eight megabytes is not read. A step's earlier output is deleted first.
+ 12     Tests with a stand-in that raises Trello's refusals (401, 403, 404, 400, 429, 500, a redirect), gives no
+        answer, and answers 200 with something that is not an answer.
+ 14     The made-up record says what the made-up Trello's list can show (what was asked for, how many, in what
+        order) and what it cannot (the method). Its checks compare paths.
+ 16     Tests with the clock held still: 13 days 23:59:59, 14 days exactly, 12 hours, 1 second, 0 seconds; and that
+        the clock read is UTC.
+ 17     The test builds the real connection and reads what it was built with. Tests for the time limit and an empty
+        token.
+ 19     The script reads its options strictly: a word it does not know stops it with nothing run.
+ 20, 21 Tests added. The sentence says "neither was found".
+ Tests went from 23 to 28. Planted bugs went from 60 to 84, which include both readers'. ON THE FIRST RUN OF THE
+ LONGER LIST THE TESTS MISSED 4 OF 79. Two were real gaps and have tests now: an answer that cannot be read among
+ good ones counted as no lists, and a board's answer about another board accepted. Two change nothing that can be
+ seen, and are listed in logs/planted-bugs.txt as not planted, with the reason. Before that, on the first list,
+ the tests missed 1 of 60.
+
+
+WHAT WAS NOT CHANGED, AND WHY
+
+ 2      A board seen only through a workspace is still not listed. Trello gives no list of those. Stated.
+ 13     The real denied run still asks for an invented id. The real token can reach every board of its member, so
+        there is no real board it is refused. Stated in the record, the notes and PROOF.md.
+ 18     The member is still saved only as a code. An account's id, username and name are personal. Stated.
+ Reader 1's guesses about the real Trello: the real run is what shows them. In it the header form worked for the
+        token's own record, and the invented id was answered 404.
+
+
+AFTER THE REAL RUN
+
+ THE FIRST REAL RUN STOPPED AT ITS FIRST STEP, as NOT USABLE. That was the assistant's mistake, and neither reader
+        could have seen it: the file of expected boards it pointed the run at was not in their copies. That file lists
+        the sandbox board and a made-up board id from an earlier quest. The tool looked for both, did not find the
+        made-up one, and said so, without calling it empty. Its output is kept as logs/first-real-run-check.txt. The
+        run was then pointed at a file that lists the one real board, and made again. The tool was not changed.
+ ONE CHECK OF THE SCRIPT THAT READS THE SAVED FILES FAILED ON THE REAL RUN, and was wrong to: its look for anything
+        shaped like a token found the tool's own checksum, which the run's summary gives. The script now leaves out
+        exactly that value, which it works out again from the file, and says so in the check's own sentence.

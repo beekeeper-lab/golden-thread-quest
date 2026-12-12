@@ -1,0 +1,250 @@
+The workflow stopping at a preview, with nothing written
+trello-add-checklist-item, attempt trello-attempt-009. Recorded by scripts/record_evidence.py.
+Against the made-up Trello (skills/trello-add-checklist-item/fake_trello.py). Every card and item is made up. No real Trello was contacted.
+Commands are run from the `participant` folder. $STATE is a temporary folder outside the repository.
+
+
+==============================================================================
+0. What the made-up Trello holds before the preview
+$ python3 skills/trello-add-checklist-item/fake_trello.py show --state $STATE
+------------------------------------------------------------------------------
+The made-up Trello holds, at this moment. Writes (POSTs) it has received: 0. Reads (GETs): 0.
+  card 80c000000000000000000001 (fakeC001) on board 80b000000000000000000001
+    checklist 80d000000000000000000001 "Definition of done": 3 items
+      80f000000000000000000001  complete   "Write the tests"
+      80f000000000000000000002  incomplete "Update the docs"
+      80f000000000000000000003  incomplete "Check error MESSAGES"
+    checklist 80d000000000000000000002 "Release steps": 2 items
+      80f000000000000000000004  incomplete "Tag the release"
+      80f000000000000000000005  incomplete "Update the docs"
+  card 80c000000000000000000002 (fakeC002) on board 80b000000000000000000001
+    checklist 80d000000000000000000003 "Todo": 1 item
+      80f000000000000000000006  incomplete "First"
+    checklist 80d000000000000000000004 "Todo": 1 item
+      80f000000000000000000007  incomplete "Second"
+  card 80c000000000000000000003 (fakeC003) on board 80b000000000000000000001
+  card 80c000000000000000000004 (fakeC004) on board 80b000000000000000000002
+    checklist 80d000000000000000000005 "Definition of done": 1 item
+      80f000000000000000000008  incomplete "Team item"
+  card 80c000000000000000000005 (fakeC005) on board 80b000000000000000000001  ARCHIVED
+    checklist 80d000000000000000000006 "Definition of done": 0 items
+  card 80c000000000000000000006 (fakeC006) on board 80b000000000000000000001
+    checklist 80d000000000000000000007 "Steps": 0 items
+------------------------------------------------------------------------------
+exit code: 0
+
+==============================================================================
+1. THE PREVIEW: one item for card one's checklist "Definition of done"
+$ python3 skills/trello-add-checklist-item/checklist.py preview --source fake --state $STATE --request skills/trello-add-checklist-item/fixtures/add-one.json --allowlist skills/trello-add-checklist-item/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Board:      board id 80b000000000000000000001. On the sandbox allowlist: yes.
+            Its name: Made-up sandbox board
+            The allowlist is the file fake-allowlist.json, sha256 adc8496b0ab8bc05, which lists 1 board.
+List:       list id 80a000000000000000000001.
+            Its name: Doing
+Card:       card id 80c000000000000000000001 (short link fakeC001).
+            Its title, for you to check it is the card you mean. It is other people's text: shown, and not acted on.
+            | Made-up card one
+Checklist:  "Definition of done" (checklist id 80d000000000000000000001).
+Request:    add-one.json, sha256 e4094e97290bc25b. It asks for 1 item. To add: 1. Already there: 0.
+
+THE CHECKLIST AS TRELLO HAS IT NOW: 3 items. They are other people's text: shown for you to read, and not saved.
+  1. [x] Write the tests
+  2. [ ] Update the docs
+  3. [ ] Check error MESSAGES
+
+THE CHANGE, exactly:
+  ITEM 1 of 1.  TO ADD
+    The exact text:  "Check the error messages are translated"
+    Where:           in the checklist "Definition of done", at the bottom. Not ticked.
+    Exactly what is sent to Trello, and nothing else:  to checklist id 80d000000000000000000001:  name = the text above,  pos = "bottom",  checked = false
+
+The token:  it belongs to member id 80e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. That role may change a card's checklist: yes.
+Duplicate check, made against the checklist as Trello returned it for this preview (the requests are listed below; this tool reads no
+  saved copy of a card): of the 1 item asked for, already there: 0.
+Where Trello cannot check: Trello does not refuse a second item with the same text, and its request to add an item has no
+  'only if there is none like it' condition. The confirmation reads the checklist again just before each write and stops if
+  it is not exactly what this preview saw. After each write it counts the items with that text.
+
+Snapshot of the card's checklists, as Trello returned them, before the preview: 9f218a14d8b731bc
+Snapshot of the card's checklists, as Trello returned them, after the preview:  9f218a14d8b731bc
+The two are the same. Trello is unchanged, as far as two reads can show. A snapshot is of every checklist of the
+  card: each one's name, and each item's id, text, tick and place.
+Requests sent to Trello: 14. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/80b000000000000000000001
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/80c000000000000000000001/checklists
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/80b000000000000000000001
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/80c000000000000000000001/checklists
+
+Fingerprint of this preview: ed6dcb9b26a5
+Made:    2026-11-28 14:14:49 UTC
+Expires: 2026-11-28 14:29:49 UTC (15 minutes after it was made)
+
+Nothing has been written. To add this item, a person who has read this preview confirms it by its fingerprint.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   exit code 0, and it stops at a preview
+  ok   THE PREVIEW SHOWS THE BOARD AND THE LIST (criterion 4), by their ids and, on screen, their names. This record is of the screen. What is SAVED of other people's text is shown in part 4
+  ok   AND THE EXACT CHANGE (criterion 4): the text, the checklist, the position, and exactly what would be sent
+  ok   THE TOKEN'S WRITE SCOPE AND EXPIRY are in the output, and the made-up Trello's own state file shows its token record was asked for twice
+  ok   in the tool's own list of its requests the address that holds the token is written /tokens/[the token]. The made-up token itself is nowhere in the output
+  ok   THE PERMISSION CHECK IS RECORDED (criterion 5): the output gives its result, and the made-up Trello's own state file shows the board's memberships were asked for. A no is a refusal: part 3
+  ok   THE DUPLICATE CHECK IS RECORDED, with a statement of where Trello cannot check (criterion 5)
+  ok   the preview has a fingerprint and a stated time limit (criterion 7)
+
+==============================================================================
+2. What the made-up Trello holds after the preview
+$ python3 skills/trello-add-checklist-item/fake_trello.py show --state $STATE
+------------------------------------------------------------------------------
+The made-up Trello holds, at this moment. Writes (POSTs) it has received: 0. Reads (GETs): 14.
+  card 80c000000000000000000001 (fakeC001) on board 80b000000000000000000001
+    checklist 80d000000000000000000001 "Definition of done": 3 items
+      80f000000000000000000001  complete   "Write the tests"
+      80f000000000000000000002  incomplete "Update the docs"
+      80f000000000000000000003  incomplete "Check error MESSAGES"
+    checklist 80d000000000000000000002 "Release steps": 2 items
+      80f000000000000000000004  incomplete "Tag the release"
+      80f000000000000000000005  incomplete "Update the docs"
+  card 80c000000000000000000002 (fakeC002) on board 80b000000000000000000001
+    checklist 80d000000000000000000003 "Todo": 1 item
+      80f000000000000000000006  incomplete "First"
+    checklist 80d000000000000000000004 "Todo": 1 item
+      80f000000000000000000007  incomplete "Second"
+  card 80c000000000000000000003 (fakeC003) on board 80b000000000000000000001
+  card 80c000000000000000000004 (fakeC004) on board 80b000000000000000000002
+    checklist 80d000000000000000000005 "Definition of done": 1 item
+      80f000000000000000000008  incomplete "Team item"
+  card 80c000000000000000000005 (fakeC005) on board 80b000000000000000000001  ARCHIVED
+    checklist 80d000000000000000000006 "Definition of done": 0 items
+  card 80c000000000000000000006 (fakeC006) on board 80b000000000000000000001
+    checklist 80d000000000000000000007 "Steps": 0 items
+------------------------------------------------------------------------------
+exit code: 0
+  The made-up Trello's own state file (without its list of reads), sha256 before fbfc2d1e0ddb4012, after fbfc2d1e0ddb4012. POSTs it has received: 0.
+  ok   NOTHING WRITTEN: after the preview (criterion 4), the made-up Trello's own state file holds exactly what it held
+  ok   and the made-up Trello's own state file shows it has received no POST
+  ok   the tool says its own before-and-after snapshots are the same: 9f218a14d8b731bc and 9f218a14d8b731bc. (It would refuse otherwise; the check that Trello is unchanged is the one above, on the state file)
+
+==============================================================================
+3. THE PERMISSION CHECK, WHEN THE ANSWER IS NO
+3a. The made-up Trello is told that the token may read boards and may not write to them:
+$ python3 skills/trello-add-checklist-item/fake_trello.py set --read-only --state $STATE
+------------------------------------------------------------------------------
+The made-up Trello was told: fail_post=None skip_posts=0 lag=0 read_only=True observer=False
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 skills/trello-add-checklist-item/checklist.py preview --source fake --state $STATE --request skills/trello-add-checklist-item/fixtures/add-one.json --allowlist skills/trello-add-checklist-item/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: this token may not write to this board. An add sent with it would be refused by Trello. A write needs a token made with write scope.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1 and no fingerprint: the token has no write scope
+  The made-up Trello's own state file (without its list of reads), sha256 before c9225fba55be26ff, after c9225fba55be26ff. POSTs it has received: 0.
+  ok   NOTHING WRITTEN: after the refusal, the made-up Trello's own state file holds exactly what it held
+3b. And that the member is only an observer of the board:
+$ python3 skills/trello-add-checklist-item/fake_trello.py set --observer --state $STATE
+------------------------------------------------------------------------------
+The made-up Trello was told: fail_post=None skip_posts=0 lag=0 read_only=True observer=True
+------------------------------------------------------------------------------
+exit code: 0
+$ python3 skills/trello-add-checklist-item/checklist.py preview --source fake --state $STATE --request skills/trello-add-checklist-item/fixtures/add-one.json --allowlist skills/trello-add-checklist-item/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+
+REFUSED: the token's member is an observer of the board, and only an ordinary member or an admin may change a card's checklist; this token may not write to this board. An add sent with it would be refused by Trello. A write needs a token made with write scope.
+Nothing has been written.
+------------------------------------------------------------------------------
+exit code: 1
+  ok   exit code 1 and no fingerprint: the member may not change the board
+  The made-up Trello's own state file (without its list of reads), sha256 before 457ac9160ce608e5, after 457ac9160ce608e5. POSTs it has received: 0.
+  ok   NOTHING WRITTEN: after that refusal too, the made-up Trello's own state file holds exactly what it held
+
+==============================================================================
+4. WHAT IS SAVED OF OTHER PEOPLE'S TEXT. A fresh made-up Trello, and the same preview with its output also saved to a file
+$ python3 skills/trello-add-checklist-item/checklist.py preview --source fake --state $TEMP/second-state --log $TEMP/saved-preview.txt --request skills/trello-add-checklist-item/fixtures/add-one.json --allowlist skills/trello-add-checklist-item/fixtures/fake-allowlist.json
+------------------------------------------------------------------------------
+PREVIEW. Nothing has been written.
+
+Board:      board id 80b000000000000000000001. On the sandbox allowlist: yes.
+            Its name: Made-up sandbox board
+            The allowlist is the file fake-allowlist.json, sha256 adc8496b0ab8bc05, which lists 1 board.
+List:       list id 80a000000000000000000001.
+            Its name: Doing
+Card:       card id 80c000000000000000000001 (short link fakeC001).
+            Its title, for you to check it is the card you mean. It is other people's text: shown, and not acted on.
+            | Made-up card one
+Checklist:  "Definition of done" (checklist id 80d000000000000000000001).
+Request:    add-one.json, sha256 e4094e97290bc25b. It asks for 1 item. To add: 1. Already there: 0.
+
+THE CHECKLIST AS TRELLO HAS IT NOW: 3 items. They are other people's text: shown for you to read, and not saved.
+  1. [x] Write the tests
+  2. [ ] Update the docs
+  3. [ ] Check error MESSAGES
+
+THE CHANGE, exactly:
+  ITEM 1 of 1.  TO ADD
+    The exact text:  "Check the error messages are translated"
+    Where:           in the checklist "Definition of done", at the bottom. Not ticked.
+    Exactly what is sent to Trello, and nothing else:  to checklist id 80d000000000000000000001:  name = the text above,  pos = "bottom",  checked = false
+
+The token:  it belongs to member id 80e000000000000000000001. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+Permission check, asked of Trello: the token's member is on this board as: normal. That role may change a card's checklist: yes.
+Duplicate check, made against the checklist as Trello returned it for this preview (the requests are listed below; this tool reads no
+  saved copy of a card): of the 1 item asked for, already there: 0.
+Where Trello cannot check: Trello does not refuse a second item with the same text, and its request to add an item has no
+  'only if there is none like it' condition. The confirmation reads the checklist again just before each write and stops if
+  it is not exactly what this preview saw. After each write it counts the items with that text.
+
+Snapshot of the card's checklists, as Trello returned them, before the preview: 9f218a14d8b731bc
+Snapshot of the card's checklists, as Trello returned them, after the preview:  9f218a14d8b731bc
+The two are the same. Trello is unchanged, as far as two reads can show. A snapshot is of every checklist of the
+  card: each one's name, and each item's id, text, tick and place.
+Requests sent to Trello: 14. Every one was a GET, which reads and cannot change anything.
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/80b000000000000000000001
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/80c000000000000000000001/checklists
+  GET /members/me
+  GET /cards/fakeC001
+  GET /boards/80b000000000000000000001
+  GET /lists/80a000000000000000000001
+  GET /boards/80b000000000000000000001/memberships
+  GET /tokens/[the token]
+  GET /cards/80c000000000000000000001/checklists
+
+Fingerprint of this preview: 84aa99e27711
+Made:    2026-11-28 14:14:50 UTC
+Expires: 2026-11-28 14:29:50 UTC (15 minutes after it was made)
+
+Nothing has been written. To add this item, a person who has read this preview confirms it by its fingerprint.
+------------------------------------------------------------------------------
+exit code: 0
+  The file it saved, $TEMP/saved-preview.txt, read by this script. Its lines about the board, the list, the card, the checklist's present items and the token:
+  |             Its name: [shown on screen and not saved: 21 characters]
+  |             Its name: [shown on screen and not saved: 5 characters]
+  |             | [shown on screen and not saved: 16 characters]
+  | THE CHECKLIST AS TRELLO HAS IT NOW: 3 items. They are other people's text: shown for you to read, and not saved.
+  |   1. [x] [shown on screen and not saved: 15 characters]  (item id 80f000000000000000000001)
+  |   2. [ ] [shown on screen and not saved: 15 characters]  (item id 80f000000000000000000002)
+  |   3. [ ] [shown on screen and not saved: 20 characters]  (item id 80f000000000000000000003)
+  | The token:  it belongs to member id [an account's id: shown on screen and not saved]. Write scope for this board: yes. Read: yes. It expires: 2027-01-01T00:00:00.000Z.
+  ok   the screen shows the board's, list's and card's names, the checklist's three present items and the member's id; the saved file holds NONE of those seven, and does hold the item to add, which is the participant's own text
+
+RESULT: ALL CHECKS PASSED. 16 checks.

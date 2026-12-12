@@ -1,0 +1,254 @@
+What labels.py did, written by scripts/record_evidence.py
+
+All data is made up. Runs on a copy are in a temporary folder, shown as [the copy].
+'By hand' means worked out without the tool, before the tool was run.
+A fingerprint (sha256) is a short code worked out from a file: change one letter and the code changes.
+
+1. The check on the real files
+
+Run on participant/context/scrum/stakeholder itself. The check only reads.
+
+$ python3 -B labels.py check --folder participant/context/scrum/stakeholder   (exit code 0)
+    Label check of summary.md against sources.md. This check writes nothing and sends nothing.
+
+    Sources: 11 source lines in 2 reports.
+    Statements: 9 (1 decision request, 5 facts, 2 risks, 1 forecast).
+    Sections in order: Decisions requested, Facts, Risks, Forecasts.
+
+    Each statement:
+      line 7: decision request, 3 options, deadline is a day and a month
+      line 13: fact, cites [H-1] [H-3], every number found there (7, 10, 14, 21)
+      line 14: fact, cites [H-2] [S-1] [S-2], every number found there (20, 2, 1)
+      line 15: fact, cites [H-6], every number found there (4)
+      line 16: fact, cites [S-4], every number found there (3, 6)
+      line 17: fact, cites [H-5], every number found there (2, 5)
+      line 21: risk, trigger and effect stated
+      line 24: risk, trigger and effect stated
+      line 30: forecast, assumptions stated, range has two different ends, no promise word
+
+    Source lines cited by a fact: 8 of 11. Not cited: H-4, H-7, S-3. This is information, not a problem.
+
+    RESULT: no problem found. Whether each label is the right one stays a person's judgement.
+
+Every line of the answer agreed by hand is in what the tool printed, and it found no problem: yes, AS AGREED BY HAND
+Both files have the same fingerprint after the check as before it, and no file was added: yes
+
+The same questions, read by this script from the two files with none of the tool's code:
+
+  List lines in the summary: 9. Carrying one of the four labels: 9
+  Facts: 5. Each cites at least one source, and every cited name is a source line in sources.md: yes
+  Source lines in sources.md: 11, each name used once: yes
+  Forecasts: 1. Followed by an Assumes line and a Range line: 1
+  The first section heading in the summary: Decisions requested
+
+2. Eight copies with one thing changed in each, and the answer agreed by hand before the tool was run
+
+Each copy starts as the two real files.
+
+Copy 1: line 15 loses its label and starts '- The refunds item'.
+  By hand: PROBLEM, 1 problem: line 15 is a statement with no label. 8 statements, 4 facts. H-6 is no longer cited.
+  The check (exit code 2):
+    Label check of summary.md against sources.md. This check writes nothing and sends nothing.
+
+    Sources: 11 source lines in 2 reports.
+    Statements: 8 (1 decision request, 4 facts, 2 risks, 1 forecast).
+    Sections in order: Decisions requested, Facts, Risks, Forecasts.
+
+    Each statement:
+      line 7: decision request, 3 options, deadline is a day and a month
+      line 13: fact, cites [H-1] [H-3], every number found there (7, 10, 14, 21)
+      line 14: fact, cites [H-2] [S-1] [S-2], every number found there (20, 2, 1)
+      line 16: fact, cites [S-4], every number found there (3, 6)
+      line 17: fact, cites [H-5], every number found there (2, 5)
+      line 21: risk, trigger and effect stated
+      line 24: risk, trigger and effect stated
+      line 30: forecast, assumptions stated, range has two different ends, no promise word
+
+    Source lines cited by a fact: 7 of 11. Not cited: H-4, H-6, H-7, S-3. This is information, not a problem.
+
+    PROBLEMS (1):
+      line 15: a statement with no label
+
+    RESULT: PROBLEM. 1 problem found. The summary does not meet the standard as it stands.
+  AS AGREED BY HAND
+
+Copy 2: the fact on line 15 says 5 days where its source says 4.
+  By hand: PROBLEM, 1 problem: the number 5 on line 15 is not in the line it cites.
+  The check (exit code 2):
+    Label check of summary.md against sources.md. This check writes nothing and sends nothing.
+
+    Sources: 11 source lines in 2 reports.
+    Statements: 9 (1 decision request, 5 facts, 2 risks, 1 forecast).
+    Sections in order: Decisions requested, Facts, Risks, Forecasts.
+
+    Each statement:
+      line 7: decision request, 3 options, deadline is a day and a month
+      line 13: fact, cites [H-1] [H-3], every number found there (7, 10, 14, 21)
+      line 14: fact, cites [H-2] [S-1] [S-2], every number found there (20, 2, 1)
+      line 15: fact, PROBLEM, see below
+      line 16: fact, cites [S-4], every number found there (3, 6)
+      line 17: fact, cites [H-5], every number found there (2, 5)
+      line 21: risk, trigger and effect stated
+      line 24: risk, trigger and effect stated
+      line 30: forecast, assumptions stated, range has two different ends, no promise word
+
+    Source lines cited by a fact: 8 of 11. Not cited: H-4, H-7, S-3. This is information, not a problem.
+
+    PROBLEMS (1):
+      line 15: the number 5 in a fact is not in the lines it cites
+
+    RESULT: PROBLEM. 1 problem found. The summary does not meet the standard as it stands.
+  AS AGREED BY HAND
+
+Copy 3: the fact on line 16 cites [S-9], which is not in the sources, in place of [S-4].
+  By hand: PROBLEM, 3 problems: [S-9] is not a source line, and the numbers 3 and 6 are each not found.
+  The check (exit code 2):
+    Label check of summary.md against sources.md. This check writes nothing and sends nothing.
+
+    Sources: 11 source lines in 2 reports.
+    Statements: 9 (1 decision request, 5 facts, 2 risks, 1 forecast).
+    Sections in order: Decisions requested, Facts, Risks, Forecasts.
+
+    Each statement:
+      line 7: decision request, 3 options, deadline is a day and a month
+      line 13: fact, cites [H-1] [H-3], every number found there (7, 10, 14, 21)
+      line 14: fact, cites [H-2] [S-1] [S-2], every number found there (20, 2, 1)
+      line 15: fact, cites [H-6], every number found there (4)
+      line 16: fact, PROBLEM, see below
+      line 17: fact, cites [H-5], every number found there (2, 5)
+      line 21: risk, trigger and effect stated
+      line 24: risk, trigger and effect stated
+      line 30: forecast, assumptions stated, range has two different ends, no promise word
+
+    Source lines cited by a fact: 7 of 11. Not cited: H-4, H-7, S-3, S-4. This is information, not a problem.
+
+    PROBLEMS (3):
+      line 16: a fact cites [S-9], which is not a source line
+      line 16: the number 3 in a fact is not in the lines it cites
+      line 16: the number 6 in a fact is not in the lines it cites
+
+    RESULT: PROBLEM. 3 problems found. The summary does not meet the standard as it stands.
+  AS AGREED BY HAND
+
+Copy 4: the forecast becomes 'The team will finish 18 of the 21 items in sprint 16.' with 'Range: 18 items.'
+  By hand: PROBLEM, 2 problems: line 30 uses the promise word 'will', and the range on line 32 is not two ends.
+  The check (exit code 2):
+    Label check of summary.md against sources.md. This check writes nothing and sends nothing.
+
+    Sources: 11 source lines in 2 reports.
+    Statements: 9 (1 decision request, 5 facts, 2 risks, 1 forecast).
+    Sections in order: Decisions requested, Facts, Risks, Forecasts.
+
+    Each statement:
+      line 7: decision request, 3 options, deadline is a day and a month
+      line 13: fact, cites [H-1] [H-3], every number found there (7, 10, 14, 21)
+      line 14: fact, cites [H-2] [S-1] [S-2], every number found there (20, 2, 1)
+      line 15: fact, cites [H-6], every number found there (4)
+      line 16: fact, cites [S-4], every number found there (3, 6)
+      line 17: fact, cites [H-5], every number found there (2, 5)
+      line 21: risk, trigger and effect stated
+      line 24: risk, trigger and effect stated
+      line 30: forecast, PROBLEM, see below
+
+    Source lines cited by a fact: 8 of 11. Not cited: H-4, H-7, S-3. This is information, not a problem.
+
+    PROBLEMS (2):
+      line 30: a forecast uses the promise word 'will'
+      line 32: a forecast's range is not two ends such as '15 to 18' or '12 March to 14 March'
+
+    RESULT: PROBLEM. 2 problems found. The summary does not meet the standard as it stands.
+  AS AGREED BY HAND
+
+Copy 5: the risk on line 21 loses its Trigger line.
+  By hand: PROBLEM, 1 problem: the risk on line 21 states no trigger.
+  The check (exit code 2):
+    Label check of summary.md against sources.md. This check writes nothing and sends nothing.
+
+    Sources: 11 source lines in 2 reports.
+    Statements: 9 (1 decision request, 5 facts, 2 risks, 1 forecast).
+    Sections in order: Decisions requested, Facts, Risks, Forecasts.
+
+    Each statement:
+      line 7: decision request, 3 options, deadline is a day and a month
+      line 13: fact, cites [H-1] [H-3], every number found there (7, 10, 14, 21)
+      line 14: fact, cites [H-2] [S-1] [S-2], every number found there (20, 2, 1)
+      line 15: fact, cites [H-6], every number found there (4)
+      line 16: fact, cites [S-4], every number found there (3, 6)
+      line 17: fact, cites [H-5], every number found there (2, 5)
+      line 21: risk, PROBLEM, see below
+      line 23: risk, trigger and effect stated
+      line 29: forecast, assumptions stated, range has two different ends, no promise word
+
+    Source lines cited by a fact: 8 of 11. Not cited: H-4, H-7, S-3. This is information, not a problem.
+
+    PROBLEMS (1):
+      line 21: a risk states no trigger
+
+    RESULT: PROBLEM. 1 problem found. The summary does not meet the standard as it stands.
+  AS AGREED BY HAND
+
+Copy 6: the decision request is needed by 'soon'.
+  By hand: PROBLEM, 1 problem: the deadline on line 9 is not a day and a month.
+  The check (exit code 2):
+    Label check of summary.md against sources.md. This check writes nothing and sends nothing.
+
+    Sources: 11 source lines in 2 reports.
+    Statements: 9 (1 decision request, 5 facts, 2 risks, 1 forecast).
+    Sections in order: Decisions requested, Facts, Risks, Forecasts.
+
+    Each statement:
+      line 7: decision request, PROBLEM, see below
+      line 13: fact, cites [H-1] [H-3], every number found there (7, 10, 14, 21)
+      line 14: fact, cites [H-2] [S-1] [S-2], every number found there (20, 2, 1)
+      line 15: fact, cites [H-6], every number found there (4)
+      line 16: fact, cites [S-4], every number found there (3, 6)
+      line 17: fact, cites [H-5], every number found there (2, 5)
+      line 21: risk, trigger and effect stated
+      line 24: risk, trigger and effect stated
+      line 30: forecast, assumptions stated, range has two different ends, no promise word
+
+    Source lines cited by a fact: 8 of 11. Not cited: H-4, H-7, S-3. This is information, not a problem.
+
+    PROBLEMS (1):
+      line 9: a decision request's deadline is not a day and a month such as '9 March'
+
+    RESULT: PROBLEM. 1 problem found. The summary does not meet the standard as it stands.
+  AS AGREED BY HAND
+
+Copy 7: the Decisions requested section is moved to the end of the summary.
+  By hand: PROBLEM, 1 problem: the section headings are not in the agreed order. No other problem.
+  The check (exit code 2):
+    Label check of summary.md against sources.md. This check writes nothing and sends nothing.
+
+    Sources: 11 source lines in 2 reports.
+    Statements: 9 (1 decision request, 5 facts, 2 risks, 1 forecast).
+
+    Each statement:
+      line 7: fact, cites [H-1] [H-3], every number found there (7, 10, 14, 21)
+      line 8: fact, cites [H-2] [S-1] [S-2], every number found there (20, 2, 1)
+      line 9: fact, cites [H-6], every number found there (4)
+      line 10: fact, cites [S-4], every number found there (3, 6)
+      line 11: fact, cites [H-5], every number found there (2, 5)
+      line 15: risk, trigger and effect stated
+      line 18: risk, trigger and effect stated
+      line 24: forecast, assumptions stated, range has two different ends, no promise word
+      line 30: decision request, 3 options, deadline is a day and a month
+
+    Source lines cited by a fact: 8 of 11. Not cited: H-4, H-7, S-3. This is information, not a problem.
+
+    PROBLEMS (1):
+      the section headings are not exactly Decisions requested, Facts, Risks, Forecasts, in that order
+
+    RESULT: PROBLEM. 1 problem found. The summary does not meet the standard as it stands.
+  AS AGREED BY HAND
+
+Copy 8: in the sources, H-4 is renamed H-3, so two source lines share a name.
+  By hand: REFUSED: sources.md has the source line H-3 twice, at line 11.
+  The check (exit code 1):
+    REFUSED: sources.md has the source line H-3 twice, at line 11
+  AS AGREED BY HAND
+
+Summary
+
+1. On the real files: every statement labeled, every fact citing an existing source line, no forecast without assumptions, as agreed by hand: yes
+2. All eight changed copies came out as agreed by hand: yes

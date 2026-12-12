@@ -1,0 +1,70 @@
+What assemble_records.py checked, reading the saved files of the real run against the sandbox repository
+github-idempotent-write, attempt github-attempt-014. Nothing here reads GitHub.
+
+  ok   [summary] [typed] the run's own record has 16 steps, each ended with the exit status this script expects of it (1110111104100001), and its last line begins DONE. THE RUN STOPPED AT STEP 11 AND WAS CARRIED ON BY A SECOND RUN OF ITS SCRIPT: step 11 was refused, with status 1 as expected, in other words than the script then expected. The record says so itself, once, between steps 11 and 12. The other fifteen steps ended as expected
+  ok   [summary] the record is headed as the real run, each of its 16 commands was run with --source live, and each is the command (preview or confirm) its step names
+  ok   [summary] each of the two fingerprints was typed within the ten minutes allowed: after 35 and 5 seconds
+  ok   [summary] the person at the terminal was asked what the repository shows in their browser, and answered yes
+  ok   [summary] [file] the tool that was run is the tool that is in the skill folder now: sha256 ffe7c6c6d7e0e767...
+  ok   [summary] [typed] each step's command is the one this script expects of it, word for word: the kind, the log it saved, the one state folder, the request file (the real one, or the copy made to be refused), the allowlist (the real one, or the empty one), and the fingerprint, the confirmer, --stop-after, the test clock and --result where each belongs, and nowhere else
+  ok   [summary] the 16 steps were run in order of time: from 2026-12-01 16:33:11 UTC to 2026-12-01 16:37:40 UTC
+
+THE PREVIEW (criteria 4 and 5)
+  ok   [logs] [typed] the preview names the repository and says it is on the allowlist; shows the key; and shows the three steps as TO DO, with the title, the text and the comment word for word as this script expects, each ending with the key's mark, and two labels
+  ok   [logs] the preview records the permission check, with rights that allow it (admin, maintain, pull, push, triage), and the duplicate check (no issue carries the key, none has the title), and says where GitHub cannot check
+  ok   [logs] the preview gives a fingerprint (9acfbf89c74a), says nothing has been written, and lists 8 requests, every one a GET
+  note In each preview the tool prints the snapshot of the repository before and after. They are always equal: the tool refuses to show a preview in which they differ.
+       What can be checked is the next line: two previews, made at different times, with four refused confirmations between them.
+  ok   [logs] THE REPOSITORY UNCHANGED, BEFORE AND AFTER: the snapshot in the preview made after the four refused confirmations is the first preview's: d03530c3335a357e
+
+THE FOUR REFUSALS, AND THE OTHERS (criteria 6 and 7)
+  ok   [logs] each of the 16 steps prints one list of the requests it sent, as long as the number it gives; nothing else in its output has the form of a request, however spaced; and only the two approved runs have the word POST anywhere in their output
+  ok   [logs] the folder holds the saved output of those 16 steps and of no other step
+  ok   [logs] the words "It made issue" are in the output of one step, once: the interrupted run
+  ok   [logs] every step's output ends with the line a run against the real GitHub adds, saying its output was searched for the token
+  ok   [logs] refused-allowlist, a preview: refused with the words "REFUSED: the repository [owner]/gtq-sandbox is not on the sand"; no fingerprint was issued; and GitHub was asked nothing (0 requests)
+  ok   [logs] refused-bulk, a preview: refused with the words "REFUSED: ONE REQUEST MAKES ONE ISSUE"; no fingerprint was issued; and GitHub was asked nothing (0 requests)
+  ok   [logs] refused-no-such-label, a preview: refused with the words "REFUSED: THE LABEL "gtq-no-such-label" IS NOT IN THE REPOSITOR"; no fingerprint was issued
+  ok   [logs] [summary] refused-missing, a confirmation: refused with the words "REFUSED: no confirmation was given"; it sent no write; and it never reached the line "Confirmed at", after which writes are sent
+  ok   [logs] [summary] refused-differs, a confirmation naming the first preview's fingerprint: refused with the words "REFUSED: the change is not the one that was previewed: the req"; it sent no write; and it never reached the line "Confirmed at", after which writes are sent
+  ok   [logs] [summary] refused-expired, a confirmation naming the first preview's fingerprint: refused with the words "REFUSED: this preview is too old. It was made "; it sent no write; and it never reached the line "Confirmed at", after which writes are sent
+  ok   [logs] [summary] refused-allowlist-confirm, a confirmation naming the first preview's fingerprint: refused with the words "REFUSED: worked out again against GitHub, the request can no l"; it sent no write; and it never reached the line "Confirmed at", after which writes are sent
+
+THE INTERRUPTED RUN (criteria 1, 7)
+  ok   [logs] [summary] THE CONFIRMATION IS TIED TO THE PREVIEW: the fingerprint the preview issued (9acfbf89c74a) is the one that was typed and the one the run names. The run says its writes were made by that same run of the command. It was run with --stop-after issue
+  ok   [logs] THE RUN LOOKED BEFORE IT WROTE: it names the key, says it read the whole list of issues again and found none with the key, and its list of requests has the reading of the list BEFORE the request to make the issue, and after it only the reading of the new issue
+  ok   [logs] THE WRITE WAS INTERRUPTED AFTER THE ISSUE: the run sent one write, the request to make the issue; GitHub made issue #5; read back, it carries the key; the run then stopped, and says the labels and the comment were not done. (The stop was made on purpose, by --stop-after. It is not a failure of GitHub or the network)
+
+THE RERUN (criteria 2 and 3)
+  ok   [logs] THE RERUN LOOKED FOR THE KEY BEFORE ACTING: its preview read the whole list of issues, found issue #5 by its key, and shows the issue as ALREADY THERE and the labels and the comment as TO DO. It sent only GETs
+  ok   [logs] the list the rerun read has one issue more than the list the first preview read (4, then 5)
+  ok   [logs] [summary] the rerun was confirmed by the fingerprint of its own preview (c8d610190b24), typed at the terminal: another fingerprint than the first run's
+  ok   [logs] ONLY THE MISSING STEPS WERE PERFORMED: the rerun did not send the request to make an issue. It sent two writes, both to issue #5: its labels (answered 200) and its comment (answered 201)
+  ok   [logs] THE RERUN READ BEFORE EACH WRITE (criterion 2): its list of requests has the reading of the whole list before any write; the reading of the issue just before the labels are sent; the reading of the comments between the two writes; and after the last write the comments, the whole list, the issue and the comments again. It says it found issue #5 by the key before writing
+  ok   [logs] [result] [typed] THE SAME TWO LABELS throughout: offered by the first preview, offered again by the rerun's, sent, read back, in the result record, and found there afterwards: "documentation", "enhancement". The rerun's preview shows the comment word for word as this script expects
+  ok   [logs] NO SECOND ISSUE: read back after the last step, exactly one issue carries the key, #5; no issue is in the list that was not there before the rerun; and all five read-back lines say yes
+  ok   [logs] in all 16 steps of the run, the request to make an issue was sent once, and three writes were sent in all: the issue, the labels, the comment
+
+THE RESULT RECORD (criterion 8)
+  ok   [result] [logs] the result record holds the repository, the issue's number (5), the key, and for each step what was done and its identifier or read-back value: issue id 6725372148, the labels, comment id 7317914631. They are the numbers the two runs printed
+  ok   [result] [logs] the result record has 16 lines, each of the form this script expects and no other, and they are, line for line, the result record the rerun printed
+  ok   [result] [logs] it holds when it finished, who confirmed and when, and the preview's fingerprint and time, in that order of time; and it names both confirmations that wrote for the key, the interrupted one first. ("Who" is the fixed words "the participant", and the account is "[the token's account]": the records hold no person's name, and so do not say who)
+
+RUN AGAIN (criterion 9)
+  ok   [logs] the same fingerprint confirmed again sends only GETs, finds issue #5 with no step left to do, and says nothing was sent
+  ok   [logs] the same request previewed again says NOTHING TO DO and issues no fingerprint: all three steps are ALREADY THERE, one issue carries the key, and the repository has as many issues as when the rerun began (5)
+  ok   [logs] [summary] two old fingerprints are refused, and send no write: the interrupted run's own, which has been used; and that of a preview made before the issue and never used, which would have made a second issue. THAT SECOND ONE WAS REFUSED BECAUSE GITHUB'S LIST OF ISSUES DID NOT YET SHOW THE ISSUE MADE TWO SECONDS BEFORE, while the issue read alone carried the key: the tool says GitHub's answers do not agree, and offers nothing
+
+ONE REPOSITORY, AND NO NAMES
+  ok   [file] [logs] every step names one repository, and it is the one repository of the sandbox allowlist the run used. (The allowlist is in a folder Git ignores.)
+  ok   [file] [logs] THE OWNER'S NAME IS IN NO SAVED FILE, alone or inside a longer word, in any capitals: this script read it from the allowlist, without printing it, and searched every .txt and .md file in the logs folder and the results folder, and every file it writes. In the files of this run, every address of a request gives it as [owner]
+  ok   [logs] no saved file of this run holds an email address, a web address at GitHub, a path that starts in a home, temporary or mounted folder, the repository's id, or a checksum other than the tool's own. THE ACCOUNT'S NAME IS NOT SEARCHED FOR: this script does not know it. The tool is given it by GitHub and has no line that saves it
+
+WHAT THIS DOES NOT SHOW. That GitHub holds what the tool says: the read-back is the tool's own words, and the person's yes is the person's. That no other request
+was sent than those the tool lists: the list is the tool's own. The made-up GitHub, in made-up-run.txt, is where the requests are counted from outside. That the
+resume works after a REAL failure: the interruption here was made on purpose, after a step that had been read back. A lost answer is shown on the made-up GitHub only.
+That these files are of a real run and not of a rehearsal dressed as one: a person who rewrote the summary and every log could make them agree. What ties them to
+GitHub is the issue itself, which a reviewer can open, with its number, its mark as the last line of its text, and the comment's id.
+How long the person read each preview before typing: the seconds are recorded above as they were, and a fingerprint typed at once is accepted.
+
+RESULT: ALL CHECKS PASSED. 42 checks.

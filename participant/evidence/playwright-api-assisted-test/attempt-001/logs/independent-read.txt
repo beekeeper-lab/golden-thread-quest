@@ -1,0 +1,177 @@
+The independent read of the API-assisted test, and what was done about it
+
+1. What this file is
+
+Written by hand by the assistant. No tool produced it.
+One independent reader was used: another AI of the same kind as the assistant, started fresh, with no
+knowledge of the conversation in which the files were written. It was given a copy of the files and asked
+to find what was wrong with them. Its report had 32 numbered findings. All 32 are listed in part 4.
+The reader's report is not a file in this evidence. What follows is the assistant's account of it.
+
+2. What the reader was given
+
+Eight files. A "fingerprint" is the first 16 characters of the file's sha256: a short code that changes
+if a single character of the file changes. The second column is the file today, after the fixes.
+
+  file                                              as the reader saw it   today
+  tests/playwright/api-assisted.spec.ts             4bc14635954ec083       9721367a2f1a62f8
+  tests/playwright/ui-only.spec.ts                  e5ee434c2e8386e4       e5ee434c2e8386e4
+  tests/playwright/api-assisted.config.ts           3a38fb2b590f5405       2d81265e2b4de8d5
+  tests/playwright/demo-app/desk-server.mjs         07ca3c1a5dd84e3c       f9eadeeec5ba0c67
+  tests/playwright/tools/api-assisted-check.mjs     7d6186785de97d80       35309fc2c24cf777
+  tests/playwright/tools/try-desk-api.mjs           58a8f6f8fb298e75       7caf4535519ae45f
+  context/playwright/api-boundary.md                c294a5f5b07a3fba       05b587c6f08151b3
+  evidence/.../attempt-001/logs/timing-run.txt      f795730245a6a22d       0df7ddf816176f50
+
+All paths are inside participant/. Only ui-only.spec.ts is unchanged since the read.
+The "today" column was taken when this file was written. A later edit to a file would change its code.
+desk-server.mjs was changed once more after timing-run.txt was made: one mark for the repository's secret
+scan and two lines of comment, nothing that runs. Its code above is from after that change.
+
+3. What the reader could and could not do
+
+It could read the files, check that the three .mjs files are valid, search them, and redo the sums.
+It could not start the application, run a test, or look inside Playwright, which was not in its copy.
+Where it relied on memory of how Playwright behaves, it said so.
+It read the files BEFORE the fixes. Its findings describe the old versions in the first column above.
+
+4. The 32 findings, one line each
+
+"Fixed" means the file was changed. "Note" means api-boundary.md was changed. "Left" means nothing was
+changed, and the reason is given. "Sound" means the reader checked something and found it correct.
+
+ A. Ways the test could pass wrongly, clean-up, removing other data
+  1. Only the test's own order is checked, so a cancel that also cancelled others would pass.
+     Left as a limit. Note part 5 now says so.
+  2. The confirmation question and "No, keep it" are not tested.
+     Left as a limit. Note part 5 now says so.
+  3. The order's page is reached by its address, not by the link in the list of orders.
+     Left as a limit. Note part 5 now says so.
+  4. The settings would use any application already answering on the port, and send it the key.
+     Fixed. An already-running application is used only when the run script asks for it.
+  5. Criterion 5 is shown for two faults only. Others, such as a refusal by the server, were not tried.
+     Left. Still two faults on the cancel itself. Stated as a limit.
+  6. A click on a missing button would wait 20 seconds and end as a timeout, not as a clear failure.
+     Fixed. Each action now has a limit of 5 seconds.
+  7. Clean-up accepted any "not found" answer, so a removed or renamed removal path would pass silently.
+     Fixed. "Not found" is accepted only when the application says the order does not exist.
+  8. If the back door makes an order but its answer is lost, the test has no id to remove.
+     Left as a limit. The test's comment now says so. The run script's own check for leftovers covers it.
+  9. The test removes only what it made. The run script removes every order, safe only on its own app.
+     Sound for the test. Left for the run script, which starts and owns the application it empties.
+
+ B. Ways a credential could get out, the scan, exit codes
+ 10. Playwright's error for a failed back-door request may carry the request's headers, and so the key.
+     Confirmed by experiment and fixed. See part 5. The reader's further guess, that a failed typing step
+     could show the typed password, was not tried. The scan does search for that password's shape.
+ 11. The scan read only what was printed, not the files Playwright leaves behind.
+     Fixed for the files: the scan now reads them all. See part 5. Left: a run by hand with Playwright's
+     ordinary "list" output, or with tracing switched on by hand, is not scanned by anything.
+ 12. The application's output was joined with added line breaks, which could split a key and hide it.
+     Fixed. The output is joined as it arrived.
+ 13. The scan's pattern was lower-case only and too strict at its edges. It finds nothing in code form.
+     It does not look for names or home folders. An unreadable Playwright answer was copied raw.
+     Fixed: pattern, edges, and the raw copy. Left: values in code form such as base64. Left: names and
+     home folders are searched for by a separate step, not by this script.
+ 14. The exit code said "all well" in cases that were not: failed timed runs, failed warm-up runs,
+     leftovers. Summary line 2 said "yes" for any failure. The counts used a run even if it failed.
+     Fixed, all four. Left: a record is still written when a run is not as agreed, saying NOT AS AGREED,
+     with exit code 2. Left: agreement is by step number, so the error lines are shown beside it.
+     Left: nothing in a script can stop a person re-running it. The note says how many runs were made.
+ 15. Nothing checked that the application answering was the one the script had just started.
+     Fixed. The script checks its own application is alive and has printed its first line.
+ 16. try-desk-api.mjs stopped the application without waiting, so its last log line could be lost.
+     Fixed. It waits first. (This had been seen: 12 of 13 lines.)
+ 17. The application never logs the key, the cookie or the password. On a found credential the script
+     prints only counts and writes nothing.
+     Sound. No change.
+
+ C. What the note and the record claim, against the code
+ 18. Note part 1 said the screen is used only for the behaviour under test.
+     Note. Wrong. Signing in and opening the order's page are also done on the screen.
+ 19. Note part 5 said "four screens". It is three screens and one link.
+     Note.
+ 20. Note part 7 said "four screens before" and "fails only when cancelling breaks".
+     Note. It is five pages, and the test also fails if sign-in, the page or the back door breaks.
+ 21. Note part 4 said signing in "costs one extra screen".
+     Note. It costs two page loads and one form.
+ 22. Note part 7 called the timing "a little under half" on the strength of one saved run of 45%.
+     Note. Now "about half, a little under", with all four runs named and the average shown.
+ 23. The record said the by-hand answers were worked out "before the tests were written".
+     Fixed in wording: now "worked out without running anything". When they were agreed cannot be
+     checked from any file here.
+ 24. The record said nothing else in what the tools printed was changed. Error text is shortened.
+     Fixed in wording. The record's opening lines now say exactly what is shown and what is cut.
+ 25. The note and a comment in the settings say the scan caught the first key leak on a trial run.
+     Note. No saved file shows it, and the note now says that. The comment in the settings is unchanged.
+ 26. "Searched: everything printed" read as wider than it was.
+     Fixed, by widening the search (finding 11) and by wording that names what is searched.
+ 27. Four small inaccuracies in the application's opening comments.
+     Fixed, three. The fourth, that removal through the back door is looser, is now in note part 8.
+ 28. The sums and counts in the old record were all correct.
+     Sound. No change.
+
+ Plain faults
+ 29. A request for the address "//" would stop the application.
+     Fixed in the code. NOT tried: no browser sends that address, so no run shows the cure.
+ 30. An unsupported method gets "not found" (404) where "method not allowed" (405) would be right.
+     Left. It matters only through finding 7, which was fixed another way.
+ 31. The screen's "make order" step checks only part of the half-made order.
+     Left. The reader called it harmless here.
+ 32. Steps 2 to 4 of the UI-only test check nothing, so a fault there shows at the next step.
+     Left. ui-only.spec.ts is unchanged since the read.
+
+ Counted: 32 findings.
+   Fixed in a file or corrected in the note, in whole or in part: 21
+     (4, 6, 7, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29)
+   Left with a reason: 8
+     (1, 2, 3, 5, 8, 30, 31, 32)
+   Sound, nothing to do: 3
+     (9, 17, 28)
+
+5. The two that mattered most
+
+ Finding 10, the second way the key could leak.
+   The reader said it recalled this from memory and had not verified it. The assistant wrote a one-off
+   script, tests/playwright/tools/try-playwright-error.mjs. It sends one request to a port where nothing
+   listens, with a harmless made-up marker in the place the key would be, and looks for the marker in
+   Playwright's error. The participant ran it. The marker was in the error. That output was read in the
+   conversation and is not saved here.
+   The cure: the test now catches any error from a back-door request and replaces it with a plain message.
+   To show the cure, a fourth fault was added to the application, "api-down", which cuts every back-door
+   connection. In timing-run.txt the API-assisted test then fails at step 1 with this line:
+     Error: The back door could not be reached while making the order. Playwright's own error is not shown, because it can hold the key.
+   and the scan of that run, files included, found the key 0 times.
+
+ Finding 11, the scan not reading Playwright's files.
+   Playwright leaves a file for each failed test, holding a picture in words of the page and a copy of
+   the test's source. The old scan never opened them. The scan now reads every file in the results folder
+   after every run. timing-run.txt says how many:
+     printed, and the 26 files Playwright left in its results folder over all the runs. Also searched:
+
+6. How each finding was checked
+
+The reader's word alone was not taken for any change. For each finding the assistant opened the file and
+line the reader named and read the code. Finding 10 was checked by experiment, as above. The findings
+about the note were checked against the code and the record. A finding was acted on only after that.
+The participant was shown the proposed changes in groups and agreed to each group before it was made.
+
+7. What changed in the results
+
+ Before the fixes (the record the reader saw, now written over):
+   3 faults, 6 runs with a fault, 6 of 6 as agreed by hand. Scan: what was printed only. Nothing found.
+ After the fixes (timing-run.txt as it is now):
+   4 faults, 8 runs with a fault, 8 of 8 as agreed by hand. Scan: what was printed and 26 files.
+   Nothing found.
+ No by-hand answer was changed to fit a result. The fourth fault's answers were agreed before it was run.
+
+8. Limits of this read
+
+ - The reader is the same kind of AI as the assistant that wrote the code. It may share its blind spots.
+ - There was one reader, not two.
+ - No person read the code line by line.
+ - The reader could not run anything. Its findings about behaviour are from reading.
+ - The fixed files were not sent back for a second read. Whether each fix is right rests on the
+   assistant's own check and on the run in timing-run.txt.
+ - The reader's report itself is not in this evidence, so this account of it cannot be checked from here.
+ - The old record and the trial runs were not kept. What they said is known only from the conversation.

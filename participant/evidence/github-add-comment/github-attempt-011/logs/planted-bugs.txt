@@ -1,0 +1,376 @@
+Planted bugs in a copy of participant/skills/github-add-comment/comment.py. github-add-comment, attempt github-attempt-011
+Recorded by scripts/planted_bugs.py. One bug at a time is planted in a fresh copy of the tool's folder, in a temporary folder, and the tests are run
+against the copy. CAUGHT means at least one test failed. The real tool is not changed.
+
+First, with no bug planted, the tests against the copy: OK
+
+ 1. CAUGHT  a repository that is not what the request expects is not refused
+            FAILED (failures=3): test_a_repository_made_public_after_the_preview_stops_the_confirmation, test_a_repository_that_is_not_what_the_request_expects_is_refused_in_capitals ...
+ 2. CAUGHT  a public repository is refused only when private was expected, not the other way round
+            FAILED (failures=1): test_a_repository_that_is_not_what_the_request_expects_is_refused_in_capitals
+ 3. CAUGHT  the request need not say which visibility is expected
+            FAILED (failures=1): test_the_request_must_be_what_a_request_is
+ 4. CAUGHT  the visibility is taken from the private flag alone
+            FAILED (failures=1): test_an_internal_repository_says_so_and_an_answer_that_contradicts_itself_is_not_believed
+ 5. CAUGHT  an answer that contradicts itself about the visibility is believed
+            FAILED (failures=1): test_an_internal_repository_says_so_and_an_answer_that_contradicts_itself_is_not_believed
+ 6. CAUGHT  a repository whose private flag GitHub did not give is taken as private
+            FAILED (failures=1): test_an_internal_repository_says_so_and_an_answer_that_contradicts_itself_is_not_believed
+ 7. CAUGHT  the visibility is shown after where the text came from, not directly under the text
+            FAILED (failures=2): test_a_public_repository_that_is_expected_says_what_public_means, test_it_shows_the_exact_text_the_issue_and_the_visibility_directly_under_the_text_and_writes_nothing
+ 8. CAUGHT  a public repository is not said to be readable by anyone
+            FAILED (failures=1): test_a_public_repository_that_is_expected_says_what_public_means
+ 9. CAUGHT  what public means is not said
+            FAILED (failures=2): test_a_public_repository_that_is_expected_says_what_public_means, test_text_carried_from_a_file_to_a_public_repository_is_said_to_be_about_to_become_public
+10. CAUGHT  text carried from a file to a public repository is not said to be about to become public
+            FAILED (failures=1): test_text_carried_from_a_file_to_a_public_repository_is_said_to_be_about_to_become_public
+11. CAUGHT  text written for the comment is said to be carried and about to become public
+            FAILED (failures=1): test_a_public_repository_that_is_expected_says_what_public_means
+12. CAUGHT  a change of visibility since the preview is not named
+            FAILED (failures=2): test_a_repository_made_public_after_the_preview_stops_the_confirmation, test_each_way_the_request_can_differ_from_the_preview_is_found
+13. CAUGHT  the last look before the write does not read the repository's visibility
+            FAILED (failures=1): test_a_repository_made_public_while_the_confirmation_makes_its_checks_is_seen_by_the_last_look
+14. CAUGHT  the read-back does not compare the repository's visibility with the preview's
+            FAILED (failures=1): test_a_repository_made_public_in_the_moment_of_the_write_is_seen_by_the_read_back_and_said_loudly
+15. CAUGHT  the read-back says the visibility the preview showed, whatever GitHub says now
+            FAILED (failures=1): test_a_repository_made_public_in_the_moment_of_the_write_is_seen_by_the_read_back_and_said_loudly
+16. CAUGHT  a repository that became public is not said loudly after the write
+            FAILED (failures=1): test_a_repository_made_public_in_the_moment_of_the_write_is_seen_by_the_read_back_and_said_loudly
+17. CAUGHT  the result record does not hold the visibility after the write
+            FAILED (failures=3): test_a_public_repository_that_is_expected_says_what_public_means, test_a_repository_made_public_in_the_moment_of_the_write_is_seen_by_the_read_back_and_said_loudly ...
+18. CAUGHT  the check command does not read the repository's visibility
+            FAILED (failures=1): test_a_repository_made_public_in_the_moment_of_the_write_is_seen_by_the_read_back_and_said_loudly
+19. CAUGHT  the owner's name is saved in the output
+            FAILED (failures=5): test_a_live_confirm_sends_one_post_with_the_text_and_nothing_else_and_needs_a_terminal, test_a_read_that_fails_after_the_write_says_a_person_must_look_and_the_saved_copy_still_hides_the_owner ...
+20. CAUGHT  the owner's name is saved in the list of requests
+            FAILED (failures=7): test_a_live_confirm_sends_one_post_with_the_text_and_nothing_else_and_needs_a_terminal, test_a_person_mentioned_is_named_and_must_be_a_collaborator ...
+21. CAUGHT  the owner's name is saved in the line that says what changes
+            FAILED (failures=3): test_a_repository_named_after_its_owner_does_not_give_the_owner_away, test_the_owners_name_is_not_saved_however_the_request_writes_it ...
+22. CAUGHT  the owner's name is in the saved result record
+            FAILED (failures=4): test_a_live_confirm_sends_one_post_with_the_text_and_nothing_else_and_needs_a_terminal, test_checksums_of_the_files_that_hold_the_owners_name_are_shown_and_not_saved ...
+23. CAUGHT  the owner's name is in the result record as the log saves it
+            FAILED (failures=4): test_a_live_confirm_sends_one_post_with_the_text_and_nothing_else_and_needs_a_terminal, test_a_read_that_fails_after_the_write_says_a_person_must_look_and_the_saved_copy_still_hides_the_owner ...
+24. CAUGHT  the name of the token's account is saved
+            FAILED (failures=1): test_the_owners_name_the_accounts_name_and_other_peoples_text_are_shown_and_not_saved
+25. CAUGHT  the owner's name is in the refusal of a repository that is not listed
+            FAILED (failures=1): test_a_repository_that_is_not_on_the_allowlist_is_refused_before_github_is_asked
+26. CAUGHT  the owner's name is saved by the check command
+            FAILED (failures=1): test_the_check_command_reads_the_comment_back_and_says_what_changed_since
+27. CAUGHT  other people's comments are saved
+            FAILED (failures=1): test_the_owners_name_the_accounts_name_and_other_peoples_text_are_shown_and_not_saved
+28. CAUGHT  the names of the people on the issue are saved
+            FAILED (failures=2): test_the_owners_name_the_accounts_name_and_other_peoples_text_are_shown_and_not_saved, test_the_preview_counts_the_people_on_the_issue_and_the_watchers_and_says_what_it_cannot_read
+29. CAUGHT  the issue's title is saved
+            FAILED (failures=1): test_the_owners_name_the_accounts_name_and_other_peoples_text_are_shown_and_not_saved
+30. CAUGHT  a username asked about is shown in the list of requests
+            FAILED (failures=1): test_a_person_mentioned_is_named_and_must_be_a_collaborator
+31. CAUGHT  a repository that is not on the allowlist is written to
+            FAILED (failures=3): test_a_repository_that_is_not_on_the_allowlist_is_refused_before_github_is_asked, test_the_allowlist_is_checked_again_at_the_confirmation ...
+32. CAUGHT  GitHub is asked about a repository before the allowlist is
+            FAILED (failures=1): test_the_token_goes_in_a_header_and_never_in_an_address_and_the_requests_are_the_ones_expected
+33. CAUGHT  the allowlist tells capitals apart though GitHub does not
+            FAILED (failures=1): test_a_repository_that_is_not_on_the_allowlist_is_refused_before_github_is_asked
+34. CAUGHT  an allowlist entry need not be owner/name
+            FAILED (failures=1): test_a_repository_that_is_not_on_the_allowlist_is_refused_before_github_is_asked
+35. CAUGHT  an archived repository is written to
+            FAILED (failures=1): test_an_archived_repository_a_missing_issue_and_a_repository_that_cannot_be_seen
+36. CAUGHT  a repository answered under another name is accepted
+            FAILED (failures=1): test_an_archived_repository_a_missing_issue_and_a_repository_that_cannot_be_seen
+37. CAUGHT  a locked conversation is open to an account that may only read
+            FAILED (failures=1): test_a_locked_conversation_is_open_only_to_people_who_may_write
+38. CAUGHT  a locked conversation is closed to an account that may write
+            FAILED (failures=2): test_a_change_while_the_preview_is_made_gives_no_preview, test_a_locked_conversation_is_open_only_to_people_who_may_write
+39. CAUGHT  an account with no rights in the repository may comment
+            FAILED (failures=1): test_a_locked_conversation_is_open_only_to_people_who_may_write
+40. CAUGHT  an account that may not comment is not refused
+            FAILED (failures=1): test_a_locked_conversation_is_open_only_to_people_who_may_write
+41. CAUGHT  a pull request is not said to be one
+            FAILED (failures=1): test_a_pull_request_is_said_to_be_one_and_a_closed_issue_to_be_closed
+42. CAUGHT  an issue that does not exist is not refused plainly
+            FAILED (failures=1): test_an_archived_repository_a_missing_issue_and_a_repository_that_cannot_be_seen
+43. CAUGHT  an issue whose number is not the one asked for is accepted
+            FAILED (failures=1): test_an_archived_repository_a_missing_issue_and_a_repository_that_cannot_be_seen
+44. CAUGHT  a closed issue is shown as open
+            FAILED (failures=2): test_a_change_while_the_preview_is_made_gives_no_preview, test_a_pull_request_is_said_to_be_one_and_a_closed_issue_to_be_closed
+45. CAUGHT  only the first page of comments is read
+            FAILED (failures=1): test_comments_that_cannot_be_read_are_not_guessed_at_and_an_issue_with_too_many_is_refused
+46. CAUGHT  an issue with as many comments as are read is taken to have been read whole
+            FAILED (failures=1): test_comments_that_cannot_be_read_are_not_guessed_at_and_an_issue_with_too_many_is_refused
+47. CAUGHT  comments that GitHub did not give are taken to be none
+            FAILED (failures=1): test_comments_that_cannot_be_read_are_not_guessed_at_and_an_issue_with_too_many_is_refused
+48. CAUGHT  a comment that cannot be read is skipped
+            FAILED (failures=1): test_comments_that_cannot_be_read_are_not_guessed_at_and_an_issue_with_too_many_is_refused
+49. CAUGHT  one comment named twice is accepted
+            FAILED (failures=1): test_comments_that_cannot_be_read_are_not_guessed_at_and_an_issue_with_too_many_is_refused
+50. CAUGHT  the same words by anyone count as already posted
+            FAILED (failures=1): test_the_same_words_by_someone_else_do_not_stop_the_post_and_are_said
+51. CAUGHT  only exactly the same text counts as already posted
+            FAILED (failures=3): test_the_comment_itself_appearing_after_the_preview_is_said, test_the_fixtures_are_what_they_say ...
+52. CAUGHT  a comment already posted is offered again
+            FAILED (failures=4): test_run_again_it_finds_the_comment_and_an_older_preview_is_refused, test_the_comment_itself_appearing_after_the_preview_is_said ...
+53. CAUGHT  the same words by someone else are not counted
+            FAILED (failures=1): test_the_same_words_by_someone_else_do_not_stop_the_post_and_are_said
+54. CAUGHT  a comment already posted is given a fingerprint
+            FAILED (failures=2): test_run_again_it_finds_the_comment_and_an_older_preview_is_refused, test_the_same_words_by_the_tokens_account_are_found_however_typed_and_nothing_is_offered
+55. CAUGHT  a mention after a full stop or a dash is not counted
+            FAILED (failures=3): test_a_mention_of_a_team_is_refused_before_github_is_asked, test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it ...
+56. CAUGHT  a mention after a letter or an underscore is not counted
+            FAILED (failures=1): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it
+57. CAUGHT  a team mention is taken for a mention of a person
+            FAILED (failures=4): test_a_mention_of_a_team_is_refused_before_github_is_asked, test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it ...
+58. CAUGHT  a team mention is posted
+            FAILED (failures=3): test_a_mention_of_a_team_is_refused_before_github_is_asked, test_an_at_sign_written_as_an_html_code_is_a_mention_too ...
+59. CAUGHT  a mention the request does not declare is posted
+            FAILED (failures=4): test_a_name_with_an_underscore_is_read_whole_and_cannot_be_declared, test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it ...
+60. CAUGHT  only the first mention found is checked for being declared
+            FAILED (failures=1): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it
+61. CAUGHT  only the last mention found is checked for being declared
+            FAILED (failures=1): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it
+62. CAUGHT  a name declared and not mentioned is accepted
+            FAILED (failures=1): test_an_at_sign_followed_by_a_name_is_a_mention_whatever_comes_before_it
+63. CAUGHT  a mention of someone who is not a collaborator is posted
+            FAILED (failures=2): test_someone_who_is_not_a_collaborator_is_refused_and_so_is_one_github_will_not_answer_for, test_the_fixtures_are_what_they_say
+64. CAUGHT  someone GitHub will not answer for is taken for a collaborator
+            FAILED (failures=1): test_someone_who_is_not_a_collaborator_is_refused_and_so_is_one_github_will_not_answer_for
+65. CAUGHT  any answer but 404 is taken to mean a collaborator
+            FAILED (failures=1): test_someone_who_is_not_a_collaborator_is_refused_and_so_is_one_github_will_not_answer_for
+66. CAUGHT  one person mentioned is said to be '1 people'
+            FAILED (failures=1): test_a_person_mentioned_is_named_and_must_be_a_collaborator
+67. CAUGHT  mentioning one's own account is not said
+            FAILED (failures=2): test_a_person_mentioned_is_named_and_must_be_a_collaborator, test_which_name_is_the_tokens_own_account_is_not_saved
+68. CAUGHT  the people on the issue are not counted
+            FAILED (failures=4): test_someone_assigned_or_someone_new_commenting_after_the_preview_stops_the_confirmation, test_someone_assigned_while_the_confirmation_makes_its_checks_is_seen_by_the_last_look ...
+69. CAUGHT  the assignees are not counted among the people on the issue
+            FAILED (failures=4): test_someone_assigned_or_someone_new_commenting_after_the_preview_stops_the_confirmation, test_someone_assigned_while_the_confirmation_makes_its_checks_is_seen_by_the_last_look ...
+70. CAUGHT  the commenters are not counted among the people on the issue
+            FAILED (failures=1): test_someone_assigned_while_the_confirmation_makes_its_checks_is_seen_by_the_last_look
+71. CAUGHT  the token's own account is counted among the people told
+            FAILED (failures=1): test_the_preview_counts_the_people_on_the_issue_and_the_watchers_and_says_what_it_cannot_read
+72. CAUGHT  who is on the issue is known only by how many
+            FAILED (failures=1): test_each_way_the_request_can_differ_from_the_preview_is_found
+73. CAUGHT  the number of watchers is not shown
+            FAILED (failures=4): test_a_public_repository_that_is_expected_says_what_public_means, test_someone_assigned_or_someone_new_commenting_after_the_preview_stops_the_confirmation ...
+74. CAUGHT  who else is told is not shown
+            FAILED (failures=2): test_a_public_repository_that_is_expected_says_what_public_means, test_the_preview_counts_the_people_on_the_issue_and_the_watchers_and_says_what_it_cannot_read
+75. CAUGHT  someone newly told since the preview is not noticed
+            FAILED (failures=2): test_each_way_the_request_can_differ_from_the_preview_is_found, test_someone_assigned_or_someone_new_commenting_after_the_preview_stops_the_confirmation
+76. CAUGHT  the last look does not see who is told changing
+            FAILED (failures=1): test_someone_assigned_while_the_confirmation_makes_its_checks_is_seen_by_the_last_look
+77. CAUGHT  the last look does not see the issue being locked or closed
+            FAILED (failures=1): test_someone_assigned_while_the_confirmation_makes_its_checks_is_seen_by_the_last_look
+78. CAUGHT  the last look does not see the repository being archived or rights being taken away
+            FAILED (failures=1): test_someone_assigned_while_the_confirmation_makes_its_checks_is_seen_by_the_last_look
+79. CAUGHT  a request need not say where its text came from
+            FAILED (failures=1): test_a_source_that_vouches_for_nothing_is_refused
+80. CAUGHT  carried text may be part of a line
+            FAILED (failures=1): test_text_carried_from_a_file_is_checked_against_it_as_whole_lines
+81. CAUGHT  the request may be named as the file its text came from
+            FAILED (failures=1): test_a_source_that_vouches_for_nothing_is_refused
+82. CAUGHT  a record this tool saved may be the source
+            FAILED (failures=2): test_a_log_that_begins_with_a_note_about_a_claim_is_the_tools_own, test_a_source_that_vouches_for_nothing_is_refused
+83. CAUGHT  a file changed since the preview is not noticed
+            FAILED (failures=2): test_a_file_changed_after_the_preview_stops_the_confirmation, test_each_way_the_request_can_differ_from_the_preview_is_found
+84. CAUGHT  carried text is not said to be carried
+            FAILED (failures=2): test_text_carried_from_a_file_is_checked_against_it_as_whole_lines, test_text_carried_from_a_file_to_a_public_repository_is_said_to_be_about_to_become_public
+85. CAUGHT  text that looks like a secret is not looked for
+            FAILED (failures=2): test_it_is_refused_before_github_is_asked_and_is_not_repeated, test_more_shapes_of_a_secret
+86. CAUGHT  text carried from a file is not searched for a secret
+            FAILED (failures=1): test_it_is_refused_before_github_is_asked_and_is_not_repeated
+87. CAUGHT  spaces at the start of a line of the comment are not shown
+            FAILED (failures=1): test_it_shows_the_exact_text_the_issue_and_the_visibility_directly_under_the_text_and_writes_nothing
+88. CAUGHT  a long line of the comment is shown on one row
+            FAILED (failures=1): test_text_in_a_title_or_a_comment_cannot_forge_a_line_and_a_long_line_of_the_comment_cannot_either
+89. CAUGHT  the rows that continue a long line have no mark
+            FAILED (failures=1): test_text_in_a_title_or_a_comment_cannot_forge_a_line_and_a_long_line_of_the_comment_cannot_either
+90. CAUGHT  a request may have more in it than a request has
+            FAILED (failures=1): test_the_request_must_be_what_a_request_is
+91. CAUGHT  an issue may be named by true or by a number with a point
+            FAILED (failures=1): test_the_request_must_be_what_a_request_is
+92. CAUGHT  a repository may be named by an address
+            FAILED (failures=1): test_the_request_must_be_what_a_request_is
+93. CAUGHT  a request of any size is read
+            FAILED (failures=1): test_the_request_must_be_what_a_request_is
+94. CAUGHT  a preview that sees GitHub change while it is made is issued
+            FAILED (failures=1): test_a_change_while_the_preview_is_made_gives_no_preview
+95. CAUGHT  the time limit shown is not the one enforced
+            FAILED (failures=1): test_it_shows_the_permission_and_duplicate_checks_and_the_tokens_scopes
+96. CAUGHT  a confirmation needs no fingerprint
+            FAILED (failures=1): test_it_is_refused_when_missing_wrong_altered_old_or_used
+97. CAUGHT  a confirmation needs no name
+            FAILED (failures=1): test_it_is_refused_when_missing_wrong_altered_old_or_used
+98. CAUGHT  an email address is accepted as the confirmer's name
+            FAILED (failures=1): test_it_is_refused_when_missing_wrong_altered_old_or_used
+99. CAUGHT  a preview of any age is confirmed
+            FAILED (failures=1): test_it_is_refused_when_missing_wrong_altered_old_or_used
+100. CAUGHT  a preview is refused at the limit, not over it
+            FAILED (failures=1): test_it_is_refused_when_missing_wrong_altered_old_or_used
+101. CAUGHT  a used preview is confirmed again
+            FAILED (failures=4): test_github_refuses_the_write_and_the_issue_is_read_to_be_sure, test_it_is_refused_when_missing_wrong_altered_old_or_used ...
+102. CAUGHT  an altered saved preview is confirmed
+            FAILED (failures=1): test_it_is_refused_when_missing_wrong_altered_old_or_used
+103. CAUGHT  a preview made for another request is confirmed
+            FAILED (failures=1): test_a_request_that_differs_from_the_preview_is_refused
+104. CAUGHT  what the request works out to now is not compared with the preview
+            FAILED (failures=6): test_a_comment_added_edited_or_deleted_after_the_preview_stops_the_confirmation, test_a_file_changed_after_the_preview_stops_the_confirmation ...
+105. CAUGHT  a change in the issue's comments since the preview is not noticed
+            FAILED (failures=5): test_a_comment_added_edited_or_deleted_after_the_preview_stops_the_confirmation, test_each_way_the_request_can_differ_from_the_preview_is_found ...
+106. CAUGHT  another allowlist file than the preview's is accepted
+            FAILED (failures=2): test_each_way_the_request_can_differ_from_the_preview_is_found, test_the_allowlist_is_checked_again_at_the_confirmation
+107. CAUGHT  the comments are not read again just before the write
+            FAILED (failures=1): test_a_comment_by_someone_already_on_the_issue_at_the_last_moment_is_seen_too
+108. CAUGHT  a claim left by a program that was killed is not taken over
+            FAILED (failures=2): test_a_claim_left_by_a_dead_program_is_taken_over_and_one_held_by_a_live_one_is_not, test_a_log_that_begins_with_a_note_about_a_claim_is_the_tools_own
+109. CAUGHT  a claim is taken over from a run that is still working
+            FAILED (failures=1): test_a_claim_left_by_a_dead_program_is_taken_over_and_one_held_by_a_live_one_is_not
+110. CAUGHT  a real write needs no terminal
+            FAILED (failures=1): test_a_live_confirm_sends_one_post_with_the_text_and_nothing_else_and_needs_a_terminal
+111. CAUGHT  the preview command is given a way to write
+            FAILED (failures=1): test_the_commands_that_only_read_have_no_way_to_write
+112. CAUGHT  the comment is sent under another name than body
+            FAILED (failures=19): test_a_claim_left_by_a_dead_program_is_taken_over_and_one_held_by_a_live_one_is_not, test_a_comment_github_accepted_that_does_not_show_at_once_is_waited_for_and_one_with_another_id_is_not_taken ...
+113. CAUGHT  an answer of 200 is taken as a comment created
+            FAILED (failures=1): test_answers_that_do_not_say_and_a_refusal_that_is_not_true
+114. CAUGHT  a write that got no answer is sent again
+            FAILED (failures=3): test_no_answer_and_someone_elses_comment_at_that_moment_is_not_taken_for_this_runs, test_no_answer_the_issue_is_read_and_the_write_is_never_sent_again ...
+115. CAUGHT  the issue is read only once after a write GitHub accepted
+            FAILED (failures=1): test_a_comment_github_accepted_that_does_not_show_at_once_is_waited_for_and_one_with_another_id_is_not_taken
+116. CAUGHT  a refusal by GitHub with a comment in fact there is reported as not posted
+            FAILED (failures=1): test_answers_that_do_not_say_and_a_refusal_that_is_not_true
+117. CAUGHT  an answer that does not say is taken as a refusal
+            FAILED (failures=1): test_answers_that_do_not_say_and_a_refusal_that_is_not_true
+118. CAUGHT  the new comment need not be the one GitHub answered with
+            FAILED (failures=1): test_a_comment_github_accepted_that_does_not_show_at_once_is_waited_for_and_one_with_another_id_is_not_taken
+119. CAUGHT  with no id from GitHub, any one new comment is taken for this run's
+            FAILED (failures=1): test_no_answer_and_someone_elses_comment_at_that_moment_is_not_taken_for_this_runs
+120. CAUGHT  with no id from GitHub, a new comment by the account with another text is taken for this run's
+            FAILED (failures=1): test_no_answer_and_someone_elses_comment_at_that_moment_is_not_taken_for_this_runs
+121. CAUGHT  with no id from GitHub, a new comment with the text by someone else is taken for this run's
+            FAILED (failures=1): test_no_answer_and_someone_elses_comment_at_that_moment_is_not_taken_for_this_runs
+122. CAUGHT  a read-back that is not as asked is reported as all done
+            FAILED (failures=2): test_a_repository_made_public_in_the_moment_of_the_write_is_seen_by_the_read_back_and_said_loudly, test_each_line_of_the_read_back_can_say_no
+123. CAUGHT  a run stopped part way leaves its preview open to be confirmed again
+            FAILED (failures=2): test_github_refuses_the_write_and_the_issue_is_read_to_be_sure, test_the_program_failing_or_being_interrupted_after_the_write_says_a_comment_may_have_been_posted
+124. CAUGHT  an interruption after the write is reported as nothing sent
+            FAILED (failures=1): test_the_program_failing_or_being_interrupted_after_the_write_says_a_comment_may_have_been_posted
+125. CAUGHT  the program failing after the write is reported as nothing sent
+            FAILED (failures=1): test_the_program_failing_or_being_interrupted_after_the_write_says_a_comment_may_have_been_posted
+126. CAUGHT  a refusal by GitHub is said without why a token might be refused
+            FAILED (failures=1): test_a_token_that_may_read_and_not_write_is_refused_by_github_at_the_write_and_the_tool_says_why
+127. CAUGHT  the requests are not listed when a run stops part way
+            FAILED (failures=2): test_a_read_that_fails_after_the_write_says_a_person_must_look_and_the_saved_copy_still_hides_the_owner, test_answers_that_do_not_say_and_a_refusal_that_is_not_true
+128. CAUGHT  the check counts anyone's comment with the text
+            FAILED (failures=1): test_the_check_command_reads_the_comment_back_and_says_what_changed_since
+129. CAUGHT  the check compares the text without regard to capitals
+            FAILED (failures=1): test_the_check_command_reads_the_comment_back_and_says_what_changed_since
+130. CAUGHT  the check does not compare the writer
+            FAILED (failures=1): test_the_check_command_reads_the_comment_back_and_says_what_changed_since
+131. CAUGHT  the live connection will post anything
+            FAILED (failures=1): test_the_live_connection_will_post_nothing_but_one_comments_text
+132. CAUGHT  the token is sent in the address
+            FAILED (failures=2): test_a_live_confirm_sends_one_post_with_the_text_and_nothing_else_and_needs_a_terminal, test_the_token_goes_in_a_header_and_never_in_an_address_and_the_requests_are_the_ones_expected
+133. CAUGHT  the output is not searched for the token
+            FAILED (failures=1): test_a_credential_in_the_output_stops_the_output_and_says_if_a_write_was_sent
+134. CAUGHT  a limit on requests is taken for a refusal of the thing asked
+            FAILED (failures=1): test_a_missing_token_a_rejected_one_a_limit_and_a_redirect
+135. CAUGHT  a redirect is followed in the tool's mind: its answer is used
+            FAILED (failures=1): test_a_missing_token_a_rejected_one_a_limit_and_a_redirect
+136. CAUGHT  the token's scopes are not read from GitHub's answers
+            FAILED (failures=2): test_it_shows_the_permission_and_duplicate_checks_and_the_tokens_scopes, test_the_token_goes_in_a_header_and_never_in_an_address_and_the_requests_are_the_ones_expected
+137. CAUGHT  a log may be saved inside the state folder
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_github_is_asked
+138. CAUGHT  a file that is not the tool's own is written over
+            FAILED (failures=2): test_a_place_that_is_not_the_tools_to_write_is_refused_before_github_is_asked, test_a_refused_place_for_the_log_is_left_as_it_was
+139. CAUGHT  a log may have any name
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_github_is_asked
+140. CAUGHT  a log is saved for everyone on the computer to read
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_github_is_asked
+141. CAUGHT  a disabled repository is written to
+            FAILED (failures=1): test_an_archived_repository_a_missing_issue_and_a_repository_that_cannot_be_seen
+142. CAUGHT  the owner's name is masked only in the capitals GitHub uses
+            FAILED (failures=2): test_a_repository_named_after_its_owner_does_not_give_the_owner_away, test_the_owners_name_is_not_saved_however_the_request_writes_it
+143. CAUGHT  a repository named after its owner gives the owner away
+            FAILED (failures=1): test_a_repository_named_after_its_owner_does_not_give_the_owner_away
+144. CAUGHT  a repository named after its owner in other capitals gives the owner away
+            FAILED (failures=1): test_a_repository_named_after_its_owner_does_not_give_the_owner_away
+145. CAUGHT  which name is the token's own account is saved
+            FAILED (failures=1): test_which_name_is_the_tokens_own_account_is_not_saved
+146. CAUGHT  the checksum of the request file is saved
+            FAILED (failures=1): test_checksums_of_the_files_that_hold_the_owners_name_are_shown_and_not_saved
+147. CAUGHT  the checksum of the allowlist is saved
+            FAILED (failures=1): test_checksums_of_the_files_that_hold_the_owners_name_are_shown_and_not_saved
+148. CAUGHT  the checksum of the request file is in the saved result record
+            FAILED (failures=1): test_checksums_of_the_files_that_hold_the_owners_name_are_shown_and_not_saved
+149. CAUGHT  an @ written as an HTML code is not counted
+            FAILED (failures=1): test_an_at_sign_written_as_an_html_code_is_a_mention_too
+150. CAUGHT  a name with an underscore is cut at the underscore
+            FAILED (failures=1): test_a_name_with_an_underscore_is_read_whole_and_cannot_be_declared
+151. CAUGHT  a visibility this workflow does not know is read from the private flag
+            FAILED (failures=1): test_a_visibility_this_workflow_does_not_know_is_refused_and_not_read_as_private
+152. CAUGHT  a repository said to be private and not flagged private is believed
+            FAILED (failures=1): test_an_internal_repository_says_so_and_an_answer_that_contradicts_itself_is_not_believed
+153. CAUGHT  a repository whose rights GitHub did not give is taken as readable
+            FAILED (failures=1): test_an_internal_repository_says_so_and_an_answer_that_contradicts_itself_is_not_believed
+154. CAUGHT  the more shapes of a secret are not looked for
+            FAILED (failures=1): test_more_shapes_of_a_secret
+155. CAUGHT  a secret on a later line is said to be on the wrong line
+            FAILED (failures=1): test_more_shapes_of_a_secret
+156. CAUGHT  a comment by an account that is gone stops the issue being read
+            FAILED (failures=1): test_a_comment_by_an_account_that_is_gone_does_not_stop_the_issue_being_read
+157. CAUGHT  another repository under the same name is not noticed
+            FAILED (failures=1): test_each_way_the_request_can_differ_from_the_preview_is_found
+158. CAUGHT  another issue under the same number is not noticed
+            FAILED (failures=1): test_each_way_the_request_can_differ_from_the_preview_is_found
+159. CAUGHT  a changed title is not part of what must be the same
+            FAILED (failures=1): test_someone_assigned_while_the_confirmation_makes_its_checks_is_seen_by_the_last_look
+160. CAUGHT  the last look does not see another repository under the name
+            FAILED (failures=1): test_someone_assigned_while_the_confirmation_makes_its_checks_is_seen_by_the_last_look
+161. CAUGHT  the check says nothing to read back when the comment is there
+            FAILED (failures=1): test_the_check_finds_a_comment_that_the_run_posted_and_did_not_record
+162. CAUGHT  the check ends as a plain refusal when a write was sent and not recorded
+            FAILED (failures=1): test_the_check_finds_a_comment_that_the_run_posted_and_did_not_record
+163. CAUGHT  the check says not posted when the comment is in fact there
+            FAILED (failures=1): test_the_check_finds_a_comment_that_the_run_posted_and_did_not_record
+164. CAUGHT  text that refers to another issue is not said
+            FAILED (failures=1): test_text_that_refers_to_another_issue_and_automation_are_said
+165. CAUGHT  a file that holds the text is not said to show little
+            FAILED (failures=2): test_a_file_being_there_is_not_said_to_show_where_the_text_came_from, test_it_is_refused_when_missing_wrong_altered_old_or_used
+166. CAUGHT  the preview does not say that no check can see private content
+            FAILED (failures=1): test_the_preview_says_what_the_request_expects_and_that_no_check_can_see_private_content
+167. CAUGHT  what public means is said for an internal repository too
+            FAILED (failures=1): test_an_internal_repository_says_so_and_an_answer_that_contradicts_itself_is_not_believed
+168. CAUGHT  the write is not noted on this computer before it is sent
+            FAILED (failures=2): test_it_is_refused_when_missing_wrong_altered_old_or_used, test_the_write_is_noted_on_this_computer_before_it_is_sent
+169. CAUGHT  the preview is not marked as being written before the write
+            FAILED (failures=1): test_the_write_is_noted_on_this_computer_before_it_is_sent
+170. CAUGHT  the read-back compares the text without regard to capitals
+            FAILED (failures=1): test_each_line_of_the_read_back_can_say_no
+171. CAUGHT  the read-back does not compare the writer
+            FAILED (failures=1): test_each_line_of_the_read_back_can_say_no
+172. CAUGHT  the read-back does not compare the issue's other comments
+            FAILED (failures=1): test_each_line_of_the_read_back_can_say_no
+173. CAUGHT  the read-back does not count the account's comments with the text
+            FAILED (failures=1): test_each_line_of_the_read_back_can_say_no
+174. CAUGHT  the read-back does not look at the issue again
+            FAILED (failures=1): test_each_line_of_the_read_back_can_say_no
+175. CAUGHT  a refusal for the log's place still writes there
+            FAILED (failures=1): test_a_refused_place_for_the_log_is_left_as_it_was
+176. CAUGHT  the terminal is not asked: a real write may come from anywhere
+            FAILED (failures=1): test_a_real_run_asks_the_terminal_and_not_only_a_stand_in
+177. CAUGHT  a log that begins with a note about a claim is not known as the tool's own
+            FAILED (failures=1): test_a_log_that_begins_with_a_note_about_a_claim_is_the_tools_own
+
+Last, with the copy put back as it was: OK
+The real tool is byte for byte what it was before: yes
+Git reports the same state of the whole repository as before the run: yes
+
+NOT PLANTED, AND WHY
+  The claim not checked just before the write (`holds`, `keep`): a second run is already refused when it tries to make its own claim.
+  The snapshot leaving out the repository's visibility: a preview is refused when the request worked out twice differs at all, and the visibility is part of that, so the snapshot's own comparison is never the only one.
+  The preview's line 'The request expects: X. GitHub says: Y' printing GitHub's word in both places: a preview is made only when the two are the same, so the line would read the same.
+  The gap between the last read and the write: it is a stated limit, not a check that could be removed.
+  What GitHub says in refusing a write, read after all: it would be parsed and still never used, because only the status of a refusal is looked at.
+  The second snapshot line printing the first snapshot's value: the two are printed only when they are equal, so the output would be the same.
+  The early check that the request is the file the preview showed, taken away: the comparison of the whole request worked out again makes the same refusal, in the same words.
+  The shapes of a secret, one at a time, and where a log may be saved: these are copied unchanged from the Trello comment workflow, whose record plants them. A few are planted again here.
+
+RESULT: 177 OF 177 PLANTED BUGS CAUGHT.

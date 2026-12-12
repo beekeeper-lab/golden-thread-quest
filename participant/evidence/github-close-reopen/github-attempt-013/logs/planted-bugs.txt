@@ -1,0 +1,135 @@
+Planted bugs: one at a time, in a copy of state.py, with the tests run against the copy
+github-close-reopen, attempt github-attempt-013. Made by scripts/planted_bugs.py.
+
+FIRST, THE COPY WITH NO BUG IN IT: the tests pass  (Ran 61 tests in 0.521s)
+  A bug counts as caught only if every test ran against the copy and one failed.
+
+  caught      a write of any shape is sent by the connection
+  caught      a write of any shape is sent by the live connection
+  caught      a comment may carry any other field
+  caught      a PATCH may carry any body
+  caught      a POST may go to any address
+  caught      preview is given a way to write
+  caught      a real write does not need a person at a terminal
+  caught      an allowlist entry of any shape is accepted
+  caught      a list of issues is accepted
+  caught      a request may hold other keys
+  caught      a request with no reason is not refused as such
+  caught      a reason that is not on the list is accepted
+  caught      a duplicate needs no number
+  caught      an issue may be a duplicate of itself
+  caught      duplicate_of may be given with another reason
+  caught      a reason that needs a note is accepted without one
+  caught      a note of any shape is accepted
+  caught      a note shaped like a secret is accepted
+  caught      completed needs no note
+  caught      not planned is sent to GitHub as completed
+  caught      the duplicate's comment does not name the other issue
+  caught      a reopen's comment says the wrong reason
+  caught      the note is left out of the comment
+  caught      the mark does not depend on the note
+  caught      four changes in ten minutes are allowed
+  caught      any number of changes in ten minutes is allowed
+  caught      a preview is good for 16 minutes
+  caught      a preview never expires
+  caught      an audit entry whose checksum is wrong is accepted
+  caught      an audit entry that does not follow the one before is accepted
+  caught      an audit entry laid out wrongly is accepted
+  caught      an audit log that is not this tool's is added to
+  caught      append adds to an audit log with problems
+  caught      confirm writes although the audit log has problems
+  caught      confirm needs no audit log
+  caught      the audit entry does not name the entry before it
+  caught      a repository that is not on the allowlist is written to
+  caught      an archived repository is changed
+  caught      a pull request is closed
+  caught      an issue already closed is closed again, whatever its reason
+  caught      an issue closed with another reason is nothing to change
+  caught      an open issue asked to be reopened is nothing to change
+  caught      not fixed is accepted for an issue closed as not planned
+  caught      a duplicate of a pull request is accepted
+  caught      a duplicate of a closed issue is accepted
+  caught      an issue with an open linked pull request is closed
+  caught      only a link made by hand stops a close
+  caught      a link made by hand does not stop a close
+  caught      a closed pull request stops a close
+  caught      a pull request that only mentions the issue stops a close
+  caught      an account that may only read may close any issue
+  caught      the right to read counts as a right to write
+  caught      every issue counts as opened by the account
+  caught      a locked issue is changed by its author
+  caught      a comment by anyone counts as this request's
+  caught      a comment from before the last change of state counts as this request's
+  caught      a preview whose two reads differ is shown
+  caught      an altered saved preview is confirmed
+  caught      a changed request file is confirmed, with both checks of it taken out
+  caught      another allowlist file is accepted at confirm
+  caught      a change of state since the preview does not stop the run
+  caught      a change of title since the preview does not stop the run
+  caught      a new comment since the preview does not stop the run
+  caught      a change in the history since the preview does not stop the run
+  caught      a change in the duplicated issue since the preview does not stop the run
+  caught      a change of rights since the preview does not stop the run
+  caught      a confirmation with no fingerprint is accepted
+  caught      a confirmation with no name is accepted
+  caught      a preview of another request file is confirmed
+  caught      a fingerprint already written is written again
+  caught      a used preview is confirmed again
+  caught      a preview from the future is accepted
+  caught      a request that no longer works out is confirmed
+  caught      the issue is not read just before the first write
+  caught      the comment is posted although it is already there
+  caught      the state is sent after the comment was refused
+  caught      the issue is not read between the two writes
+  caught      a refused change of state is not noticed
+  caught      a refused comment that landed is called nothing written
+  caught      the state is not read back
+  caught      the reason is not read back
+  caught      the comment is not read back
+  caught      the event is not read back
+  caught      a changed title after the writes is not noticed
+  caught      a new comment by someone else after the writes is not noticed
+  caught      a read-back that says NO still ends ALL DONE
+  caught      a half-done change gets no audit entry
+  caught      a write still unfinished is recorded as written
+  caught      a rerun does not say the issue has changed since
+  caught      the owner's name is saved
+  caught      a repository named after its owner is saved by name
+  caught      an address is saved with the owner in it
+  caught      the checksum of the request file is saved
+  caught      output that holds the token is shown and saved
+  caught      the duplicate's reason is not sent
+  caught      answers of GitHub that do not agree are built on
+  caught      the tool's own comment is not found after its own change of state
+  caught      a link that appears as the change is written is not seen in the read-back
+  caught      a duplicated issue closed as the change is written is not seen in the read-back
+  caught      a new comment between the two writes does not stop the second
+  caught      GH-N after a closing word is not seen
+  caught      the issue's address after a closing word is not seen
+  caught      an audit log that cannot be written is found out only after the writes
+  caught      an audit log that is not there checks as good
+  caught      the owner's name in a file's name or a note is saved
+  caught      the audit log's confirmer is fixed words
+  caught      the result record's confirmer is fixed words
+  caught      an unlink before a link undoes it
+  caught      the comment id recorded is the issue's first comment
+  caught      the event id recorded is the issue's first change
+  caught      a note with no letters is accepted
+  caught      the repository's id is saved
+  caught      the checksum of the request file is saved in the preview
+
+PLANTED: 113. CAUGHT BY THE TESTS: 113. MISSED: 0. COULD NOT BE PLANTED: 0.
+
+THOUGHT OF AND NOT PLANTED:
+  the state is sent before the comment: it would take code moved, not one piece replaced. The test test_the_two_writes_and_no_other reads the order of the writes the made-up GitHub received
+  a changed request file is confirmed, with one check of it taken out: the file is compared with the preview in two places, before and after GitHub is read. With either one taken out the other still refuses, in the same words. The bug above takes out the first; then the second refuses, and the test that counts the requests sent fails
+  two confirmations add to the audit log at once and one entry is lost: the folder of the log is held while an entry is added. Taking the hold out changes nothing a test of one run at a time can see. An independent reader showed the loss, before the hold, with two runs and a delay
+  the audit entry's time is the preview's, or the result's time is the confirmation's: in a test all three fall in the same second, so no test here tells them apart. The record check of the real run compares them: preview, then confirmation, then written
+  only the first page of comments, history or issues is read: the made-up repository has too few of each to fill a page
+  the token is put in an address: the address is built in one place from the path; the test test_the_token_goes_in_a_header_and_only_the_two_writes_are_sent reads every address and header sent
+  the real GitHub refuses the reason "duplicate": no test against a made-up GitHub can show what the real one takes. The real run did not send that reason
+
+Every file of the skill was read before and after, and a checksum taken of them all: the same, so no bug was left in a real file.
+
+This is a list somebody chose. It says these bugs are caught. It does not say the tests are complete.
+Every bug here is caught against the made-up GitHub. None is a way the real GitHub differs from the made-up one: no test here can catch that.

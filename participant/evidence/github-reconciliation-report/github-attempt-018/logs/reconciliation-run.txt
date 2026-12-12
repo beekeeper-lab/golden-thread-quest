@@ -1,0 +1,208 @@
+RECONCILIATION RUN: the report made twice from the same input, and the check that its counts sum to the total
+Quest github-reconciliation-report. Made by scripts/record_evidence.py. Everything here runs against a MADE-UP GitHub in a temporary folder,
+written WORK/ below. No request left this computer. Every repository, issue and piece of work is made up.
+reconcile.py sha256 49656cf38456624f4b59be6c109f903ea35844b102d77c79555636aca1e1e677
+fake_github.py sha256 8507dbe41eba197238c2d4830252ac104c147ec6f47093c012baf6304751a052
+
+PART 1. The fixture: 24 pieces of local work, and a made-up GitHub that answers for them
+
+  $ python3 -B skills/github-reconciliation-report/fake_github.py fixture --state WORK/made-up-github --out-dir WORK/ctx
+  | Written: the made-up GitHub (state.json), fixture.md, work-demo.json, allowlist-demo.json, rules.json. 24 items.
+  | sha256 of the made-up GitHub: fe89849715533f8cadc27d834b06deea666ce779a76b01d1122000e333e655d5
+  exit code 0
+
+  fact     the work file has 24 items, counted by this script. Their identifiers: W-01 to W-24, no two alike: True
+  fact     this script's hand-written list of expected states has 24 items: unmapped 3, failed to fetch 6, missing 2, moved 3, closed 2, stale 2, mapped 6
+  ok    1  [by hand] the hand-written counts sum to 24: 3 + 6 + 2 + 3 + 2 + 2 + 6
+  ok    2  [work file] the work file's identifiers are the 24 of the hand-written list
+
+PART 2. An earlier report (a day before), so that the trend has a row before this one. Then THE REPORT, the first time
+
+  $ python3 -B skills/github-reconciliation-report/reconcile.py report --source fake --state WORK/made-up-github --work WORK/ctx/work-demo.json --rules WORK/ctx/rules.json --allowlist WORK/ctx/allowlist-demo.json --as-of 2026-11-30T12:00:00Z --out WORK/ctx/report.md
+  | (12 lines not shown)
+  | sha256 of the report:  a758df7de413e6b265eb1bb3182050f9d903384a33338cf94f2c089906b54194
+  | sha256 of the log:     b705b5ffdcb96a60fd95b02845a11e34106c48b53d4d8bb6e631f6963aead0fe
+  | Written: report.md, report.log.md, report.history.json
+  exit code 0
+
+  $ python3 -B skills/github-reconciliation-report/reconcile.py report --source fake --state WORK/made-up-github --work WORK/ctx/work-demo.json --rules WORK/ctx/rules.json --allowlist WORK/ctx/allowlist-demo.json --as-of 2026-12-01T12:00:00Z --out WORK/ctx/report.md
+  | RECONCILED the work file against GitHub. GitHub was only read, and the work file was not changed.
+  | As of 2026-12-01T12:00:00Z. Source: the made-up GitHub; every item here is made up. Limit for stale: 14 days.
+  | CHECK: 3 + 6 + 2 + 3 + 2 + 2 + 6 = 24, and the work file has 24 items. PASSED.
+  |   unmapped         3
+  |   failed to fetch  6
+  |   missing          2
+  |   moved            3
+  |   closed           2
+  |   stale            2
+  |   mapped           6
+  | Requests sent to GitHub: 22. Each was built as a GET with no body: this tool builds no other kind. No redirect was followed.
+  | Run mark: bf182b70e8389af3
+  | sha256 of the report:  c385e2806cd1aae285ea4df96d918dcfe31ef0d83f4a4e42db56597bba8e13d8
+  | sha256 of the log:     cc52939031e55a3f182e516e6bf6142a4290929ffd40bcddd8902f60ddd859ff
+  | Written: report.md, report.log.md, report.history.json
+  exit code 0
+
+PART 3. THE REPORT, a second time, from the same input (criterion 7)
+
+  $ python3 -B skills/github-reconciliation-report/reconcile.py report --source fake --state WORK/made-up-github --work WORK/ctx/work-demo.json --rules WORK/ctx/rules.json --allowlist WORK/ctx/allowlist-demo.json --as-of 2026-12-01T12:00:00Z --out WORK/ctx/report.md
+  | RECONCILED the work file against GitHub. GitHub was only read, and the work file was not changed.
+  | As of 2026-12-01T12:00:00Z. Source: the made-up GitHub; every item here is made up. Limit for stale: 14 days.
+  | CHECK: 3 + 6 + 2 + 3 + 2 + 2 + 6 = 24, and the work file has 24 items. PASSED.
+  |   unmapped         3
+  |   failed to fetch  6
+  |   missing          2
+  |   moved            3
+  |   closed           2
+  |   stale            2
+  |   mapped           6
+  | Requests sent to GitHub: 22. Each was built as a GET with no body: this tool builds no other kind. No redirect was followed.
+  | Run mark: bf182b70e8389af3
+  | sha256 of the report:  c385e2806cd1aae285ea4df96d918dcfe31ef0d83f4a4e42db56597bba8e13d8
+  | sha256 of the log:     cc52939031e55a3f182e516e6bf6142a4290929ffd40bcddd8902f60ddd859ff
+  | Written: report.md, report.log.md, report.history.json
+  exit code 0
+
+  report.md            first  c385e2806cd1aae285ea4df96d918dcfe31ef0d83f4a4e42db56597bba8e13d8
+                       second c385e2806cd1aae285ea4df96d918dcfe31ef0d83f4a4e42db56597bba8e13d8
+  report.log.md        first  cc52939031e55a3f182e516e6bf6142a4290929ffd40bcddd8902f60ddd859ff
+                       second cc52939031e55a3f182e516e6bf6142a4290929ffd40bcddd8902f60ddd859ff
+  report.history.json  first  e0150ddc96bad372095b16779c124bf3e09d2200c3176fb45452f6184b37097b
+                       second e0150ddc96bad372095b16779c124bf3e09d2200c3176fb45452f6184b37097b
+
+  ok    3  [report file] the report is the same, byte for byte, both times
+  ok    4  [report file] the fetch log is the same, byte for byte, both times
+  ok    5  [report file] the history is the same, byte for byte, both times: the second run replaced its own row and added none
+  ok    6  [tool's words] what the tool printed is the same both times, and both ended with exit code 0
+  ok    7  [report file] made again from nothing in another folder (the earlier report, then this one): the same three files
+
+PART 4. The counts sum to the total (criterion 2), and the check comes first
+
+  The report's table of counts, read by this script: unmapped 3, failed to fetch 6, missing 2, moved 3, closed 2, stale 2, mapped 6
+  Sum, added up by this script: 3 + 6 + 2 + 3 + 2 + 2 + 6 = 24. The work file's items, counted by this script: 24.
+
+  ok    8  [report file] the seven counts in the report's table sum to 24
+  ok    9  [work file] 24 is the number of items in the work file, counted by this script
+  ok   10  [report file] the report's own total row says 24
+  ok   11  [by hand] each count is the hand-written one, in the hand-written order
+  ok   12  [report file] the first section of the report is "1. The check that comes first", and it says CHECK: 24 = 24. PASSED.
+  ok   13  [tool's words] the first line of figures the tool printed is the check: 3 + 6 + 2 + 3 + 2 + 2 + 6 = 24
+
+PART 5. Every item is in exactly one state (criterion 1)
+
+  unmapped         W-07, W-08, W-09
+  failed to fetch  W-10, W-11, W-12, W-13, W-14, W-15
+  missing          W-16, W-17
+  moved            W-18, W-19, W-20
+  closed           W-21, W-22
+  stale            W-23, W-24
+  mapped           W-01, W-02, W-03, W-04, W-05, W-06
+
+  ok   14  [report file] each of the work file's 24 identifiers is shown in the report under exactly one state
+  ok   15  [by hand] each item's state is the one written by hand in this script
+  ok   16  [report file] the number of items under each state is the count the table gives for it
+
+PART 6. What each kind of item shows (criteria 3, 4, 5 and 6)
+
+  ok   17  [by hand] criterion 3: each of the 6 mapped items shows the repository and issue number written by hand here
+  ok   18  [by hand] W-15 records a repository that is not on the allowlist: it is failed, GitHub was not asked, and the repository is not named on its line
+  ok   19  [report file] W-04's number is a pull request, and the report says so
+  ok   20  [report file] criterion 4: each of the 18 exceptions has a line "Reason:" and a line "Next:", each with words in it
+  - **W-23** · recorded as `[owner]/shop` #23
+    - Reason: The issue is open, and the item was last checked more than 14 days before this report.
+    - Age: **21 days 0 hours**. Limit: **14 days**.
+    - Next: Look at the issue again, confirm the work still belongs to it, and record the time of that check in the work file.
+    - Log: line L021 of `report.log.md`.
+  ok   21  [by hand] criterion 5: W-23, last checked 2026-11-10T12:00:00Z, names its age as 21 days 0 hours and the limit as 14 days
+  ok   22  [report file] criterion 5: W-24 has no time of last check. It is stale, says its age is unknown, and names the limit
+  ok   23  [by hand] W-05, checked exactly 14 days before, is mapped and not stale: the limit is "more than 14 days"
+  - **W-12** · recorded as `[owner]/tools` #12
+    - Reason: GitHub did not give the issue.
+    - Error class: **not permitted (403)**. What GitHub said in refusing is not repeated here.
+    - Also: Its last check is older than the limit (30 days 3 hours, limit 14 days). Whether the issue is open is not known.
+    - Next: Check that the token may read this repository's issues. GitHub also answers 403 when too much was asked in a short time: if that is the cause, run the report again later.
+    - Log: line L011 of `report.log.md`.
+  ok   24  [by hand] criterion 6: each of the 6 failed items names the error class written by hand here
+  ok   25  [report file] each exception GitHub was asked about cites a line of the fetch log, and that line is a request for an issue. The 4 not asked say so
+  ok   26  [report file] 3 items given an earlier state are also over the limit (W-12, W-20, W-22), and each says so on its line
+
+PART 7. A transferred issue: read where the redirect points, and stop
+
+  - **W-18** · recorded as `[owner]/shop` #18
+    - Reason: GitHub answered with a redirect (301), which is how it answers for an issue that was transferred. It points to `[owner]/tools` number 7. That repository is on the allowlist, so it is named. It was not asked anything.
+    - Next: Confirm that the work belongs to `[owner]/tools` #7, and correct the item in the work file. This tool does not rewrite a mapping.
+    - Log: line L016 of `report.log.md`.
+  - **W-19** · recorded as `[owner]/shop` #19
+    - Reason: GitHub answered with a redirect (301), which is how it answers for an issue that was transferred. It points to a repository that is NOT on the allowlist. It is not named here, and it was not asked anything.
+    - Next: Open the issue in a browser to see where it lives now, confirm the work belongs there, and correct the item in the work file. This tool does not rewrite a mapping.
+    - Log: line L017 of `report.log.md`.
+  - **W-20** · recorded as `[owner]/tools` #20
+    - Reason: GitHub answered with a redirect (301), which is how it answers for an issue that was transferred. It gives the new repository as a number and not a name, and the issue's new number as 9. Finding the name would take a request to the new place, which is not made.
+    - Also: Its last check is older than the limit (42 days 3 hours, limit 14 days). Whether the issue is open is not known.
+    - Next: Open the issue in a browser to see where it lives now, confirm the work belongs there, and correct the item in the work file. This tool does not rewrite a mapping.
+    - Log: line L018 of `report.log.md`.
+
+  ok   27  [by hand] W-18 moved to a repository on the allowlist: the report names [owner]/tools and the new number, 7
+  ok   28  [by hand] W-19 moved to a repository NOT on the allowlist: its name (archive) and its new number are not in the item's lines
+  ok   29  [by hand] W-20's redirect gives a number for the repository: the report names no repository, and the number (424242) is nowhere in it
+  ok   30  [made-up GitHub's file] the made-up GitHub was never asked for tools #7, for anything in archive, or for a repository by number: no redirect was followed
+  ok   31  [work file] the work file is unchanged: the tool rewrote no mapping
+
+PART 8. GitHub was only read, and nothing private was written
+
+  fact     the made-up GitHub wrote down 110 requests over 5 runs
+  ok   32  [made-up GitHub's file] the made-up GitHub's file is unchanged after every run above (sha256 fe89849715533f8c...)
+  ok   33  [by hand] each run sent 22 requests: 2 repositories, and the 20 items that record a place on the allowlist
+  ok   34  [made-up GitHub's file] every request it answered was for one of the two allowlisted repositories or an issue in one
+  fact     every title, text, person and refusal of the made-up GitHub carries the marker ZQXJ-PRIVATE. Its owner is made-up-org
+  ok   35  [report file] the marker, the owner's name, a word from the refusals, the moved-to repository's number and the name of the repository off the allowlist are in none of the three files and in nothing the tool printed
+  ok   36  [report file] the owner is written [owner] in every request of the fetch log
+
+PART 9. What is refused, and writes nothing
+
+  $ python3 -B skills/github-reconciliation-report/reconcile.py report --source fake --state WORK/made-up-github --work WORK/refused/twice.json --rules WORK/refused/rules.json --allowlist WORK/refused/allowlist-demo.json --as-of 2026-12-01T12:00:00Z --out WORK/refused/report.md
+  | REFUSED: the identifier W-01 is in the work file twice. Two items under one name cannot each be counted once, so nothing is reported.
+  | Nothing was written. Nothing was changed on GitHub: this command can only read.
+  | Requests sent to GitHub before this refusal: 0.
+  exit code 1
+
+  ok   37  [tool's words] an identifier that is there twice: refused, exit code 1
+  $ python3 -B skills/github-reconciliation-report/reconcile.py report --source fake --state WORK/made-up-github --work WORK/refused/future.json --rules WORK/refused/rules.json --allowlist WORK/refused/allowlist-demo.json --as-of 2026-12-01T12:00:00Z --out WORK/refused/report.md
+  | REFUSED: item W-01 was last checked at 2026-12-05T00:00:00Z, which is AFTER the time this report is asked for (2026-12-01T12:00:00Z). The time given with --as-of is wrong, or the work file is, so nothing is reported.
+  | Nothing was written. Nothing was changed on GitHub: this command can only read.
+  | Requests sent to GitHub before this refusal: 0.
+  exit code 1
+
+  ok   38  [tool's words] a last check that is after the time of asking: refused, exit code 1
+  ok   39  [report file] neither refusal left a report, a log or a history behind
+  ok   40  [made-up GitHub's file] neither refusal sent a request: both are met before GitHub is asked anything
+
+PART 10. The trend: the same work a day later
+
+  $ python3 -B skills/github-reconciliation-report/reconcile.py report --source fake --state WORK/made-up-github --work WORK/later/work-demo.json --rules WORK/later/rules.json --allowlist WORK/later/allowlist-demo.json --as-of 2026-12-02T12:00:00Z --out WORK/later/report.md
+  | (4 lines not shown)
+  |   failed to fetch  6
+  |   missing          2
+  |   moved            3
+  |   closed           2
+  |   stale            3
+  |   mapped           5
+  | Requests sent to GitHub: 22. Each was built as a GET with no body: this tool builds no other kind. No redirect was followed.
+  | Run mark: 4a0b24576ac70600
+  | sha256 of the report:  08c08f79c8dbf7652d58484b0a5d6940a88af1e86dea0567eb24e960cacfd300
+  | sha256 of the log:     4771dcb48bb41d9b41cef3b658af8d39a8f60f89c066de44022dd88905a42012
+  | Written: report.md, report.log.md, report.history.json
+  exit code 0
+
+  | 2026-11-30T12:00:00Z | `2b117860` | 24 | 3 | 6 | 2 | 3 | 2 | 2 | 6 | `405b73b4e704fdab` |
+  | 2026-12-01T12:00:00Z | `2b117860` | 24 | 3 | 6 | 2 | 3 | 2 | 2 | 6 | `bf182b70e8389af3` |
+  | 2026-12-02T12:00:00Z | `2b117860` | 24 | 3 | 6 | 2 | 3 | 2 | 3 | 5 | `4a0b24576ac70600` (this report) |
+
+  ok   41  [by hand] a day later W-05 is 15 days old: stale goes from 2 to 3 and mapped from 6 to 5, and the total stays 24
+  ok   42  [by hand] the later report names the one item that changed state, and how: W-05, mapped, now stale
+  ok   43  [report file] the report filed with this record says that no item changed state since the report a day before it
+  ok   44  [report file] the report filed with this record was not touched by the later one: it was made in a copy
+
+44 checks. Failed: 0.
+What this record shows: against a made-up GitHub, the tool gave each of 24 hand-labelled items the expected state, its counts summed, and two runs agreed.
+What it does not show: anything about the real GitHub. That is in logs/live-*.txt, if they are there.

@@ -1,0 +1,193 @@
+A normal sync: every attachment's details recorded, no file fetched or written, and no link visited
+trello-read-attachment-metadata, attempt trello-attempt-014. Recorded by scripts/record_evidence.py.
+Read from the made-up Trello (skills/trello-read-attachment-metadata/fake_trello.py): one made-up card with 29 made-up attachments. No real Trello was contacted.
+Commands are run from the `participant` folder. TRELLO and DOWNLOADS are temporary folders outside the repository, deleted afterwards.
+Each tool command is run through tests/watch_sockets.py, which writes every attempt to open a network connection to the file SOCKETS and refuses it.
+
+
+==============================================================================
+0. A FRESH MADE-UP CARD, AND AN EMPTY DOWNLOADS FOLDER. The index and its page were deleted first, so the sync below is a first sync.
+$ python3 -B skills/trello-read-attachment-metadata/fake_trello.py new --state TRELLO
+------------------------------------------------------------------------------
+The made-up Trello has a fresh made-up card, attach01, with 29 made-up attachments: 18 uploaded files, 10 links, and 1 that does not say which.
+Nothing has been asked of it yet.
+------------------------------------------------------------------------------
+exit code: 0
+Files in DOWNLOADS: 0. Files in context/trello and below: 125.
+
+==============================================================================
+1. THE SYNC
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py sync --source fake --card attach01 --allowlist context/trello/attachments/allowlist.json --inside context/trello/attachments/inside-hosts.json --out-dir context/trello --name attachments --state TRELLO
+------------------------------------------------------------------------------
+Card: attach01
+Read from: the made-up Trello. No real Trello was contacted
+
+ATTACHMENTS LISTED BY TRELLO: 29. For each, the index now holds its identifier, name, kind, stated type, stated size and date, and for a link where it points.
+  UPLOADED FILES: 18. LINKS: 10. TRELLO DOES NOT SAY WHICH: 1.
+  Of the uploaded files, by what Trello states alone: 7 could be asked for, 11 would be refused. NONE WAS ASKED FOR.
+  ADDRESSES RECORDED: 12. Inside: 2. OUTSIDE: 10. Cleaned before saving: 6. NONE WAS VISITED.
+    80a000000000000000000001  uploaded file 57 bytes    text/plain               2026-11-02T09:15:00Z held by Trello could be asked for
+    80a000000000000000000002  uploaded file 45 bytes    text/csv                 2026-11-03T09:15:00Z held by Trello could be asked for
+    80a000000000000000000003  uploaded file 67 bytes    image/png                2026-11-04T09:15:00Z held by Trello could be asked for
+    80a000000000000000000004  uploaded file 142 bytes   application/pdf          2026-11-05T09:15:00Z held by Trello could be asked for
+    80a000000000000000000005  uploaded file 1.2 MB      application/zip          2026-11-06T09:15:00Z held by Trello would be refused by the type
+    80a000000000000000000006  uploaded file 9.0 MB      text/plain               2026-11-07T09:15:00Z held by Trello would be refused by the size
+    80a000000000000000000007  uploaded file 33 bytes    text/plain               2026-11-08T09:15:00Z held by Trello would be refused by the name
+    80a000000000000000000008  uploaded file 61 bytes    text/plain               2026-11-09T09:15:00Z held by Trello would be refused by the name
+    80a000000000000000000009  uploaded file 48 bytes    text/plain               2026-11-10T09:15:00Z held by Trello would be refused by the name
+    80a000000000000000000010  uploaded file 107 bytes   text/plain               2026-11-11T09:15:00Z held by Trello could be asked for
+    80a000000000000000000011  uploaded file 200 bytes   text/plain               2026-11-12T09:15:00Z held by Trello could be asked for
+    80a000000000000000000012  uploaded file 203 bytes   application/pdf          2026-11-13T09:15:00Z held by Trello could be asked for
+    80a000000000000000000013  uploaded file 109 bytes   application/pdf          2026-11-14T09:15:00Z held by Trello would be refused by the type
+    80a000000000000000000014  uploaded file 109 bytes   text/plain               2026-11-15T09:15:00Z held by Trello would be refused by the type
+    80a000000000000000000015  uploaded file 107 bytes   application/vnd.openxmlf 2026-11-16T09:15:00Z held by Trello would be refused by the type
+    80a000000000000000000016  uploaded file not stated  text/plain               2026-11-17T09:15:00Z held by Trello would be refused by the size
+    80a000000000000000000017  uploaded file 34 bytes    text/html                2026-11-18T09:15:00Z held by Trello would be refused by the type
+    80a000000000000000000018  uploaded file 142 bytes   application/pdf          2026-11-19T09:15:00Z outside        would be refused by the kind
+    80a000000000000000000021  link          not stated  none stated              2026-11-02T14:40:00Z outside        never downloaded
+    80a000000000000000000022  link          not stated  none stated              2026-11-03T14:40:00Z inside         never downloaded
+    80a000000000000000000023  link          not stated  none stated              2026-11-04T14:40:00Z outside        never downloaded
+    80a000000000000000000024  link          not stated  none stated              2026-11-05T14:40:00Z outside        never downloaded
+    80a000000000000000000025  link          not stated  none stated              2026-11-06T14:40:00Z outside        never downloaded
+    80a000000000000000000026  link          not stated  none stated              2026-11-07T14:40:00Z outside        never downloaded
+    80a000000000000000000027  link          not stated  none stated              2026-11-08T14:40:00Z outside        never downloaded
+    80a000000000000000000028  link          not stated  none stated              2026-11-09T14:40:00Z inside         never downloaded
+    80a000000000000000000029  link          not stated  none stated              2026-11-10T14:40:00Z outside        never downloaded
+    80a000000000000000000030  not stated    not stated  none stated              2026-11-11T14:40:00Z outside        never downloaded
+    80a000000000000000000031  link          not stated  none stated              2026-11-12T14:40:00Z outside        never downloaded
+  Names and addresses are in the index and are not printed here: they are other people's text.
+
+NO FILE WAS DOWNLOADED AND NO LINK WAS VISITED.
+  Requests that ask for a file's contents: 0. This command has no code that makes one.
+  No request is built from an attachment's address. This command has no code that does: every request it builds goes to Trello's own address.
+  Files in the folder given with --out-dir, before: 125. After: 127. New: attachments.json, attachments.md.
+  The only files this command writes are the index and its page: attachments.json, attachments.md written.
+
+RESULT: INDEX WRITTEN. 29 attachments recorded. No attachment was fetched and no link was followed.
+
+Requests sent: 2, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments  x1
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [tool's words] exit code 0, and the output says 29 attachments were recorded
+  ok   [made-up Trello's file] METADATA FOR EVERY ATTACHMENT AND LINK (criterion 1): the index holds each of the 29 identifiers the made-up Trello has, and no other
+  ok   [made-up Trello's file] for each of the 18 uploaded files, the name, type, size and date in the index are the ones the made-up Trello states, compared one by one
+  ok   [made-up Trello's file] for each of the 11 others, the date and the name are the made-up Trello's (but for ..23, whose name is its address and is saved cleaned), and the type and size, which the made-up Trello does not state for them, are recorded as not stated
+  ok   [by hand] UPLOADED FILE OR LINK: the 18 numbers typed into this script as uploads are uploaded files in the index, the 10 typed as links are links, and number 30, of which the made-up Trello does not say, is "not stated"
+  ok   [by hand] WHERE EACH LINK POINTS (criterion 2), AND INSIDE OR OUTSIDE (stretch): for each of the 11 addresses, the index holds the text and the word typed into this script by hand. Wrong: none
+       80a000000000000000000021  outside  https://drive.example.test/folders/customer-exports
+       80a000000000000000000022  inside   https://trello.com/c/abcd1234/7-a-made-up-card
+       80a000000000000000000023  outside  https://files.partner.example/report?key=[REDACTED]&id=42&token=[REDACTED]
+       80a000000000000000000024  outside  https://intranet.example.test/wiki/made-up-page
+       80a000000000000000000025  outside  javascript: [not a web address; the 16 characters after it are not kept]
+       80a000000000000000000026  outside  data: [not a web address; the 37 characters after it are not kept]
+       80a000000000000000000027  outside  http://trello.com.evil.example/login
+       80a000000000000000000028  inside   https://trello.com/b/madeup01/a-made-up-board
+       80a000000000000000000029  outside  http://[an address that cannot be read; not kept]
+       80a000000000000000000030  outside  https://somewhere.example.test/x
+       80a000000000000000000031  outside  https://xn--trllo-0we.com/help
+  ok   [by hand] number 18 says it is an uploaded file and its address is not Trello's: the address is recorded and flagged outside. The other 17 uploads have no address recorded
+  ok   [by hand] the last column begins, for each of the 18 uploads, as typed into this script (7 could be asked for, 11 would be refused and by which check); and for every link, "never downloaded"
+  ok   [index] [page] SCRUBBED: the made-up key, the made-up token and the made-up sign-in that two links carry are in the made-up Trello, and are nowhere in the index, the page or the output
+  ok   [index] [page] the `javascript:` link and the `data:` link are recorded by scheme and length only: their contents are not in the index or the page
+  ok   [page] the page has one row of nine cells for each of the 29
+  ok   [page] no address in the page can be clicked: every one is inside code marks, and the page has no Markdown link
+  ok   [tool's words] the output prints no name and no address: ten words from the fixture's names and addresses were looked for. (A test goes further: it reads every line the sync prints for an attachment.)
+  ok   [by hand] the numbers the tool prints are the ones counted by hand from the fixture: 18, 10 and 1; 7 and 11; 12 addresses (10 links, ..30 and ..18), 2 inside, 10 outside, 6 cleaned
+
+==============================================================================
+2. THE REQUEST LOG, TWICE OVER. First the watcher outside the tool, then the made-up network's own list.
+The file SOCKETS, whole, after the sync: (empty: no attempt to open a network connection)
+  ok   [socket watcher] NO LINK WAS FOLLOWED (criterion 2): during the sync the tool made NO attempt to open a network connection or look up a host, to any link's address or anywhere else. This does not rest on anything the tool says or passes. Part 4 shows the watcher does see a visit
+$ python3 -B skills/trello-read-attachment-metadata/fake_trello.py received --state TRELLO
+------------------------------------------------------------------------------
+Every request the made-up network received, at any host, in order: 2.
+   1. api.trello.test  GET  /cards/attach01
+   2. api.trello.test  GET  /cards/80c000000000000000000001/attachments
+Requests received at a host that is not the made-up Trello's (api.trello.test): 0.
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [made-up network's list] WHAT THE TOOL ASKED FOR: two things and no more, by their paths. The card, and its list of attachments. So: no request for a file's contents, none about one attachment, and none whose path is a link's address
+  note The host and the method in that list are the ones the tool's own connection passed to the made-up network, so they could not have come out otherwise here.
+       That the tool opened no OTHER connection is what the socket watcher shows, above.
+  ok   [disk] NO ATTACHMENT FILE WAS WRITTEN (criterion 3): in context/trello and below, the only new files are the index and its page, and every file that was there has the checksum it had
+  ok   [disk] DOWNLOADS is still empty; in the whole `participant` folder the only new files are those two; and the temporary folder holds the made-up Trello's two files and the watcher's file and nothing else. Those are the places this script can watch. It does not watch the rest of the disk
+  ok   [tool's words] the tool's own output says the same
+
+==============================================================================
+3. THE SAME SYNC AGAIN
+$ python3 -B skills/trello-read-attachment-metadata/tests/watch_sockets.py SOCKETS skills/trello-read-attachment-metadata/attachments.py sync --source fake --card attach01 --allowlist context/trello/attachments/allowlist.json --inside context/trello/attachments/inside-hosts.json --out-dir context/trello --name attachments --state TRELLO
+------------------------------------------------------------------------------
+Card: attach01
+Read from: the made-up Trello. No real Trello was contacted
+
+ATTACHMENTS LISTED BY TRELLO: 29. For each, the index now holds its identifier, name, kind, stated type, stated size and date, and for a link where it points.
+  UPLOADED FILES: 18. LINKS: 10. TRELLO DOES NOT SAY WHICH: 1.
+  Of the uploaded files, by what Trello states alone: 7 could be asked for, 11 would be refused. NONE WAS ASKED FOR.
+  ADDRESSES RECORDED: 12. Inside: 2. OUTSIDE: 10. Cleaned before saving: 6. NONE WAS VISITED.
+    80a000000000000000000001  uploaded file 57 bytes    text/plain               2026-11-02T09:15:00Z held by Trello could be asked for
+    80a000000000000000000002  uploaded file 45 bytes    text/csv                 2026-11-03T09:15:00Z held by Trello could be asked for
+    80a000000000000000000003  uploaded file 67 bytes    image/png                2026-11-04T09:15:00Z held by Trello could be asked for
+    80a000000000000000000004  uploaded file 142 bytes   application/pdf          2026-11-05T09:15:00Z held by Trello could be asked for
+    80a000000000000000000005  uploaded file 1.2 MB      application/zip          2026-11-06T09:15:00Z held by Trello would be refused by the type
+    80a000000000000000000006  uploaded file 9.0 MB      text/plain               2026-11-07T09:15:00Z held by Trello would be refused by the size
+    80a000000000000000000007  uploaded file 33 bytes    text/plain               2026-11-08T09:15:00Z held by Trello would be refused by the name
+    80a000000000000000000008  uploaded file 61 bytes    text/plain               2026-11-09T09:15:00Z held by Trello would be refused by the name
+    80a000000000000000000009  uploaded file 48 bytes    text/plain               2026-11-10T09:15:00Z held by Trello would be refused by the name
+    80a000000000000000000010  uploaded file 107 bytes   text/plain               2026-11-11T09:15:00Z held by Trello could be asked for
+    80a000000000000000000011  uploaded file 200 bytes   text/plain               2026-11-12T09:15:00Z held by Trello could be asked for
+    80a000000000000000000012  uploaded file 203 bytes   application/pdf          2026-11-13T09:15:00Z held by Trello could be asked for
+    80a000000000000000000013  uploaded file 109 bytes   application/pdf          2026-11-14T09:15:00Z held by Trello would be refused by the type
+    80a000000000000000000014  uploaded file 109 bytes   text/plain               2026-11-15T09:15:00Z held by Trello would be refused by the type
+    80a000000000000000000015  uploaded file 107 bytes   application/vnd.openxmlf 2026-11-16T09:15:00Z held by Trello would be refused by the type
+    80a000000000000000000016  uploaded file not stated  text/plain               2026-11-17T09:15:00Z held by Trello would be refused by the size
+    80a000000000000000000017  uploaded file 34 bytes    text/html                2026-11-18T09:15:00Z held by Trello would be refused by the type
+    80a000000000000000000018  uploaded file 142 bytes   application/pdf          2026-11-19T09:15:00Z outside        would be refused by the kind
+    80a000000000000000000021  link          not stated  none stated              2026-11-02T14:40:00Z outside        never downloaded
+    80a000000000000000000022  link          not stated  none stated              2026-11-03T14:40:00Z inside         never downloaded
+    80a000000000000000000023  link          not stated  none stated              2026-11-04T14:40:00Z outside        never downloaded
+    80a000000000000000000024  link          not stated  none stated              2026-11-05T14:40:00Z outside        never downloaded
+    80a000000000000000000025  link          not stated  none stated              2026-11-06T14:40:00Z outside        never downloaded
+    80a000000000000000000026  link          not stated  none stated              2026-11-07T14:40:00Z outside        never downloaded
+    80a000000000000000000027  link          not stated  none stated              2026-11-08T14:40:00Z outside        never downloaded
+    80a000000000000000000028  link          not stated  none stated              2026-11-09T14:40:00Z inside         never downloaded
+    80a000000000000000000029  link          not stated  none stated              2026-11-10T14:40:00Z outside        never downloaded
+    80a000000000000000000030  not stated    not stated  none stated              2026-11-11T14:40:00Z outside        never downloaded
+    80a000000000000000000031  link          not stated  none stated              2026-11-12T14:40:00Z outside        never downloaded
+  Names and addresses are in the index and are not printed here: they are other people's text.
+
+NO FILE WAS DOWNLOADED AND NO LINK WAS VISITED.
+  Requests that ask for a file's contents: 0. This command has no code that makes one.
+  No request is built from an attachment's address. This command has no code that does: every request it builds goes to Trello's own address.
+  Files in the folder given with --out-dir, before: 127. After: 127. New: none.
+  The only files this command writes are the index and its page: both were already as they should be, and neither was written.
+
+RESULT: INDEX UNCHANGED. 29 attachments recorded. No attachment was fetched and no link was followed.
+
+Requests sent: 2, all to api.trello.test (the made-up Trello). Every one was a GET with no body, which reads and cannot change anything.
+  GET (asked of the made-up Trello) /cards/{card}  x1
+  GET (asked of the made-up Trello) /cards/{card}/attachments  x1
+------------------------------------------------------------------------------
+exit code: 0
+  ok   [disk] nothing was written: every checksum in the folder is the same
+  ok   [made-up network's list] two more requests, with the same two paths
+  ok   [socket watcher] and still no attempt to open a network connection
+
+==============================================================================
+4. COULD THE WATCHER HAVE SHOWN A VISIT? A COPY of the tool is made in the temporary folder with ONE BUG PLANTED: it follows every link, with a connection of its own.
+The same sync, run with the copy. Exit code 0. Its file SOCKETS, whole:
+    create_connection ('drive.example.test', 443)
+    create_connection ('trello.com', 443)
+    create_connection ('files.partner.example', 443)
+    create_connection ('trello.com.evil.example', 80)
+    create_connection ('Trello.COM', 443)
+The hosts in the copy's made-up network list: api.trello.test
+  ok   [socket watcher] THE WATCHER SEES A TOOL THAT FOLLOWS LINKS: with the bug planted it wrote down an attempt for the shared drive folder and for the other links, and refused each. So the empty file in part 2 could have been otherwise
+  ok   [made-up network's list] AND THE MADE-UP NETWORK'S LIST DOES NOT: with the same bug it still shows only the made-up Trello. That list alone would not have caught this bug
+
+WHAT THIS DOES NOT SHOW. What a real Trello sends for a card's attachments: that is the real run, recorded separately, of the sync only.
+The socket watcher sees what Python opens in the tool's own process. It does not see a connection made by a program the tool starts. The tool starts one, and only
+for a download: Git, asked whether a folder is ignored. A test reads the tool's source for that, and for any other way out.
+
+RESULT: ALL CHECKS PASSED. 24 checks.

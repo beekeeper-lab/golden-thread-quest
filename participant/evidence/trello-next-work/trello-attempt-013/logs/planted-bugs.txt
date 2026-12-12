@@ -1,0 +1,616 @@
+Planted bugs in a copy of participant/skills/trello-next-work (rank.py and sync.py). trello-next-work, attempt trello-attempt-013
+Recorded by scripts/planted_bugs.py. One bug at a time is planted in a fresh copy of the tool's folder, in a temporary folder, and the tests are run
+against the copy. CAUGHT means at least one test failed. The real tool is not changed.
+Each line also says whether the record script (scripts/record_evidence.py, run against the copy and writing nothing) had a failing check.
+
+First, with no bug planted, the tests against the copy: OK
+First, with no bug planted, the record script against the copy: the record script's checks all still passed
+
+  1. CAUGHT  an archived card is not excluded (rank.py)
+             FAILED (failures=16, errors=1): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: it stopped with an error
+  2. CAUGHT  a card in an archived list is not excluded (rank.py)
+             FAILED (failures=1): test_groups
+             the record script noticed too: check 13
+  3. CAUGHT  a card in the last stage is not excluded (rank.py)
+             FAILED (failures=8): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: it stopped with an error
+  4. CAUGHT  a card in the first stage is excluded as if it were the last (rank.py)
+             FAILED (failures=14, errors=2): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: check 11, 13, 15, 16 ...
+  5. CAUGHT  a blocked card is ranked with the others (rank.py)
+             FAILED (failures=12, errors=1): test_a_blocked_card_is_never_the_recommendation, test_a_blocker_in_an_archived_list_is_said_to_be_there ...
+             the record script noticed too: it stopped with an error
+  6. CAUGHT  a card that is someone else's is ranked with the others (rank.py)
+             FAILED (failures=15): test_a_blocked_card_is_never_the_recommendation, test_a_different_rules_file_gives_a_different_ranking ...
+             the record script noticed too: it stopped with an error
+  7. CAUGHT  a card I share with someone is treated as someone else's (rank.py)
+             FAILED (failures=8): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: check 11, 15, 21, 24 ...
+  8. CAUGHT  a card nobody is on is treated as someone else's (rank.py)
+             FAILED (failures=9, errors=2): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: check 11, 15, 21, 24 ...
+  9. CAUGHT  the groups are not sorted: the order is the order of the file (rank.py)
+             FAILED (failures=16, errors=1): test_a_blocked_card_is_never_the_recommendation, test_a_different_rules_file_gives_a_different_ranking ...
+             the record script noticed too: check 11, 16, 26, 30 ...
+ 10. CAUGHT  a blocker that is not in the local copy does not block (rank.py)
+             FAILED (failures=7, errors=1): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: it stopped with an error
+ 11. CAUGHT  a card that names itself as its blocker is not blocked (rank.py)
+             FAILED (failures=1): test_blockers
+             the record script's checks all still passed
+ 12. CAUGHT  an archived blocker still blocks (rank.py)
+             FAILED (failures=8, errors=1): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: check 11, 15, 16, 20 ...
+ 13. CAUGHT  a blocker in the last stage still blocks (rank.py)
+             FAILED (failures=7, errors=1): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: check 11, 15, 16, 20 ...
+ 14. CAUGHT  an open blocker does not block (rank.py)
+             FAILED (failures=10, errors=1): test_a_blocked_card_is_never_the_recommendation, test_a_blocker_in_an_archived_list_is_said_to_be_there ...
+             the record script noticed too: it stopped with an error
+ 15. CAUGHT  a blocker in the FIRST stage counts as resolved (rank.py)
+             FAILED (failures=7, errors=1): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: check 11, 15, 16, 20 ...
+ 16. CAUGHT  a blocker in any stage counts as resolved (rank.py)
+             FAILED (failures=9, errors=1): test_a_blocked_card_is_never_the_recommendation, test_a_different_rules_file_gives_a_different_ranking ...
+             the record script noticed too: it stopped with an error
+ 17. CAUGHT  a "blocked by" line that cannot be read does not block (rank.py)
+             FAILED (failures=9): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: it stopped with an error
+ 18. CAUGHT  the label that means blocked does not block (rank.py)
+             FAILED (failures=9): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: it stopped with an error
+ 19. CAUGHT  the label that means blocked is matched only in the same capitals (rank.py)
+             FAILED (failures=2): test_blockers, test_names_with_other_characters_are_copied_in_a_form_the_ranking_reads
+             the record script's checks all still passed
+ 20. CAUGHT  only the first blocker of a card is looked at (rank.py)
+             FAILED (failures=1): test_blockers
+             the record script's checks all still passed
+ 21. CAUGHT  a copy is stale after 23 hours (rank.py)
+             FAILED (failures=3): test_a_copy_stale_by_a_second_is_not_said_to_be_exactly_at_the_limit, test_stale_is_more_than_twenty_four_hours ...
+             the record script noticed too: check 36
+ 22. CAUGHT  a copy is stale after 25 hours (rank.py)
+             FAILED (failures=4): test_a_copy_stale_by_a_second_is_not_said_to_be_exactly_at_the_limit, test_a_stale_copy_puts_a_warning_on_every_card ...
+             the record script noticed too: check 37
+ 23. CAUGHT  a copy exactly 24 hours old is stale (rank.py)
+             FAILED (failures=2): test_a_copy_stale_by_a_second_is_not_said_to_be_exactly_at_the_limit, test_stale_is_more_than_twenty_four_hours
+             the record script noticed too: check 36
+ 24. CAUGHT  a copy is never stale (rank.py)
+             FAILED (failures=6): test_a_copy_stale_by_a_second_is_not_said_to_be_exactly_at_the_limit, test_a_stale_copy_puts_a_warning_on_every_card ...
+             the record script noticed too: check 31, 32, 33, 35 ...
+ 25. CAUGHT  a stale copy does not lower confidence (rank.py)
+             FAILED (failures=2): test_confidence_steps, test_stale_is_more_than_twenty_four_hours
+             the record script noticed too: check 35
+ 26. CAUGHT  no warning at the top of a stale recommendation (rank.py)
+             FAILED (failures=1): test_a_stale_copy_puts_a_warning_on_every_card
+             the record script noticed too: check 32
+ 27. CAUGHT  no warning on the recommended card itself (rank.py)
+             FAILED (failures=1): test_a_stale_copy_puts_a_warning_on_every_card
+             the record script's checks all still passed
+ 28. CAUGHT  no warning on the ranked cards (rank.py)
+             FAILED (failures=1): test_a_stale_copy_puts_a_warning_on_every_card
+             the record script noticed too: check 31
+ 29. CAUGHT  no warning in the ranked table (rank.py)
+             FAILED (failures=1): test_a_stale_copy_puts_a_warning_on_every_card
+             the record script noticed too: check 33
+ 30. CAUGHT  no warning on the blocked cards (rank.py)
+             FAILED (failures=1): test_a_stale_copy_puts_a_warning_on_every_card
+             the record script noticed too: check 31
+ 31. CAUGHT  no warning on the cards that are someone else's (rank.py)
+             FAILED (failures=1): test_a_stale_copy_puts_a_warning_on_every_card
+             the record script noticed too: check 31
+ 32. CAUGHT  no warning on the excluded cards (rank.py)
+             FAILED (failures=1): test_a_stale_copy_puts_a_warning_on_every_card
+             the record script noticed too: check 31
+ 33. CAUGHT  no stale warning on screen (rank.py)
+             FAILED (failures=1): test_a_stale_copy_puts_a_warning_on_every_card
+             the record script's checks all still passed
+ 34. CAUGHT  a clock value earlier than the copy is accepted (rank.py)
+             FAILED (failures=1): test_nothing_is_written_when_the_clock_is_missing_or_too_early
+             the record script's checks all still passed
+ 35. CAUGHT  with no --now, the computer's clock is read (rank.py)
+             FAILED (failures=3): test_a_stopped_run_still_writes_its_log, test_nothing_is_written_when_the_clock_is_missing_or_too_early ...
+             the record script noticed too: check 47
+ 36. CAUGHT  stage: not started before started (rank.py)
+             FAILED (failures=14): test_a_blocked_card_is_never_the_recommendation, test_a_different_rules_file_gives_a_different_ranking ...
+             the record script noticed too: check 11, 12, 23, 28 ...
+ 37. CAUGHT  stage: a later started stage before an earlier one, which the rules do not say (rank.py)
+             FAILED (failures=12, errors=1): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: check 11, 12, 23, 26 ...
+ 38. CAUGHT  stage is ignored (rank.py)
+             FAILED (failures=7): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: check 11, 23, 26, 28 ...
+ 39. CAUGHT  a due date marked complete is still pending (rank.py)
+             FAILED (failures=11): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: check 11, 12, 23, 28 ...
+ 40. CAUGHT  a card with no due date comes before every dated card (rank.py)
+             FAILED (failures=13): test_a_different_rules_file_gives_a_different_ranking, test_a_due_date_that_could_not_be_read_is_missing_and_said ...
+             the record script noticed too: check 11, 12, 23, 28 ...
+ 41. CAUGHT  the due date is ignored (rank.py)
+             FAILED (failures=15): test_a_blocked_card_is_never_the_recommendation, test_a_different_rules_file_gives_a_different_ranking ...
+             the record script noticed too: check 11, 12, 16, 23 ...
+ 42. CAUGHT  the label priority is ignored (rank.py)
+             FAILED (failures=7, errors=1): test_a_different_rules_file_gives_a_different_ranking, test_every_criterion_decides_between_some_two_neighbours ...
+             the record script noticed too: check 11, 26, 30, 33 ...
+ 43. CAUGHT  a card with no label on the list comes first (rank.py)
+             FAILED (failures=7): test_a_different_rules_file_gives_a_different_ranking, test_every_criterion_decides_between_some_two_neighbours ...
+             the record script noticed too: check 11, 28, 30, 33 ...
+ 44. CAUGHT  a label is matched only in the same capitals (rank.py)
+             FAILED (failures=2): test_a_label_that_differs_only_by_a_symbol_is_the_same_label, test_labels
+             the record script's checks all still passed
+ 45. CAUGHT  the worst of a card's labels is used, not the best (rank.py)
+             FAILED (failures=1): test_labels
+             the record script's checks all still passed
+ 46. CAUGHT  members: a card nobody is on before mine (rank.py)
+             FAILED (failures=4): test_every_criterion_decides_between_some_two_neighbours, test_members ...
+             the record script noticed too: check 11, 28, 33, 39 ...
+ 47. CAUGHT  members is ignored (rank.py)
+             FAILED (failures=3, errors=1): test_every_criterion_decides_between_some_two_neighbours, test_members ...
+             the record script noticed too: check 11, 26, 33, 39 ...
+ 48. CAUGHT  checklist: the number ticked, not the share (rank.py)
+             FAILED (failures=1): test_checklist
+             the record script's checks all still passed
+ 49. CAUGHT  checklist: least finished first (rank.py)
+             FAILED (failures=4, errors=1): test_checklist, test_every_criterion_decides_between_some_two_neighbours ...
+             the record script noticed too: check 11, 28, 33, 39 ...
+ 50. CAUGHT  checklist: a card with no checklist comes first (rank.py)
+             FAILED (failures=1): test_checklist
+             the record script's checks all still passed
+ 51. CAUGHT  checklist is ignored (rank.py)
+             FAILED (failures=2): test_checklist, test_every_criterion_decides_between_some_two_neighbours
+             the record script noticed too: check 26
+ 52. CAUGHT  position counts archived cards (rank.py)
+             FAILED (failures=4): test_blocked_cards_are_last_with_the_blocker_named, test_cards_ranked_last_that_would_be_first_are_shown_beside_the_recommendation ...
+             the record script noticed too: check 17, 23
+ 53. CAUGHT  position: the bottom of a list first (rank.py)
+             FAILED (failures=10): test_a_different_rules_file_gives_a_different_ranking, test_cards_with_one_pos_share_a_place_and_the_id_decides ...
+             the record script noticed too: check 11, 16, 28, 33 ...
+ 54. CAUGHT  position is ignored (rank.py)
+             FAILED (failures=4): test_cards_with_one_pos_share_a_place_and_the_id_decides, test_checklist ...
+             the record script noticed too: check 26
+ 55. CAUGHT  the last tie-break is the newer card (rank.py)
+             FAILED (failures=6): test_cards_with_one_pos_share_a_place_and_the_id_decides, test_stage ...
+             the record script noticed too: check 11, 27, 28, 33 ...
+ 56. CAUGHT  the order of the criteria in the rules file is ignored (rank.py)
+             FAILED (failures=2): test_a_different_rules_file_gives_a_different_ranking, test_the_rules_file_sets_the_order_of_the_criteria
+             the record script noticed too: check 43, 45
+ 57. CAUGHT  a missing due date does not lower confidence (rank.py)
+             FAILED (failures=5): test_confidence_steps, test_due ...
+             the record script noticed too: check 24, 25
+ 58. CAUGHT  a due date that could not be read is reported as not set (rank.py)
+             FAILED (failures=2): test_a_due_date_that_could_not_be_read_is_missing_and_said, test_missing_fields_are_listed_for_cards_ranked_last_too
+             the record script's checks all still passed
+ 59. CAUGHT  a due date marked complete is counted as missing (rank.py)
+             FAILED (failures=2): test_due, test_missing_fields_lower_confidence_and_are_reported
+             the record script noticed too: check 24
+ 60. CAUGHT  no label on the list does not lower confidence (rank.py)
+             FAILED (failures=2): test_confidence_steps, test_missing_fields_lower_confidence_and_are_reported
+             the record script noticed too: check 24, 25
+ 61. CAUGHT  no member does not lower confidence (rank.py)
+             FAILED (failures=1): test_missing_fields_lower_confidence_and_are_reported
+             the record script noticed too: check 24, 25
+ 62. CAUGHT  no checklist does not lower confidence (rank.py)
+             FAILED (failures=1, errors=1): test_checklist, test_missing_fields_lower_confidence_and_are_reported
+             the record script noticed too: check 24, 25
+ 63. CAUGHT  confidence never goes below medium (rank.py)
+             FAILED (failures=5): test_confidence_steps, test_missing_fields_lower_confidence_and_are_reported ...
+             the record script noticed too: check 24, 30
+ 64. CAUGHT  confidence is always high (rank.py)
+             FAILED (failures=7): test_a_dueComplete_that_could_not_be_read_is_reported, test_confidence_steps ...
+             the record script noticed too: check 24, 30, 35
+ 65. CAUGHT  the missing fields are not listed (rank.py)
+             FAILED (failures=2): test_missing_fields_are_listed_for_cards_ranked_last_too, test_missing_fields_lower_confidence_and_are_reported
+             the record script noticed too: check 25
+ 66. CAUGHT  a rules file for another board is accepted (rank.py)
+             FAILED (failures=1): test_rules_that_do_not_fit_the_copy_stop_the_run
+             the record script noticed too: check 48
+ 67. CAUGHT  a stage that matches two open lists is accepted (rank.py)
+             FAILED (failures=1): test_rules_that_do_not_fit_the_copy_stop_the_run
+             the record script's checks all still passed
+ 68. CAUGHT  a stage may be an archived list (rank.py)
+             FAILED (failures=1): test_rules_that_do_not_fit_the_copy_stop_the_run
+             the record script's checks all still passed
+ 69. CAUGHT  a rules file with a key nobody knows is accepted (rank.py)
+             FAILED (failures=1): test_rules_files_that_are_refused
+             the record script's checks all still passed
+ 70. CAUGHT  a rules file with one stage is accepted (rank.py)
+             FAILED (failures=1): test_rules_files_that_are_refused
+             the record script's checks all still passed
+ 71. CAUGHT  a rules file with a stage twice is accepted (rank.py)
+             FAILED (failures=1): test_rules_files_that_are_refused
+             the record script's checks all still passed
+ 72. CAUGHT  a rules file whose order leaves a criterion out is accepted (rank.py)
+             FAILED (failures=1): test_rules_files_that_are_refused
+             the record script's checks all still passed
+ 73. CAUGHT  a rules file that sets one name twice is accepted (rank.py)
+             FAILED (failures=1): test_rules_files_that_are_refused
+             the record script's checks all still passed
+ 74. CAUGHT  a name with characters that mean something to Markdown is accepted (rank.py)
+             FAILED (failures=1): test_rules_files_that_are_refused
+             the record script's checks all still passed
+ 75. CAUGHT  the blocked label may also be on the priority list (rank.py)
+             FAILED (failures=1): test_rules_files_that_are_refused
+             the record script's checks all still passed
+ 76. CAUGHT  records with one card id twice are accepted (rank.py)
+             FAILED (failures=1): test_records_files_that_are_refused
+             the record script's checks all still passed
+ 77. CAUGHT  records with one short link twice are accepted (rank.py)
+             FAILED (failures=1): test_records_files_that_are_refused
+             the record script's checks all still passed
+ 78. CAUGHT  records with a checklist of more ticked than items are accepted (rank.py)
+             FAILED (failures=1): test_records_files_that_are_refused
+             the record script's checks all still passed
+ 79. CAUGHT  titles are written into the recommendation (rank.py)
+             FAILED (failures=2): test_show_titles_is_on_screen_only, test_titles_are_never_read_or_written
+             the record script noticed too: check 10, 23, 29
+ 80. CAUGHT  titles are saved in the log (rank.py)
+             FAILED (failures=1): test_show_titles_is_on_screen_only
+             the record script's checks all still passed
+ 81. CAUGHT  titles are shown without being asked for (rank.py)
+             FAILED (failures=1): test_titles_are_never_read_or_written
+             the record script's checks all still passed
+ 82. CAUGHT  the recommendation may be written over the local copy or the rules (rank.py)
+             FAILED (failures=1): test_the_log_may_not_be_a_file_the_ranking_reads
+             the record script's checks all still passed
+ 83. CAUGHT  only --out is kept away from the inputs, not --log (rank.py)
+             FAILED (failures=1): test_the_log_may_not_be_a_file_the_ranking_reads
+             the record script's checks all still passed
+ 84. CAUGHT  the excluded cards are not listed (rank.py)
+             FAILED (failures=2): test_a_stale_copy_puts_a_warning_on_every_card, test_an_archived_card_is_excluded_with_its_reason
+             the record script noticed too: check 13, 14, 31
+ 85. CAUGHT  cards ranked last that would be first are not shown beside the recommendation (rank.py)
+             FAILED (failures=3): test_a_blocked_card_is_never_the_recommendation, test_cards_ranked_last_that_would_be_first_are_shown_beside_the_recommendation ...
+             the record script's checks all still passed
+ 86. CAUGHT  it does not say why the first card beat the second (rank.py)
+             FAILED (failures=1): test_why_the_top_card_beat_the_second
+             the record script noticed too: check 28
+ 87. CAUGHT  an overdue date is not said to be overdue (rank.py)
+             FAILED (failures=3): test_due, test_whole_lines_of_the_recommendation ...
+             the record script noticed too: check 23
+ 88. CAUGHT  the comparison looks at the card only, not at its blocker (rank.py)
+             FAILED (failures=2): test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why, test_the_comparison_gives_true_reasons
+             the record script noticed too: check 41
+ 89. CAUGHT  the rules text leaves out what the rules file says (rank.py)
+             FAILED (failures=1): test_rules_text_states_the_rules_file
+             the record script's checks all still passed
+ 90. CAUGHT  a board that is not on the allowlist is read (sync.py)
+             FAILED (failures=3): test_a_refusal_says_how_many_requests_had_been_sent, test_bad_allowlist_and_bad_board_id ...
+             the record script noticed too: check 46, 51, 52
+ 91. CAUGHT  a closed board is copied (sync.py)
+             FAILED (failures=1): test_a_closed_board_is_not_copied
+             the record script's checks all still passed
+ 92. CAUGHT  archived cards are not copied (sync.py)
+             FAILED (failures=12, errors=1): test_a_board_too_large_to_list_whole_is_refused, test_a_different_rules_file_gives_a_different_ranking ...
+             the record script noticed too: check 3, 11, 13, 14 ...
+ 93. CAUGHT  archived lists are not copied (sync.py)
+             FAILED (failures=2): test_copy_writes_every_card_and_only_reads, test_whole_lines_of_the_copy
+             the record script noticed too: check 13
+ 94. CAUGHT  a board with as many cards as one listing gives is copied as if whole (sync.py)
+             FAILED (failures=1): test_a_board_too_large_to_list_whole_is_refused
+             the record script's checks all still passed
+ 95. CAUGHT  a board one card short of the limit is refused (sync.py)
+             FAILED (failures=1): test_a_board_too_large_to_list_whole_is_refused
+             the record script's checks all still passed
+ 96. CAUGHT  a board exactly at the limit is copied as if whole (sync.py)
+             FAILED (failures=1): test_a_board_too_large_to_list_whole_is_refused
+             the record script's checks all still passed
+ 97. CAUGHT  one card given twice is accepted (sync.py)
+             FAILED (failures=1): test_one_card_given_twice_is_refused
+             the record script's checks all still passed
+ 98. CAUGHT  the second listing is not compared with the first (sync.py)
+             FAILED (failures=1): test_a_change_between_the_two_listings_is_said
+             the record script's checks all still passed
+ 99. CAUGHT  the board is listed once and the snapshot repeated (sync.py)
+             FAILED (failures=5): test_a_change_between_the_two_listings_is_said, test_any_request_failing_writes_nothing ...
+             the record script noticed too: check 2, 51
+100. CAUGHT  the snapshot leaves out the cards (sync.py)
+             FAILED (failures=2): test_a_change_between_the_two_listings_is_said, test_snapshot_changes_when_a_card_changes_and_only_then
+             the record script's checks all still passed
+101. CAUGHT  the snapshot leaves out the lists (sync.py)
+             FAILED (failures=1): test_snapshot_changes_when_a_list_changes
+             the record script's checks all still passed
+102. CAUGHT  descriptions are kept in the local copy (sync.py)
+             FAILED (failures=1): test_records_hold_titles_but_no_description_and_no_member_id
+             the record script noticed too: check 6
+103. CAUGHT  member ids are kept in the local copy (sync.py)
+             FAILED (failures=2): test_members_are_two_facts_and_no_ids, test_records_hold_titles_but_no_description_and_no_member_id
+             the record script noticed too: check 6
+104. CAUGHT  any card with a member is taken to be mine (sync.py)
+             FAILED (failures=14): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: it stopped with an error
+105. CAUGHT  the count of others includes me (sync.py)
+             FAILED (failures=3): test_members_are_two_facts_and_no_ids, test_records_hold_titles_but_no_description_and_no_member_id ...
+             the record script noticed too: check 23
+106. CAUGHT  a "blocked by" line that cannot be read is not counted (sync.py)
+             FAILED (failures=10): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: it stopped with an error
+107. CAUGHT  a "Blocked by" line with a capital is not seen (sync.py)
+             FAILED (failures=11, errors=1): test_a_different_rules_file_gives_a_different_ranking, test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why ...
+             the record script noticed too: it stopped with an error
+108. CAUGHT  a card address on another site is taken as a blocker (sync.py)
+             FAILED (failures=1): test_blocked_by_lines
+             the record script's checks all still passed
+109. CAUGHT  only the first blocker named is kept (sync.py)
+             FAILED (failures=1): test_blocked_by_lines
+             the record script's checks all still passed
+110. CAUGHT  blockers past the twentieth are dropped without being counted (sync.py)
+             FAILED (failures=1): test_blocked_by_lines
+             the record script's checks all still passed
+111. CAUGHT  a due date that cannot be read is recorded as no due date (sync.py)
+             FAILED (failures=1): test_a_due_date_that_cannot_be_read_is_not_known_and_not_guessed
+             the record script's checks all still passed
+112. CAUGHT  a time is kept in its own zone, not rewritten in UTC (sync.py)
+             FAILED (failures=1): test_times_are_rewritten_in_utc
+             the record script's checks all still passed
+113. CAUGHT  checklist counts with more ticked than items are accepted (sync.py)
+             FAILED (failures=1): test_checklist_counts_must_make_sense
+             the record script's checks all still passed
+114. CAUGHT  missing checklist counts are recorded as "no checklist" (sync.py)
+             FAILED (failures=2): test_checklist_counts_must_make_sense, test_missing_checklist_counts_are_recorded_as_not_known
+             the record script's checks all still passed
+115. CAUGHT  label names are kept as Trello gives them (sync.py)
+             FAILED (failures=2): test_label_names_are_made_safe_and_unnamed_ones_counted, test_names_with_other_characters_are_copied_in_a_form_the_ranking_reads
+             the record script's checks all still passed
+116. CAUGHT  labels with no name are not counted (sync.py)
+             FAILED (failures=1): test_label_names_are_made_safe_and_unnamed_ones_counted
+             the record script's checks all still passed
+117. CAUGHT  a title is kept as Trello gives it (sync.py)
+             FAILED (failures=1): test_titles_are_made_one_safe_line
+             the record script's checks all still passed
+118. CAUGHT  a title is printed in the output (sync.py)
+             FAILED (failures=1): test_no_title_description_or_person_in_the_output_or_log
+             the record script noticed too: check 7
+119. CAUGHT  a made-up time is accepted for a real copy (sync.py)
+             FAILED (failures=1): test_pretend_now_is_refused_for_the_real_trello
+             the record script's checks all still passed
+120. CAUGHT  the output is not searched for the key and the token (sync.py)
+             FAILED (failures=1): test_output_holding_a_credential_is_withheld
+             the record script's checks all still passed
+121. CAUGHT  the key is put in the address (sync.py)
+             FAILED (failures=1): test_a_request_is_a_get_with_no_body_and_credentials_in_a_header
+             the record script's checks all still passed
+122. CAUGHT  a request is sent as a POST (sync.py)
+             FAILED (failures=2): test_a_request_is_a_get_with_no_body_and_credentials_in_a_header, test_the_copy_step_builds_only_get_requests
+             the record script's checks all still passed
+123. CAUGHT  the method reported is assumed, not read back from the request (sync.py)
+             FAILED (failures=1): test_the_method_reported_is_read_back_from_the_request_as_built
+             the record script's checks all still passed
+124. CAUGHT  what Trello says in refusing is read (sync.py)
+             FAILED (failures=1): test_an_error_status_is_its_status_and_what_trello_says_is_not_read
+             the record script's checks all still passed
+125. CAUGHT  "every one was a GET" is said when nothing was sent (sync.py)
+             FAILED (failures=1): test_connection_says_so_when_a_request_was_not_a_plain_get
+             the record script's checks all still passed
+126. CAUGHT  a request with a body still counts as a plain read (sync.py)
+             FAILED (failures=1): test_connection_says_so_when_a_request_was_not_a_plain_get
+             the record script's checks all still passed
+127. CAUGHT  a request that is not a GET still counts as a plain read (sync.py)
+             FAILED (failures=2): test_connection_says_so_when_a_request_was_not_a_plain_get, test_the_method_reported_is_read_back_from_the_request_as_built
+             the record script's checks all still passed
+128. CAUGHT  a run refused for its file names still writes its log (sync.py)
+             FAILED (failures=2): test_a_run_refused_for_its_file_names_writes_none_of_them, test_places_the_copy_may_not_write
+             the record script's checks all still passed
+129. CAUGHT  a rejected key or token is not said to be that (sync.py)
+             FAILED (failures=1): test_a_refusing_status_writes_nothing
+             the record script's checks all still passed
+130. CAUGHT  the count of cards in the header is one short (rank.py)
+             FAILED (failures=1): test_whole_lines_of_the_recommendation
+             the record script's checks all still passed
+131. CAUGHT  the count of excluded cards in the header is one over (rank.py)
+             FAILED (failures=1): test_whole_lines_of_the_recommendation
+             the record script's checks all still passed
+132. CAUGHT  the confidence shown on screen is the last card's, not the recommended card's (rank.py)
+             FAILED (failures=1): test_whole_lines_of_the_recommendation
+             the record script's checks all still passed
+133. CAUGHT  the checksum printed for the recommendation is not its checksum (rank.py)
+             FAILED (failures=1): test_whole_lines_of_the_recommendation
+             the record script's checks all still passed
+134. CAUGHT  the checksum printed for the records file is the rules file's (rank.py)
+             FAILED (failures=1): test_whole_lines_of_the_recommendation
+             the record script's checks all still passed
+135. CAUGHT  the clock value in the header is the copy's time (rank.py)
+             FAILED (failures=1): test_whole_lines_of_the_recommendation
+             the record script's checks all still passed
+136. CAUGHT  the stale warning names twice the real limit (rank.py)
+             FAILED (failures=1): test_a_copy_stale_by_a_second_is_not_said_to_be_exactly_at_the_limit
+             the record script's checks all still passed
+137. CAUGHT  a copy stale by a second is said to be exactly at the limit (rank.py)
+             FAILED (failures=1): test_a_copy_stale_by_a_second_is_not_said_to_be_exactly_at_the_limit
+             the record script's checks all still passed
+138. CAUGHT  the comparison counts each changed card twice (rank.py)
+             FAILED (failures=2): test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why, test_the_comparison_gives_true_reasons
+             the record script's checks all still passed
+139. CAUGHT  the comparison shows the earlier recommendation as the later one (rank.py)
+             FAILED (failures=1): test_the_comparison_gives_true_reasons
+             the record script's checks all still passed
+140. CAUGHT  the comparison does not give an archived or restored blocker as a reason (rank.py)
+             FAILED (failures=1): test_the_comparison_gives_true_reasons
+             the record script's checks all still passed
+141. CAUGHT  the comparison does not see a changed due date (rank.py)
+             FAILED (failures=1): test_the_comparison_gives_true_reasons
+             the record script's checks all still passed
+142. CAUGHT  the comparison does not see a changed member (rank.py)
+             FAILED (failures=1): test_the_comparison_gives_true_reasons
+             the record script's checks all still passed
+143. CAUGHT  the comparison does not see a changed label (rank.py)
+             FAILED (failures=1): test_the_comparison_gives_true_reasons
+             the record script's checks all still passed
+144. CAUGHT  the comparison does not see a changed checklist (rank.py)
+             FAILED (failures=1): test_the_comparison_gives_true_reasons
+             the record script's checks all still passed
+145. CAUGHT  the comparison does not see a changed position (rank.py)
+             FAILED (failures=1): test_a_resolved_blocker_changes_the_ranking_and_the_diff_says_why
+             the record script's checks all still passed
+146. CAUGHT  the comparison gives no stale warning (rank.py)
+             FAILED (failures=1): test_the_comparison_warns_when_a_copy_is_stale
+             the record script's checks all still passed
+147. CAUGHT  the table for a second rules file says nothing moves (rank.py)
+             FAILED (failures=1): test_a_different_rules_file_gives_a_different_ranking
+             the record script's checks all still passed
+148. CAUGHT  a tie-break is not said to be one (rank.py)
+             FAILED (failures=1): test_whole_lines_of_the_recommendation
+             the record script noticed too: check 23, 27
+149. CAUGHT  the two cards' values are swapped in "It is below" (rank.py)
+             FAILED (failures=1): test_whole_lines_of_the_recommendation
+             the record script noticed too: check 23, 27
+150. CAUGHT  a card listed beside the recommendation is given the recommended card's due date (rank.py)
+             FAILED (failures=1): test_whole_lines_of_the_recommendation
+             the record script's checks all still passed
+151. CAUGHT  a blocked card shows one would-be reason, not six (rank.py)
+             FAILED (failures=1): test_blocked_cards_are_last_with_the_blocker_named
+             the record script's checks all still passed
+152. CAUGHT  "Ranked last because" gives the stage, not the members (rank.py)
+             FAILED (failures=1): test_blocked_cards_are_last_with_the_blocker_named
+             the record script's checks all still passed
+153. CAUGHT  missing fields are listed for ranked cards only (rank.py)
+             FAILED (failures=1): test_missing_fields_are_listed_for_cards_ranked_last_too
+             the record script's checks all still passed
+154. CAUGHT  a due date that could not be read is shown as "not set" in its reason (rank.py)
+             FAILED (failures=1): test_missing_fields_are_listed_for_cards_ranked_last_too
+             the record script's checks all still passed
+155. CAUGHT  the checklist reason gives items and ticked the wrong way round (rank.py)
+             FAILED (failures=1): test_whole_lines_of_the_recommendation
+             the record script noticed too: check 23
+156. CAUGHT  the stage reason gives the stage's number one too low (rank.py)
+             FAILED (failures=1): test_whole_lines_of_the_recommendation
+             the record script noticed too: check 23
+157. CAUGHT  the first stage is called started (rank.py)
+             FAILED (failures=1): test_whole_lines_of_the_recommendation
+             the record script's checks all still passed
+158. CAUGHT  a stopped run does not write its log (rank.py)
+             FAILED (errors=1): test_a_stopped_run_still_writes_its_log
+             the record script's checks all still passed
+159. CAUGHT  a blocker the board does not name is printed as BLOCKED BY `None` (rank.py)
+             FAILED (failures=1): test_blocked_cards_are_last_with_the_blocker_named
+             the record script noticed too: check 19
+160. CAUGHT  cards with one `pos` are given different places, by id (rank.py)
+             FAILED (failures=1): test_cards_with_one_pos_share_a_place_and_the_id_decides
+             the record script's checks all still passed
+161. CAUGHT  a `dueComplete` that could not be read is not reported (rank.py)
+             FAILED (errors=1): test_a_dueComplete_that_could_not_be_read_is_reported
+             the record script's checks all still passed
+162. CAUGHT  a rules file with any name is written into the recommendation (rank.py)
+             FAILED (failures=1): test_a_rules_file_with_a_name_that_is_not_plain_is_stopped
+             the record script's checks all still passed
+163. CAUGHT  the recommendation may be written over a file this program did not write (rank.py)
+             FAILED (failures=1): test_places_the_ranking_may_not_write
+             the record script's checks all still passed
+164. CAUGHT  the recommendation need not be a .md file (rank.py)
+             FAILED (failures=1): test_places_the_ranking_may_not_write
+             the record script's checks all still passed
+165. CAUGHT  the log need not be a .txt file (rank.py)
+             FAILED (failures=1): test_places_the_ranking_may_not_write
+             the record script's checks all still passed
+166. CAUGHT  a time written without its zeros is accepted in the records (rank.py)
+             FAILED (failures=1): test_records_files_that_are_refused
+             the record script's checks all still passed
+167. CAUGHT  a label with a symbol after it is not the same label (rank.py)
+             FAILED (failures=2): test_a_label_that_differs_only_by_a_symbol_is_the_same_label, test_names_with_other_characters_are_copied_in_a_form_the_ranking_reads
+             the record script's checks all still passed
+168. CAUGHT  a title is shown on screen with its unseen characters (rank.py)
+             FAILED (failures=1): test_titles_on_screen_are_made_safe_to_show
+             the record script's checks all still passed
+169. CAUGHT  a stage is matched whatever its capitals (rank.py)
+             FAILED (failures=1): test_stage_names_are_exact_and_the_clock_may_equal_the_copy
+             the record script's checks all still passed
+170. CAUGHT  eleven stages are accepted (rank.py)
+             FAILED (failures=1): test_rules_files_that_are_refused
+             the record script's checks all still passed
+171. CAUGHT  with no --out it still says the recommendation file was changed (rank.py)
+             FAILED (failures=1): test_without_out_it_says_no_file_was_written
+             the record script's checks all still passed
+172. CAUGHT  a blocker in an archived list is said to be in a list that is not a stage (rank.py)
+             FAILED (failures=1): test_a_blocker_in_an_archived_list_is_said_to_be_there
+             the record script's checks all still passed
+173. CAUGHT  a clock value equal to the copy's time is refused (rank.py)
+             FAILED (errors=1): test_stage_names_are_exact_and_the_clock_may_equal_the_copy
+             the record script's checks all still passed
+174. CAUGHT  one file under two spellings is taken for two files (ranking) (rank.py)
+             FAILED (failures=1): test_one_file_under_two_spellings_is_one_file
+             the record script's checks all still passed
+175. CAUGHT  one file under two spellings is taken for two files (copy) (sync.py)
+             FAILED (failures=1): test_one_file_under_two_spellings_is_one_file
+             the record script's checks all still passed
+176. CAUGHT  the count of archived lists is the count of open ones (sync.py)
+             FAILED (failures=1): test_whole_lines_of_the_copy
+             the record script's checks all still passed
+177. CAUGHT  every card is counted as open (sync.py)
+             FAILED (failures=2): test_the_copy_counts_open_cards_only, test_whole_lines_of_the_copy
+             the record script's checks all still passed
+178. CAUGHT  the count of cards with no due date includes archived cards (sync.py)
+             FAILED (failures=1): test_the_copy_counts_open_cards_only
+             the record script's checks all still passed
+179. CAUGHT  the count of cards that name a blocker is always 0 (sync.py)
+             FAILED (failures=1): test_whole_lines_of_the_copy
+             the record script's checks all still passed
+180. CAUGHT  each kind of request is said to have been sent once (sync.py)
+             FAILED (failures=2): test_each_request_is_listed_with_its_own_method, test_whole_lines_of_the_copy
+             the record script's checks all still passed
+181. CAUGHT  the snapshot kept in the records is the second listing's (sync.py)
+             FAILED (failures=1): test_a_change_between_the_two_listings_is_said
+             the record script's checks all still passed
+182. CAUGHT  a `dueComplete` that is not there is not recorded as unread (sync.py)
+             FAILED (failures=1): test_a_dueComplete_that_is_not_there_is_recorded_as_not_read
+             the record script's checks all still passed
+183. CAUGHT  redirects are followed (sync.py)
+             FAILED (failures=1): test_redirects_are_not_followed
+             the record script's checks all still passed
+184. CAUGHT  the listing of cards is asked for with no limit (sync.py)
+             FAILED (failures=1): test_a_board_too_large_to_list_whole_is_refused
+             the record script's checks all still passed
+185. CAUGHT  a made-up time is not said to be made up (sync.py)
+             FAILED (failures=1): test_whole_lines_of_the_copy
+             the record script's checks all still passed
+186. CAUGHT  the made-up Trello's output claims it was searched for credentials (sync.py)
+             FAILED (failures=1): test_whole_lines_of_the_copy
+             the record script's checks all still passed
+187. CAUGHT  an answer about the member with an error status is accepted (sync.py)
+             FAILED (failures=1): test_answers_about_the_member_and_the_board_must_be_whole
+             the record script's checks all still passed
+188. CAUGHT  an answer about another board is accepted (sync.py)
+             FAILED (failures=1): test_answers_about_the_member_and_the_board_must_be_whole
+             the record script's checks all still passed
+189. CAUGHT  a 401 for the board is not said to be a refusal of the board (sync.py)
+             FAILED (failures=1): test_answers_about_the_member_and_the_board_must_be_whole
+             the record script's checks all still passed
+190. CAUGHT  a key or token with a stray character is used as it is (sync.py)
+             FAILED (failures=1): test_a_key_or_token_with_a_stray_character_is_refused_without_being_shown
+             the record script's checks all still passed
+191. CAUGHT  the records need not be a .json file (sync.py)
+             FAILED (failures=1): test_places_the_copy_may_not_write
+             the record script's checks all still passed
+192. CAUGHT  an existing file that is not a records file is written over (sync.py)
+             FAILED (failures=1): test_places_the_copy_may_not_write
+             the record script's checks all still passed
+193. CAUGHT  a refusal always says no request had been sent (sync.py)
+             FAILED (failures=1): test_a_refusal_says_how_many_requests_had_been_sent
+             the record script's checks all still passed
+194. CAUGHT  "Blocked-by" and "Blocked  by" are not seen (sync.py)
+             FAILED (failures=1): test_blocked_by_lines
+             the record script's checks all still passed
+
+Last, with the copy put back as it was: OK
+The real tool is byte for byte what it was before: yes
+Git reports the same state of the whole repository as before the run: yes
+
+NOT PLANTED, AND WHY
+  "Position is the order of the ids, not `pos`": a card's place is the number of cards of its list with a lower `pos`,
+      plus one, so the order in which the list is gone through changes nothing.
+  "The copy's --out may be the allowlist" and "its --log may be its --out": each is refused twice over. --out is written
+      over only if it is already a records file, and --out must end in .json while --log must end in .txt. Taking
+      out the first check of either leaves the second, and no test can tell that from the outside.
+  "The error from a failed send keeps its own words": the refusal a person sees is built from the error's kind only, so
+      dropping the words earlier is a second guard that no test can tell apart from the outside.
+  "A half-written records file is left behind": the test makes the folder unwritable, and then no half-written file can be
+      made in it either. The clean-up is not held by a test.
+  "The numbers of no-label and no-member cards in the copy's output": two of the five counts on those lines are held
+      by a whole-line test; a wrong count of one kind that happens to equal the right one for the fixture would pass.
+  "The real Trello's answers have another shape": no test can show that. The made-up Trello is written from memory of the
+      real one. The real, read-only run is what shows it.
+  "A rule that is wrong but stated": for example ranking started cards first. The tests hold the tool to the rules as
+      written; they cannot say the rules are good.
+
+The record script had a failing check for 76 of the 194 planted bugs. It is a record of one run of the fixture, not a test of every rule.
+
+RESULT: 194 OF 194 PLANTED BUGS CAUGHT BY THE TESTS.
+This is a list somebody chose. It is not a measure of what the tests would catch.

@@ -1,0 +1,152 @@
+Independent reading of the work
+ba-gwt-examples, attempt ba-attempt-011. Written by hand by the AI assistant (Claude) that built the tool, on
+2026-12-05. It is the assistant's account of what the readers found. The readers' own reports are not copied
+here, and what a reader did cannot be checked from the files handed in.
+
+The work moved while the readers read, so here are the numbers in one place:
+
+                                     examples   tests   planted bugs   checks in example-check.txt
+    what readers 1 and 2 saw             9       131        112                 34
+    what reader 3 saw                    7       169        161                 37
+    what reader 4 saw                    7     (story and rules file only)
+    what is handed in                    7       178        171                 37
+
+All four readers are AI sessions, not people. Each had its own copy of the files and had seen nothing of how
+the work was made. Readers 1 and 2 were started at the same time, so neither saw the other's report or fixes.
+
+THE FIRST READING: to break the tool
+
+WHAT IT WAS ASKED. First, from the story alone and without running the tool: to count by hand the rules, the
+examples of each rule, the kinds, the Given, When, Then and And lines, the table and its cases, and to look for
+vague words. Then to open the tool and compare; to try to make it pass a story it should fail, pass over
+something in silence, print a Python error, show a folder, or give two answers for one input; to test the
+sentences of the how-to page (SKILL.md); to find tests that would pass with the behaviour broken; and to read
+the evidence log's checks sceptically. Nothing could enforce the order: its copy held everything from the
+start. It said it wrote its by-hand answer before opening the tool.
+
+WHAT IT GOT BY HAND. The tool's answer on every count.
+
+WHAT IT FOUND, and what was done. The assistant ran each tool finding itself before changing anything.
+
+ 1. A hostile file made the output grow with the square of its size. FIXED: each problem once, a long line cut
+    at 160 characters, at most 200 problems printed with the full count kept.
+ 2. Steps and tables placed among the rules passed. This is the quest's own "scenarios buried in the story".
+    FIXED: a step, a table line or a numbered line outside its place is a problem of criterion 7.
+ 3. Text on the line that opens or closes a block of steps was ignored. FIXED: a problem.
+ 4. Angle brackets hid a vague word in a table cell; `" "` and `"???"` counted as values; a Shows line with no
+    sentence passed; an HTML comment hid examples. FIXED, all four.
+ 5. A Python error with the folder path on a screen that cannot show a letter; exit code 120 when a refusal met
+    a reader that had gone. FIXED, both.
+ 6. Zero-width characters, a soft hyphen and full-width letters hid a vague word. FIXED. Letters of another
+    alphabet that look Latin, and a digit directly beside a word (`some5`), still hide one. NOT FIXED: listed
+    as limits in SKILL.md.
+ 7. The arguments were shown back in a refusal; `--story` twice took the last. FIXED, both.
+ 8. THE STORY. The 9.99 row of the table added nothing to the 10.00 row. Example 1.1 (5 books, asks for 1) and
+    another showed the same refusal. Rule 2 did not say that a return on the due date is on time; only an
+    example did. No example showed an overdue loan being renewed. CHANGED by the participant's decisions: the
+    row removed, the example removed, the sentence added to rule 2, "An overdue loan cannot be renewed" added to
+    rule 3 with an example.
+ 9. THE EVIDENCE LOG. The tag [by hand] was too strong on the broken copies, which the assistant had worked out
+    alone. FIXED: tagged [by hand, later]. Four sentences claimed more than their code tested. FIXED.
+10. TESTS. 31 of its 55 broken copies of the tool passed all 131 tests. FIXED: a test for each that changes
+    anything; tests went from 131 to 169 and planted bugs from 112 to 161.
+
+THE SECOND READING: a strict review
+
+WHAT IT WAS ASKED. To judge the story and the rules file against the seven criteria by number, from its own
+reading; to rerun the tests, the planted bugs and the evidence script; to read each check's sentence against
+its code; and to say what PROOF.md must be honest about.
+
+ITS HEADLINE. "Approve with changes". No blocking finding.
+
+WHAT IT FOUND, and what was done.
+
+ 1. Two examples of rule 3 (a second renewal refused; a reserved book refused) only repeated the rule, though
+    each had a true Shows line. REMOVED by the participant's decision. The rules file's test was tightened.
+ 2. The 9.99 row broke the rules file's own sentence on tables. REMOVED (the same row as reader 1's).
+ 3. "On time" was decided by an example; edges of rule 3 were missing; Example 4.1 did not say how many books
+    the member had; Example 3.1 joined two conditions with "and" in one Given. CHANGED, all four.
+ 4. The count of vague words could be too high. Reproduced and FIXED.
+ 5. 8 of its 33 broken copies of the tool passed the tests. FIXED with reader 1's.
+ 6. Log sentences stronger than their code; behaviour SKILL.md did not mention; gaps in the list of vague
+    words. FIXED: sentences reworded, SKILL.md extended, seven words added (48 in all).
+
+After these two readings the story had 7 examples, not 9, and was counted by hand again before the tool was
+run on it.
+
+THE THIRD READING: the changed story, and the rest more briefly
+
+WHAT IT WAS ASKED. To judge the changed story first: every sum, every Shows line, what an example decides that
+its rule does not say. Then the rules file, the log, the tool and its tests, with its own hostile inputs and
+its own planted bugs.
+
+ITS HEADLINE. "Approve with changes". Nothing blocking. All sums right, the log reproduced, 169 tests passed.
+
+WHAT IT FOUND, and what was done.
+
+ 1. Examples 1.1 and 4.1 failed the rules file's own test ("must say something the rule's words do not") in the
+    way a removed example had. The participant KEPT both; the rules file was given a stated reason. Reader 4
+    then showed that the test itself was wrong; see below.
+ 2. "Overdue" was decided by Example 3.2, not by rule 3, and the allowed side of that edge was missing.
+    CHANGED by the participant's decision: rule 3 now says "A loan is overdue from the day after its due
+    date", and 3.2 is a table of 22 March (allowed) and 23 March (refused).
+ 3. The log said four examples were removed; the rules file names five. TRUE. FIXED: the log says five were
+    removed and four are kept word for word and put back.
+ 4. Started with its output closed, the tool printed a Python error with its folder. Reproduced and FIXED.
+ 5. A table of 30,000 rows took seconds. Reproduced and FIXED.
+ 6. Questions no rule answers: how a late day becomes a fine, the currency, whether a fine or a later
+    reservation affects a renewal. By the participant's decision the story now SAYS they are not on the page.
+ 7. A line-separator character hid a second outcome after a Then line, and the check passed it. FIXED: a story
+    that holds such a character is refused.
+ 8. Log tags and one check: "PASS" was tagged [by hand] though the tag's meaning did not list it; the path check
+    did not look for /home/. FIXED: the result was part of the by-hand answer and the meaning now says so; the
+    check looks for /home/ too.
+ 9. Steps behind a list mark or in capitals, outside an example, are not seen as steps. NOT FIXED: now a limit
+    in SKILL.md.
+10. SKILL.md said everything in a table cell is searched; column names are not. NOT CHANGED in the tool: a
+    column name is a name. SKILL.md now says so.
+11. 4 of its 21 broken copies of the tool passed the tests. Three FIXED with a test and a planted bug each. The
+    fourth changes nothing (Python already treats a line separator as not printable) and is written in
+    planted_bugs.py as not planted, with the reason.
+12. A long file name was shown whole. FIXED. The story said "real numbers" on a made-up page. FIXED.
+
+THE FOURTH READING: the story and the rules file only
+
+WHAT IT WAS ASKED. From the quest's text, the story and the rules file alone: to check every sum and date by
+hand, each Shows line and kind, what the rules leave open, whether two examples show the same thing, whether
+the story obeys the rules file and the rules file agrees with itself, and the seven criteria by number.
+
+ITS HEADLINE. "Pass with corrections". Nothing blocking or high. All sums and dates right; every example
+number in the rules file matches the story; no two examples show the same thing. Criteria 1, 2, 3, 4, 6 and 7
+met; criterion 5 "partly".
+
+WHAT IT FOUND, and what was done.
+
+ 1. The rules file contradicted itself: "the answer goes into the rule first, then the example shows it"
+    against "the Shows sentence must say something the rule's words do not". Followed strictly, the second
+    removes Examples 1.2 and 3.2. TRUE. CHANGED by the participant's decision: the test is now "something a
+    careful reader could get wrong from the rule's words alone", and the file says this is a judgement.
+ 2. The exception for edges named numbers only, not dates. GONE with 1: the exception is now part of the test.
+ 3. Examples 1.1, 1.2, 3.1 and 3.2 are true only if the member has no fines or the book is not reserved, and did
+    not say so. CHANGED by the participant's decision: one sentence under the "Examples" heading says it.
+ 4. More questions no rule answers: an overdue book and borrowing, a reserved book and borrowing, a due date
+    on a closed day, borrowing a returned book again at once. ADDED to the story's "Not on this page".
+ 5. Example 4.1 uses 10.01, which assumes fines move in hundredths; no rule said so. CHANGED: rule 4 says it.
+ 6. Examples 2.1 and 2.2 could be one table by the rules file's own sentence, and 2.1 is a boundary that also
+    shows a value. The rules file now SAYS both. The examples were not changed.
+ 7. Then lines use two styles: a state ("has 5 books on loan") and a decision ("the loan is allowed").
+    NOT CHANGED. In PROOF.md.
+ 8. The rules file's count of what readers found could not be confirmed from its text. FIXED: it names them.
+ 9. Rule 3's refusals for a second renewal and a reserved book have no example; a late return against a renewed
+    due date is shown nowhere. NOT CHANGED: the first two were removed on purpose. In PROOF.md.
+
+WHAT NO READER HAS SEEN. No reader read the fixes made after its own reading. Reader 3 saw the fixes for
+readers 1 and 2; reader 4 saw the story and rules file after reader 3's changes, and nothing else. Nobody but
+the assistant and the participant has seen what followed reader 4: the reworded test, the sentence under
+"Examples", the longer "Not on this page", the new sentence in rule 4. Nobody but the assistant has seen the
+tool fixes, tests and planted bugs made after reader 3. No reader saw PROOF.md, the README or this file.
+
+WHAT THIS RECORD IS WORTH. All four readers are sessions of the same AI model as the assistant that wrote the
+tool and most of the story's words. They share its blind spots more than a person would. Each reading found
+something the one before had passed, which says the next would too. What each reported is given here in the
+assistant's words.

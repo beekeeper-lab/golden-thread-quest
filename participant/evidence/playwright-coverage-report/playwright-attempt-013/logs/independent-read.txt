@@ -1,0 +1,134 @@
+An independent read of the coverage work, and what was done about it
+Written by hand by the assistant. It is an account, not the output of a tool.
+
+1. What this is
+
+One independent reader read the work before it was handed in. The reader was an AI given a copy of the
+files and no view of what the participant or the assistant thought of them. It was asked to find faults,
+not to confirm the work. It could read and search the files. It could not start an application, run a
+test, run the tools or write anywhere.
+
+It was given twelve files. Each is named here with the first 16 characters of its sha256, a fingerprint
+that changes if one character of the file changes. These are the files as they were BEFORE the fixes below.
+
+  coverage-data.md                        649610e4c47c4429
+  coverage-report.md                      9568b6738eb964d7
+  coverage-run.txt                        5bee70463e1805e2
+  coverage.config.ts                      91a62f88e56dc7fa
+  demo-app/server.mjs                     7c6bd60302ec91ed
+  demo-app/directory-server.broken.mjs    f108323bc0848024
+  directory-requirements.md               b00c2036d783d202
+  inventoried.spec.ts                     c517433267c6f7b0
+  tools/coverage.ts                       80817ed49d5a16df
+  tools/coverage-logic-check.ts           baee9140bf65f0a4
+  tools/coverage-results.ts               2122d079d6554445
+  tools/coverage-check.ts                 59dffac0164b6e70
+
+It was asked, in this order: whether each test listed against a part really checks that promise, and
+whether any requirement is split or classed wrongly; whether the coverage script can give a wrong class;
+whether a result can be recorded as passed when it did not pass, or the run record say "yes" when it
+should not; which claims the files do not support; and whether anything personal is in the files.
+
+2. The count
+
+34 numbered findings: 10 on the judgement calls, 9 on the coverage script, 9 on the results and run
+record scripts, 6 on claims, none on personal data. The reader said that no requirement's class was
+plainly wrong, that the sums, counts and fingerprints were all correct, and that it found no name, home
+path, address or credential. It called one class, DIR-02, generous.
+
+3. Findings acted on
+
+3.1 A failing test could be hidden. This was the serious one.
+  The coverage script looked only at tests listed against a part. Nothing made sure every test that ran
+  was listed. The assistant tried it on a changed copy of the data: DIR-T12 marked failed and taken out of
+  the two parts of DIR-03 that list it. The script reported DIR-03 as covered, exit code 0. That is what
+  criterion 6 forbids. It did not affect the report as it stood, where all twelve tests were listed.
+  Done: the script now refuses data in which a test that ran is listed against no part of the requirement
+  it names. Two checks were added and seen to fail before the change and pass after. The same changed copy
+  is now refused. The case is the first one in part 6 of the run record.
+
+3.2 The data file was read too forgivingly.
+  A table with no line of dashes lost its first row unseen. A mistyped test code became a test "not run".
+  Each error pushed a class down, not up, but neither was reported.
+  Done: eight rules, each with a check seen to fail first. Refused now: a table with no line of dashes; a
+  table the script does not know; a code of the wrong shape; two codes that differ only in their zeros;
+  data with no requirement; a manual record with no heading, nothing under its heading or no account; a
+  requirement of the requirements file left out or reworded; and results whose recorded fingerprints no
+  longer match the test file or the application on disk. Each was tried on a changed copy of the real data
+  and refused. Five of them are in part 6 of the run record.
+
+3.3 DIR-01, part a: "each" had been written as "a".
+  The requirement says "each with its name and its plan". The part said "a customer", and counted on
+  DIR-T01, which looks at one starting customer of four. The same test on the same customer had been
+  judged not enough for part b.
+  Done, by the participant's decision: the part now says "each", and DIR-T01 no longer counts toward it.
+  DIR-01 stays partial.
+
+3.4 The data had no way to say "this test tries one case".
+  Parts that a test tries on a sample were reported as "has no automated test", which was not true.
+  Done: a fifth column, Samples, in the parts table. A sample never makes a part count. A sample that
+  failed, or was not run, stops its part counting and blocks "manual". Five checks were added; four were
+  seen to fail first. The fifth, that a passing sample never lifts a class, passed from the start.
+  Five parts list a sample: DIR-01.a, DIR-01.b, DIR-01.d, DIR-04.b, DIR-05.b.
+
+3.5 DIR-02 was called covered, and both of its tests choose the plus plan.
+  An application that stored every customer as plus would pass DIR-T04 and DIR-T06.
+  Done, by the participant's decision: part b lists both tests as samples, one plan of two, and DIR-02
+  is partial. The summary went from 3 covered and 5 partial to 2 covered and 6 partial. The by-hand answer
+  held in the run record's script was changed from covered to partial for this reason, and a comment
+  beside it says so. It was a person's judgement that changed, not a tool disagreeing with the answer.
+
+3.6 The rule for universal words was written nowhere, and three limits had no note.
+  Done, by the participant's decision: the rule is written in section 2 of the data file. A test is a
+  sample when the requirement's own words range over a short, known list and the test tries only some of
+  it. A limit the words do not mention is a note. Notes were added to DIR-01.c, DIR-06.a and DIR-08.b, and
+  one to DIR-02.a about spaces at the ends of a name. No class changed. The participant considered making
+  DIR-06.a a sample, which would have made DIR-06 uncovered, and kept it as a note.
+
+3.7 Smaller points.
+  The report's definition of a note was wrong for most notes: reworded. Check 15 claimed to check every
+  class's count and did not: it does now. The run record said it held no time or date, and that a
+  temporary folder was removed, without checking either: both are checked now. An error reported by
+  Playwright outside any one test could have left results recorded as passed: the results script now
+  records nothing in that case. A report made from another data file named the wrong file: corrected. The
+  broken copy's heading overstated how like the original it is: corrected.
+
+4. Findings not acted on, and why
+
+  "Agreed by hand before anything was run" is the word of the people who did it. No file can show when
+     an answer was written. The run record shows only that the output equals answers held in its script.
+  Nothing in the files proves the manual check MAN-01 was done as written.
+  MAN-01 does not say which plan was chosen or which version of the application was checked. The record
+     is the participant's account and was left in the participant's words.
+  The link to MAN-01 assumes headings are turned into links the way GitHub does it.
+  Rows typed by hand between the two marker lines look the same as rows a run wrote. The fingerprints
+     now tie results to files, not to who wrote the rows.
+  DIR-11 is in the data file only, not in the requirements file. The data file says it was added for
+     this quest. The requirements file belongs to earlier work and was not changed.
+  A test that was skipped is recorded as "failed". This is the safe direction, and the results script's
+     heading says so.
+  That the application answering the tests is the one the script started is inferred from its start-up
+     line. No request confirms it. The reader rated this low.
+  The run record's own checks of criteria 3 and 5 are simple. Criterion 3 would pass if there were no
+     partial requirement at all. The coverage script's refusals, not these checks, carry the weight.
+  The count of checks in part 1 is read from the text Node prints. If Node changed that text the line
+     would say NO, not yes.
+  One case has no check of its own: a listed test not run, with a passed manual check on every part,
+     gives "manual". That follows the rule as written.
+
+5. What the assistant checked before acting
+
+  Nothing was changed on the reader's word alone. The hidden failing test, the missing line of dashes and
+  the mistyped code were each tried on a changed copy of the data and seen to happen. For each judgement
+  finding the tests named were read again in the test file: DIR-T01, DIR-T02 and DIR-T11 for DIR-01,
+  DIR-T04 and DIR-T06 for DIR-02, DIR-T07 and DIR-T08 for the two samples, DIR-T09 for DIR-06 and DIR-T10
+  for DIR-08. The reader's facts held in each case. Every change to the script was made check first.
+  The checks went from 24 to 42. Sixteen of the eighteen new ones were seen to fail before the change.
+
+6. What this read does not show
+
+  It was one reader and one pass, and it read the files as they were before the fixes. Nobody independent
+  has read the files as they are now. The changes are checked by the 42 checks and by the real run in
+  logs/coverage-run.txt, not by a second reader. One guard, the one for an error outside any test, rests
+  on the assistant's memory of how Playwright reports such errors. It did not trip on the real runs, one
+  of which had two failing tests. It has not been seen to trip on a real error of that kind.

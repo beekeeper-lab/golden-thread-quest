@@ -1,0 +1,135 @@
+Second round: the comparison of two more scorings, made with one rule of the rubric changed
+
+Made up: both applications are invented. The two scorers are AI sessions, not people.
+TWO SCORES AGREE when they differ by at most one level. A TEST AGREES only when all five of its criteria agree.
+A LARGE DIFFERENCE is one of more than one level.
+
+Why there is a second round. In the first round the two scorers agreed on every test, and their own notes said
+that where two levels fitted they had both taken the lower, as rule 3 of the rubric told them to. This round
+changes that one rule, to see how much of the agreement it had made. The first round's record is
+logs/agreement-run.txt and is left as it was.
+  Rule 3 in the first round:  When two levels both seem to fit, take the lower.
+  Rule 3 in this round:       When two levels both seem to fit, choose the one you judge closer, and begin the
+                              reason with "Between 2 and 3:", naming the two levels.
+  The rubric's heading lines also differ. They do not say what was being tried, but they do say "both scorers
+  of the second round", so a scorer could tell there was another scorer and an earlier round. Nothing else differs.
+
+1. The checks of the comparison's logic
+  $ node --test tools/agreement-check.mjs
+  checks 17, passed 17, failed 0. Expected: 17 checks, all passing.
+  That the checks fail when the logic is broken is shown in logs/planted-faults.txt.
+
+2. The files read, each with its fingerprint (the first 16 characters of its sha256)
+  participant/context/playwright/value-rubric-experiment.md   6462061e5bb500cc
+  participant/context/playwright/value-facts.md   84aa55a08f8b85ba
+  participant/context/playwright/scores-c.md   3aeeb60ca037b04a
+  participant/context/playwright/scores-d.md   248e495456b59bef
+
+  Each scoring has a header added by the assistant, then a line of three dashes, then the scorer's own file.
+  The header gives the fingerprint the scorer's file had when it came back, before it was opened or compared.
+  scorer C: header says 59c491a9aad4738c   the part below the line is now 59c491a9aad4738c   the same: yes
+  scorer D: header says 9cb2242d1bb8fa9d   the part below the line is now 9cb2242d1bb8fa9d   the same: yes
+
+3. Each scoring read: one score and one reason for every test on every criterion
+  tests 18, criteria 5, so 90 scores each.
+  scorer C: 90 scores, each with a reason.   scorer D: 90 scores, each with a reason.
+  A file with a score missing, given twice, not 1 to 4, or without a reason would have been refused here.
+
+4. Agreement (criterion 4)
+  By test: 18 of 18 (100%) of the tests have two scorings that differ by at most one level on every criterion.
+  By pair of scores: 90 of 90 (100%) differ by at most one level.
+  Of those, the same level exactly: 87 of 90 (97%).
+
+  By criterion, of the 18 tests:
+    A  what it protects                   within one level 18 of 18 (100%)  the same level 17 of 18 (94%)
+    B  what it would catch                within one level 18 of 18 (100%)  the same level 16 of 18 (89%)
+    C  whether its result can be trusted  within one level 18 of 18 (100%)  the same level 18 of 18 (100%)
+    D  what a failure tells you           within one level 18 of 18 (100%)  the same level 18 of 18 (100%)
+    E  what it costs                      within one level 18 of 18 (100%)  the same level 18 of 18 (100%)
+
+5. Every test: scorer C's level / scorer D's level on each criterion (criterion 2)
+  test       A     B     C     D     E     largest difference
+  DIR-T01    3/3   3/3   3/3   4/4   3/3   0
+  DIR-T02    3/3   3/3   3/3   3/3   4/4   0
+  DIR-T03    2/3   3/3   3/3   3/3   3/3   1
+  DIR-T04    4/4   3/3   3/3   4/4   4/4   0
+  DIR-T05    4/4   4/4   3/3   4/4   4/4   0
+  DIR-T06    4/4   3/3   3/3   3/3   3/3   0
+  DIR-T07    4/4   3/4   3/3   4/4   3/3   1
+  DIR-T08    4/4   3/4   3/3   4/4   3/3   1
+  DIR-T09    1/1   3/3   3/3   4/4   4/4   0
+  DIR-T10    2/2   3/3   3/3   3/3   2/2   0
+  DIR-T11    3/3   3/3   3/3   3/3   4/4   0
+  DIR-T12    4/4   4/4   3/3   4/4   4/4   0
+  ORD-2001   4/4   3/3   3/3   4/4   3/3   0
+  ORD-2002   4/4   3/3   1/1   4/4   3/3   0
+  ORD-2003   4/4   3/3   3/3   4/4   3/3   0
+  ORD-2004   4/4   3/3   3/3   4/4   3/3   0
+  ORD-2005   4/4   3/3   1/1   4/4   3/3   0
+  ORD-2006   4/4   3/3   2/2   4/4   3/3   0
+  The reason for each score is in the two scorings, beside the score.
+
+6. How often each scorer gave each level, by criterion
+  A rubric whose scorers put every test on the same level would agree and say nothing. This shows the spread.
+              scorer C: level 1  2  3  4      scorer D: level 1  2  3  4
+    A                      1  2  3 12                      1  1  4 12
+    B                      0  0 16  2                      0  0 14  4
+    C                      2  1 15  0                      2  1 15  0
+    D                      0  0  5 13                      0  0  5 13
+    E                      0  1 11  6                      0  1 11  6
+
+7. Three tests worked out by hand first
+  Chosen before any score was read. Their rows were read from the two files and compared by hand before this
+  script existed.
+  DIR-T10   by hand: A 2/2  B 3/3  C 3/3  D 3/3  E 2/2, largest 0   script: A 2/2  B 3/3  C 3/3  D 3/3  E 2/2, largest 0   AS AGREED BY HAND
+  ORD-2002  by hand: A 4/4  B 3/3  C 1/1  D 4/4  E 3/3, largest 0   script: A 4/4  B 3/3  C 1/1  D 4/4  E 3/3, largest 0   AS AGREED BY HAND
+  ORD-2005  by hand: A 4/4  B 3/3  C 1/1  D 4/4  E 3/3, largest 0   script: A 4/4  B 3/3  C 1/1  D 4/4  E 3/3, largest 0   AS AGREED BY HAND
+
+8. Each difference of more than one level, with both reasons and a note (criteria 5 and 6)
+  There is no file of notes.
+  Large differences between scorer C and scorer D: 0.
+  None. No test has scorer C and scorer D more than one level apart on any criterion. Scorers of different rounds are compared in part 10.
+
+9. Where two levels both fitted: reasons that begin "Between"
+  The changed rule asks a scorer to say so when two levels both fit. Each is a place the rubric did not decide.
+                 scorer C   scorer D   both on the same test
+    A                11         13         11
+    B                 7          6          5
+    C                 0          1          0
+    D                14         11         11
+    E                 1          0          0
+    all 90           33         31         27
+  Ties across more than one level: 2.
+    scorer C, ORD-2001 on B, gave 3: Between 1 and 3: line 39 checks the total's text exactly and only that, and the expected 120.00 agrees with the sum in the comment at line 38, though nothing here confirms what the order really holds.
+    scorer D, ORD-2002 on C, gave 1: Between 1 and 3: it failed 10 of 10, which is steady, but line 46 reads the text once without waiting and received "Order total: loading…", so it checks before the page is ready.
+
+10. The two rounds side by side
+  Every pairing of the four scorers. A and B had the first rule 3; C and D had the changed one.
+  pairing   tests agreeing      pairs within one level   pairs the same level   large differences
+  A and B   18 of 18 (100%)     90 of 90 (100%)          87 of 90 (97%)         0
+  A and C   18 of 18 (100%)     90 of 90 (100%)          75 of 90 (83%)         0
+  A and D   18 of 18 (100%)     90 of 90 (100%)          72 of 90 (80%)         0
+  B and C   18 of 18 (100%)     90 of 90 (100%)          74 of 90 (82%)         0
+  B and D   18 of 18 (100%)     90 of 90 (100%)          71 of 90 (79%)         0
+  C and D   18 of 18 (100%)     90 of 90 (100%)          87 of 90 (97%)         0
+
+  Large differences between scorers of different rounds (criteria 5 and 6): 0.
+  None.
+
+  Where the changed rule moved a score. For each criterion, of the 18 tests: how many both round-two scorers
+  put higher than both round-one scorers, and how many lower.
+    A  higher: 7 (DIR-T11, ORD-2001, ORD-2002, ORD-2003, ORD-2004, ORD-2005, ORD-2006)   lower: 0
+    B  higher: 2 (DIR-T05, DIR-T12)   lower: 0
+    C  higher: 0   lower: 0
+    D  higher: 5 (DIR-T01, DIR-T05, DIR-T07, DIR-T08, DIR-T12)   lower: 0
+    E  higher: 0   lower: 0
+
+What this record does not show:
+  - That either score is right. It compares two scorings with each other, not with the truth.
+  - That two people would agree as much. Both scorers are sessions of one AI model and read alike.
+  - That the second scorer could not have seen the first. How that was arranged is in scores-d.md.
+  - That a scorer did not know another scorer existed. The rubric and the fact sheet each say "both scorers".
+  - That each scoring is the file that came back. Its fingerprint and its text are in one file, both put there
+    by the assistant. The check in part 2 shows only that they still agree.
+
+RESULT: the comparison is complete. There was no large difference, so no note was needed

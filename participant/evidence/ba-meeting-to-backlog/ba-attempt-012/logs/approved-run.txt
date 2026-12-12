@@ -1,0 +1,93 @@
+The workflow after the approval
+Quest ba-meeting-to-backlog, attempt ba-attempt-012. Written by scripts/record_runs.py approved.
+This script ran no command that writes, and has no line that runs `approve`. The approval was made
+before it. The participant says they read the preview and typed the approval in their own terminal;
+the assistant did not run it. No file can show who typed a command: that part is the participant's word.
+
+STEP 1. The approval. The first line below is the command the participant was given to type. It is
+written out again by this script: the command line itself was not saved. The lines under it are what
+the command printed, saved at the time by `| tee` to logs/approval-as-typed.txt and copied here unchanged.
+
+$ python3 -B skills/ba-meeting-to-backlog/backlog.py approve --plan context/meeting-to-backlog/plan.json --backlog context/meeting-to-backlog/backlog.md --fingerprint 4f4662065691
+    APPROVED by fingerprint 4f4662065691, given on the command line.
+    WRITTEN  WRK-207  new item "Guest checkout: place an order without an account and get a receipt by email"  cites U-0002, U-0003, U-0004, U-0019
+    WRITTEN  WRK-208  new item "Guest checkout with an email address that already has an account"  cites U-0007, U-0008, U-0009, U-0010
+    WRITTEN  WRK-209  new item "Phone number on the shipping label only"  cites U-0013, U-0014
+    LINKED   WRK-201  existing item, one line added, no new item  cites U-0005, U-0006
+    The backlog held 6 items and now holds 9 items: 3 new items, 1 existing item linked.
+    sha256 of the backlog before: e4dff84286f12dffbd27750e2f0d8d9b3a64aab498f28ae4677e4957f977c6ea
+    sha256 of the backlog after:  888f4eeb59e3caf810ebcac669d5192e35c2406d09d5a474b7d44714feac54f8
+    HELD, not written: 5.
+    The plan that was approved is kept as approved-4f4662065691.json, beside the backlog.
+    [exit code not kept: `tee` does not pass it on]
+
+STEP 2. Every line by which the working backlog now differs from backlog-start.md.
+A line that starts with + was added. A line that starts with - would have been removed.
+
+    + - Linked: tr-2026-10-21-checkout-refinement#W-04 (U-0005, U-0006)
+    + ## WRK-207: Guest checkout: place an order without an account and get a receipt by email
+    + 
+    + - Status: open
+    + - Component: Checkout
+    + - Labels: guest-checkout
+    + - Source: tr-2026-10-21-checkout-refinement#U-0002; tr-2026-10-21-checkout-refinement#U-0003; tr-2026-10-21-checkout-refinement#U-0004; tr-2026-10-21-checkout-refinement#U-0019
+    + - Key: tr-2026-10-21-checkout-refinement#W-01/S1
+    + 
+    + A customer who has no account can place an order without making one, paying with a card and giving an email address and optionally a phone number, and gets a receipt by email.
+    + 
+    + Before release: what happens when a card is declined is not decided (the story's Q-03).
+    + 
+    + ## WRK-208: Guest checkout with an email address that already has an account
+    + 
+    + - Status: open
+    + - Component: Checkout
+    + - Labels: guest-checkout
+    + - Source: tr-2026-10-21-checkout-refinement#U-0007; tr-2026-10-21-checkout-refinement#U-0008; tr-2026-10-21-checkout-refinement#U-0009; tr-2026-10-21-checkout-refinement#U-0010
+    + - Key: tr-2026-10-21-checkout-refinement#W-01/S2
+    + 
+    + A guest whose email address already has an account can place an order without logging in. The order is not attached to that account until the customer says yes.
+    + 
+    + Not decided: what happens if the customer never answers the offer to link (the meeting's Q-01).
+    + 
+    + ## WRK-209: Phone number on the shipping label only
+    + 
+    + - Status: open
+    + - Component: Shipping label
+    + - Labels: carrier
+    + - Source: tr-2026-10-21-checkout-refinement#U-0013; tr-2026-10-21-checkout-refinement#U-0014
+    + - Key: tr-2026-10-21-checkout-refinement#W-03
+    + - Related: WRK-202
+    + 
+    + The phone number goes on the shipping label only, for the carrier, and is not used for marketing.
+    + 
+
+CHECKS
+
+ 1. ok     [earlier log] the fingerprint given in the approval, 4f4662065691, is the one the saved preview printed
+ 2. ok     [earlier log] the 25 lines with words that were added are exactly the 25 the saved preview showed with a + (the preview shows the link last; in the file it comes first)
+ 3. ok     [earlier log] 3 empty lines were added that the preview did not show: the one empty line that parts each of the 3 new items from the item before it
+ 4. ok     [the files] no line of the starting backlog was removed or changed
+ 5. ok     [tool's words] the approval says the backlog was e4dff84286f12dff... before, which is backlog-start.md, and 888f4eeb59e3caf8... after, which is the working backlog now
+ 6. ok     [by hand] the backlog holds 9 items: the 6 it had, and WRK-207, WRK-208, WRK-209
+ 7. ok     [by hand] WRK-207 is W-01/S1 and cites U-0002, U-0003, U-0004, U-0019
+ 8. ok     [by hand] WRK-208 is W-01/S2 and cites U-0007, U-0008, U-0009, U-0010
+ 9. ok     [by hand] WRK-209 is W-03 and cites U-0013, U-0014
+10. ok     [the files] each of the 10 citations on the new items names this transcript and a line that is in the record context/transcripts/sample-meeting.md
+11. ok     [by hand] WRK-209 names the related item WRK-202
+12. ok     [by hand] the existing WRK-201 carries the line: Linked: tr-2026-10-21-checkout-refinement#W-04 (U-0005, U-0006)
+13. ok     [the files] U-0005 and U-0006 are lines of the record
+14. ok     [by hand] the staging-receipts work is in the backlog once, as WRK-201: it was linked, not created again
+15. ok     [by hand] none of the five held items is in the backlog
+16. ok     [by hand] no item of the backlog cites U-0016, the line with the order
+17. ok     [the files] WRK-204, the backlog item with the order, is as it was
+18. ok     [tool's words] the approval's last line says the approved plan is kept as approved-4f4662065691.json, and that file is beside the backlog
+19. ok     [the files] the fingerprint that was given, 4f4662065691, is the one this script works out, with its own lines, from the kept plan and backlog-start.md
+20. ok     [the files] the kept plan was made from this meeting's record and from backlog-start.md, as they are now
+21. ok     [by hand] the kept plan holds the four changes agreed by hand, each with its lines of the meeting, and no other change
+22. ok     [by hand] the kept plan holds the five held items agreed by hand, and no other
+23. ok     [the files] logs/plan-as-approved.json is a copy, byte for byte, of the kept plan (sha256 c4644ffa30ee4182...)
+
+23 checks, 0 failed.
+What this log cannot show: who typed the approval, or that the preview was read first.
+The kept plan is an ordinary file. This log shows it fits the fingerprint that was given; it does not
+show the file could not have been changed and the fingerprint worked out anew by someone with both.

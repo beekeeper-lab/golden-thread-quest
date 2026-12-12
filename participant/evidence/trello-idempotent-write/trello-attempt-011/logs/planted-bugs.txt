@@ -1,0 +1,374 @@
+Planted bugs in a copy of participant/skills/trello-idempotent-write/write.py. trello-idempotent-write, attempt trello-attempt-011
+Recorded by scripts/planted_bugs.py. One bug at a time is planted in a fresh copy of the tool's folder, in a temporary folder, and the tests are run
+against the copy. CAUGHT means at least one test failed. The real tool is not changed.
+
+First, with no bug planted, the tests against the copy: OK
+
+ 1. CAUGHT  the key line is not sent with the card: it would have to be added in a second call
+            FAILED (failures=42, errors=15): test_a_call_that_gets_no_answer_and_was_not_done_stops_the_run_and_is_not_offered_again_until_a_person_has_looked, test_a_call_that_is_done_and_gets_no_answer_is_found_by_reading_and_the_run_goes_on ...
+ 2. CAUGHT  the key line is put first in the description, not last
+            FAILED (failures=4): test_a_live_confirm_sends_the_six_calls_as_json_and_needs_a_terminal, test_it_shows_the_board_the_list_the_card_and_every_step_and_writes_nothing ...
+ 3. CAUGHT  a key may be any text
+            FAILED (failures=1): test_what_a_key_may_be
+ 4. CAUGHT  a key may be five characters
+            FAILED (failures=1): test_what_a_key_may_be
+ 5. CAUGHT  a key may be longer than forty characters
+            FAILED (failures=1): test_what_a_key_may_be
+ 6. CAUGHT  a description may hold a key line of its own
+            FAILED (failures=1): test_a_description_may_not_hold_a_key_line_of_its_own
+ 7. CAUGHT  the note of the key is not written before the create is sent
+            FAILED (failures=3, errors=1): test_a_create_that_was_done_and_not_answered_and_is_slow_to_show_never_leads_to_a_second_card, test_a_key_begun_on_one_board_is_not_used_on_another ...
+ 8. CAUGHT  the card's id is not noted when Trello gives it
+            FAILED (failures=2): test_a_card_that_trello_accepted_and_does_not_show_at_once_is_waited_for, test_a_card_trello_accepted_that_is_slow_to_show_is_not_said_to_have_lost_its_key_line
+ 9. CAUGHT  a key line with words after it is taken for the key line
+            FAILED (failures=3): test_a_card_that_mentions_the_key_and_not_as_the_key_line, test_how_a_description_is_read_for_a_key ...
+10. CAUGHT  the key anywhere in a description is taken for the key line
+            FAILED (failures=3): test_a_card_that_mentions_the_key_and_not_as_the_key_line, test_how_a_description_is_read_for_a_key ...
+11. CAUGHT  a key line with spaces around it is not found
+            FAILED (failures=2): test_how_a_description_is_read_for_a_key, test_the_description_edited_around_the_key_line_still_finds_the_card_and_is_left_as_it_is
+12. CAUGHT  a key line is found only if it is the last line
+            FAILED (failures=2): test_how_a_description_is_read_for_a_key, test_the_description_edited_around_the_key_line_still_finds_the_card_and_is_left_as_it_is
+13. CAUGHT  a card that only mentions the key is ignored
+            FAILED (failures=2): test_a_card_that_mentions_the_key_and_not_as_the_key_line, test_how_a_description_is_read_for_a_key
+14. CAUGHT  archived cards are not searched
+            FAILED (failures=7): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired, test_a_search_that_cannot_be_completed_allows_nothing ...
+15. CAUGHT  a search that Trello did not answer is taken to have found nothing
+            FAILED (failures=1): test_a_search_that_cannot_be_completed_allows_nothing
+16. CAUGHT  a board with as many cards as are read at once is taken to have been read whole
+            FAILED (failures=1): test_a_search_that_cannot_be_completed_allows_nothing
+17. CAUGHT  a board with exactly as many cards as the limit is taken to have been read whole
+            FAILED (failures=1): test_a_search_that_cannot_be_completed_allows_nothing
+18. CAUGHT  a card whose description Trello did not give is skipped
+            FAILED (failures=2): test_a_search_that_cannot_be_completed_allows_nothing, test_a_search_that_names_a_card_of_another_board_is_not_believed
+19. CAUGHT  one card named twice in Trello's list is accepted
+            FAILED (failures=1): test_a_search_that_cannot_be_completed_allows_nothing
+20. CAUGHT  a card that mentions the key does not stop the run
+            FAILED (failures=1): test_a_card_that_mentions_the_key_and_not_as_the_key_line
+21. CAUGHT  two cards with the key: the first is taken
+            FAILED (failures=1): test_two_cards_with_the_key
+22. CAUGHT  a read that fails is taken as a refusal, not as not knowing
+            FAILED (failures=1): test_a_search_that_cannot_be_completed_allows_nothing
+23. CAUGHT  a card this computer noted, and that no longer carries the key, is forgotten and a new one offered
+            FAILED (failures=3): test_a_card_trello_accepted_that_is_slow_to_show_is_not_said_to_have_lost_its_key_line, test_the_key_line_edited_out_is_not_found_and_with_the_note_lost_too_a_second_card_would_be_made ...
+24. CAUGHT  the note naming another card than the board's is ignored
+            FAILED (failures=1): test_the_note_and_the_board_name_different_cards
+25. CAUGHT  a note that cannot be read is taken as no note
+            FAILED (failures=1): test_a_note_that_cannot_be_read_stops_the_run
+26. CAUGHT  a note of another key is accepted
+            FAILED (failures=1): test_a_note_that_cannot_be_read_stops_the_run
+27. CAUGHT  a lost card is always said to have been deleted
+            FAILED (failures=3): test_a_card_trello_accepted_that_is_slow_to_show_is_not_said_to_have_lost_its_key_line, test_the_key_line_edited_out_is_not_found_and_with_the_note_lost_too_a_second_card_would_be_made ...
+28. CAUGHT  a card moved to another board is said to have lost its key line
+            FAILED (failures=1): test_this_computer_remembers_a_card_and_none_on_the_board_carries_the_key
+29. CAUGHT  an archived card is completed
+            FAILED (failures=4): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired, test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked ...
+30. CAUGHT  a card moved to another list is completed
+            FAILED (failures=2): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired, test_it_is_refused_when_missing_wrong_altered_old_or_used
+31. CAUGHT  a card with another title is completed
+            FAILED (failures=4): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired, test_a_request_corrected_after_an_interruption_finds_the_card_and_stops ...
+32. CAUGHT  the card's own title is saved with the refusal
+            FAILED (failures=1): test_what_is_on_the_card_and_not_in_the_request_is_shown_and_not_saved
+33. CAUGHT  an edited description is not said
+            FAILED (failures=1): test_the_description_edited_around_the_key_line_still_finds_the_card_and_is_left_as_it_is
+34. CAUGHT  an edited description stops the run
+            FAILED (failures=4): test_a_card_that_appears_with_the_key_after_the_preview_stops_the_create, test_a_card_with_the_key_appearing_while_the_confirmation_makes_its_checks_is_seen_before_the_create ...
+35. CAUGHT  a checklist the request does not have is ignored
+            FAILED (failures=1): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired
+36. CAUGHT  the checklist there twice: the first is used
+            FAILED (failures=1): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired
+37. CAUGHT  a checklist with the name in other capitals is taken for the checklist
+            FAILED (failures=1): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired
+38. CAUGHT  an item there twice is taken as there
+            FAILED (failures=1): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired
+39. CAUGHT  an item the request does not have is ignored
+            FAILED (failures=2): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired, test_a_request_corrected_after_an_interruption_finds_the_card_and_stops
+40. CAUGHT  a ticked item is taken as missing
+            FAILED (failures=1): test_an_item_ticked_by_a_person_counts_as_there_and_stays_ticked
+41. CAUGHT  a ticked item is not said
+            FAILED (failures=1): test_an_item_ticked_by_a_person_counts_as_there_and_stays_ticked
+42. CAUGHT  a label the request does not have is ignored
+            FAILED (failures=1): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired
+43. CAUGHT  a label on the card is not seen, and would be attached again
+            FAILED (failures=36): test_a_call_that_gets_no_answer_and_was_not_done_stops_the_run_and_is_not_offered_again_until_a_person_has_looked, test_a_call_that_is_done_and_gets_no_answer_is_found_by_reading_and_the_run_goes_on ...
+44. CAUGHT  a card that disagrees with the request is completed anyway
+            FAILED (failures=6): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired, test_a_finished_card_given_a_second_key_line_is_not_taken_for_the_second_keys_write ...
+45. CAUGHT  every step is taken as to do, though the card is there
+            FAILED (failures=20): test_a_call_that_gets_no_answer_and_was_not_done_stops_the_run_and_is_not_offered_again_until_a_person_has_looked, test_a_card_trello_accepted_that_is_slow_to_show_is_not_said_to_have_lost_its_key_line ...
+46. CAUGHT  a complete write is offered again
+            FAILED (failures=3): test_a_complete_write_run_again_has_nothing_to_do_and_no_fingerprint, test_a_program_that_is_really_killed_after_a_call_leaves_a_claim_and_the_rerun_takes_it_over ...
+47. CAUGHT  the items are sent before the checklist's own step
+            FAILED (failures=25, errors=2): test_a_call_that_gets_no_answer_and_was_not_done_stops_the_run_and_is_not_offered_again_until_a_person_has_looked, test_a_call_that_is_done_and_gets_no_answer_is_found_by_reading_and_the_run_goes_on ...
+48. CAUGHT  a step that is there is done again
+            FAILED (failures=19): test_a_call_that_gets_no_answer_and_was_not_done_stops_the_run_and_is_not_offered_again_until_a_person_has_looked, test_a_card_trello_accepted_that_is_slow_to_show_is_not_said_to_have_lost_its_key_line ...
+49. CAUGHT  a board that is not on the allowlist is written to
+            FAILED (failures=2): test_a_board_that_is_not_on_the_allowlist_a_public_board_and_a_closed_one, test_the_allowlist_is_checked_again_at_the_confirmation
+50. CAUGHT  a public board is written to
+            FAILED (failures=1): test_a_board_that_is_not_on_the_allowlist_a_public_board_and_a_closed_one
+51. CAUGHT  an archived list is written to
+            FAILED (failures=1): test_a_board_that_is_not_on_the_allowlist_a_public_board_and_a_closed_one
+52. CAUGHT  a closed board is written to
+            FAILED (failures=1): test_a_board_that_is_not_on_the_allowlist_a_public_board_and_a_closed_one
+53. CAUGHT  an observer may write
+            FAILED (failures=1): test_a_token_or_a_member_that_may_not_write
+54. CAUGHT  someone who is not on the board may write
+            FAILED (failures=1): test_a_token_or_a_member_that_may_not_write
+55. CAUGHT  a token without write scope is not refused
+            FAILED (failures=2): test_a_token_or_a_member_that_may_not_write, test_what_the_token_may_do_changing_after_the_preview_stops_the_confirmation
+56. CAUGHT  a colour the board has two labels of: the first is taken
+            FAILED (failures=1): test_a_label_must_be_on_the_board_already_and_once
+57. CAUGHT  a colour the board has no label of is not refused
+            FAILED (failures=1): test_a_label_must_be_on_the_board_already_and_once
+58. CAUGHT  text that looks like a secret is not looked for
+            FAILED (failures=1): test_text_that_looks_like_a_secret_is_refused_before_trello_is_asked
+59. CAUGHT  the items are not searched for a secret
+            FAILED (failures=1): test_text_that_looks_like_a_secret_is_refused_before_trello_is_asked
+60. CAUGHT  the description is not searched for a secret
+            FAILED (failures=1): test_text_that_looks_like_a_secret_is_refused_before_trello_is_asked
+61. CAUGHT  two items that differ only in capitals are accepted
+            FAILED (failures=1): test_the_request_must_be_what_a_request_is
+62. CAUGHT  a request may have more in it than a request has
+            FAILED (failures=1): test_the_request_must_be_what_a_request_is
+63. CAUGHT  a list may be named by anything
+            FAILED (failures=1): test_the_request_must_be_what_a_request_is
+64. CAUGHT  a title may hold a character that cannot be seen
+            FAILED (failures=1): test_the_request_must_be_what_a_request_is
+65. CAUGHT  eleven items are accepted
+            FAILED (failures=1): test_the_request_must_be_what_a_request_is
+66. CAUGHT  six labels are accepted
+            FAILED (failures=1): test_a_label_must_be_on_the_board_already_and_once
+67. CAUGHT  a preview that sees the board change while it is made is issued
+            FAILED (failures=1): test_a_change_while_the_preview_is_made_gives_no_preview
+68. CAUGHT  a complete write is given a fingerprint
+            FAILED (failures=2): test_a_complete_write_run_again_has_nothing_to_do_and_no_fingerprint, test_killed_after_each_call_was_done_the_run_says_so_and_the_rerun_completes
+69. CAUGHT  the member's id is saved
+            FAILED (failures=1): test_other_peoples_text_and_the_members_id_are_shown_and_not_saved
+70. CAUGHT  the board's name is saved
+            FAILED (failures=1): test_other_peoples_text_and_the_members_id_are_shown_and_not_saved
+71. CAUGHT  the list's name is saved
+            FAILED (failures=1): test_other_peoples_text_and_the_members_id_are_shown_and_not_saved
+72. CAUGHT  the preview does not say that no card would be created
+            FAILED (failures=1): test_stopped_after_the_card_the_rerun_finds_it_and_does_only_the_rest
+73. CAUGHT  the time limit shown is not the one enforced
+            FAILED (failures=1): test_the_time_limit_shown_is_the_one_enforced_and_only_confirm_is_given_a_way_to_write
+74. CAUGHT  a confirmation needs no fingerprint
+            FAILED (failures=1): test_it_is_refused_when_missing_wrong_altered_old_or_used
+75. CAUGHT  a confirmation needs no name
+            FAILED (failures=1): test_it_is_refused_when_missing_wrong_altered_old_or_used
+76. CAUGHT  an email address is accepted as the confirmer's name
+            FAILED (failures=1): test_it_is_refused_when_missing_wrong_altered_old_or_used
+77. CAUGHT  a preview of any age is confirmed
+            FAILED (failures=1): test_it_is_refused_when_missing_wrong_altered_old_or_used
+78. CAUGHT  a preview is refused at the limit, not over it
+            FAILED (failures=1): test_it_is_refused_when_missing_wrong_altered_old_or_used
+79. CAUGHT  a used preview is confirmed again
+            FAILED (failures=6): test_a_program_that_is_really_killed_after_a_call_leaves_a_claim_and_the_rerun_takes_it_over, test_a_refusal_before_anything_was_sent_uses_up_the_fingerprint_all_the_same ...
+80. CAUGHT  an altered saved preview is confirmed
+            FAILED (failures=1): test_it_is_refused_when_missing_wrong_altered_old_or_used
+81. CAUGHT  a preview is not marked as used when the writing begins
+            FAILED (failures=2): test_a_program_that_is_really_killed_after_a_call_leaves_a_claim_and_the_rerun_takes_it_over, test_a_run_that_dies_outright_after_a_call_leaves_its_preview_marked_as_used
+82. CAUGHT  a preview made for another request is confirmed
+            FAILED (failures=1): test_a_request_that_differs_from_the_preview_is_refused
+83. CAUGHT  what the request works out to now is not compared with the preview
+            FAILED (failures=5): test_a_card_that_appears_with_the_key_after_the_preview_stops_the_create, test_a_step_done_by_someone_else_after_the_preview_stops_the_run ...
+84. CAUGHT  a card that has appeared with the key since the preview is not noticed
+            FAILED (failures=2): test_a_card_that_appears_with_the_key_after_the_preview_stops_the_create, test_an_older_preview_confirmed_after_the_write_was_completed_is_refused
+85. CAUGHT  a card that has changed since the preview is not noticed
+            FAILED (failures=1): test_a_step_done_by_someone_else_after_the_preview_stops_the_run
+86. CAUGHT  another allowlist file than the preview's is accepted
+            FAILED (failures=1): test_the_allowlist_is_checked_again_at_the_confirmation
+87. CAUGHT  a change in what the token may do is not noticed
+            FAILED (failures=1): test_what_the_token_may_do_changing_after_the_preview_stops_the_confirmation
+88. CAUGHT  two runs may confirm one key at the same moment
+            FAILED (failures=4, errors=1): test_a_claim_is_taken_over_only_from_a_run_that_is_dead_or_has_been_silent_for_ten_minutes, test_a_program_that_is_really_killed_after_a_call_leaves_a_claim_and_the_rerun_takes_it_over ...
+89. CAUGHT  a real write needs no terminal
+            FAILED (failures=1): test_a_live_confirm_sends_the_six_calls_as_json_and_needs_a_terminal
+90. CAUGHT  the preview command is given a way to write
+            FAILED (failures=1): test_the_time_limit_shown_is_the_one_enforced_and_only_confirm_is_given_a_way_to_write
+91. CAUGHT  Trello is not read again before a call
+            FAILED (failures=3): test_a_card_with_the_key_appearing_while_the_confirmation_makes_its_checks_is_seen_before_the_create, test_something_added_to_the_card_between_two_steps_stops_the_run_part_way ...
+92. CAUGHT  the board is not searched again before the card is created
+            FAILED (failures=2): test_a_card_with_the_key_appearing_while_the_confirmation_makes_its_checks_is_seen_before_the_create, test_two_cards_with_the_key_appearing_just_before_the_create_stop_it
+93. CAUGHT  the card is not checked for its key line before a later step
+            FAILED (failures=1): test_the_card_changed_between_two_steps_stops_the_run
+94. CAUGHT  a second card taking the key during the run is not noticed
+            FAILED (failures=1): test_the_card_changed_between_two_steps_stops_the_run
+95. CAUGHT  the card disagreeing with the request during the run is not noticed
+            FAILED (failures=1): test_the_card_changed_between_two_steps_stops_the_run
+96. CAUGHT  a change before anything was sent is reported as a write part done
+            FAILED (failures=4): test_a_card_with_the_key_appearing_while_the_confirmation_makes_its_checks_is_seen_before_the_create, test_a_refusal_before_anything_was_sent_uses_up_the_fingerprint_all_the_same ...
+97. CAUGHT  a call that got no answer is sent again
+            FAILED (failures=7): test_a_call_that_gets_no_answer_and_was_not_done_stops_the_run_and_is_not_offered_again_until_a_person_has_looked, test_a_call_that_is_done_and_gets_no_answer_is_found_by_reading_and_the_run_goes_on ...
+98. CAUGHT  a call that got no answer and is not there is taken as done
+            FAILED (failures=3): test_a_call_that_gets_no_answer_and_was_not_done_stops_the_run_and_is_not_offered_again_until_a_person_has_looked, test_a_card_that_trello_accepted_and_does_not_show_at_once_is_waited_for ...
+99. CAUGHT  Trello is read only once after a call it accepted
+            FAILED (failures=1): test_a_card_that_trello_accepted_and_does_not_show_at_once_is_waited_for
+100. CAUGHT  Trello is not waited for between reads: the tool gives up as soon as a card does not show
+            FAILED (failures=1): test_a_card_that_trello_accepted_and_does_not_show_at_once_is_waited_for
+101. CAUGHT  a refused step after others were done is reported as nothing written
+            FAILED (failures=1): test_trello_refusing_a_step
+102. CAUGHT  an answer that does not say is taken as a refusal
+            FAILED (failures=1): test_an_answer_that_does_not_say
+103. CAUGHT  an answer of 201 is taken as done
+            FAILED (failures=1): test_an_answer_that_does_not_say
+104. CAUGHT  the thing read back need not be the one Trello answered with
+            FAILED (failures=1): test_the_thing_read_back_must_be_the_one_trello_answered_with
+105. CAUGHT  the planned stop does not stop
+            FAILED (failures=23): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired, test_a_card_that_mentions_the_key_and_not_as_the_key_line ...
+106. CAUGHT  the planned stop is reported as a refusal with nothing written
+            FAILED (failures=23): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired, test_a_card_that_mentions_the_key_and_not_as_the_key_line ...
+107. CAUGHT  an interruption after a call is reported as nothing sent
+            FAILED (failures=3): test_a_create_that_was_done_and_not_answered_and_is_slow_to_show_never_leads_to_a_second_card, test_a_key_begun_on_one_board_is_not_used_on_another ...
+108. CAUGHT  the program failing after a call is reported as nothing sent
+            FAILED (failures=1): test_the_program_failing_after_a_call_says_the_write_may_be_part_done
+109. CAUGHT  a run stopped part way leaves its preview open to be confirmed again
+            FAILED (failures=2): test_a_refusal_before_anything_was_sent_uses_up_the_fingerprint_all_the_same, test_stopped_after_the_card_the_rerun_finds_it_and_does_only_the_rest
+110. CAUGHT  a read-back that is not as asked is reported as all done
+            FAILED (failures=1): test_the_card_changed_after_the_last_call_does_not_read_back_as_asked
+111. CAUGHT  the result record of a stopped run is not saved
+            FAILED (failures=5, errors=1): test_a_call_that_gets_no_answer_and_was_not_done_stops_the_run_and_is_not_offered_again_until_a_person_has_looked, test_a_create_that_gets_no_answer_is_never_offered_again_by_the_workflow_itself ...
+112. CAUGHT  the result record says complete when the run stopped part way
+            FAILED (failures=3): test_a_stopped_runs_record_is_saved_and_says_where_it_stopped, test_something_added_to_the_card_between_two_steps_stops_the_run_part_way ...
+113. CAUGHT  a step found there is recorded as done by this run
+            FAILED (failures=1): test_a_resumed_runs_record_says_which_steps_were_there_before_it
+114. CAUGHT  a call sent and not read back is recorded as not done
+            FAILED (failures=1): test_killed_after_each_call_was_done_the_run_says_so_and_the_rerun_completes
+115. CAUGHT  the result record is saved before the output is searched for credentials
+            FAILED (failures=2): test_a_credential_in_the_output_stops_the_output_and_says_if_a_write_was_sent, test_a_result_record_that_cannot_be_saved_does_not_hide_what_was_done
+116. CAUGHT  the output is not searched for the key and the token
+            FAILED (failures=1): test_a_credential_in_the_output_stops_the_output_and_says_if_a_write_was_sent
+117. CAUGHT  the live connection will post anything
+            FAILED (failures=1): test_the_live_connection_will_post_nothing_but_the_four_calls
+118. CAUGHT  a write may carry more than it needs
+            FAILED (failures=1): test_the_live_connection_will_post_nothing_but_the_four_calls
+119. CAUGHT  a card may be put at the top
+            FAILED (failures=1): test_the_live_connection_will_post_nothing_but_the_four_calls
+120. CAUGHT  the key and token are sent in the address
+            FAILED (failures=2): test_a_live_confirm_sends_the_six_calls_as_json_and_needs_a_terminal, test_the_key_and_token_go_in_a_header_and_never_in_an_address_except_the_tokens_own_which_is_not_shown
+121. CAUGHT  the address that holds the token is shown
+            FAILED (failures=3): test_a_credential_in_the_output_stops_the_output_and_says_if_a_write_was_sent, test_a_live_confirm_sends_the_six_calls_as_json_and_needs_a_terminal ...
+122. CAUGHT  a log may be saved inside the state folder
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+123. CAUGHT  a file that is not the tool's own is written over
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+124. CAUGHT  a log that begins CANNOT TELL is not known as the tool's own
+            FAILED (failures=1): test_a_place_that_is_not_the_tools_to_write_is_refused_before_trello_is_asked
+125. CAUGHT  the last read-back does not check the title
+            FAILED (failures=1): test_the_card_changed_after_the_last_call_does_not_read_back_as_asked
+126. CAUGHT  the last read-back does not check the checklist's items
+            FAILED (failures=1): test_the_card_changed_after_the_last_call_does_not_read_back_as_asked
+127. CAUGHT  the last read-back does not check the labels
+            FAILED (failures=1): test_the_card_changed_after_the_last_call_does_not_read_back_as_asked
+128. CAUGHT  the last read-back does not check that one card carries the key
+            FAILED (failures=1): test_the_card_changed_after_the_last_call_does_not_read_back_as_asked
+129. CAUGHT  the last read-back takes any description as the one previewed
+            FAILED (failures=1): test_the_card_changed_after_the_last_call_does_not_read_back_as_asked
+130. CAUGHT  a key needs no digit
+            FAILED (failures=1): test_what_a_key_may_be
+131. CAUGHT  a key may have two dashes together, or end in one
+            FAILED (failures=1): test_what_a_key_may_be
+132. CAUGHT  a longer key that begins with this one is taken for a mention of it
+            FAILED (failures=2): test_how_a_description_is_read_for_a_key, test_keys_that_begin_alike_do_not_stand_in_each_others_way
+133. CAUGHT  a key with a Markdown editor's backslashes in it is not seen
+            FAILED (failures=1): test_how_a_description_is_read_for_a_key
+134. CAUGHT  a key written in capitals or with another kind of dash is not seen
+            FAILED (failures=2): test_a_card_that_mentions_the_key_and_not_as_the_key_line, test_how_a_description_is_read_for_a_key
+135. CAUGHT  a call that may have happened is forgotten: a search that finds nothing is believed
+            FAILED (failures=5): test_a_call_that_gets_no_answer_and_was_not_done_stops_the_run_and_is_not_offered_again_until_a_person_has_looked, test_a_create_that_gets_no_answer_is_never_offered_again_by_the_workflow_itself ...
+136. CAUGHT  a call that got no answer is taken as one Trello refused
+            FAILED (failures=4): test_a_call_that_gets_no_answer_and_was_not_done_stops_the_run_and_is_not_offered_again_until_a_person_has_looked, test_a_create_that_gets_no_answer_is_never_offered_again_by_the_workflow_itself ...
+137. CAUGHT  a call the run died after sending is taken as never sent
+            FAILED (failures=1): test_a_create_that_was_done_and_not_answered_and_is_slow_to_show_never_leads_to_a_second_card
+138. CAUGHT  an answer that does not say is taken as a refusal when the next preview is made
+            FAILED (failures=1): test_an_answer_that_does_not_say
+139. CAUGHT  a refusal by Trello is taken as not knowing, and stops every later run
+            FAILED (failures=1): test_trello_refusing_a_step
+140. CAUGHT  a call that may have happened still blocks the run after the thing has shown
+            FAILED (failures=7): test_a_create_that_was_done_and_not_answered_and_is_slow_to_show_never_leads_to_a_second_card, test_a_program_that_is_really_killed_after_a_call_leaves_a_claim_and_the_rerun_takes_it_over ...
+141. CAUGHT  an earlier call for a step counts, though a later one for it was answered
+            FAILED (failures=7): test_a_create_that_was_done_and_not_answered_and_is_slow_to_show_never_leads_to_a_second_card, test_a_program_that_is_really_killed_after_a_call_leaves_a_claim_and_the_rerun_takes_it_over ...
+142. CAUGHT  only a call for the card is remembered as one that may have happened
+            FAILED (failures=3): test_a_call_that_gets_no_answer_and_was_not_done_stops_the_run_and_is_not_offered_again_until_a_person_has_looked, test_a_step_that_got_no_answer_and_arrives_later_is_found_and_not_sent_again ...
+143. CAUGHT  a write begun on another board is carried on with on this one
+            FAILED (failures=1): test_a_key_begun_on_one_board_is_not_used_on_another
+144. CAUGHT  the board a write is begun on is not noted
+            FAILED (failures=3): test_a_key_begun_on_one_board_is_not_used_on_another, test_a_resumed_run_keeps_what_this_computer_noted_before ...
+145. CAUGHT  a card that has not yet shown among the board's cards is said to have lost its key line
+            FAILED (failures=1): test_a_card_trello_accepted_that_is_slow_to_show_is_not_said_to_have_lost_its_key_line
+146. CAUGHT  a card with a key line for another key as well is completed
+            FAILED (failures=2): test_a_card_that_disagrees_with_the_request_is_found_and_not_repaired, test_a_finished_card_given_a_second_key_line_is_not_taken_for_the_second_keys_write
+147. CAUGHT  the list is not read again before the card is created
+            FAILED (failures=2): test_a_refusal_before_anything_was_sent_uses_up_the_fingerprint_all_the_same, test_the_list_moved_to_another_board_while_the_confirmation_makes_its_checks_is_seen_before_the_create
+148. CAUGHT  the claim is not checked before each call
+            FAILED (failures=2): test_a_run_that_is_working_keeps_its_claim_fresh, test_a_run_whose_claim_is_taken_while_it_is_paused_sends_nothing_more
+149. CAUGHT  the claim's time is not brought up to now before each call
+            FAILED (failures=1): test_a_run_that_is_working_keeps_its_claim_fresh
+150. CAUGHT  the member's id is kept in the saved preview
+            FAILED (failures=1): test_other_peoples_text_and_the_members_id_are_shown_and_not_saved
+151. CAUGHT  a note that does not say which board is accepted
+            FAILED (failures=1): test_a_note_that_cannot_be_read_stops_the_run
+152. CAUGHT  a card not yet among the board's cards, read during the run, is taken as gone for good
+            FAILED (failures=1): test_a_card_that_trello_accepted_and_does_not_show_at_once_is_waited_for
+153. CAUGHT  every step done and not read back as asked is recorded as stopped part way
+            FAILED (failures=1): test_the_card_changed_after_the_last_call_does_not_read_back_as_asked
+154. CAUGHT  a claim left by a program that was killed is not taken over
+            FAILED (failures=1): test_a_program_that_is_really_killed_after_a_call_leaves_a_claim_and_the_rerun_takes_it_over
+155. CAUGHT  a claim is taken over from a run that is still working
+            FAILED (failures=2): test_a_claim_is_taken_over_only_from_a_run_that_is_dead_or_has_been_silent_for_ten_minutes, test_one_run_at_a_time_may_confirm_a_key
+156. CAUGHT  a claim is never taken over, however long its run has been silent
+            FAILED (failures=1): test_a_claim_is_taken_over_only_from_a_run_that_is_dead_or_has_been_silent_for_ten_minutes
+157. CAUGHT  a claim that cannot be read is taken over
+            FAILED (failures=1): test_a_claim_is_taken_over_only_from_a_run_that_is_dead_or_has_been_silent_for_ten_minutes
+158. CAUGHT  taking over a claim is not said
+            FAILED (failures=2): test_a_claim_is_taken_over_only_from_a_run_that_is_dead_or_has_been_silent_for_ten_minutes, test_a_program_that_is_really_killed_after_a_call_leaves_a_claim_and_the_rerun_takes_it_over
+159. CAUGHT  another run's claim is removed when this run ends
+            FAILED (failures=1): test_a_run_whose_claim_is_taken_while_it_is_paused_sends_nothing_more
+160. CAUGHT  a card's checklists that Trello did not give are taken to be none
+            FAILED (failures=1): test_a_card_whose_checklists_cannot_be_read_is_not_taken_to_have_none
+161. CAUGHT  a checklist that cannot be read is skipped
+            FAILED (failures=1): test_a_card_whose_checklists_cannot_be_read_is_not_taken_to_have_none
+162. CAUGHT  a checklist of another card is accepted
+            FAILED (failures=1): test_a_card_whose_checklists_cannot_be_read_is_not_taken_to_have_none
+163. CAUGHT  a card of another board in Trello's list is accepted
+            FAILED (failures=1): test_a_search_that_names_a_card_of_another_board_is_not_believed
+164. CAUGHT  a confirmation begins its note afresh, forgetting the card's id
+            FAILED (failures=1): test_a_resumed_run_keeps_what_this_computer_noted_before
+165. CAUGHT  a card found by reading, after no answer, is not noted
+            FAILED (failures=1): test_a_resumed_run_keeps_what_this_computer_noted_before
+166. CAUGHT  before a call, only what was added is noticed, not what was taken away
+            FAILED (failures=1): test_something_taken_off_the_card_between_two_steps_stops_the_run
+167. CAUGHT  two cards with the key just before the create: the first is taken
+            FAILED (failures=1): test_two_cards_with_the_key_appearing_just_before_the_create_stop_it
+168. CAUGHT  a refusal by Trello with the thing in fact there is reported as not done
+            FAILED (failures=1): test_trello_refusing_a_call_that_it_in_fact_did_is_not_reported_as_not_done
+169. CAUGHT  a refusal before anything was sent leaves the preview open
+            FAILED (failures=1): test_a_refusal_before_anything_was_sent_uses_up_the_fingerprint_all_the_same
+170. CAUGHT  the requests are not listed when a run stops part way
+            FAILED (failures=1): test_stopped_after_the_card_the_rerun_finds_it_and_does_only_the_rest
+171. CAUGHT  the last read-back does not check that the card is not archived
+            FAILED (failures=1): test_the_card_changed_after_the_last_call_does_not_read_back_as_asked
+172. CAUGHT  the last read-back does not check the list
+            FAILED (failures=1): test_the_card_changed_after_the_last_call_does_not_read_back_as_asked
+173. CAUGHT  the last read-back does not notice a checklist that was not asked for
+            FAILED (failures=1): test_the_card_changed_after_the_last_call_does_not_read_back_as_asked
+174. CAUGHT  the snapshot of the board leaves out the descriptions
+            FAILED (failures=1): test_a_change_while_the_preview_is_made_gives_no_preview
+
+Last, with the copy put back as it was: OK
+The real tool is byte for byte what it was before: yes
+Git reports the same state of the whole repository as before the run: yes
+
+NOT PLANTED, AND WHY
+  The search made again inside the look before a later step, taken away while the check that the card still has its key line stays: a second card with the key is then seen only by the next preview. Planted separately as 'a second card taking the key during the run is not noticed'.
+  An item in other capitals taken for the item: such an item is also 'an item the request does not have', which stops the run either way.
+  A title with a line break in it let through its first check: a line break is a character that cannot be seen, and the next check refuses it.
+  The early check that the request is the file the preview showed, taken away: the comparison of the whole request worked out again makes the same refusal, in the same words.
+  A change found after something was sent, reported as a plain refusal: the command's own last step turns any refusal after a call into 'a person needs to look'.
+  The check after each step that Trello holds nothing this run did not put there, taken away: the look before the next step, and the read-back after the last, see the same thing.
+  The claim not checked just before the writes (`holds`): a second run is already refused when it tries to make its own claim.
+  The gap between the last search and the create: it is a stated limit, not a check that could be removed.
+  What Trello says in refusing a write, read after all: it would be parsed and still never used, because only the status of a refusal is looked at.
+  The test clock taking a negative number: the command line already refuses one before the tool sees it.
+  The second snapshot line printing the first snapshot's value: the two are printed only when they are equal, so the output would be the same.
+  The functions copied unchanged from the comment workflow (what looks like a secret, where a log may be saved, the claim, the token's scope and expiry): their planted bugs are in that quest's record, and a few are planted again here.
+
+RESULT: 174 OF 174 PLANTED BUGS CAUGHT.

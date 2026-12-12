@@ -1,0 +1,129 @@
+Two independent readings of the resumable write, made BEFORE anything was written to the real Trello
+trello-idempotent-write, attempt trello-attempt-011. Written by hand by the AI assistant from the two readers' reports.
+
+WHO READ IT. Two fresh AI sessions that had not seen the work being made. Each was given a copy of the tool, the
+made-up Trello, the tests, the fixtures, the design, the scripts and the records, in a temporary folder, with no
+network and no credentials. Neither could change the real files. Reader 1 was asked to break the tool. Reader 2 was
+asked whether the evidence shows what it says it shows. They are AI readers, not people, and not the reviewer.
+
+NEITHER READER SAW THE CORRECTED VERSION. What follows is what they found in the version before, and what was then
+changed. Nobody independent has read the tool as it is now.
+
+WHEN. Both read it before anything was written to the real Trello. The real card was made afterwards, with the
+corrected tool.
+
+
+WHAT READER 1 FOUND (asked to break it)
+
+It made a second card three ways, twice with the tool saying ALL DONE.
+
+HIGH
+ 1. A SECOND CARD after a create that got no answer. The first version waited two minutes after an unanswered create
+    and then believed a search that found nothing. The reader had the made-up Trello do the create, give no answer,
+    and be slow to show the new card among the board's cards. After two minutes the tool made a second card and
+    said ALL DONE. Its last read-back even said "carried by exactly one card", because the first was still hidden.
+ 2. A SECOND CARD with the same key on another board. The note on this computer did not say which board a write
+    was begun on. After an unanswered create on one board, a request with the same key naming a list on another
+    allowlisted board was, after two minutes, carried out there.
+
+MEDIUM
+ 3. A run that was paused for more than ten minutes lost its claim on the key to another run, and went on writing
+    when it woke. Both made a card.
+ 4. Deleting the note of the key, or using another state folder, removed the two-minute wait.
+ 5. A key that is the beginning of another key (write-1 and write-10), or an ordinary word, was "mentioned" by other
+    cards on the board, and the write was then refused for good.
+ 6. A card that Trello had accepted and that was only slow to show was reported as "its key line is gone", with
+    advice to put the line back, which would have given it two.
+
+LOW
+ 7. The member's id was kept in the saved preview, though it was left out of the saved output.
+ 8. If the list was moved to another board between the checks and the create, the card went to a board that was
+    never checked.
+ 9. A description edited by a person during the run (which is allowed) made the last read-back say NO.
+10. A finished card given a second key line was taken for the second key's write, complete.
+11. A key with two dashes together, or written with a Markdown editor's backslashes, could be neither found nor
+    seen as a mention.
+12. An item a person deleted is added back at the bottom. Order is not checked.
+13. Reasoned, not shown: a board with 1000 cards or more can never be used; a step other than the card that got no
+    answer was offered again at once; copying a card in Trello copies its key line.
+
+It also ran 700 random sequences of failures without the "slow to show" setting and found no second card, checklist,
+item or label, and no false record.
+
+
+WHAT READER 2 FOUND (asked about the evidence)
+
+14. "KILLED" WAS NOT A REAL KILL. The interruptions in the records were a planned stop and an interruption the tool
+    could tidy up after. The reader ended the program outright after the first call. The rerun was then REFUSED for
+    ten minutes, because the dead run's claim on the key was still there. No record, design note or instruction said
+    so.
+15. The one independent check under "looks for each step's result before acting" counted reads made BEFORE the
+    rerun. It would have passed if the rerun read nothing.
+16. "A call that gets no answer is never sent again" was true only inside one run. The next preview offered the same
+    step again at once, for every step but the card.
+17. A check of the result record counted six lines saying "done" and compared only the card's id with the made-up
+    Trello.
+18. The real-run script could strand a person. Two of its refusal steps depended on finishing within 15 minutes and
+    would otherwise stop with a false "a write may have been sent". After the first write there was no way to carry
+    on if a fingerprint was mistyped or the hand edit damaged the key line. Answering "skip" to the edit made the
+    last question unanswerable. The first run's result record was overwritten by the second's.
+19. The design note did not say what happens when a read fails in the middle of a confirmation, gave one general
+    "what a person does next" for cases that need different answers, and did not list what is true only of the
+    made-up Trello.
+20. The reader planted 107 bugs of its own; 61 were not caught. The two that matter most: a failed read of the
+    card's checklists taken as "the card has no checklists", and a checklist that cannot be read being skipped. In
+    both the tool was right and no test would have noticed it going wrong.
+21. What the saved real records will not show: a real interruption, an independent view of the board, the paths
+    where the tool cannot tell, and a named confirmer.
+
+
+WHAT WAS CHANGED
+
+ 1, 4, 16  THE TWO-MINUTE RULE IS GONE. The tool never decides for itself that a call did not happen. If this
+           computer noted a call and it is not known whether Trello acted on it (no answer, an answer that does not
+           say, or the run died first), and Trello does not show the thing, every later preview says CANNOT TELL,
+           however long ago it was. A person looks in Trello. If the thing shows, the next preview finds it. If not,
+           and they are sure, they remove the note by hand. This holds for every step, not only the card.
+ 2         The note records the board. A request with that key for another board is refused as CANNOT TELL.
+ 3         A run checks its claim, and renews it, before every call. A claim is taken over only from a run that is
+           no longer running or has been silent for ten minutes.
+ 5, 11     A key must stand as a whole word to count as mentioned. A key is words joined by single dashes and must
+           hold a digit. Backslashes and other kinds of dash do not hide a key.
+ 6         The tool now says the card exists with its key line and has not shown among the board's cards yet, and
+           to preview again in a minute and not change the card.
+ 7         A checksum of the member's id is kept, not the id.
+ 8         The list is read again just before the create and must still be on the board that was checked.
+ 9         An edit that keeps the key line passes the last read-back, and the line says the description was edited.
+10         A card with a key line for another key as well is refused.
+14         A claim left by a program that is no longer running is taken over at once, and the tool says so. The
+           made-up Trello can now end the program outright. partial-run.txt part 6 and every-step.txt use that real
+           kill. The words "killed, before it can note anything" now describe what happens.
+15         The check now counts only the requests made during the rerun's preview, from one list the made-up Trello
+           keeps in order. A new check shows, from that list, the reads before each write.
+17         Each step's identifier in the record is compared with the made-up Trello's own.
+18         The real-run script re-asks for a mistyped fingerprint, stops before anything that can write if the
+           first preview is over 12 minutes old, makes a new preview if the second is, accepts "too old" where that
+           is also a refusal, has a --resume for a stop after the first write, asks a question that fits "skip",
+           keeps the first run's result record under its own name, limits each refusal step to one call, and says
+           plainly when a card on the board is expected.
+19         The design note was rewritten on these points.
+20         Tests went from 71 to 88, and planted bugs from 134 to 174, covering each item named, the checklists
+           reads among them.
+
+
+WHAT WAS NOT CHANGED, AND WHY
+
+ 4   Removing the note, or using another state folder, still removes the tool's memory of a call that may have
+     happened. That is now the one deliberate way forward for a person who has looked at the board, and it is the
+     stated limit: do it while a created card has not yet shown, and a second card is made.
+12   The order of items is not kept or checked. Stated as a limit.
+13   A board with 1000 cards or more cannot be used. Copying a card copies its key. Both stated as limits.
+20   Not every one of the reader's 61 survivors has a test. Left without one: a member who has been switched off,
+     the shape of the token's permissions, a preview dated in the future, and the single clauses of the comparison
+     between a preview and the confirmation, which overlap so that removing one is caught by another.
+21   Not fixable here. The real run has one planned stop. The real records are the tool's own words plus one answer
+     from the person looking at the board.
+
+Not verified by anyone: reader 1's statements about how the real Trello behaves were from memory, with its own
+confidence given as low to medium. Whether the real Trello shows a new card among a board's cards at once is the one
+that matters most, and it is not known. The tool no longer depends on the answer.
